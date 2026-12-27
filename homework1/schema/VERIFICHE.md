@@ -1,6 +1,6 @@
 # Validatori e verifiche: dettagli
 
-Approfondimento delle sezioni 3 e 4 di `RELAZIONE.md`.
+Approfondimento delle sezioni 4 e 5 di `RELAZIONE.md`.
 
 ## Validatori
 
@@ -8,7 +8,7 @@ Ogni regola del validatore (`schema/validators.json`) blocca un errore preciso:
 - **tutte le collezioni:** tipi BSON controllati (una data non può arrivare come stringa); campi necessari alle interrogazioni e agli aggiornamenti obbligatori, senza imporre `additionalProperties: false` ai documenti;
 - **`events`, `matches`, `appearances`, `teams`:** `competition` solo "Serie A" o "Premier League";
 - **`events`:** `type` tra i 35 tipi StatsBomb; `location` dentro il campo 120×80; squadra e squadra in possesso con ID numerico e nome; se l'evento ha un giocatore, i campi età/U23 devono esistere ma possono valere `null`. Con `oneOf`, tiro con xG tra 0 e 1 e destinazione numerica a 2 o 3 coordinate; passaggio con destinazione numerica a 2 coordinate. Le coordinate di destinazione non sono limitate al rettangolo del campo, perché il pallone può uscire;
-- **`matches`, `appearances`:** minuti 0–130; in `matches` almeno 22 giocatori in formazione, con identificativi numerici e ruoli strutturati; in `appearances` identificativi di partita, squadra, avversario e giocatore, data, stagione, nazionalità, età e ruoli obbligatori, con nazionalità ed età nullable e array dei ruoli eventualmente vuoto;
+- **`matches`, `appearances`:** minuti 0–130; in `matches` da 22 a 60 giocatori in formazione, con identificativi numerici e ruoli strutturati; in `appearances` identificativi di partita, squadra, avversario e giocatore, data, stagione, nazionalità, età e ruoli obbligatori, con nazionalità ed età nullable e array dei ruoli eventualmente vuoto;
 - **`players`:** `nationality` obbligatoria; totali stagionali obbligatori e non negativi, con conteggi interi; riferimenti alle squadre strutturati, con array vuoto ammesso; nella carriera QID, date, presenze e flag di nazionale/giovanile tipizzati (date e presenze possono essere ignote); luogo di nascita GeoJSON `Point` con longitudine e latitudine nei rispettivi intervalli, oppure `null`;
 - **`teams`, `coaches`:** periodi in panchina con ID e nomi degli allenatori in array tipizzati, anche vuoti, date e numero positivo di partite; squadre stagionali degli allenatori, stato Wikidata e voci di carriera strutturati, senza obbligare l'esistenza di una carriera non nota.
 

@@ -316,7 +316,7 @@ db.players.find({ nationality: "Italy" /* oppure "England" */, "wikidata.dob": {
 
 *Esecuzione.* Indice ESR su `players`: 214 e 120 chiavi esaminate, 10 documenti letti, meno di 1 ms (`Q1_italia`, `Q1_inghilterra`).
 
-*Risultato.* I 10 italiani sommano 12.349 minuti, gli inglesi 9.360, ma con una distribuzione molto diversa. In Italia giocano davvero solo in tre: Romagnoli (3.184), Donnarumma (2.785) e Gollini (2.458), due dei quali portieri; dal settimo in poi nessuno supera i 410 minuti. In Inghilterra solo Alli supera i 2.000 minuti, ma la lista è più lunga: anche il decimo (Ojo) arriva a 426, e compaiono Rashford, Grealish, Gomez e Loftus-Cheek. In pratica la Serie A affida molto spazio a pochissimi giovani, la Premier ne fa esordire di più.
+*Risultato.* I 10 italiani sommano 12.349 minuti, gli inglesi 9.360, ma con una distribuzione molto diversa. In Italia superano i 2.000 minuti solo in tre: Romagnoli (3.184), Donnarumma (2.785) e Gollini (2.458), due dei quali portieri; dal settimo in poi nessuno supera i 410 minuti. In Inghilterra solo Alli supera i 2.000 minuti, ma i minuti sono distribuiti meglio: anche il decimo (Ojo) arriva a 426, e compaiono Rashford, Grealish, Gomez e Loftus-Cheek. Tra i primi 10, quindi, il minutaggio italiano è più concentrato su pochi giocatori. La classifica da sola non dice quanti giovani siano stati impiegati in tutto nei due campionati.
 
 **Q2 – Under 23 arrivati in nazionale maggiore** (operatori su array, proiezione posizionale)
 
@@ -370,7 +370,7 @@ db.players.find({ _id: { $in: inSerieA }, nationality: "Italy",
 
 *Esecuzione.* Indice 2dsphere: per il Sud 121 chiavi, 111 documenti letti, 57 giocatori, 3 ms.
 
-*Risultato.* Hanno giocato 111 italiani nati al Nord, 62 al Centro e 57 al Sud e nelle isole. Il Nord dà circa metà dei giocatori, mentre il Sud, che ha circa un terzo della popolazione italiana, ne dà circa un quarto. Il problema dei giovani italiani sembra quindi avere anche una componente territoriale; i dati non dicono perché (strutture, vivai, migrazione verso i club del Nord), ma indicano dove guardare. I nomi più noti del Sud sono Donnarumma (Castellammare di Stabia) e Berardi (Cariati).
+*Risultato.* Hanno giocato 111 italiani nati al Nord, 62 al Centro e 57 al Sud e nelle isole. Il Nord dà circa metà dei giocatori, il Sud e le isole circa un quarto. Il dataset non contiene la popolazione delle aree, quindi queste quote da sole non misurano uno squilibrio. Inoltre riguardano tutti gli italiani impiegati, non solo i giovani: indicano dove approfondire, non una causa. I nomi più noti del Sud sono Donnarumma (Castellammare di Stabia) e Berardi (Cariati).
 
 ### Pipeline di aggregation
 
@@ -418,7 +418,7 @@ db.players.find({ _id: { $in: inSerieA }, nationality: "Italy",
 
 *Perché l'ordine conta.* Le finestre (`$setWindowFields`) vengono dopo i raggruppamenti, così lavorano su poche decine di documenti invece che sulle 30.428 presenze. Il `$group` per squadra precede quello per fascia perché serve a sapere quali squadre danno minuti a ogni fascia: invertiti, le squadre senza minuti sparirebbero e non si potrebbero contare.
 
-*Risultato (portieri esclusi).* Gli U23 hanno il 16,0% dei minuti in Serie A e il 12,2% in Premier, ma gli U23 la cui nazionalità è la stessa del paese in cui giocano sono alla pari (4,7% contro 5,3%; in entrambi i campionati 2 squadre su 20 non danno loro minuti). Sul totale della Serie A, i minuti che non vanno ai giovani italiani vanno ai giovani stranieri (11,3% contro 7,0% in Premier). Tra i minuti giocati dagli italiani vanno ai giocatori di 29 anni o più (45,8%, di cui 18,6% agli Over 32, contro 29,3% e 8,2% degli inglesi), mentre gli U23 sono l'11,4% contro il 17,5%. Tra gli stranieri i due campionati non differiscono così (29 anni o più: 27,6% in Serie A, 30,6% in Premier). Ciò può portare a pensare che, nella stagione calcistica di 10 anni fa, in Inghilterra i giovani fossero in rampa di lancio, mentre chi aveva più spazio in Italia non aveva di fronte a sé una carriera lunga per motivazioni anagrafiche.
+*Risultato (portieri esclusi).* Gli U23 hanno il 16,0% dei minuti in Serie A e il 12,2% in Premier, ma gli U23 la cui nazionalità è la stessa del paese in cui giocano sono alla pari (4,7% contro 5,3%; in entrambi i campionati 2 squadre su 20 non danno loro minuti). La differenza viene dagli U23 stranieri, che hanno l'11,3% dei minuti in Serie A e il 7,0% in Premier. Quasi metà dei minuti giocati dagli italiani va a chi ha 29 anni o più (45,8%, di cui 18,6% agli Over 32, contro 29,3% e 8,2% degli inglesi), mentre agli U23 va l'11,4% contro il 17,5%. Tra gli stranieri i due campionati non differiscono così (29 anni o più: 27,6% in Serie A, 30,6% in Premier). In quella stagione, quindi, i minuti degli italiani erano distribuiti su età più alte di quelli degli inglesi. È la fotografia di un solo anno: non dice se la differenza sia stabile né da che cosa dipenda.
 
 Quota dei minuti di ogni gruppo per fascia d'età (ogni riga somma a 100%, minuti a età ignota trascurabili):
 
@@ -456,7 +456,7 @@ Quota dei minuti di ogni gruppo per fascia d'età (ogni riga somma a 100%, minut
 | oltre 2.500 | 1 su 2 (50%) | 1 su 7 (14%) | 2 su 2 (100%) | 7 su 7 (100%) |
 | **totale** | **8 su 51 (16%)** | **9 su 57 (16%)** | **13 su 51 (25%)** | **23 su 57 (40%)** |
 
-I minuti idonei sono quelli giocati tra i 18 e i 22 anni: per chi compie 23 anni durante la stagione il totale è parziale. Escludendo chi era già in nazionale, gli ingressi successivi sono 8 su 49 (16%) per l'Italia e 9 su 48 (19%) per l'Inghilterra.
+I minuti idonei sono quelli giocati tra i 18 e i 22 anni: per chi compie 23 anni durante la stagione il totale è parziale. Escludendo chi era già in nazionale, ma non i casi con data incerta (3 italiani e 5 inglesi), gli ingressi successivi sono 8 su 49 (16%) per l'Italia e 9 su 48 (19%) per l'Inghilterra.
 
 **Pipeline A4 – distanza dei tiri dalla porta, per campionato** · COLLSCAN su 2.667.508 eventi, 19.693 tiri, 2.213 ms
 
@@ -474,7 +474,7 @@ I minuti idonei sono quelli giocati tra i 18 e i 22 anni: per chi compie 23 anni
 
 *Alternativa scartata.* Una versione alternativa della pipeline con l'utilizzo di `$geoNear` è stata scartata, e verrà discussa nella sezione 8.
 
-*Risultato.* In Serie A gli U23 italiani segnano il 6,6% dei tiri contro l'8,9% degli Over 23: una differenza di circa due errori standard, al limite della significatività. Segnano 6,5 gol in meno di quanto previsto dagli xG, ma su 512 tiri lo scarto è compatibile con il caso. Gli U23 stranieri in Serie A segnano l'8,1% e superano gli xG: il dato è compatibile con giovani italiani meno pronti, ma anche con un effetto di selezione (i giovani stranieri arrivano già scelti tra i migliori, gli Over 23 sono chi è rimasto ad alto livello). In Premier League gli U23 inglesi (10,3%) sono in linea con gli altri gruppi.
+*Risultato.* In Serie A gli U23 italiani segnano il 6,6% dei tiri contro l'8,9% degli Over 23: una differenza di 2,3 punti percentuali, non abbastanza netta da escludere il caso (test sulle due proporzioni: p ≈ 0,08). Segnano 6,5 gol in meno di quanto previsto dagli xG, ma su 512 tiri lo scarto è compatibile con il caso. Gli U23 stranieri in Serie A segnano l'8,1% e superano gli xG: il dato è compatibile con giovani italiani meno pronti, ma anche con un effetto di selezione (i giovani stranieri arrivano già scelti tra i migliori, gli Over 23 sono chi è rimasto ad alto livello). In Premier League gli U23 inglesi (10,3%) sono in linea con gli altri gruppi.
 
 Tiri esclusi i rigori, totali per gruppo:
 
@@ -501,7 +501,7 @@ Tiri esclusi i rigori, totali per gruppo:
 
 *Perché l'ordine conta.* `$match` prima di `$unwind` esclude subito le 24 squadre senza cambi in panchina, che non verrebbero mai usate. Il `$group` dentro la pipeline del `$lookup` somma le presenze sul posto e restituisce un documento per periodo invece di tutte le presenze.
 
-*Risultato.* In 16 squadre con più allenatori il cambio non sposta in modo sistematico i minuti agli U23 del paese: chi dava poco spazio continua a darne poco (Udinese 0,0% con entrambi gli allenatori, Roma e Sampdoria sotto l'1%). Le variazioni maggiori sono poche e vanno nei due sensi (Verona da 5,1% a 11,2% con Delneri, Bologna da 9,7% a 2,1% con Donadoni). Lo spazio ai giovani del paese sembra dipendere più dalla politica del club che dall'allenatore, a meno di rare eccezioni.
+*Risultato.* In 16 squadre con più allenatori il cambio non sposta in modo sistematico i minuti agli U23 del paese: chi dava poco spazio continua a darne poco (Udinese 0,0% con entrambi gli allenatori, Roma e Sampdoria sotto l'1%). Le variazioni maggiori sono poche e vanno nei due sensi (Verona da 5,1% a 11,2% con Delneri, Bologna da 9,7% a 2,1% con Donadoni). Il dato è compatibile con un peso del club maggiore di quello dell'allenatore, ma non lo dimostra: la stagione è una sola, alcuni periodi durano una partita, e infortuni, rosa e calendario non sono considerati.
 
 | Campionato | Squadra | Periodi in panchina: allenatore (partite) e minuti agli U23 del paese |
 |---|---|---|
