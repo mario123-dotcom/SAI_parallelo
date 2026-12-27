@@ -6,39 +6,48 @@
     "queryPlanner": {
      "namespace": "dms_giovani.players",
      "parsedQuery": {
-      "career": {
-       "$elemMatch": {
-        "$and": [
-         {
-          "club_qid": {
-           "$eq": "Q1886"
-          }
-         },
-         {
-          "national_team": {
-           "$eq": false
-          }
-         },
-         {
-          "youth_team": {
-           "$eq": false
-          }
-         },
-         {
-          "apps": {
-           "$gt": 0
-          }
+      "$and": [
+       {
+        "career": {
+         "$elemMatch": {
+          "$and": [
+           {
+            "club_qid": {
+             "$eq": "Q1886"
+            }
+           },
+           {
+            "national_team": {
+             "$eq": false
+            }
+           },
+           {
+            "youth_team": {
+             "$eq": false
+            }
+           },
+           {
+            "apps": {
+             "$gt": 0
+            }
+           }
+          ]
          }
-        ]
+        }
+       },
+       {
+        "nationality": {
+         "$eq": "Italy"
+        }
        }
-      }
+      ]
      },
      "indexFilterSet": false,
-     "queryHash": "A8F1AC1D",
-     "planCacheShapeHash": "A8F1AC1D",
-     "planCacheKey": "2C0AB92A",
+     "queryHash": "595EB696",
+     "planCacheShapeHash": "595EB696",
+     "planCacheKey": "2CCDB91F",
      "optimizationTimeMillis": 0,
-     "optimizationTimeMicros": 375,
+     "optimizationTimeMicros": 788,
      "cursorType": "regular",
      "maxIndexedOrSolutionsReached": false,
      "maxIndexedAndSolutionsReached": false,
@@ -52,11 +61,16 @@
        "career": 1
       },
       "inputStage": {
-       "stage": "COLLSCAN",
+       "stage": "FETCH",
        "filter": {
         "career": {
          "$elemMatch": {
           "$and": [
+           {
+            "apps": {
+             "$gt": 0
+            }
+           },
            {
             "club_qid": {
              "$eq": "Q1886"
@@ -71,51 +85,82 @@
             "youth_team": {
              "$eq": false
             }
-           },
-           {
-            "apps": {
-             "$gt": 0
-            }
            }
           ]
          }
         }
        },
        "nss": "dms_giovani.players",
-       "direction": "forward"
+       "inputStage": {
+        "stage": "IXSCAN",
+        "nss": "dms_giovani.players",
+        "keyPattern": {
+         "nationality": 1,
+         "season_totals.minutes": -1,
+         "wikidata.dob": 1
+        },
+        "indexName": "q1_esr_naz_minuti_dob",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+         "nationality": [],
+         "season_totals.minutes": [],
+         "wikidata.dob": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+         "nationality": [
+          "[\"Italy\", \"Italy\"]"
+         ],
+         "season_totals.minutes": [
+          "[MaxKey, MinKey]"
+         ],
+         "wikidata.dob": [
+          "[MinKey, MaxKey]"
+         ]
+        }
+       }
       }
      },
      "rejectedPlans": []
     },
     "executionStats": {
      "executionSuccess": true,
-     "nReturned": 53,
-     "executionTimeMillis": 12,
-     "executionTimeMicros": 12279,
-     "totalKeysExamined": 0,
-     "totalDocsExamined": 1335,
+     "nReturned": 32,
+     "executionTimeMillis": 20,
+     "executionTimeMicros": 20066,
+     "totalKeysExamined": 346,
+     "totalDocsExamined": 346,
      "executionStages": {
       "isCached": false,
       "stage": "PROJECTION_SIMPLE",
-      "nReturned": 53,
-      "executionTimeMillisEstimate": 1,
-      "works": 1336,
-      "advanced": 53,
-      "needTime": 1282,
+      "nReturned": 32,
+      "executionTimeMillisEstimate": 0,
+      "works": 347,
+      "advanced": 32,
+      "needTime": 314,
       "needYield": 0,
-      "saveState": 3,
-      "restoreState": 2,
+      "saveState": 4,
+      "restoreState": 3,
       "isEOF": 1,
       "transformBy": {
        "_id": 1,
        "career": 1
       },
       "inputStage": {
-       "stage": "COLLSCAN",
+       "stage": "FETCH",
        "filter": {
         "career": {
          "$elemMatch": {
           "$and": [
+           {
+            "apps": {
+             "$gt": 0
+            }
+           },
            {
             "club_qid": {
              "$eq": "Q1886"
@@ -130,42 +175,82 @@
             "youth_team": {
              "$eq": false
             }
-           },
-           {
-            "apps": {
-             "$gt": 0
-            }
            }
           ]
          }
         }
        },
-       "nReturned": 53,
-       "executionTimeMillisEstimate": 1,
-       "works": 1336,
-       "advanced": 53,
-       "needTime": 1282,
+       "nReturned": 32,
+       "executionTimeMillisEstimate": 0,
+       "works": 347,
+       "advanced": 32,
+       "needTime": 314,
        "needYield": 0,
-       "saveState": 3,
-       "restoreState": 2,
+       "saveState": 4,
+       "restoreState": 3,
        "isEOF": 1,
        "nss": "dms_giovani.players",
-       "direction": "forward",
-       "docsExamined": 1335,
-       "seeks": 0
+       "docsExamined": 346,
+       "alreadyHasObj": 0,
+       "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 346,
+        "executionTimeMillisEstimate": 0,
+        "works": 347,
+        "advanced": 346,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 4,
+        "restoreState": 3,
+        "isEOF": 1,
+        "nss": "dms_giovani.players",
+        "keyPattern": {
+         "nationality": 1,
+         "season_totals.minutes": -1,
+         "wikidata.dob": 1
+        },
+        "indexName": "q1_esr_naz_minuti_dob",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+         "nationality": [],
+         "season_totals.minutes": [],
+         "wikidata.dob": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+         "nationality": [
+          "[\"Italy\", \"Italy\"]"
+         ],
+         "season_totals.minutes": [
+          "[MaxKey, MinKey]"
+         ],
+         "wikidata.dob": [
+          "[MinKey, MaxKey]"
+         ]
+        },
+        "keysExamined": 346,
+        "seeks": 1,
+        "dupsTested": 0,
+        "dupsDropped": 0,
+        "peakTrackedMemBytes": 0
+       }
       }
      }
     }
    },
-   "nReturned": 53,
-   "executionTimeMillisEstimate": 2
+   "nReturned": 32,
+   "executionTimeMillisEstimate": 4
   },
   {
    "$unwind": {
     "path": "$career"
    },
-   "nReturned": 661,
-   "executionTimeMillisEstimate": 2
+   "nReturned": 401,
+   "executionTimeMillisEstimate": 4
   },
   {
    "$match": {
@@ -206,8 +291,8 @@
      }
     ]
    },
-   "nReturned": 348,
-   "executionTimeMillisEstimate": 2,
+   "nReturned": 213,
+   "executionTimeMillisEstimate": 13,
    "expressionEvaluationPeakMemoryBytes": 512
   },
   {
@@ -221,18 +306,18 @@
     },
     "$willBeMerged": false
    },
-   "nReturned": 315,
-   "executionTimeMillisEstimate": 6,
+   "nReturned": 194,
+   "executionTimeMillisEstimate": 13,
    "maxAccumulatorMemoryUsageBytes": {
-    "nome": 65114
+    "nome": 39465
    },
-   "totalOutputDataSizeBytes": 158984,
+   "totalOutputDataSizeBytes": 97277,
    "usedDisk": false,
    "spills": 0,
    "spilledDataStorageSize": 0,
    "spilledBytes": 0,
    "spilledRecords": 0,
-   "peakTrackedMemBytes": 92834
+   "peakTrackedMemBytes": 56537
   },
   {
    "$group": {
@@ -247,19 +332,19 @@
     },
     "$willBeMerged": false
    },
-   "nReturned": 153,
-   "executionTimeMillisEstimate": 6,
+   "nReturned": 87,
+   "executionTimeMillisEstimate": 13,
    "maxAccumulatorMemoryUsageBytes": {
-    "nome": 33013,
-    "giocatori": 35496
+    "nome": 18205,
+    "giocatori": 20184
    },
-   "totalOutputDataSizeBytes": 47242,
+   "totalOutputDataSizeBytes": 26296,
    "usedDisk": false,
    "spills": 0,
    "spilledDataStorageSize": 0,
    "spilledBytes": 0,
    "spilledRecords": 0,
-   "peakTrackedMemBytes": 70957
+   "peakTrackedMemBytes": 39781
   },
   {
    "$sort": {
@@ -269,15 +354,15 @@
     },
     "limit": 10
    },
-   "totalDataSizeSortedBytesEstimate": 3652,
+   "totalDataSizeSortedBytesEstimate": 3647,
    "usedDisk": false,
    "spills": 0,
    "spilledBytes": 0,
    "spilledRecords": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 10,
-   "executionTimeMillisEstimate": 6,
-   "peakTrackedMemBytes": 3936
+   "executionTimeMillisEstimate": 13,
+   "peakTrackedMemBytes": 3901
   },
   {
    "$lookup": {
@@ -287,7 +372,7 @@
     "foreignField": "wikidata_qid"
    },
    "nReturned": 10,
-   "executionTimeMillisEstimate": 12,
+   "executionTimeMillisEstimate": 20,
    "totalDocsExamined": 400,
    "totalKeysExamined": 0,
    "collectionScans": 10,
@@ -311,12 +396,12 @@
     "_id": false
    },
    "nReturned": 10,
-   "executionTimeMillisEstimate": 12,
+   "executionTimeMillisEstimate": 20,
    "expressionEvaluationPeakMemoryBytes": 0
   }
  ],
- "queryShapeHash": "F5593C2C472B3938CCFF0DA68E73539BBB49D334FD06DEDC3902BDFBE6C25267",
- "peakTrackedMemBytes": 164303,
+ "queryShapeHash": "A67753A4F5D8DABD074BC7409CD6A8CCB914734AC5471935820C1F94BF7461D3",
+ "peakTrackedMemBytes": 96830,
  "serverInfo": {
   "host": "DESKTOP-PJB7R9A",
   "port": 27017,
@@ -335,6 +420,7 @@
   "pipeline": [
    {
     "$match": {
+     "nationality": "Italy",
      "career": {
       "$elemMatch": {
        "club_qid": "Q1886",
@@ -436,7 +522,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798045947,
+    "t": 1798374042,
     "i": 1
    }
   },
@@ -452,7 +538,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798045947,
+   "t": 1798374042,
    "i": 1
   }
  }

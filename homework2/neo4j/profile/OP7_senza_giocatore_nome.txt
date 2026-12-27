@@ -1,4 +1,4 @@
-OP7 - senza giocatore_nome: 7943 db hits, 1 righe, mediana 9.8 ms su 20 esecuzioni (min 7.0, max 40.4)
+OP7 - senza giocatore_nome: 7943 db hits, 1 righe, mediana 10.3 ms su 20 esecuzioni (min 8.8, max 82.6)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           1          0  passaggi, catena, ids

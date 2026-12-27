@@ -65,8 +65,8 @@
      "queryHash": "6CBB08C4",
      "planCacheShapeHash": "6CBB08C4",
      "planCacheKey": "4882273D",
-     "optimizationTimeMillis": 2,
-     "optimizationTimeMicros": 2485,
+     "optimizationTimeMillis": 3,
+     "optimizationTimeMicros": 3740,
      "cursorType": "regular",
      "maxIndexedOrSolutionsReached": false,
      "maxIndexedAndSolutionsReached": false,
@@ -179,19 +179,19 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 108,
-     "executionTimeMillis": 64,
-     "executionTimeMicros": 64534,
+     "executionTimeMillis": 138,
+     "executionTimeMicros": 138364,
      "totalKeysExamined": 2358,
      "totalDocsExamined": 2358,
      "executionStages": {
       "stage": "project",
       "planNodeId": 6,
       "nReturned": 108,
-      "executionTimeMillisEstimate": 11,
+      "executionTimeMillisEstimate": 33,
       "opens": 1,
       "closes": 1,
-      "saveState": 7,
-      "restoreState": 6,
+      "saveState": 8,
+      "restoreState": 7,
       "isEOF": 1,
       "projections": {
        "25": "newObj(\"_id\", s23, \"minuti\", s24) "
@@ -200,11 +200,11 @@
        "stage": "project",
        "planNodeId": 6,
        "nReturned": 108,
-       "executionTimeMillisEstimate": 11,
+       "executionTimeMillisEstimate": 27,
        "opens": 1,
        "closes": 1,
-       "saveState": 7,
-       "restoreState": 6,
+       "saveState": 8,
+       "restoreState": 7,
        "isEOF": 1,
        "projections": {
         "23": "newObj(\"player\", s19, \"naz\", s18) ",
@@ -214,11 +214,11 @@
         "stage": "group",
         "planNodeId": 6,
         "nReturned": 108,
-        "executionTimeMillisEstimate": 11,
+        "executionTimeMillisEstimate": 27,
         "opens": 1,
         "closes": 1,
-        "saveState": 7,
-        "restoreState": 6,
+        "saveState": 8,
+        "restoreState": 7,
         "isEOF": 1,
         "groupBySlots": [
          19,
@@ -243,11 +243,11 @@
          "stage": "filter",
          "planNodeId": 4,
          "nReturned": 1197,
-         "executionTimeMillisEstimate": 11,
+         "executionTimeMillisEstimate": 24,
          "opens": 1,
          "closes": 2,
-         "saveState": 7,
-         "restoreState": 6,
+         "saveState": 8,
+         "restoreState": 7,
          "isEOF": 1,
          "numTested": 2358,
          "filter": "(traverseF(s17, lambda(l3.0) { ((move(l3.0) > 0) ?: false) }, false) && traverseF(s20, lambda(l4.0) { ((move(l4.0) == \"2015/2016\") ?: false) }, false)) ",
@@ -255,22 +255,22 @@
           "stage": "fetch",
           "planNodeId": 4,
           "nReturned": 2358,
-          "executionTimeMillisEstimate": 11,
+          "executionTimeMillisEstimate": 24,
           "opens": 1,
           "closes": 1,
-          "saveState": 7,
-          "restoreState": 6,
+          "saveState": 8,
+          "restoreState": 7,
           "isEOF": 1,
           "numReads": 2358,
           "inputStage": {
            "stage": "unique_roaring",
            "planNodeId": 3,
            "nReturned": 2358,
-           "executionTimeMillisEstimate": 11,
+           "executionTimeMillisEstimate": 9,
            "opens": 1,
            "closes": 1,
-           "saveState": 7,
-           "restoreState": 6,
+           "saveState": 8,
+           "restoreState": 7,
            "isEOF": 1,
            "dupsTested": 2358,
            "dupsDropped": 0,
@@ -280,11 +280,11 @@
             "stage": "union",
             "planNodeId": 3,
             "nReturned": 2358,
-            "executionTimeMillisEstimate": 11,
+            "executionTimeMillisEstimate": 9,
             "opens": 1,
             "closes": 1,
-            "saveState": 7,
-            "restoreState": 6,
+            "saveState": 8,
+            "restoreState": 7,
             "isEOF": 1,
             "inputSlots": [
              2,
@@ -310,11 +310,11 @@
               "stage": "ixseek",
               "planNodeId": 1,
               "nReturned": 1447,
-              "executionTimeMillisEstimate": 11,
+              "executionTimeMillisEstimate": 9,
               "opens": 1,
               "closes": 1,
-              "saveState": 7,
-              "restoreState": 6,
+              "saveState": 8,
+              "restoreState": 7,
               "isEOF": 1,
               "indexName": "op3_comp_naz_eta",
               "keysExamined": 1447,
@@ -336,8 +336,8 @@
               "executionTimeMillisEstimate": 0,
               "opens": 1,
               "closes": 1,
-              "saveState": 7,
-              "restoreState": 6,
+              "saveState": 8,
+              "restoreState": 7,
               "isEOF": 1,
               "indexName": "op3_comp_naz_eta",
               "keysExamined": 911,
@@ -363,7 +363,7 @@
     }
    },
    "nReturned": 108,
-   "executionTimeMillisEstimate": 15
+   "executionTimeMillisEstimate": 40
   },
   {
    "$lookup": {
@@ -382,7 +382,7 @@
     ]
    },
    "nReturned": 108,
-   "executionTimeMillisEstimate": 63,
+   "executionTimeMillisEstimate": 136,
    "totalDocsExamined": 108,
    "totalKeysExamined": 108,
    "collectionScans": 0,
@@ -407,7 +407,7 @@
     }
    },
    "nReturned": 108,
-   "executionTimeMillisEstimate": 63,
+   "executionTimeMillisEstimate": 136,
    "expressionEvaluationPeakMemoryBytes": 0
   },
   {
@@ -443,7 +443,7 @@
     }
    },
    "nReturned": 108,
-   "executionTimeMillisEstimate": 63,
+   "executionTimeMillisEstimate": 136,
    "expressionEvaluationPeakMemoryBytes": 0
   },
   {
@@ -680,7 +680,7 @@
     }
    },
    "nReturned": 108,
-   "executionTimeMillisEstimate": 63,
+   "executionTimeMillisEstimate": 136,
    "expressionEvaluationPeakMemoryBytes": 0
   },
   {
@@ -844,7 +844,7 @@
     "$willBeMerged": false
    },
    "nReturned": 8,
-   "executionTimeMillisEstimate": 63,
+   "executionTimeMillisEstimate": 137,
    "maxAccumulatorMemoryUsageBytes": {
     "giocatori": 1856,
     "dopo": 1856,
@@ -875,7 +875,7 @@
    "spilledRecords": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 8,
-   "executionTimeMillisEstimate": 63,
+   "executionTimeMillisEstimate": 137,
    "peakTrackedMemBytes": 7656
   }
  ],
@@ -1293,7 +1293,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798045947,
+    "t": 1798374052,
     "i": 1
    }
   },
@@ -1309,7 +1309,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798045947,
+   "t": 1798374052,
    "i": 1
   }
  }

@@ -1,4 +1,4 @@
-OP9 - senza vincoli e indici: 112956 db hits, 5 righe, mediana 67.1 ms su 20 esecuzioni (min 44.2, max 146.8)
+OP9 - senza vincoli e indici: 112956 db hits, 5 righe, mediana 136.2 ms su 20 esecuzioni (min 71.3, max 718.7)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           5          0  da, da_qid, a, a_qid, compagni, coppie, numero

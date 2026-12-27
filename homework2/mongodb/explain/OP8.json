@@ -25,7 +25,7 @@
   "planCacheShapeHash": "2E40B35E",
   "planCacheKey": "E4E0829C",
   "optimizationTimeMillis": 0,
-  "optimizationTimeMicros": 319,
+  "optimizationTimeMicros": 326,
   "maxIndexedOrSolutionsReached": false,
   "maxIndexedAndSolutionsReached": false,
   "maxScansToExplodeReached": false,
@@ -66,15 +66,15 @@
  "executionStats": {
   "executionSuccess": true,
   "nReturned": 31,
-  "executionTimeMillis": 9,
-  "executionTimeMicros": 9609,
+  "executionTimeMillis": 5,
+  "executionTimeMicros": 5782,
   "totalKeysExamined": 0,
   "totalDocsExamined": 1335,
   "executionStages": {
    "isCached": false,
    "stage": "PROJECTION_SIMPLE",
    "nReturned": 31,
-   "executionTimeMillisEstimate": 10,
+   "executionTimeMillisEstimate": 0,
    "works": 1336,
    "advanced": 31,
    "needTime": 1304,
@@ -107,7 +107,7 @@
      }
     },
     "nReturned": 31,
-    "executionTimeMillisEstimate": 1,
+    "executionTimeMillisEstimate": 0,
     "works": 1336,
     "advanced": 31,
     "needTime": 1304,
@@ -164,7 +164,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798371181,
+    "t": 1798374052,
     "i": 1
    }
   },
@@ -180,7 +180,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798371181,
+   "t": 1798374052,
    "i": 1
   }
  }

@@ -1,4 +1,4 @@
-OP9 - senza presenza_naz_eta: 112898 db hits, 5 righe, mediana 82.4 ms su 20 esecuzioni (min 39.2, max 253.9)
+OP9 - senza presenza_naz_eta: 112898 db hits, 5 righe, mediana 108.7 ms su 20 esecuzioni (min 70.1, max 821.6)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           5          0  da, da_qid, a, a_qid, compagni, coppie, numero

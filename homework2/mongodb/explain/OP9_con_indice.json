@@ -43,8 +43,8 @@
      "queryHash": "67D69B3A",
      "planCacheShapeHash": "67D69B3A",
      "planCacheKey": "84FA16CA",
-     "optimizationTimeMillis": 2,
-     "optimizationTimeMicros": 2231,
+     "optimizationTimeMillis": 3,
+     "optimizationTimeMicros": 3766,
      "cursorType": "regular",
      "maxIndexedOrSolutionsReached": false,
      "maxIndexedAndSolutionsReached": false,
@@ -118,19 +118,19 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 51,
-     "executionTimeMillis": 283,
-     "executionTimeMicros": 283856,
+     "executionTimeMillis": 1046,
+     "executionTimeMicros": 1046466,
      "totalKeysExamined": 1447,
      "totalDocsExamined": 1447,
      "executionStages": {
       "stage": "project",
       "planNodeId": 4,
       "nReturned": 51,
-      "executionTimeMillisEstimate": 0,
+      "executionTimeMillisEstimate": 7,
       "opens": 1,
       "closes": 1,
-      "saveState": 4,
-      "restoreState": 3,
+      "saveState": 5,
+      "restoreState": 4,
       "isEOF": 1,
       "projections": {
        "12": "newObj(\"_id\", s11) "
@@ -139,11 +139,11 @@
        "stage": "group",
        "planNodeId": 4,
        "nReturned": 51,
-       "executionTimeMillisEstimate": 0,
+       "executionTimeMillisEstimate": 7,
        "opens": 1,
        "closes": 1,
-       "saveState": 4,
-       "restoreState": 3,
+       "saveState": 5,
+       "restoreState": 4,
        "isEOF": 1,
        "groupBySlots": [
         11
@@ -158,11 +158,11 @@
         "stage": "project",
         "planNodeId": 4,
         "nReturned": 588,
-        "executionTimeMillisEstimate": 0,
+        "executionTimeMillisEstimate": 7,
         "opens": 1,
         "closes": 2,
-        "saveState": 4,
-        "restoreState": 3,
+        "saveState": 5,
+        "restoreState": 4,
         "isEOF": 1,
         "projections": {
          "11": "(s8 ?: null) "
@@ -171,11 +171,11 @@
          "stage": "filter",
          "planNodeId": 2,
          "nReturned": 588,
-         "executionTimeMillisEstimate": 0,
+         "executionTimeMillisEstimate": 7,
          "opens": 1,
          "closes": 2,
-         "saveState": 4,
-         "restoreState": 3,
+         "saveState": 5,
+         "restoreState": 4,
          "isEOF": 1,
          "numTested": 1447,
          "filter": "(traverseF(s9, lambda(l3.0) { ((move(l3.0) > 0) ?: false) }, false) && traverseF(s10, lambda(l4.0) { ((move(l4.0) == \"2015/2016\") ?: false) }, false)) ",
@@ -183,22 +183,22 @@
           "stage": "fetch",
           "planNodeId": 2,
           "nReturned": 1447,
-          "executionTimeMillisEstimate": 0,
+          "executionTimeMillisEstimate": 1,
           "opens": 1,
           "closes": 1,
-          "saveState": 4,
-          "restoreState": 3,
+          "saveState": 5,
+          "restoreState": 4,
           "isEOF": 1,
           "numReads": 1447,
           "inputStage": {
            "stage": "ixseek",
            "planNodeId": 1,
            "nReturned": 1447,
-           "executionTimeMillisEstimate": 0,
+           "executionTimeMillisEstimate": 1,
            "opens": 1,
            "closes": 1,
-           "saveState": 4,
-           "restoreState": 3,
+           "saveState": 5,
+           "restoreState": 4,
            "isEOF": 1,
            "indexName": "op3_comp_naz_eta",
            "keysExamined": 1447,
@@ -221,7 +221,7 @@
     }
    },
    "nReturned": 51,
-   "executionTimeMillisEstimate": 6
+   "executionTimeMillisEstimate": 9
   },
   {
    "$lookup": {
@@ -328,7 +328,7 @@
     }
    },
    "nReturned": 14,
-   "executionTimeMillisEstimate": 32,
+   "executionTimeMillisEstimate": 96,
    "totalDocsExamined": 52,
    "totalKeysExamined": 52,
    "collectionScans": 0,
@@ -381,9 +381,9 @@
     }
    },
    "nReturned": 14,
-   "executionTimeMillisEstimate": 55,
-   "totalDocsExamined": 504,
-   "totalKeysExamined": 504,
+   "executionTimeMillisEstimate": 168,
+   "totalDocsExamined": 493,
+   "totalKeysExamined": 493,
    "collectionScans": 0,
    "indexesUsed": [
     "op9_player"
@@ -398,7 +398,7 @@
     "foreignField": "_id"
    },
    "nReturned": 14,
-   "executionTimeMillisEstimate": 58,
+   "executionTimeMillisEstimate": 173,
    "totalDocsExamined": 14,
    "totalKeysExamined": 14,
    "collectionScans": 0,
@@ -416,7 +416,7 @@
     }
    },
    "nReturned": 14,
-   "executionTimeMillisEstimate": 58,
+   "executionTimeMillisEstimate": 173,
    "expressionEvaluationPeakMemoryBytes": 0
   },
   {
@@ -455,9 +455,9 @@
     }
    },
    "nReturned": 407,
-   "executionTimeMillisEstimate": 101,
-   "totalDocsExamined": 12532,
-   "totalKeysExamined": 12532,
+   "executionTimeMillisEstimate": 363,
+   "totalDocsExamined": 12460,
+   "totalKeysExamined": 12460,
    "collectionScans": 0,
    "indexesUsed": [
     "op3_team_data"
@@ -474,7 +474,7 @@
     }
    },
    "nReturned": 393,
-   "executionTimeMillisEstimate": 101,
+   "executionTimeMillisEstimate": 363,
    "expressionEvaluationPeakMemoryBytes": 512
   },
   {
@@ -582,7 +582,7 @@
     }
    },
    "nReturned": 168,
-   "executionTimeMillisEstimate": 279,
+   "executionTimeMillisEstimate": 1032,
    "totalDocsExamined": 394,
    "totalKeysExamined": 394,
    "collectionScans": 0,
@@ -596,7 +596,7 @@
     "path": "$g.voci"
    },
    "nReturned": 423,
-   "executionTimeMillisEstimate": 279
+   "executionTimeMillisEstimate": 1032
   },
   {
    "$match": {
@@ -608,7 +608,7 @@
     }
    },
    "nReturned": 411,
-   "executionTimeMillisEstimate": 279,
+   "executionTimeMillisEstimate": 1034,
    "expressionEvaluationPeakMemoryBytes": 512
   },
   {
@@ -616,7 +616,7 @@
     "path": "$c.voci"
    },
    "nReturned": 1533,
-   "executionTimeMillisEstimate": 282
+   "executionTimeMillisEstimate": 1034
   },
   {
    "$match": {
@@ -662,7 +662,7 @@
     }
    },
    "nReturned": 8,
-   "executionTimeMillisEstimate": 282,
+   "executionTimeMillisEstimate": 1036,
    "expressionEvaluationPeakMemoryBytes": 1012
   },
   {
@@ -715,7 +715,7 @@
     "$willBeMerged": false
    },
    "nReturned": 5,
-   "executionTimeMillisEstimate": 282,
+   "executionTimeMillisEstimate": 1036,
    "maxAccumulatorMemoryUsageBytes": {
     "da": 880,
     "a": 1024,
@@ -739,7 +739,7 @@
     }
    },
    "nReturned": 5,
-   "executionTimeMillisEstimate": 282,
+   "executionTimeMillisEstimate": 1036,
    "expressionEvaluationPeakMemoryBytes": 0
   },
   {
@@ -758,7 +758,7 @@
    "spilledRecords": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 5,
-   "executionTimeMillisEstimate": 282,
+   "executionTimeMillisEstimate": 1036,
    "peakTrackedMemBytes": 7813
   },
   {
@@ -769,7 +769,7 @@
     "foreignField": "wikidata_qid"
    },
    "nReturned": 5,
-   "executionTimeMillisEstimate": 284,
+   "executionTimeMillisEstimate": 1038,
    "totalDocsExamined": 200,
    "totalKeysExamined": 0,
    "collectionScans": 5,
@@ -801,7 +801,7 @@
     "_id": false
    },
    "nReturned": 5,
-   "executionTimeMillisEstimate": 284,
+   "executionTimeMillisEstimate": 1038,
    "expressionEvaluationPeakMemoryBytes": 0
   }
  ],
@@ -1257,7 +1257,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798045958,
+    "t": 1798374065,
     "i": 5
    }
   },
@@ -1273,7 +1273,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798045958,
+   "t": 1798374065,
    "i": 5
   }
  }

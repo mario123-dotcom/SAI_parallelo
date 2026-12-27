@@ -1,14 +1,14 @@
-OP10 con QID e nome - con club_nome: 3332 db hits, 10 righe, mediana 9.5 ms su 20 esecuzioni (min 6.1, max 32.6)
+OP10 con QID e nome - con club_nome: 2198 db hits, 10 righe, mediana 12.3 ms su 20 esecuzioni (min 10.4, max 65.0)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                          10          0  qid, club, giocatori
   Projection                                            10         20  y.nome AS club
     Top                                                 10          0  giocatori DESC, qid ASC LIMIT 10
-      Projection                                       153        306  y.qid AS qid
-        EagerAggregation                               153          0  y, count(DISTINCT g) AS giocatori
-          Filter                                       397       1880  NOT c2 = c1 AND NOT y = x AND NOT c2.giovanile AND c2.presenze > $autoint_3 AND y:Club
-            Expand(All)                                586        647  (g)-[c2:CARRIERA]->(y)
-              Filter                                    61        371  NOT c1.giovanile AND c1.presenze > $autoint_2 AND g:Giocatore
+      Projection                                        87        174  y.qid AS qid
+        EagerAggregation                                87          0  y, count(DISTINCT g) AS giocatori
+          Filter                                       239       1095  NOT y = x AND NOT c2 = c1 AND NOT c2.giovanile AND c2.presenze > $autoint_4 AND y:Club
+            Expand(All)                                337        373  (g)-[c2:CARRIERA]->(y)
+              Filter                                    36        430  g.nazionalita = $autostring_2 AND NOT c1.giovanile AND c1.presenze > $autoint_3 AND g:Giocatore
                 Expand(All)                            102        102  (x)<-[c1:CARRIERA]-(g)
-                  Filter                                 1          4  x.nome = $autostring_1
+                  Filter                                 1          2  x.nome = $autostring_1
                     NodeUniqueIndexSeek                  1          2  UNIQUE x:Club(qid) WHERE qid = $autostring_0

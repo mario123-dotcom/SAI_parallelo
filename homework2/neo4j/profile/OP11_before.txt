@@ -1,0 +1,17 @@
+OP11 - senza vincoli e indici: 20283 db hits, 2 righe, mediana 32.1 ms su 20 esecuzioni (min 22.4, max 141.8)
+
+operatore                                            righe    db hits  dettagli
+ProduceResults                                           2          0  campionato, davanti, stranieri, veterani_del_paese
+  Projection                                             2          0  round((anon_22 * $autodouble_7) / anon_20, $autoint_8) AS stranieri, round((anon_21 * $autodouble_12) / anon_2
+    Sort                                                 2          0  campionato DESC
+      EagerAggregation                                   2       2544  campionato, count(*) AS davanti, sum(CASE
+  WHEN cache[compagno.nazionalita] = paese AND compagno.nascita < Ru
+        Distinct                                       921          0  cache[c.campionato] AS campionato, cache[g.nazionalita] AS paese, compagno
+          Filter                                      2362       8792  NOT lui = io AND lui.minuti > cache[io.minuti] AND compagno:Giocatore
+            Expand(All)                               4186       4304  (c)<-[lui:GIOCA_PER]-(compagno)
+              Filter                                   118       1166  cache[io.minuti] > $autoint_1 AND cache[g.nazionalita] = CASE c.campionato
+  WHEN $autostring_2 THEN $autostri
+                Expand(All)                            420        420  (g)-[io:GIOCA_PER]->(c)
+                  CacheProperties                      408        408  cache[g.nazionalita]
+                    Filter                             408       1313  g.nascita >= RuntimeConstant(date($autostring_0))
+                      NodeByLabelScan                 1335       1336  g:Giocatore
