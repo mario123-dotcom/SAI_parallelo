@@ -59,7 +59,7 @@ Ogni script si può lanciare anche da solo. MongoDB e Neo4j devono stare **sullo
 | OP1 | Scheda partita | operazione dell'homework 1 |
 | OP3 | Variante A3 del cruscotto giovani: minuti e ingresso in nazionale | pipeline A3 dell'homework 1, con coorte corretta; `WITH`, `collect`, `count` |
 | OP7 | Collegamento più corto tra due giovani nella rete dei passaggi | nuova operazione; `shortestPath` |
-| OP8 | Catena di carriera più corta | `shortestPath`, lunghezza variabile |
+| OP8 | Collegamento più corto tra le carriere di due giovani | nuova operazione; `shortestPath`, lunghezza variabile |
 | OP9 | Giovani italiani che ritrovano un compagno in un altro club | 4 livelli |
 | OP10 | Chi è passato da X è passato anche da Y | raccomandazione |
 
@@ -105,6 +105,8 @@ Domenico Berardi → Antonio Floro Flores → Roberto Inglese → Alberto Palosc
 Il collegamento tra i due campionati è Paloschi, passato dal Chievo allo Swansea a stagione in corso. La catena non è un'azione di gioco: unisce passaggi di partite diverse, senza ordine temporale. Per esempio Paloschi e Cork giocano insieme dal 2 febbraio 2016, mentre Cork e Shelvey solo fino al 28 dicembre 2015. Esistono più catene della stessa lunghezza: Neo4j ne restituisce una con Nicola Rigoni e Modou Barrow al posto di Inglese e Cork.
 
 In MongoDB `$graphLookup` restituisce 17.607 dei 22.049 collegamenti e il cammino si ricostruisce nell'applicazione; `shortestPath` restituisce direttamente il cammino. OP7 usa l'indice `op7_from` su `passes`, creato nell'homework 2. Se una partita viene ricaricata con OP5, vanno rigenerati `passes` e il grafo.
+
+OP8 collega gli stessi due giocatori di OP7 attraverso i club della loro carriera, non solo quelli del 2015/16. Bastano 2 club, Sassuolo e Tottenham, uniti da un giocatore passato da entrambi: Vlad Chiricheș oppure Kevin-Prince Boateng. I cammini minimi sono questi due e ogni database ne restituisce uno. Essere passati dallo stesso club non vuol dire averci giocato insieme: secondo le date di Wikidata, Boateng lascia il Tottenham nel 2009, lo stesso anno in cui comincia la voce di Kane. In MongoDB la ricerca si fa nell'applicazione, con una query per ogni livello di club, perché `$graphLookup` non può controllare club e presenze sulla stessa voce di `career`.
 
 Per OP3 e OP9 il grafo conserva la stagione in `Partita.stagione` e la
 nazionalita' in `HA_GIOCATO.nazionalita`; quest'ultima puo' differire da quella

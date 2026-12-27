@@ -1,4 +1,5 @@
-// OP8 - Catena di carriera piu' corta: giocatori uniti dai club in cui hanno giocato (lunghezza variabile).
+// OP8 - Catena di carriera piu' corta tra Berardi e Kane, gli stessi due Under 23 di OP7: li uniscono i club
+// in cui hanno giocato, su tutta la carriera e non solo nel 2015/16.
 // Contano solo le voci con almeno una presenza. Essere passati dallo stesso club non vuol dire averci giocato insieme.
 MATCH (a:Giocatore {nome: 'Domenico Berardi'}), (b:Giocatore {nome: 'Harry Kane'})
 MATCH cammino = shortestPath((a)-[:CARRIERA*..12]-(b))
