@@ -1,0 +1,356 @@
+{
+ "comando": {
+  "find": "players",
+  "filter": {
+   "_id": {
+    "$in": [
+     3081,
+     3094,
+     3233,
+     3244,
+     3286,
+     3293,
+     3312,
+     3318,
+     3323,
+     3328,
+     3382,
+     3391,
+     3440,
+     3468,
+     3479,
+     3495,
+     3504,
+     3525,
+     3537,
+     3542,
+     3586,
+     3635,
+     3651,
+     3656,
+     3713,
+     3834,
+     3908,
+     4097,
+     4243,
+     4275,
+     4700,
+     4808,
+     6296,
+     6361,
+     9070,
+     9638,
+     10457,
+     10458,
+     10484,
+     10771,
+     10779,
+     10955,
+     10956,
+     11295,
+     11936,
+     13200,
+     15542,
+     16067,
+     20641,
+     20781,
+     22058,
+     22281,
+     22622,
+     24120,
+     29384,
+     45389,
+     129559
+    ]
+   },
+   "career": {
+    "$elemMatch": {
+     "club_qid": "Q47762",
+     "apps": {
+      "$gt": 0
+     },
+     "start": {
+      "$gte": {
+       "$date": "2016-07-01T00:00:00Z"
+      }
+     }
+    },
+    "$not": {
+     "$elemMatch": {
+      "club_qid": "Q47762",
+      "$or": [
+       {
+        "start": {
+         "$lt": {
+          "$date": "2016-07-01T00:00:00Z"
+         }
+        }
+       },
+       {
+        "start": null
+       }
+      ]
+     }
+    }
+   }
+  },
+  "projection": {
+   "name": 1,
+   "wikidata.dob": 1,
+   "career.$": 1
+  }
+ },
+ "risultato": [
+  {
+   "_id": 3286,
+   "name": "Nathan Redmond",
+   "wikidata": {
+    "dob": {
+     "$date": "1994-03-06T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2017-01-01T00:00:00Z"
+     },
+     "end": {
+      "$date": "2017-01-01T00:00:00Z"
+     },
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 1,
+     "goals": 0,
+     "national_team": true,
+     "youth_team": false
+    }
+   ],
+   "minuti_coorte": 2511.1
+  },
+  {
+   "_id": 3328,
+   "name": "James Ward-Prowse",
+   "wikidata": {
+    "dob": {
+     "$date": "1994-11-01T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2017-01-01T00:00:00Z"
+     },
+     "end": {
+      "$date": "2022-01-01T00:00:00Z"
+     },
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 11,
+     "goals": 2,
+     "national_team": true,
+     "youth_team": false
+    }
+   ],
+   "minuti_coorte": 1682.0
+  },
+  {
+   "_id": 9638,
+   "name": "Jack Grealish",
+   "wikidata": {
+    "dob": {
+     "$date": "1995-09-10T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2020-01-01T00:00:00Z"
+     },
+     "end": null,
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 39,
+     "goals": 4,
+     "national_team": true,
+     "youth_team": false
+    }
+   ],
+   "minuti_coorte": 900.1
+  },
+  {
+   "_id": 3495,
+   "name": "Joe Gomez",
+   "wikidata": {
+    "dob": {
+     "$date": "1997-05-23T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2017-01-01T00:00:00Z"
+     },
+     "end": {
+      "$date": "2024-01-01T00:00:00Z"
+     },
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 15,
+     "goals": 0,
+     "national_team": true,
+     "youth_team": false
+    }
+   ],
+   "minuti_coorte": 462.7
+  },
+  {
+   "_id": 3504,
+   "name": "Ruben Loftus-Cheek",
+   "wikidata": {
+    "dob": {
+     "$date": "1996-01-23T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2017-01-01T00:00:00Z"
+     },
+     "end": null,
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 10,
+     "goals": 0,
+     "national_team": true,
+     "youth_team": false
+    }
+   ],
+   "minuti_coorte": 457.8
+  },
+  {
+   "_id": 3468,
+   "name": "Jordan Pickford",
+   "wikidata": {
+    "dob": {
+     "$date": "1994-03-07T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2017-01-01T00:00:00Z"
+     },
+     "end": null,
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 93,
+     "goals": 0,
+     "national_team": true,
+     "youth_team": false
+    }
+   ],
+   "minuti_coorte": 190.1
+  },
+  {
+   "_id": 3440,
+   "name": "Tammy Bakumo-Abraham",
+   "wikidata": {
+    "dob": {
+     "$date": "1997-10-02T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2017-01-01T00:00:00Z"
+     },
+     "end": {
+      "$date": "2022-01-01T00:00:00Z"
+     },
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 11,
+     "goals": 3,
+     "national_team": true,
+     "youth_team": false
+    }
+   ],
+   "minuti_coorte": 62.2
+  },
+  {
+   "_id": 10458,
+   "name": "Fikayo Tomori",
+   "wikidata": {
+    "dob": {
+     "$date": "1997-12-19T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2019-01-01T00:00:00Z"
+     },
+     "end": null,
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 5,
+     "goals": 0,
+     "national_team": true,
+     "youth_team": false
+    }
+   ],
+   "minuti_coorte": 33.5
+  },
+  {
+   "_id": 3834,
+   "name": "Ivan Toney",
+   "wikidata": {
+    "dob": {
+     "$date": "1996-03-16T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2023-01-01T00:00:00Z"
+     },
+     "end": null,
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 6,
+     "goals": 1,
+     "national_team": true,
+     "youth_team": false
+    }
+   ],
+   "minuti_coorte": 22.9
+  }
+ ]
+}

@@ -1,0 +1,181 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "dms_giovani.events",
+    "parsedQuery": {
+      "type": {
+        "$eq": "Pass"
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "04B0DE0E",
+    "planCacheShapeHash": "04B0DE0E",
+    "planCacheKey": "9332FD4B",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 253,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 1,
+        "type": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "nss": "dms_giovani.events",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nss": "dms_giovani.events",
+          "keyPattern": {
+            "type": 1
+          },
+          "indexName": "scartato_type",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "type": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "type": [
+              "[\"Pass\", \"Pass\"]"
+            ]
+          }
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 742283,
+    "executionTimeMillis": 884,
+    "executionTimeMicros": 884504,
+    "totalKeysExamined": 742283,
+    "totalDocsExamined": 742283,
+    "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "nReturned": 742283,
+      "executionTimeMillisEstimate": 852,
+      "works": 742284,
+      "advanced": 742283,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 45,
+      "restoreState": 45,
+      "isEOF": 1,
+      "transformBy": {
+        "_id": 1,
+        "type": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "nReturned": 742283,
+        "executionTimeMillisEstimate": 644,
+        "works": 742284,
+        "advanced": 742283,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 45,
+        "restoreState": 45,
+        "isEOF": 1,
+        "nss": "dms_giovani.events",
+        "docsExamined": 742283,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 742283,
+          "executionTimeMillisEstimate": 167,
+          "works": 742284,
+          "advanced": 742283,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 45,
+          "restoreState": 45,
+          "isEOF": 1,
+          "nss": "dms_giovani.events",
+          "keyPattern": {
+            "type": 1
+          },
+          "indexName": "scartato_type",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "type": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "type": [
+              "[\"Pass\", \"Pass\"]"
+            ]
+          },
+          "keysExamined": 742283,
+          "seeks": 1,
+          "dupsTested": 0,
+          "dupsDropped": 0,
+          "peakTrackedMemBytes": 0
+        }
+      }
+    }
+  },
+  "queryShapeHash": "DDE1B43D27196650E2E9EB4FDFFCE9D00A8729D7D284D7DCA2AA0A7CDCA1A73B",
+  "command": {
+    "find": "events",
+    "filter": {
+      "type": "Pass"
+    },
+    "projection": {
+      "_id": 1,
+      "type": 1
+    },
+    "$db": "dms_giovani"
+  },
+  "serverInfo": {
+    "host": "vm",
+    "port": 27017,
+    "version": "9.0.9",
+    "gitVersion": "nogitversion"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1798024212,
+        "i": 3
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1798024212,
+      "i": 3
+    }
+  }
+}

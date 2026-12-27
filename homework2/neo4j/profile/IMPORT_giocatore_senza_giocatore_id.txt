@@ -1,0 +1,7 @@
+IMPORT_giocatore - senza giocatore_id: 2672 db hits, 1 righe, mediana 6.5 ms su 20 esecuzioni (min 5.6, max 17.8)
+
+operatore                                            righe    db hits  dettagli
+ProduceResults                                           1          0  nome
+  Projection                                             1          1  n.nome AS nome
+    Filter                                               1       1335  n.id = $autoint_0
+      NodeByLabelScan                                 1335       1336  n:Giocatore

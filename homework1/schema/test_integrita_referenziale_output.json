@@ -1,0 +1,289 @@
+{
+  "database": "dms_giovani",
+  "eseguito_utc": "2026-12-23T11:11:16+00:00",
+  "documenti": {
+    "matches": 760,
+    "events": 2667508,
+    "appearances": 30428,
+    "players": 1335,
+    "teams": 40,
+    "coaches": 64
+  },
+  "eventi_verificati": 2667508,
+  "conteggi_stabili": true,
+  "eventi_rifiutati_documentati": [
+    "157e85a2-dd6e-4bcc-bbd1-21013fbefb0e",
+    "515d009d-4842-4b51-8e98-91ca954e74af",
+    "538f0ed8-576f-420c-adab-09e8c97c34b4",
+    "8537f75f-a29a-415a-9daf-bbf0a8451f3f"
+  ],
+  "riferimenti_e_controlli": 15970687,
+  "anomalie_inattese": 0,
+  "anomalie_documentate": 3,
+  "esito": "ok",
+  "controlli": {
+    "appearances.campi_derivati": {
+      "tipo": "coerenza",
+      "controllati": 30428,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "appearances.coppia_unica": {
+      "tipo": "coerenza",
+      "controllati": 30428,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "appearances.formazione_esistente": {
+      "tipo": "coerenza",
+      "controllati": 30428,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "appearances.id_composto": {
+      "tipo": "coerenza",
+      "controllati": 30428,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "appearances.match_id": {
+      "tipo": "riferimento",
+      "controllati": 30428,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "appearances.opponent_id": {
+      "tipo": "riferimento",
+      "controllati": 30428,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "appearances.player_id": {
+      "tipo": "riferimento",
+      "controllati": 30428,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "appearances.team_id": {
+      "tipo": "riferimento",
+      "controllati": 30428,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "coaches.teams_2015_16": {
+      "tipo": "riferimento",
+      "controllati": 64,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "events.match_id": {
+      "tipo": "riferimento",
+      "controllati": 2667508,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "events.pass.recipient.id": {
+      "tipo": "riferimento",
+      "controllati": 698536,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "events.player.id": {
+      "tipo": "riferimento",
+      "controllati": 2657462,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "events.possession_team.id": {
+      "tipo": "riferimento",
+      "controllati": 2667508,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "events.related_events": {
+      "tipo": "riferimento",
+      "controllati": 3916267,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 3,
+      "esempi_inattesi": [],
+      "esempi_documentati": [
+        {
+          "documento": "92485707-6487-4ef9-a8c0-91ef05c65deb",
+          "atteso_o_riferimento": "538f0ed8-576f-420c-adab-09e8c97c34b4"
+        },
+        {
+          "documento": "db5c8e5e-d9f3-4b59-9797-b9d2562875c1",
+          "atteso_o_riferimento": "157e85a2-dd6e-4bcc-bbd1-21013fbefb0e"
+        },
+        {
+          "documento": "449b518e-4472-4ef8-a89d-e50da665e896",
+          "atteso_o_riferimento": "515d009d-4842-4b51-8e98-91ca954e74af"
+        }
+      ]
+    },
+    "events.shot.freeze_frame.player.id": {
+      "tipo": "riferimento",
+      "controllati": 252527,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "events.substitution.replacement.id": {
+      "tipo": "riferimento",
+      "controllati": 4347,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "events.tactics.lineup.player.id": {
+      "tipo": "riferimento",
+      "controllati": 36212,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "events.team.id": {
+      "tipo": "riferimento",
+      "controllati": 2667508,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "matches.away.managers.coach_id": {
+      "tipo": "riferimento",
+      "controllati": 761,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "matches.away.team_id": {
+      "tipo": "riferimento",
+      "controllati": 760,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "matches.home.managers.coach_id": {
+      "tipo": "riferimento",
+      "controllati": 760,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "matches.home.team_id": {
+      "tipo": "riferimento",
+      "controllati": 760,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "matches.lineups.coppia_unica": {
+      "tipo": "coerenza",
+      "controllati": 30428,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "matches.lineups.player_id": {
+      "tipo": "riferimento",
+      "controllati": 30428,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "matches.lineups.presenza_esistente": {
+      "tipo": "coerenza",
+      "controllati": 30428,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "matches.lineups.squadra_della_partita": {
+      "tipo": "coerenza",
+      "controllati": 30428,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "matches.lineups.team_id": {
+      "tipo": "riferimento",
+      "controllati": 30428,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "players.season_totals": {
+      "tipo": "coerenza",
+      "controllati": 1335,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "players.teams_2015_16.team_id": {
+      "tipo": "riferimento",
+      "controllati": 1403,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "players.teams_2015_16_derivate": {
+      "tipo": "coerenza",
+      "controllati": 1335,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    },
+    "teams.manager_spells.coach_ids": {
+      "tipo": "riferimento",
+      "controllati": 70,
+      "anomalie_inattese": 0,
+      "anomalie_documentate": 0,
+      "esempi_inattesi": [],
+      "esempi_documentati": []
+    }
+  },
+  "note": "Audit in sola lettura; richiede assenza di scritture concorrenti. Le anomalie contano occorrenze, non documenti distinti. I QID Wikidata sono riferimenti esterni, non chiavi di teams.",
+  "secondi": 20.4
+}

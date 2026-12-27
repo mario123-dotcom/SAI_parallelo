@@ -1,0 +1,6 @@
+IMPORT_allenatore - con tutti i vincoli e gli indici: 3 db hits, 1 righe, mediana 6.3 ms su 20 esecuzioni (min 5.4, max 31.6)
+
+operatore                                            righe    db hits  dettagli
+ProduceResults                                           1          0  nome
+  Projection                                             1          1  n.nome AS nome
+    NodeUniqueIndexSeek                                  1          2  UNIQUE n:Allenatore(id) WHERE id = $autoint_0

@@ -1,0 +1,321 @@
+{
+ "comando": {
+  "find": "players",
+  "filter": {
+   "_id": {
+    "$in": [
+     4355,
+     6944,
+     6951,
+     6952,
+     6953,
+     6963,
+     6993,
+     7003,
+     7013,
+     7032,
+     7038,
+     7107,
+     7109,
+     7131,
+     7148,
+     7149,
+     7458,
+     7466,
+     7471,
+     7699,
+     7704,
+     7769,
+     7773,
+     7777,
+     7792,
+     7965,
+     8102,
+     8274,
+     8421,
+     8653,
+     8657,
+     8792,
+     11519,
+     13428,
+     17520,
+     20636,
+     23470,
+     30830,
+     31172,
+     31265,
+     31335,
+     31725,
+     32037,
+     34355,
+     36465,
+     40419,
+     42271,
+     352172,
+     386516,
+     386652,
+     390310
+    ]
+   },
+   "career": {
+    "$elemMatch": {
+     "club_qid": "Q676899",
+     "apps": {
+      "$gt": 0
+     },
+     "start": {
+      "$gte": {
+       "$date": "2016-07-01T00:00:00Z"
+      }
+     }
+    },
+    "$not": {
+     "$elemMatch": {
+      "club_qid": "Q676899",
+      "$or": [
+       {
+        "start": {
+         "$lt": {
+          "$date": "2016-07-01T00:00:00Z"
+         }
+        }
+       },
+       {
+        "start": null
+       }
+      ]
+     }
+    }
+   }
+  },
+  "projection": {
+   "name": 1,
+   "wikidata.dob": 1,
+   "career.$": 1
+  }
+ },
+ "risultato": [
+  {
+   "_id": 7471,
+   "name": "Andrea Belotti",
+   "wikidata": {
+    "dob": {
+     "$date": "1993-12-20T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q676899",
+     "club": "nazionale di calcio dell'Italia",
+     "start": {
+      "$date": "2016-09-01T00:00:00Z"
+     },
+     "end": {
+      "$date": "2022-01-01T00:00:00Z"
+     },
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 44,
+     "goals": 12,
+     "national_team": true,
+     "youth_team": false
+    }
+   ],
+   "minuti_coorte": 2732.5
+  },
+  {
+   "_id": 7131,
+   "name": "Domenico Berardi",
+   "wikidata": {
+    "dob": {
+     "$date": "1994-08-01T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q676899",
+     "club": "nazionale di calcio dell'Italia",
+     "start": {
+      "$date": "2018-01-01T00:00:00Z"
+     },
+     "end": null,
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 27,
+     "goals": 8,
+     "national_team": true,
+     "youth_team": false
+    }
+   ],
+   "minuti_coorte": 2305.1
+  },
+  {
+   "_id": 6963,
+   "name": "Lorenzo Pellegrini",
+   "wikidata": {
+    "dob": {
+     "$date": "1996-06-19T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q676899",
+     "club": "nazionale di calcio dell'Italia",
+     "start": {
+      "$date": "2017-01-01T00:00:00Z"
+     },
+     "end": null,
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 36,
+     "goals": 6,
+     "national_team": true,
+     "youth_team": false
+    }
+   ],
+   "minuti_coorte": 1207.1
+  },
+  {
+   "_id": 7109,
+   "name": "Matteo Politano",
+   "wikidata": {
+    "dob": {
+     "$date": "1993-08-03T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q676899",
+     "club": "nazionale di calcio dell'Italia",
+     "start": {
+      "$date": "2018-01-01T00:00:00Z"
+     },
+     "end": null,
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 20,
+     "goals": 4,
+     "national_team": true,
+     "youth_team": false
+    }
+   ],
+   "minuti_coorte": 1114.9
+  },
+  {
+   "_id": 7032,
+   "name": "Davide Calabria",
+   "wikidata": {
+    "dob": {
+     "$date": "1996-12-06T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q676899",
+     "club": "nazionale di calcio dell'Italia",
+     "start": {
+      "$date": "2020-01-01T00:00:00Z"
+     },
+     "end": {
+      "$date": "2022-01-01T00:00:00Z"
+     },
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 7,
+     "goals": 0,
+     "national_team": true,
+     "youth_team": false
+    }
+   ],
+   "minuti_coorte": 402.8
+  },
+  {
+   "_id": 4355,
+   "name": "Emerson Palmieri dos Santos",
+   "wikidata": {
+    "dob": {
+     "$date": "1994-08-03T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q676899",
+     "club": "nazionale di calcio dell'Italia",
+     "start": {
+      "$date": "2018-01-01T00:00:00Z"
+     },
+     "end": {
+      "$date": "2023-01-01T00:00:00Z"
+     },
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 29,
+     "goals": 0,
+     "national_team": true,
+     "youth_team": false
+    }
+   ],
+   "minuti_coorte": 212.3
+  },
+  {
+   "_id": 7038,
+   "name": "Manuel Locatelli",
+   "wikidata": {
+    "dob": {
+     "$date": "1998-01-08T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q676899",
+     "club": "nazionale di calcio dell'Italia",
+     "start": {
+      "$date": "2020-01-01T00:00:00Z"
+     },
+     "end": null,
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 36,
+     "goals": 3,
+     "national_team": true,
+     "youth_team": false
+    }
+   ],
+   "minuti_coorte": 102.5
+  },
+  {
+   "_id": 8792,
+   "name": "Mattia Zaccagni",
+   "wikidata": {
+    "dob": {
+     "$date": "1995-06-16T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q676899",
+     "club": "nazionale di calcio dell'Italia",
+     "start": {
+      "$date": "2022-03-01T00:00:00Z"
+     },
+     "end": null,
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 13,
+     "goals": 1,
+     "national_team": true,
+     "youth_team": false
+    }
+   ],
+   "minuti_coorte": 61.4
+  }
+ ]
+}

@@ -1,0 +1,454 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "dms_giovani.players",
+    "parsedQuery": {
+      "$and": [
+        {
+          "nationality": {
+            "$eq": "Italy"
+          }
+        },
+        {
+          "season_totals.minutes": {
+            "$gt": 0
+          }
+        },
+        {
+          "wikidata.dob": {
+            "$gte": {
+              "$date": "1995-01-01T00:00:00Z"
+            }
+          }
+        },
+        {
+          "teams_2015_16.team_id": {
+            "$in": [
+              224,
+              226,
+              227,
+              228,
+              229,
+              230,
+              231,
+              232,
+              233,
+              234,
+              236,
+              238,
+              239,
+              240,
+              241,
+              243,
+              290,
+              291,
+              1683,
+              2256
+            ]
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "740ED6CD",
+    "planCacheShapeHash": "740ED6CD",
+    "planCacheKey": "EB58B0E1",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 583,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+        "_id": 0,
+        "name": 1,
+        "wikidata.dob": 1,
+        "season_totals.minutes": 1,
+        "teams_2015_16.team": 1
+      },
+      "inputStage": {
+        "stage": "SORT",
+        "sortPattern": {
+          "season_totals.minutes": -1
+        },
+        "memLimit": 104857600,
+        "limitAmount": 10,
+        "type": "simple",
+        "inputStage": {
+          "stage": "FETCH",
+          "filter": {
+            "teams_2015_16.team_id": {
+              "$in": [
+                224,
+                226,
+                227,
+                228,
+                229,
+                230,
+                231,
+                232,
+                233,
+                234,
+                236,
+                238,
+                239,
+                240,
+                241,
+                243,
+                290,
+                291,
+                1683,
+                2256
+              ]
+            }
+          },
+          "nss": "dms_giovani.players",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nss": "dms_giovani.players",
+            "keyPattern": {
+              "nationality": 1,
+              "wikidata.dob": 1,
+              "season_totals.minutes": -1
+            },
+            "indexName": "q1_ers_controprova",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "nationality": [],
+              "wikidata.dob": [],
+              "season_totals.minutes": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "nationality": [
+                "[\"Italy\", \"Italy\"]"
+              ],
+              "wikidata.dob": [
+                "[new Date(788918400000), new Date(9223372036854775807)]"
+              ],
+              "season_totals.minutes": [
+                "[inf, 0)"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "rejectedPlans": [
+      {
+        "isCached": false,
+        "stage": "LIMIT",
+        "limitAmount": 10,
+        "inputStage": {
+          "stage": "PROJECTION_DEFAULT",
+          "transformBy": {
+            "_id": 0,
+            "name": 1,
+            "wikidata.dob": 1,
+            "season_totals.minutes": 1,
+            "teams_2015_16.team": 1
+          },
+          "inputStage": {
+            "stage": "FETCH",
+            "filter": {
+              "teams_2015_16.team_id": {
+                "$in": [
+                  224,
+                  226,
+                  227,
+                  228,
+                  229,
+                  230,
+                  231,
+                  232,
+                  233,
+                  234,
+                  236,
+                  238,
+                  239,
+                  240,
+                  241,
+                  243,
+                  290,
+                  291,
+                  1683,
+                  2256
+                ]
+              }
+            },
+            "nss": "dms_giovani.players",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "nss": "dms_giovani.players",
+              "keyPattern": {
+                "nationality": 1,
+                "season_totals.minutes": -1,
+                "wikidata.dob": 1
+              },
+              "indexName": "q1_esr_naz_minuti_dob",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "nationality": [],
+                "season_totals.minutes": [],
+                "wikidata.dob": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "nationality": [
+                  "[\"Italy\", \"Italy\"]"
+                ],
+                "season_totals.minutes": [
+                  "[inf, 0)"
+                ],
+                "wikidata.dob": [
+                  "[new Date(788918400000), new Date(9223372036854775807)]"
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 10,
+    "executionTimeMillis": 0,
+    "executionTimeMicros": 630,
+    "totalKeysExamined": 91,
+    "totalDocsExamined": 30,
+    "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "nReturned": 10,
+      "executionTimeMillisEstimate": 0,
+      "works": 102,
+      "advanced": 10,
+      "needTime": 91,
+      "needYield": 0,
+      "saveState": 1,
+      "restoreState": 1,
+      "isEOF": 1,
+      "transformBy": {
+        "_id": 0,
+        "name": 1,
+        "wikidata.dob": 1,
+        "season_totals.minutes": 1,
+        "teams_2015_16.team": 1
+      },
+      "peakTrackedMemBytes": 0,
+      "inputStage": {
+        "stage": "SORT",
+        "nReturned": 10,
+        "executionTimeMillisEstimate": 0,
+        "works": 102,
+        "advanced": 10,
+        "needTime": 91,
+        "needYield": 0,
+        "saveState": 1,
+        "restoreState": 1,
+        "isEOF": 1,
+        "sortPattern": {
+          "season_totals.minutes": -1
+        },
+        "memLimit": 104857600,
+        "limitAmount": 10,
+        "type": "simple",
+        "totalDataSizeSorted": 20569,
+        "usedDisk": false,
+        "spills": 0,
+        "spilledRecords": 0,
+        "spilledBytes": 0,
+        "spilledDataStorageSize": 0,
+        "peakTrackedMemBytes": 21053,
+        "inputStage": {
+          "stage": "FETCH",
+          "filter": {
+            "teams_2015_16.team_id": {
+              "$in": [
+                224,
+                226,
+                227,
+                228,
+                229,
+                230,
+                231,
+                232,
+                233,
+                234,
+                236,
+                238,
+                239,
+                240,
+                241,
+                243,
+                290,
+                291,
+                1683,
+                2256
+              ]
+            }
+          },
+          "nReturned": 30,
+          "executionTimeMillisEstimate": 0,
+          "works": 91,
+          "advanced": 30,
+          "needTime": 60,
+          "needYield": 0,
+          "saveState": 1,
+          "restoreState": 1,
+          "isEOF": 1,
+          "nss": "dms_giovani.players",
+          "docsExamined": 30,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 30,
+            "executionTimeMillisEstimate": 0,
+            "works": 91,
+            "advanced": 30,
+            "needTime": 60,
+            "needYield": 0,
+            "saveState": 1,
+            "restoreState": 1,
+            "isEOF": 1,
+            "nss": "dms_giovani.players",
+            "keyPattern": {
+              "nationality": 1,
+              "wikidata.dob": 1,
+              "season_totals.minutes": -1
+            },
+            "indexName": "q1_ers_controprova",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "nationality": [],
+              "wikidata.dob": [],
+              "season_totals.minutes": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "nationality": [
+                "[\"Italy\", \"Italy\"]"
+              ],
+              "wikidata.dob": [
+                "[new Date(788918400000), new Date(9223372036854775807)]"
+              ],
+              "season_totals.minutes": [
+                "[inf, 0)"
+              ]
+            },
+            "keysExamined": 91,
+            "seeks": 61,
+            "dupsTested": 0,
+            "dupsDropped": 0,
+            "peakTrackedMemBytes": 0
+          }
+        }
+      }
+    }
+  },
+  "queryShapeHash": "646EE88AA67543CA254BE05B0C32BEF6B9D05E0A5681A55C00FB897CBED429F6",
+  "peakTrackedMemBytes": 21053,
+  "command": {
+    "find": "players",
+    "filter": {
+      "nationality": "Italy",
+      "wikidata.dob": {
+        "$gte": {
+          "$date": "1995-01-01T00:00:00Z"
+        }
+      },
+      "teams_2015_16.team_id": {
+        "$in": [
+          224,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          236,
+          238,
+          239,
+          240,
+          241,
+          243,
+          290,
+          291,
+          1683,
+          2256
+        ]
+      },
+      "season_totals.minutes": {
+        "$gt": 0
+      }
+    },
+    "sort": {
+      "season_totals.minutes": -1
+    },
+    "limit": 10,
+    "projection": {
+      "_id": 0,
+      "name": 1,
+      "wikidata.dob": 1,
+      "season_totals.minutes": 1,
+      "teams_2015_16.team": 1
+    },
+    "$db": "dms_giovani"
+  },
+  "serverInfo": {
+    "host": "vm",
+    "port": 27017,
+    "version": "9.0.9",
+    "gitVersion": "nogitversion"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1798024222,
+        "i": 10
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1798024222,
+      "i": 10
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "dms_giovani.events",
+    "parsedQuery": {
+      "$and": [
+        {
+          "team.id": {
+            "$eq": 224
+          }
+        },
+        {
+          "type": {
+            "$eq": "Shot"
+          }
+        },
+        {
+          "match_date": {
+            "$gte": {
+              "$date": "2016-01-01T00:00:00Z"
+            }
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "4759FFB9",
+    "planCacheShapeHash": "4759FFB9",
+    "planCacheKey": "0A71808F",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 237,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+        "player.name": 1,
+        "location": 1,
+        "shot.statsbomb_xg": 1,
+        "shot.outcome": 1
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "$and": [
+            {
+              "team.id": {
+                "$eq": 224
+              }
+            },
+            {
+              "type": {
+                "$eq": "Shot"
+              }
+            },
+            {
+              "match_date": {
+                "$gte": {
+                  "$date": "2016-01-01T00:00:00Z"
+                }
+              }
+            }
+          ]
+        },
+        "nss": "dms_giovani.events",
+        "direction": "forward"
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 327,
+    "executionTimeMillis": 1122,
+    "executionTimeMicros": 1122526,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 2667508,
+    "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "nReturned": 327,
+      "executionTimeMillisEstimate": 1048,
+      "works": 2667509,
+      "advanced": 327,
+      "needTime": 2667181,
+      "needYield": 0,
+      "saveState": 67,
+      "restoreState": 67,
+      "isEOF": 1,
+      "transformBy": {
+        "player.name": 1,
+        "location": 1,
+        "shot.statsbomb_xg": 1,
+        "shot.outcome": 1
+      },
+      "peakTrackedMemBytes": 0,
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "$and": [
+            {
+              "team.id": {
+                "$eq": 224
+              }
+            },
+            {
+              "type": {
+                "$eq": "Shot"
+              }
+            },
+            {
+              "match_date": {
+                "$gte": {
+                  "$date": "2016-01-01T00:00:00Z"
+                }
+              }
+            }
+          ]
+        },
+        "nReturned": 327,
+        "executionTimeMillisEstimate": 947,
+        "works": 2667509,
+        "advanced": 327,
+        "needTime": 2667181,
+        "needYield": 0,
+        "saveState": 67,
+        "restoreState": 67,
+        "isEOF": 1,
+        "nss": "dms_giovani.events",
+        "direction": "forward",
+        "docsExamined": 2667508,
+        "seeks": 0
+      }
+    }
+  },
+  "queryShapeHash": "91ADD62BD76530E9211FC161927099843B74EEDCEFC94E5CB6751D41429D74BF",
+  "command": {
+    "find": "events",
+    "filter": {
+      "type": "Shot",
+      "team.id": 224,
+      "match_date": {
+        "$gte": {
+          "$date": "2016-01-01T00:00:00Z"
+        }
+      }
+    },
+    "projection": {
+      "player.name": 1,
+      "location": 1,
+      "shot.statsbomb_xg": 1,
+      "shot.outcome": 1
+    },
+    "$db": "dms_giovani"
+  },
+  "serverInfo": {
+    "host": "vm",
+    "port": 27017,
+    "version": "9.0.9",
+    "gitVersion": "nogitversion"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1798024182,
+        "i": 1
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1798024182,
+      "i": 1
+    }
+  }
+}

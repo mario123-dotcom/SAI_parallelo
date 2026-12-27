@@ -1,0 +1,16 @@
+{
+  "database": "dms_giovani",
+  "version": "9.0.8",
+  "presenze_verificate": 30428,
+  "errori_eta_compiuta": 0,
+  "eventi_aggiornati_verificati": 8569,
+  "errori_eventi": 0,
+  "conteggi": {
+    "coaches": 64,
+    "teams": 40,
+    "events": 2667508,
+    "players": 1335,
+    "appearances": 30428,
+    "matches": 760
+  }
+}

@@ -1,0 +1,1322 @@
+{
+ "explainVersion": "2",
+ "stages": [
+  {
+   "$cursor": {
+    "queryPlanner": {
+     "namespace": "dms_giovani.appearances",
+     "parsedQuery": {
+      "$and": [
+       {
+        "$or": [
+         {
+          "$and": [
+           {
+            "competition": {
+             "$eq": "Serie A"
+            }
+           },
+           {
+            "nationality": {
+             "$eq": "Italy"
+            }
+           }
+          ]
+         },
+         {
+          "$and": [
+           {
+            "competition": {
+             "$eq": "Premier League"
+            }
+           },
+           {
+            "nationality": {
+             "$eq": "England"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "season": {
+         "$eq": "2015/2016"
+        }
+       },
+       {
+        "age_at_match": {
+         "$lt": 23
+        }
+       },
+       {
+        "minutes": {
+         "$gt": 0
+        }
+       },
+       {
+        "age_at_match": {
+         "$gte": 18
+        }
+       }
+      ]
+     },
+     "indexFilterSet": false,
+     "queryHash": "6F6D0295",
+     "planCacheShapeHash": "6F6D0295",
+     "planCacheKey": "4AD77CA8",
+     "optimizationTimeMillis": 0,
+     "optimizationTimeMicros": 648,
+     "cursorType": "regular",
+     "maxIndexedOrSolutionsReached": false,
+     "maxIndexedAndSolutionsReached": false,
+     "maxScansToExplodeReached": false,
+     "prunedSimilarIndexes": false,
+     "winningPlan": {
+      "isCached": false,
+      "queryPlan": {
+       "stage": "GROUP",
+       "planNodeId": 6,
+       "inputStage": {
+        "stage": "FETCH",
+        "planNodeId": 4,
+        "filter": {
+         "$and": [
+          {
+           "minutes": {
+            "$gt": 0
+           }
+          },
+          {
+           "season": {
+            "$eq": "2015/2016"
+           }
+          }
+         ]
+        },
+        "nss": "dms_giovani.appearances",
+        "inputStage": {
+         "stage": "OR",
+         "planNodeId": 3,
+         "inputStages": [
+          {
+           "stage": "IXSCAN",
+           "planNodeId": 1,
+           "nss": "dms_giovani.appearances",
+           "keyPattern": {
+            "competition": 1,
+            "nationality": 1,
+            "age_at_match": 1
+           },
+           "indexName": "op3_comp_naz_eta",
+           "isMultiKey": false,
+           "multiKeyPaths": {
+            "competition": [],
+            "nationality": [],
+            "age_at_match": []
+           },
+           "isUnique": false,
+           "isSparse": false,
+           "isPartial": false,
+           "indexVersion": 2,
+           "direction": "forward",
+           "indexBounds": {
+            "competition": [
+             "[\"Serie A\", \"Serie A\"]"
+            ],
+            "nationality": [
+             "[\"Italy\", \"Italy\"]"
+            ],
+            "age_at_match": [
+             "[18, 23)"
+            ]
+           }
+          },
+          {
+           "stage": "IXSCAN",
+           "planNodeId": 2,
+           "nss": "dms_giovani.appearances",
+           "keyPattern": {
+            "competition": 1,
+            "nationality": 1,
+            "age_at_match": 1
+           },
+           "indexName": "op3_comp_naz_eta",
+           "isMultiKey": false,
+           "multiKeyPaths": {
+            "competition": [],
+            "nationality": [],
+            "age_at_match": []
+           },
+           "isUnique": false,
+           "isSparse": false,
+           "isPartial": false,
+           "indexVersion": 2,
+           "direction": "forward",
+           "indexBounds": {
+            "competition": [
+             "[\"Premier League\", \"Premier League\"]"
+            ],
+            "nationality": [
+             "[\"England\", \"England\"]"
+            ],
+            "age_at_match": [
+             "[18, 23)"
+            ]
+           }
+          }
+         ]
+        }
+       }
+      },
+      "slotBasedPlan": {
+       "slots": "$$RESULT=s28 env: { s5 = {\"competition\" : 1, \"nationality\" : 1, \"age_at_match\" : 1} }",
+       "stages": "[6] project [s28 = newObj(\"_id\", s26, \"nome\", s22, \"minuti\", s27)] \n[6] project [s26 = newObj(\"player\", s19, \"naz\", s18), s27 = doubleDoubleSumFinalize(s25)] \n[6] group [s19, s18] [s22 = _internalFirst::accumulate(s22, s20), s25 = aggDoubleDoubleSum(s17)] spillSlots[s23, s24] mergingExprs[_internalFirst::merge(s23), aggMergeDoubleDoubleSums(s24)] \n[4] filter {(traverseF(s17, lambda(l3.0) { ((move(l3.0) > 0) ?: false) }, false) && traverseF(s21, lambda(l4.0) { ((move(l4.0) == \"2015/2016\") ?: false) }, false))} \n[4] fetch s13 = seek, s15 = result, s16 = recordId, s14 = inSnapshotId, s10 = inIndexIdent, s11 = inIndexKey, s12 = inIndexKeyPattern [s17 = minutes, s18 = nationality, s19 = player_id, s20 = player_name, s21 = season] @\"aa8f9677-6993-4255-a5b2-276155e8f8f7\" \n[3] unique_roaring s13 \n[3] union [s10, s11, s12, s13, s14] \n    branch0 [s2, s3, s5, s1, s4] \n        [1] ixseek seekKeyLow = KS(3C53657269652041003C4974616C79002B2401) seekKeyHigh = KS(3C53657269652041003C4974616C79002B2E01) [s3 = indexKey, s1 = recordId, s4 = snapshotId, s2 = indexIdent] [] @\"aa8f9677-6993-4255-a5b2-276155e8f8f7\" @\"op3_comp_naz_eta\" forward \n    branch1 [s7, s8, s5, s6, s9] \n        [2] ixseek seekKeyLow = KS(3C5072656D696572204C6561677565003C456E676C616E64002B2401) seekKeyHigh = KS(3C5072656D696572204C6561677565003C456E676C616E64002B2E01) [s8 = indexKey, s6 = recordId, s9 = snapshotId, s7 = indexIdent] [] @\"aa8f9677-6993-4255-a5b2-276155e8f8f7\" @\"op3_comp_naz_eta\" forward \n"
+      }
+     },
+     "rejectedPlans": []
+    },
+    "executionStats": {
+     "executionSuccess": true,
+     "nReturned": 108,
+     "executionTimeMillis": 21,
+     "executionTimeMicros": 21862,
+     "totalKeysExamined": 2358,
+     "totalDocsExamined": 2358,
+     "executionStages": {
+      "stage": "project",
+      "planNodeId": 6,
+      "nReturned": 108,
+      "executionTimeMillisEstimate": 14,
+      "opens": 1,
+      "closes": 1,
+      "saveState": 5,
+      "restoreState": 4,
+      "isEOF": 1,
+      "projections": {
+       "28": "newObj(\"_id\", s26, \"nome\", s22, \"minuti\", s27) "
+      },
+      "inputStage": {
+       "stage": "project",
+       "planNodeId": 6,
+       "nReturned": 108,
+       "executionTimeMillisEstimate": 14,
+       "opens": 1,
+       "closes": 1,
+       "saveState": 5,
+       "restoreState": 4,
+       "isEOF": 1,
+       "projections": {
+        "26": "newObj(\"player\", s19, \"naz\", s18) ",
+        "27": "doubleDoubleSumFinalize(s25) "
+       },
+       "inputStage": {
+        "stage": "group",
+        "planNodeId": 6,
+        "nReturned": 108,
+        "executionTimeMillisEstimate": 14,
+        "opens": 1,
+        "closes": 1,
+        "saveState": 5,
+        "restoreState": 4,
+        "isEOF": 1,
+        "groupBySlots": [
+         19,
+         18
+        ],
+        "expressions": {
+         "22": "_internalFirst::accumulate(s22, s20) ",
+         "25": "aggDoubleDoubleSum(s17) ",
+         "initExprs": {
+          "22": null,
+          "25": null,
+          "mergingExprs": {
+           "23": "_internalFirst::merge(s23) ",
+           "24": "aggMergeDoubleDoubleSums(s24) "
+          }
+         }
+        },
+        "usedDisk": true,
+        "spills": 283,
+        "spilledBytes": 58944,
+        "spilledRecords": 915,
+        "spilledDataStorageSize": 4096,
+        "peakTrackedMemBytes": 973,
+        "inputStage": {
+         "stage": "filter",
+         "planNodeId": 4,
+         "nReturned": 1197,
+         "executionTimeMillisEstimate": 0,
+         "opens": 1,
+         "closes": 2,
+         "saveState": 5,
+         "restoreState": 4,
+         "isEOF": 1,
+         "numTested": 2358,
+         "filter": "(traverseF(s17, lambda(l3.0) { ((move(l3.0) > 0) ?: false) }, false) && traverseF(s21, lambda(l4.0) { ((move(l4.0) == \"2015/2016\") ?: false) }, false)) ",
+         "inputStage": {
+          "stage": "fetch",
+          "planNodeId": 4,
+          "nReturned": 2358,
+          "executionTimeMillisEstimate": 0,
+          "opens": 1,
+          "closes": 1,
+          "saveState": 5,
+          "restoreState": 4,
+          "isEOF": 1,
+          "numReads": 2358,
+          "inputStage": {
+           "stage": "unique_roaring",
+           "planNodeId": 3,
+           "nReturned": 2358,
+           "executionTimeMillisEstimate": 0,
+           "opens": 1,
+           "closes": 1,
+           "saveState": 5,
+           "restoreState": 4,
+           "isEOF": 1,
+           "dupsTested": 2358,
+           "dupsDropped": 0,
+           "keySlot": 13,
+           "peakTrackedMemBytes": 23143,
+           "inputStage": {
+            "stage": "union",
+            "planNodeId": 3,
+            "nReturned": 2358,
+            "executionTimeMillisEstimate": 0,
+            "opens": 1,
+            "closes": 1,
+            "saveState": 5,
+            "restoreState": 4,
+            "isEOF": 1,
+            "inputSlots": [
+             2,
+             3,
+             5,
+             1,
+             4,
+             7,
+             8,
+             5,
+             6,
+             9
+            ],
+            "outputSlots": [
+             10,
+             11,
+             12,
+             13,
+             14
+            ],
+            "inputStages": [
+             {
+              "stage": "ixseek",
+              "planNodeId": 1,
+              "nReturned": 1447,
+              "executionTimeMillisEstimate": 0,
+              "opens": 1,
+              "closes": 1,
+              "saveState": 5,
+              "restoreState": 4,
+              "isEOF": 1,
+              "indexName": "op3_comp_naz_eta",
+              "keysExamined": 1447,
+              "seeks": 1,
+              "numReads": 1448,
+              "indexKeySlot": 3,
+              "recordIdSlot": 1,
+              "snapshotIdSlot": 4,
+              "indexIdentSlot": 2,
+              "outputSlots": [],
+              "indexKeysToInclude": "00000000000000000000000000000000",
+              "seekKeyLow": "KS(3C53657269652041003C4974616C79002B2401) ",
+              "seekKeyHigh": "KS(3C53657269652041003C4974616C79002B2E01) "
+             },
+             {
+              "stage": "ixseek",
+              "planNodeId": 2,
+              "nReturned": 911,
+              "executionTimeMillisEstimate": 0,
+              "opens": 1,
+              "closes": 1,
+              "saveState": 5,
+              "restoreState": 4,
+              "isEOF": 1,
+              "indexName": "op3_comp_naz_eta",
+              "keysExamined": 911,
+              "seeks": 1,
+              "numReads": 912,
+              "indexKeySlot": 8,
+              "recordIdSlot": 6,
+              "snapshotIdSlot": 9,
+              "indexIdentSlot": 7,
+              "outputSlots": [],
+              "indexKeysToInclude": "00000000000000000000000000000000",
+              "seekKeyLow": "KS(3C5072656D696572204C6561677565003C456E676C616E64002B2401) ",
+              "seekKeyHigh": "KS(3C5072656D696572204C6561677565003C456E676C616E64002B2E01) "
+             }
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "nReturned": 108,
+   "executionTimeMillisEstimate": 15
+  },
+  {
+   "$lookup": {
+    "from": "players",
+    "as": "p",
+    "localField": "_id.player",
+    "foreignField": "_id",
+    "let": {},
+    "pipeline": [
+     {
+      "$project": {
+       "career": true,
+       "_id": false
+      }
+     }
+    ]
+   },
+   "nReturned": 108,
+   "executionTimeMillisEstimate": 22,
+   "totalDocsExamined": 108,
+   "totalKeysExamined": 108,
+   "collectionScans": 0,
+   "indexesUsed": [
+    "_id_"
+   ],
+   "expressionEvaluationPeakMemoryBytes": 0
+  },
+  {
+   "$set": {
+    "career": {
+     "$ifNull": [
+      {
+       "$first": [
+        "$p.career"
+       ]
+      },
+      {
+       "$const": []
+      }
+     ]
+    }
+   },
+   "nReturned": 108,
+   "executionTimeMillisEstimate": 22,
+   "expressionEvaluationPeakMemoryBytes": 0
+  },
+  {
+   "$set": {
+    "senior": {
+     "$filter": {
+      "input": "$career",
+      "as": "this",
+      "cond": {
+       "$eq": [
+        "$$this.club_qid",
+        {
+         "$cond": [
+          {
+           "$eq": [
+            "$_id.naz",
+            {
+             "$const": "Italy"
+            }
+           ]
+          },
+          {
+           "$const": "Q676899"
+          },
+          {
+           "$const": "Q47762"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   "nReturned": 108,
+   "executionTimeMillisEstimate": 22,
+   "expressionEvaluationPeakMemoryBytes": 0
+  },
+  {
+   "$set": {
+    "esito": {
+     "$switch": {
+      "branches": [
+       {
+        "case": {
+         "$gt": [
+          {
+           "$size": [
+            {
+             "$filter": {
+              "input": "$senior",
+              "as": "this",
+              "cond": {
+               "$and": [
+                {
+                 "$eq": [
+                  {
+                   "$type": [
+                    "$$this.start"
+                   ]
+                  },
+                  {
+                   "$const": "date"
+                  }
+                 ]
+                },
+                {
+                 "$isNumber": [
+                  "$$this.apps"
+                 ]
+                },
+                {
+                 "$gt": [
+                  "$$this.apps",
+                  {
+                   "$const": 0
+                  }
+                 ]
+                },
+                {
+                 "$lt": [
+                  "$$this.start",
+                  {
+                   "$const": {
+                    "$date": "2016-07-01T00:00:00Z"
+                   }
+                  }
+                 ]
+                },
+                {
+                 "$ne": [
+                  "$$this.start",
+                  {
+                   "$const": {
+                    "$date": "2016-01-01T00:00:00Z"
+                   }
+                  }
+                 ]
+                }
+               ]
+              }
+             }
+            }
+           ]
+          },
+          {
+           "$const": 0
+          }
+         ]
+        },
+        "then": {
+         "$const": "gia_prima"
+        }
+       },
+       {
+        "case": {
+         "$and": [
+          {
+           "$gt": [
+            {
+             "$size": [
+              {
+               "$filter": {
+                "input": "$senior",
+                "as": "this",
+                "cond": {
+                 "$and": [
+                  {
+                   "$eq": [
+                    {
+                     "$type": [
+                      "$$this.start"
+                     ]
+                    },
+                    {
+                     "$const": "date"
+                    }
+                   ]
+                  },
+                  {
+                   "$isNumber": [
+                    "$$this.apps"
+                   ]
+                  },
+                  {
+                   "$gt": [
+                    "$$this.apps",
+                    {
+                     "$const": 0
+                    }
+                   ]
+                  },
+                  {
+                   "$gte": [
+                    "$$this.start",
+                    {
+                     "$const": {
+                      "$date": "2016-07-01T00:00:00Z"
+                     }
+                    }
+                   ]
+                  }
+                 ]
+                }
+               }
+              }
+             ]
+            },
+            {
+             "$const": 0
+            }
+           ]
+          },
+          {
+           "$not": [
+            {
+             "$gt": [
+              {
+               "$size": [
+                {
+                 "$filter": {
+                  "input": "$senior",
+                  "as": "this",
+                  "cond": {
+                   "$or": [
+                    {
+                     "$not": [
+                      {
+                       "$eq": [
+                        {
+                         "$type": [
+                          "$$this.start"
+                         ]
+                        },
+                        {
+                         "$const": "date"
+                        }
+                       ]
+                      }
+                     ]
+                    },
+                    {
+                     "$lt": [
+                      "$$this.start",
+                      {
+                       "$const": {
+                        "$date": "2016-07-01T00:00:00Z"
+                       }
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 }
+                }
+               ]
+              },
+              {
+               "$const": 0
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "then": {
+         "$const": "dopo"
+        }
+       },
+       {
+        "case": {
+         "$gt": [
+          {
+           "$size": [
+            "$senior"
+           ]
+          },
+          {
+           "$const": 0
+          }
+         ]
+        },
+        "then": {
+         "$const": "incerto"
+        }
+       },
+       {
+        "case": {
+         "$eq": [
+          {
+           "$size": [
+            "$career"
+           ]
+          },
+          {
+           "$const": 0
+          }
+         ]
+        },
+        "then": {
+         "$const": "carriera_assente"
+        }
+       }
+      ],
+      "default": {
+       "$const": "nessuna_evidenza"
+      }
+     }
+    }
+   },
+   "nReturned": 108,
+   "executionTimeMillisEstimate": 22,
+   "expressionEvaluationPeakMemoryBytes": 0
+  },
+  {
+   "$group": {
+    "_id": {
+     "naz": "$_id.naz",
+     "fascia": {
+      "$switch": {
+       "branches": [
+        {
+         "case": {
+          "$lt": [
+           "$minuti",
+           {
+            "$const": 500
+           }
+          ]
+         },
+         "then": {
+          "$const": "1) meno di 500"
+         }
+        },
+        {
+         "case": {
+          "$lt": [
+           "$minuti",
+           {
+            "$const": 1500
+           }
+          ]
+         },
+         "then": {
+          "$const": "2) 500-1500"
+         }
+        },
+        {
+         "case": {
+          "$lt": [
+           "$minuti",
+           {
+            "$const": 2500
+           }
+          ]
+         },
+         "then": {
+          "$const": "3) 1500-2500"
+         }
+        }
+       ],
+       "default": {
+        "$const": "4) da 2500"
+       }
+      }
+     }
+    },
+    "giocatori": {
+     "$sum": {
+      "$const": 1
+     }
+    },
+    "dopo": {
+     "$sum": {
+      "$cond": [
+       {
+        "$eq": [
+         "$esito",
+         {
+          "$const": "dopo"
+         }
+        ]
+       },
+       {
+        "$const": 1
+       },
+       {
+        "$const": 0
+       }
+      ]
+     }
+    },
+    "gia_prima": {
+     "$sum": {
+      "$cond": [
+       {
+        "$eq": [
+         "$esito",
+         {
+          "$const": "gia_prima"
+         }
+        ]
+       },
+       {
+        "$const": 1
+       },
+       {
+        "$const": 0
+       }
+      ]
+     }
+    },
+    "incerto": {
+     "$sum": {
+      "$cond": [
+       {
+        "$eq": [
+         "$esito",
+         {
+          "$const": "incerto"
+         }
+        ]
+       },
+       {
+        "$const": 1
+       },
+       {
+        "$const": 0
+       }
+      ]
+     }
+    },
+    "carriera_assente": {
+     "$sum": {
+      "$cond": [
+       {
+        "$eq": [
+         "$esito",
+         {
+          "$const": "carriera_assente"
+         }
+        ]
+       },
+       {
+        "$const": 1
+       },
+       {
+        "$const": 0
+       }
+      ]
+     }
+    },
+    "nessuna_evidenza": {
+     "$sum": {
+      "$cond": [
+       {
+        "$eq": [
+         "$esito",
+         {
+          "$const": "nessuna_evidenza"
+         }
+        ]
+       },
+       {
+        "$const": 1
+       },
+       {
+        "$const": 0
+       }
+      ]
+     }
+    },
+    "$willBeMerged": false
+   },
+   "nReturned": 8,
+   "executionTimeMillisEstimate": 22,
+   "maxAccumulatorMemoryUsageBytes": {
+    "giocatori": 1600,
+    "dopo": 1600,
+    "gia_prima": 1600,
+    "incerto": 1600,
+    "carriera_assente": 1600,
+    "nessuna_evidenza": 1600
+   },
+   "totalOutputDataSizeBytes": 6940,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledDataStorageSize": 0,
+   "spilledBytes": 0,
+   "spilledRecords": 0,
+   "peakTrackedMemBytes": 10380
+  },
+  {
+   "$sort": {
+    "sortKey": {
+     "_id.naz": 1,
+     "_id.fascia": 1
+    }
+   },
+   "totalDataSizeSortedBytesEstimate": 7656,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledBytes": 0,
+   "spilledRecords": 0,
+   "spilledDataStorageSize": 0,
+   "nReturned": 8,
+   "executionTimeMillisEstimate": 22,
+   "peakTrackedMemBytes": 7656
+  }
+ ],
+ "queryShapeHash": "96CADBD721FF235C23E7F4C6C26E4892CDAB06EDFF848E7692ED9F351C45710A",
+ "peakTrackedMemBytes": 23503,
+ "serverInfo": {
+  "host": "vm",
+  "port": 27017,
+  "version": "9.0.9",
+  "gitVersion": "nogitversion"
+ },
+ "serverParameters": {
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryFrameworkControl": "trySbeRestricted",
+  "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+ },
+ "command": {
+  "aggregate": "appearances",
+  "pipeline": [
+   {
+    "$match": {
+     "season": "2015/2016",
+     "age_at_match": {
+      "$gte": 18,
+      "$lt": 23
+     },
+     "minutes": {
+      "$gt": 0
+     },
+     "$or": [
+      {
+       "competition": "Serie A",
+       "nationality": "Italy"
+      },
+      {
+       "competition": "Premier League",
+       "nationality": "England"
+      }
+     ]
+    }
+   },
+   {
+    "$group": {
+     "_id": {
+      "player": "$player_id",
+      "naz": "$nationality"
+     },
+     "nome": {
+      "$first": "$player_name"
+     },
+     "minuti": {
+      "$sum": "$minutes"
+     }
+    }
+   },
+   {
+    "$lookup": {
+     "from": "players",
+     "localField": "_id.player",
+     "foreignField": "_id",
+     "pipeline": [
+      {
+       "$project": {
+        "_id": 0,
+        "career": 1
+       }
+      }
+     ],
+     "as": "p"
+    }
+   },
+   {
+    "$set": {
+     "career": {
+      "$ifNull": [
+       {
+        "$first": "$p.career"
+       },
+       []
+      ]
+     }
+    }
+   },
+   {
+    "$set": {
+     "senior": {
+      "$filter": {
+       "input": "$career",
+       "cond": {
+        "$eq": [
+         "$$this.club_qid",
+         {
+          "$cond": [
+           {
+            "$eq": [
+             "$_id.naz",
+             "Italy"
+            ]
+           },
+           "Q676899",
+           "Q47762"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "$set": {
+     "esito": {
+      "$switch": {
+       "branches": [
+        {
+         "case": {
+          "$gt": [
+           {
+            "$size": {
+             "$filter": {
+              "input": "$senior",
+              "cond": {
+               "$and": [
+                {
+                 "$eq": [
+                  {
+                   "$type": "$$this.start"
+                  },
+                  "date"
+                 ]
+                },
+                {
+                 "$and": [
+                  {
+                   "$isNumber": "$$this.apps"
+                  },
+                  {
+                   "$gt": [
+                    "$$this.apps",
+                    0
+                   ]
+                  }
+                 ]
+                },
+                {
+                 "$lt": [
+                  "$$this.start",
+                  {
+                   "$date": "2016-07-01T00:00:00Z"
+                  }
+                 ]
+                },
+                {
+                 "$ne": [
+                  "$$this.start",
+                  {
+                   "$date": "2016-01-01T00:00:00Z"
+                  }
+                 ]
+                }
+               ]
+              }
+             }
+            }
+           },
+           0
+          ]
+         },
+         "then": "gia_prima"
+        },
+        {
+         "case": {
+          "$and": [
+           {
+            "$gt": [
+             {
+              "$size": {
+               "$filter": {
+                "input": "$senior",
+                "cond": {
+                 "$and": [
+                  {
+                   "$eq": [
+                    {
+                     "$type": "$$this.start"
+                    },
+                    "date"
+                   ]
+                  },
+                  {
+                   "$and": [
+                    {
+                     "$isNumber": "$$this.apps"
+                    },
+                    {
+                     "$gt": [
+                      "$$this.apps",
+                      0
+                     ]
+                    }
+                   ]
+                  },
+                  {
+                   "$gte": [
+                    "$$this.start",
+                    {
+                     "$date": "2016-07-01T00:00:00Z"
+                    }
+                   ]
+                  }
+                 ]
+                }
+               }
+              }
+             },
+             0
+            ]
+           },
+           {
+            "$not": [
+             {
+              "$gt": [
+               {
+                "$size": {
+                 "$filter": {
+                  "input": "$senior",
+                  "cond": {
+                   "$or": [
+                    {
+                     "$not": [
+                      {
+                       "$eq": [
+                        {
+                         "$type": "$$this.start"
+                        },
+                        "date"
+                       ]
+                      }
+                     ]
+                    },
+                    {
+                     "$lt": [
+                      "$$this.start",
+                      {
+                       "$date": "2016-07-01T00:00:00Z"
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 }
+                }
+               },
+               0
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         "then": "dopo"
+        },
+        {
+         "case": {
+          "$gt": [
+           {
+            "$size": "$senior"
+           },
+           0
+          ]
+         },
+         "then": "incerto"
+        },
+        {
+         "case": {
+          "$eq": [
+           {
+            "$size": "$career"
+           },
+           0
+          ]
+         },
+         "then": "carriera_assente"
+        }
+       ],
+       "default": "nessuna_evidenza"
+      }
+     }
+    }
+   },
+   {
+    "$group": {
+     "_id": {
+      "naz": "$_id.naz",
+      "fascia": {
+       "$switch": {
+        "branches": [
+         {
+          "case": {
+           "$lt": [
+            "$minuti",
+            500
+           ]
+          },
+          "then": "1) meno di 500"
+         },
+         {
+          "case": {
+           "$lt": [
+            "$minuti",
+            1500
+           ]
+          },
+          "then": "2) 500-1500"
+         },
+         {
+          "case": {
+           "$lt": [
+            "$minuti",
+            2500
+           ]
+          },
+          "then": "3) 1500-2500"
+         }
+        ],
+        "default": "4) da 2500"
+       }
+      }
+     },
+     "giocatori": {
+      "$sum": 1
+     },
+     "dopo": {
+      "$sum": {
+       "$cond": [
+        {
+         "$eq": [
+          "$esito",
+          "dopo"
+         ]
+        },
+        1,
+        0
+       ]
+      }
+     },
+     "gia_prima": {
+      "$sum": {
+       "$cond": [
+        {
+         "$eq": [
+          "$esito",
+          "gia_prima"
+         ]
+        },
+        1,
+        0
+       ]
+      }
+     },
+     "incerto": {
+      "$sum": {
+       "$cond": [
+        {
+         "$eq": [
+          "$esito",
+          "incerto"
+         ]
+        },
+        1,
+        0
+       ]
+      }
+     },
+     "carriera_assente": {
+      "$sum": {
+       "$cond": [
+        {
+         "$eq": [
+          "$esito",
+          "carriera_assente"
+         ]
+        },
+        1,
+        0
+       ]
+      }
+     },
+     "nessuna_evidenza": {
+      "$sum": {
+       "$cond": [
+        {
+         "$eq": [
+          "$esito",
+          "nessuna_evidenza"
+         ]
+        },
+        1,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "$sort": {
+     "_id.naz": 1,
+     "_id.fascia": 1
+    }
+   }
+  ],
+  "cursor": {},
+  "$db": "dms_giovani"
+ },
+ "ok": 1.0,
+ "$clusterTime": {
+  "clusterTime": {
+   "$timestamp": {
+    "t": 1798024312,
+    "i": 1
+   }
+  },
+  "signature": {
+   "hash": {
+    "$binary": {
+     "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+     "subType": "00"
+    }
+   },
+   "keyId": 0
+  }
+ },
+ "operationTime": {
+  "$timestamp": {
+   "t": 1798024312,
+   "i": 1
+  }
+ }
+}

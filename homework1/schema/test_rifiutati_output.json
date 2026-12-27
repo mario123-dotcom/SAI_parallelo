@@ -1,0 +1,6222 @@
+[
+  {
+    "collection": "events",
+    "rule": "passaggio con eta' ignota",
+    "document": {
+      "_id": "test-5a8bb51ce943494e8be1720ad5196694",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "index": 1,
+      "period": 1,
+      "minute": 10,
+      "second": 0,
+      "type": "Pass",
+      "location": [
+        60,
+        40
+      ],
+      "team": {
+        "id": 1,
+        "name": "A"
+      },
+      "possession_team": {
+        "id": 1,
+        "name": "A"
+      },
+      "player": {
+        "id": 1,
+        "name": "Giocatore",
+        "age": null,
+        "u23": null
+      },
+      "pass": {
+        "end_location": [
+          70,
+          40
+        ],
+        "recipient": {
+          "id": 2,
+          "name": "Ricevente"
+        }
+      }
+    },
+    "atteso": "accettato",
+    "result": "accettato",
+    "test_superato": true
+  },
+  {
+    "collection": "events",
+    "rule": "destinazione del passaggio oltre il campo (solo forma e tipo)",
+    "document": {
+      "_id": "test-93663eb4518e4457b9509eb4704bfe5b",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "index": 1,
+      "period": 1,
+      "minute": 10,
+      "second": 0,
+      "type": "Pass",
+      "location": [
+        60,
+        40
+      ],
+      "team": {
+        "id": 1,
+        "name": "A"
+      },
+      "possession_team": {
+        "id": 1,
+        "name": "A"
+      },
+      "player": {
+        "id": 1,
+        "name": "Giocatore",
+        "age": null,
+        "u23": null
+      },
+      "pass": {
+        "end_location": [
+          121,
+          40
+        ],
+        "recipient": {
+          "id": 2,
+          "name": "Ricevente"
+        }
+      }
+    },
+    "atteso": "accettato",
+    "result": "accettato",
+    "test_superato": true
+  },
+  {
+    "collection": "events",
+    "rule": "tiro con destinazione 3D",
+    "document": {
+      "_id": "test-628953b84f9746b9a99a5c5c56ad1939",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "index": 1,
+      "period": 1,
+      "minute": 10,
+      "second": 0,
+      "type": "Shot",
+      "location": [
+        60,
+        40
+      ],
+      "team": {
+        "id": 1,
+        "name": "A"
+      },
+      "possession_team": {
+        "id": 1,
+        "name": "A"
+      },
+      "player": {
+        "id": 1,
+        "name": "Giocatore",
+        "age": null,
+        "u23": null
+      },
+      "shot": {
+        "statsbomb_xg": 0.2,
+        "end_location": [
+          120,
+          40,
+          1
+        ]
+      }
+    },
+    "atteso": "accettato",
+    "result": "accettato",
+    "test_superato": true
+  },
+  {
+    "collection": "events",
+    "rule": "tiro con destinazione 2D",
+    "document": {
+      "_id": "test-7b48b2cd8fa24d8db795b0713089dd9f",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "index": 1,
+      "period": 1,
+      "minute": 10,
+      "second": 0,
+      "type": "Shot",
+      "location": [
+        60,
+        40
+      ],
+      "team": {
+        "id": 1,
+        "name": "A"
+      },
+      "possession_team": {
+        "id": 1,
+        "name": "A"
+      },
+      "player": {
+        "id": 1,
+        "name": "Giocatore",
+        "age": null,
+        "u23": null
+      },
+      "shot": {
+        "statsbomb_xg": 0.2,
+        "end_location": [
+          120,
+          40
+        ]
+      }
+    },
+    "atteso": "accettato",
+    "result": "accettato",
+    "test_superato": true
+  },
+  {
+    "collection": "events",
+    "rule": "inizio tempo senza giocatore e location",
+    "document": {
+      "_id": "test-c975e4fa8088404ab6a670474a69b06c",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "index": 1,
+      "period": 1,
+      "minute": 10,
+      "second": 0,
+      "type": "Half Start",
+      "team": {
+        "id": 1,
+        "name": "A"
+      },
+      "possession_team": {
+        "id": 1,
+        "name": "A"
+      }
+    },
+    "atteso": "accettato",
+    "result": "accettato",
+    "test_superato": true
+  },
+  {
+    "collection": "matches",
+    "rule": "partita con allenatore mancante per una squadra",
+    "document": {
+      "_id": 152073565658576,
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "home": {
+        "team_id": 1,
+        "name": "A",
+        "score": 0,
+        "managers": [
+          {
+            "coach_id": 1,
+            "name": "Coach A"
+          }
+        ]
+      },
+      "away": {
+        "team_id": 2,
+        "name": "B",
+        "score": 0,
+        "managers": []
+      },
+      "lineups": [
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 1,
+          "name": "Giocatore 1",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 2,
+          "name": "Giocatore 2",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 3,
+          "name": "Giocatore 3",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 4,
+          "name": "Giocatore 4",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 5,
+          "name": "Giocatore 5",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 6,
+          "name": "Giocatore 6",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 7,
+          "name": "Giocatore 7",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 8,
+          "name": "Giocatore 8",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 9,
+          "name": "Giocatore 9",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 10,
+          "name": "Giocatore 10",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 11,
+          "name": "Giocatore 11",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 12,
+          "name": "Giocatore 12",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 13,
+          "name": "Giocatore 13",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 14,
+          "name": "Giocatore 14",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 15,
+          "name": "Giocatore 15",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 16,
+          "name": "Giocatore 16",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 17,
+          "name": "Giocatore 17",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 18,
+          "name": "Giocatore 18",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 19,
+          "name": "Giocatore 19",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 20,
+          "name": "Giocatore 20",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 21,
+          "name": "Giocatore 21",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 22,
+          "name": "Giocatore 22",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        }
+      ]
+    },
+    "atteso": "accettato",
+    "result": "accettato",
+    "test_superato": true
+  },
+  {
+    "collection": "appearances",
+    "rule": "riserva senza minuti e dati anagrafici ignoti",
+    "document": {
+      "_id": "1-242699875019037",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "team_id": 1,
+      "team": "A",
+      "opponent_id": 2,
+      "player_id": 1,
+      "player_name": "Giocatore",
+      "nationality": null,
+      "age_at_match": null,
+      "started": false,
+      "minutes": 0,
+      "positions": []
+    },
+    "atteso": "accettato",
+    "result": "accettato",
+    "test_superato": true
+  },
+  {
+    "collection": "players",
+    "rule": "carriera con date/presenze sconosciute e luogo di nascita nullo",
+    "document": {
+      "_id": 52218717580680,
+      "name": "Giocatore di prova",
+      "nationality": "Italy",
+      "wikidata": {
+        "status": "abbinato",
+        "qid": "Q1",
+        "dob": null,
+        "birth_location": null
+      },
+      "teams_2015_16": [
+        {
+          "team_id": 1,
+          "team": "A"
+        }
+      ],
+      "season_totals": {
+        "minutes": 90,
+        "appearances": 1,
+        "starts": 1
+      },
+      "career": [
+        {
+          "club_qid": "Q2",
+          "club": "Club",
+          "loan": false,
+          "start": null,
+          "end": null,
+          "apps": null,
+          "national_team": false,
+          "youth_team": false
+        }
+      ]
+    },
+    "atteso": "accettato",
+    "result": "accettato",
+    "test_superato": true
+  },
+  {
+    "collection": "players",
+    "rule": "punto GeoJSON valido",
+    "document": {
+      "_id": 270737746236772,
+      "name": "Giocatore di prova",
+      "nationality": "Italy",
+      "wikidata": {
+        "status": "abbinato",
+        "qid": "Q1",
+        "dob": null,
+        "birth_location": {
+          "type": "Point",
+          "coordinates": [
+            14.5,
+            40.7
+          ]
+        }
+      },
+      "teams_2015_16": [
+        {
+          "team_id": 1,
+          "team": "A"
+        }
+      ],
+      "season_totals": {
+        "minutes": 90,
+        "appearances": 1,
+        "starts": 1
+      },
+      "career": [
+        {
+          "club_qid": "Q2",
+          "club": "Club",
+          "loan": false,
+          "start": null,
+          "end": null,
+          "apps": null,
+          "national_team": false,
+          "youth_team": false
+        }
+      ]
+    },
+    "atteso": "accettato",
+    "result": "accettato",
+    "test_superato": true
+  },
+  {
+    "collection": "players",
+    "rule": "profilo senza squadre stagionali dopo una rimozione",
+    "document": {
+      "_id": 20387617759310,
+      "name": "Giocatore di prova",
+      "nationality": "Italy",
+      "wikidata": {
+        "status": "abbinato",
+        "qid": "Q1",
+        "dob": null,
+        "birth_location": null
+      },
+      "teams_2015_16": [],
+      "season_totals": {
+        "minutes": 0,
+        "appearances": 0,
+        "starts": 0
+      },
+      "career": [
+        {
+          "club_qid": "Q2",
+          "club": "Club",
+          "loan": false,
+          "start": null,
+          "end": null,
+          "apps": null,
+          "national_team": false,
+          "youth_team": false
+        }
+      ]
+    },
+    "atteso": "accettato",
+    "result": "accettato",
+    "test_superato": true
+  },
+  {
+    "collection": "teams",
+    "rule": "periodo senza allenatore indicato",
+    "document": {
+      "_id": 167169735668565,
+      "name": "A",
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "manager_spells": [
+        {
+          "coach_ids": [],
+          "names": [],
+          "from": {
+            "$date": "2016-01-17T00:00:00Z"
+          },
+          "to": {
+            "$date": "2016-01-17T00:00:00Z"
+          },
+          "matches": 1
+        }
+      ]
+    },
+    "atteso": "accettato",
+    "result": "accettato",
+    "test_superato": true
+  },
+  {
+    "collection": "coaches",
+    "rule": "allenatore con fine carriera aperta",
+    "document": {
+      "_id": 190035342307918,
+      "name": "Coach A",
+      "dob": null,
+      "dob_source": null,
+      "wikidata": {
+        "status": "non trovato",
+        "qid": null
+      },
+      "teams_2015_16": [
+        1
+      ],
+      "playing_career": [],
+      "coaching_career": [
+        {
+          "club_qid": "Q2",
+          "club": "Club",
+          "start": {
+            "$date": "2016-01-17T00:00:00Z"
+          },
+          "end": null,
+          "source": [
+            "P6087"
+          ]
+        }
+      ]
+    },
+    "atteso": "accettato",
+    "result": "accettato",
+    "test_superato": true
+  },
+  {
+    "collection": "events",
+    "rule": "tiro senza xG",
+    "document": {
+      "_id": "test-37034b9d29c94425a2081f11d2864ae9",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "index": 1,
+      "period": 1,
+      "minute": 10,
+      "second": 0,
+      "type": "Shot",
+      "location": [
+        60,
+        40
+      ],
+      "team": {
+        "id": 1,
+        "name": "A"
+      },
+      "possession_team": {
+        "id": 1,
+        "name": "A"
+      },
+      "player": {
+        "id": 1,
+        "name": "Giocatore",
+        "age": null,
+        "u23": null
+      },
+      "shot": {
+        "end_location": [
+          120,
+          40,
+          1
+        ]
+      }
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "test-37034b9d29c94425a2081f11d2864ae9",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "oneOf",
+            "schemasNotSatisfied": [
+              {
+                "index": 0,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "shot",
+                        "details": [
+                          {
+                            "operatorName": "required",
+                            "specifiedAs": {
+                              "required": [
+                                "statsbomb_xg",
+                                "end_location"
+                              ]
+                            },
+                            "missingProperties": [
+                              "statsbomb_xg"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "index": 1,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "type",
+                        "details": [
+                          {
+                            "operatorName": "enum",
+                            "specifiedAs": {
+                              "enum": [
+                                "Pass"
+                              ]
+                            },
+                            "reason": "value was not found in enum",
+                            "consideredValue": "Shot"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "operatorName": "required",
+                    "specifiedAs": {
+                      "required": [
+                        "pass",
+                        "location"
+                      ]
+                    },
+                    "missingProperties": [
+                      "pass"
+                    ]
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "type",
+                        "details": [
+                          {
+                            "operatorName": "not",
+                            "reason": "child expression matched"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "events",
+    "rule": "coordinata x fuori dal campo",
+    "document": {
+      "_id": "test-2e7797be0e18428d8c68814c672cb0b2",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "index": 1,
+      "period": 1,
+      "minute": 10,
+      "second": 0,
+      "type": "Shot",
+      "location": [
+        130,
+        40
+      ],
+      "team": {
+        "id": 1,
+        "name": "A"
+      },
+      "possession_team": {
+        "id": 1,
+        "name": "A"
+      },
+      "player": {
+        "id": 1,
+        "name": "Giocatore",
+        "age": null,
+        "u23": null
+      },
+      "shot": {
+        "statsbomb_xg": 0.2,
+        "end_location": [
+          120,
+          40,
+          1
+        ]
+      }
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "test-2e7797be0e18428d8c68814c672cb0b2",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "location",
+                "details": [
+                  {
+                    "operatorName": "items",
+                    "details": [
+                      {
+                        "itemIndex": 0,
+                        "details": [
+                          {
+                            "operatorName": "maximum",
+                            "specifiedAs": {
+                              "maximum": 120
+                            },
+                            "reason": "comparison failed",
+                            "consideredValue": 130
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "events",
+    "rule": "tipo evento non previsto",
+    "document": {
+      "_id": "test-50d0bffdb84a4ad9b8446338c4fef1b5",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "index": 1,
+      "period": 1,
+      "minute": 10,
+      "second": 0,
+      "type": "Passaggio",
+      "location": [
+        60,
+        40
+      ],
+      "team": {
+        "id": 1,
+        "name": "A"
+      },
+      "possession_team": {
+        "id": 1,
+        "name": "A"
+      },
+      "player": {
+        "id": 1,
+        "name": "Giocatore",
+        "age": null,
+        "u23": null
+      },
+      "pass": {
+        "end_location": [
+          70,
+          40
+        ],
+        "recipient": {
+          "id": 2,
+          "name": "Ricevente"
+        }
+      }
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "test-50d0bffdb84a4ad9b8446338c4fef1b5",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "type",
+                "details": [
+                  {
+                    "operatorName": "enum",
+                    "specifiedAs": {
+                      "enum": [
+                        "Starting XI",
+                        "Half Start",
+                        "Half End",
+                        "Pass",
+                        "Ball Receipt*",
+                        "Carry",
+                        "Pressure",
+                        "Ball Recovery",
+                        "Duel",
+                        "Clearance",
+                        "Block",
+                        "Shot",
+                        "Goal Keeper",
+                        "Dribble",
+                        "Dispossessed",
+                        "Miscontrol",
+                        "Foul Committed",
+                        "Foul Won",
+                        "Interception",
+                        "Dribbled Past",
+                        "Injury Stoppage",
+                        "Player Off",
+                        "Player On",
+                        "Substitution",
+                        "Tactical Shift",
+                        "50/50",
+                        "Shield",
+                        "Referee Ball-Drop",
+                        "Offside",
+                        "Error",
+                        "Bad Behaviour",
+                        "Own Goal Against",
+                        "Own Goal For",
+                        "Camera On",
+                        "Camera off"
+                      ]
+                    },
+                    "reason": "value was not found in enum",
+                    "consideredValue": "Passaggio"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "events",
+    "rule": "xG fuori da 0-1",
+    "document": {
+      "_id": "test-13ee22b6fba7420999617f782e77b62a",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "index": 1,
+      "period": 1,
+      "minute": 10,
+      "second": 0,
+      "type": "Shot",
+      "location": [
+        60,
+        40
+      ],
+      "team": {
+        "id": 1,
+        "name": "A"
+      },
+      "possession_team": {
+        "id": 1,
+        "name": "A"
+      },
+      "player": {
+        "id": 1,
+        "name": "Giocatore",
+        "age": null,
+        "u23": null
+      },
+      "shot": {
+        "statsbomb_xg": 1.7,
+        "end_location": [
+          120,
+          40,
+          1
+        ]
+      }
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "test-13ee22b6fba7420999617f782e77b62a",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "oneOf",
+            "schemasNotSatisfied": [
+              {
+                "index": 0,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "shot",
+                        "details": [
+                          {
+                            "operatorName": "properties",
+                            "propertiesNotSatisfied": [
+                              {
+                                "propertyName": "statsbomb_xg",
+                                "details": [
+                                  {
+                                    "operatorName": "maximum",
+                                    "specifiedAs": {
+                                      "maximum": 1
+                                    },
+                                    "reason": "comparison failed",
+                                    "consideredValue": 1.7
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "index": 1,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "type",
+                        "details": [
+                          {
+                            "operatorName": "enum",
+                            "specifiedAs": {
+                              "enum": [
+                                "Pass"
+                              ]
+                            },
+                            "reason": "value was not found in enum",
+                            "consideredValue": "Shot"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "operatorName": "required",
+                    "specifiedAs": {
+                      "required": [
+                        "pass",
+                        "location"
+                      ]
+                    },
+                    "missingProperties": [
+                      "pass"
+                    ]
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "type",
+                        "details": [
+                          {
+                            "operatorName": "not",
+                            "reason": "child expression matched"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "events",
+    "rule": "competizione mancante",
+    "document": {
+      "_id": "test-d3d43e6c295a438882f64317a007f609",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "season": "2015/2016",
+      "index": 1,
+      "period": 1,
+      "minute": 10,
+      "second": 0,
+      "type": "Pass",
+      "location": [
+        60,
+        40
+      ],
+      "team": {
+        "id": 1,
+        "name": "A"
+      },
+      "possession_team": {
+        "id": 1,
+        "name": "A"
+      },
+      "player": {
+        "id": 1,
+        "name": "Giocatore",
+        "age": null,
+        "u23": null
+      },
+      "pass": {
+        "end_location": [
+          70,
+          40
+        ],
+        "recipient": {
+          "id": 2,
+          "name": "Ricevente"
+        }
+      }
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "test-d3d43e6c295a438882f64317a007f609",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "required",
+            "specifiedAs": {
+              "required": [
+                "_id",
+                "match_id",
+                "match_date",
+                "competition",
+                "season",
+                "index",
+                "period",
+                "minute",
+                "second",
+                "type",
+                "team",
+                "possession_team"
+              ]
+            },
+            "missingProperties": [
+              "competition"
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "events",
+    "rule": "destinazione passaggio stringa",
+    "document": {
+      "_id": "test-e4d95a74eac249de90171cc5a832cd91",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "index": 1,
+      "period": 1,
+      "minute": 10,
+      "second": 0,
+      "type": "Pass",
+      "location": [
+        60,
+        40
+      ],
+      "team": {
+        "id": 1,
+        "name": "A"
+      },
+      "possession_team": {
+        "id": 1,
+        "name": "A"
+      },
+      "player": {
+        "id": 1,
+        "name": "Giocatore",
+        "age": null,
+        "u23": null
+      },
+      "pass": {
+        "end_location": "testo",
+        "recipient": {
+          "id": 2,
+          "name": "Ricevente"
+        }
+      }
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "test-e4d95a74eac249de90171cc5a832cd91",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "oneOf",
+            "schemasNotSatisfied": [
+              {
+                "index": 0,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "type",
+                        "details": [
+                          {
+                            "operatorName": "enum",
+                            "specifiedAs": {
+                              "enum": [
+                                "Shot"
+                              ]
+                            },
+                            "reason": "value was not found in enum",
+                            "consideredValue": "Pass"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "operatorName": "required",
+                    "specifiedAs": {
+                      "required": [
+                        "shot",
+                        "location"
+                      ]
+                    },
+                    "missingProperties": [
+                      "shot"
+                    ]
+                  }
+                ]
+              },
+              {
+                "index": 1,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "pass",
+                        "details": [
+                          {
+                            "operatorName": "properties",
+                            "propertiesNotSatisfied": [
+                              {
+                                "propertyName": "end_location",
+                                "details": [
+                                  {
+                                    "operatorName": "bsonType",
+                                    "specifiedAs": {
+                                      "bsonType": "array"
+                                    },
+                                    "reason": "type did not match",
+                                    "consideredValue": "testo",
+                                    "consideredType": "string"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "type",
+                        "details": [
+                          {
+                            "operatorName": "not",
+                            "reason": "child expression matched"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "events",
+    "rule": "destinazione passaggio con 3 coordinate",
+    "document": {
+      "_id": "test-83fe0383b3614acbbf604b67123dae22",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "index": 1,
+      "period": 1,
+      "minute": 10,
+      "second": 0,
+      "type": "Pass",
+      "location": [
+        60,
+        40
+      ],
+      "team": {
+        "id": 1,
+        "name": "A"
+      },
+      "possession_team": {
+        "id": 1,
+        "name": "A"
+      },
+      "player": {
+        "id": 1,
+        "name": "Giocatore",
+        "age": null,
+        "u23": null
+      },
+      "pass": {
+        "end_location": [
+          60,
+          40,
+          1
+        ],
+        "recipient": {
+          "id": 2,
+          "name": "Ricevente"
+        }
+      }
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "test-83fe0383b3614acbbf604b67123dae22",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "oneOf",
+            "schemasNotSatisfied": [
+              {
+                "index": 0,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "type",
+                        "details": [
+                          {
+                            "operatorName": "enum",
+                            "specifiedAs": {
+                              "enum": [
+                                "Shot"
+                              ]
+                            },
+                            "reason": "value was not found in enum",
+                            "consideredValue": "Pass"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "operatorName": "required",
+                    "specifiedAs": {
+                      "required": [
+                        "shot",
+                        "location"
+                      ]
+                    },
+                    "missingProperties": [
+                      "shot"
+                    ]
+                  }
+                ]
+              },
+              {
+                "index": 1,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "pass",
+                        "details": [
+                          {
+                            "operatorName": "properties",
+                            "propertiesNotSatisfied": [
+                              {
+                                "propertyName": "end_location",
+                                "details": [
+                                  {
+                                    "operatorName": "maxItems",
+                                    "specifiedAs": {
+                                      "maxItems": 2
+                                    },
+                                    "reason": "array did not match specified length",
+                                    "consideredValue": [
+                                      60,
+                                      40,
+                                      1
+                                    ],
+                                    "numberOfItems": 3
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "type",
+                        "details": [
+                          {
+                            "operatorName": "not",
+                            "reason": "child expression matched"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "events",
+    "rule": "destinazione passaggio non numerica",
+    "document": {
+      "_id": "test-b66de98f6e3e4db5b7af8721fcaf899d",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "index": 1,
+      "period": 1,
+      "minute": 10,
+      "second": 0,
+      "type": "Pass",
+      "location": [
+        60,
+        40
+      ],
+      "team": {
+        "id": 1,
+        "name": "A"
+      },
+      "possession_team": {
+        "id": 1,
+        "name": "A"
+      },
+      "player": {
+        "id": 1,
+        "name": "Giocatore",
+        "age": null,
+        "u23": null
+      },
+      "pass": {
+        "end_location": [
+          60,
+          "40"
+        ],
+        "recipient": {
+          "id": 2,
+          "name": "Ricevente"
+        }
+      }
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "test-b66de98f6e3e4db5b7af8721fcaf899d",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "oneOf",
+            "schemasNotSatisfied": [
+              {
+                "index": 0,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "type",
+                        "details": [
+                          {
+                            "operatorName": "enum",
+                            "specifiedAs": {
+                              "enum": [
+                                "Shot"
+                              ]
+                            },
+                            "reason": "value was not found in enum",
+                            "consideredValue": "Pass"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "operatorName": "required",
+                    "specifiedAs": {
+                      "required": [
+                        "shot",
+                        "location"
+                      ]
+                    },
+                    "missingProperties": [
+                      "shot"
+                    ]
+                  }
+                ]
+              },
+              {
+                "index": 1,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "pass",
+                        "details": [
+                          {
+                            "operatorName": "properties",
+                            "propertiesNotSatisfied": [
+                              {
+                                "propertyName": "end_location",
+                                "details": [
+                                  {
+                                    "operatorName": "items",
+                                    "reason": "At least one item did not match the sub-schema",
+                                    "itemIndex": 1,
+                                    "details": [
+                                      {
+                                        "operatorName": "bsonType",
+                                        "specifiedAs": {
+                                          "bsonType": "number"
+                                        },
+                                        "reason": "type did not match",
+                                        "consideredValue": "40",
+                                        "consideredType": "string"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "type",
+                        "details": [
+                          {
+                            "operatorName": "not",
+                            "reason": "child expression matched"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "events",
+    "rule": "destinazione tiro con 4 coordinate",
+    "document": {
+      "_id": "test-fbe025be82ed40eebbc31a1d74474646",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "index": 1,
+      "period": 1,
+      "minute": 10,
+      "second": 0,
+      "type": "Shot",
+      "location": [
+        60,
+        40
+      ],
+      "team": {
+        "id": 1,
+        "name": "A"
+      },
+      "possession_team": {
+        "id": 1,
+        "name": "A"
+      },
+      "player": {
+        "id": 1,
+        "name": "Giocatore",
+        "age": null,
+        "u23": null
+      },
+      "shot": {
+        "statsbomb_xg": 0.2,
+        "end_location": [
+          120,
+          40,
+          1,
+          0
+        ]
+      }
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "test-fbe025be82ed40eebbc31a1d74474646",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "oneOf",
+            "schemasNotSatisfied": [
+              {
+                "index": 0,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "shot",
+                        "details": [
+                          {
+                            "operatorName": "properties",
+                            "propertiesNotSatisfied": [
+                              {
+                                "propertyName": "end_location",
+                                "details": [
+                                  {
+                                    "operatorName": "maxItems",
+                                    "specifiedAs": {
+                                      "maxItems": 3
+                                    },
+                                    "reason": "array did not match specified length",
+                                    "consideredValue": [
+                                      120,
+                                      40,
+                                      1,
+                                      0
+                                    ],
+                                    "numberOfItems": 4
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "index": 1,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "type",
+                        "details": [
+                          {
+                            "operatorName": "enum",
+                            "specifiedAs": {
+                              "enum": [
+                                "Pass"
+                              ]
+                            },
+                            "reason": "value was not found in enum",
+                            "consideredValue": "Shot"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "operatorName": "required",
+                    "specifiedAs": {
+                      "required": [
+                        "pass",
+                        "location"
+                      ]
+                    },
+                    "missingProperties": [
+                      "pass"
+                    ]
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "type",
+                        "details": [
+                          {
+                            "operatorName": "not",
+                            "reason": "child expression matched"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "events",
+    "rule": "ID squadra come stringa",
+    "document": {
+      "_id": "test-2bf12ace38ee402ebcde45b9841001a9",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "index": 1,
+      "period": 1,
+      "minute": 10,
+      "second": 0,
+      "type": "Pass",
+      "location": [
+        60,
+        40
+      ],
+      "team": {
+        "id": "1",
+        "name": "A"
+      },
+      "possession_team": {
+        "id": 1,
+        "name": "A"
+      },
+      "player": {
+        "id": 1,
+        "name": "Giocatore",
+        "age": null,
+        "u23": null
+      },
+      "pass": {
+        "end_location": [
+          70,
+          40
+        ],
+        "recipient": {
+          "id": 2,
+          "name": "Ricevente"
+        }
+      }
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "test-2bf12ace38ee402ebcde45b9841001a9",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "team",
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "id",
+                        "details": [
+                          {
+                            "operatorName": "bsonType",
+                            "specifiedAs": {
+                              "bsonType": [
+                                "int",
+                                "long"
+                              ]
+                            },
+                            "reason": "type did not match",
+                            "consideredValue": "1",
+                            "consideredType": "string"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "events",
+    "rule": "squadra in possesso mancante",
+    "document": {
+      "_id": "test-ef835c7c0ec6409389ea191144bd2c28",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "index": 1,
+      "period": 1,
+      "minute": 10,
+      "second": 0,
+      "type": "Pass",
+      "location": [
+        60,
+        40
+      ],
+      "team": {
+        "id": 1,
+        "name": "A"
+      },
+      "player": {
+        "id": 1,
+        "name": "Giocatore",
+        "age": null,
+        "u23": null
+      },
+      "pass": {
+        "end_location": [
+          70,
+          40
+        ],
+        "recipient": {
+          "id": 2,
+          "name": "Ricevente"
+        }
+      }
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "test-ef835c7c0ec6409389ea191144bd2c28",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "required",
+            "specifiedAs": {
+              "required": [
+                "_id",
+                "match_id",
+                "match_date",
+                "competition",
+                "season",
+                "index",
+                "period",
+                "minute",
+                "second",
+                "type",
+                "team",
+                "possession_team"
+              ]
+            },
+            "missingProperties": [
+              "possession_team"
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "events",
+    "rule": "giocatore presente senza campo eta'",
+    "document": {
+      "_id": "test-5b27144fa5a5465d9753540607495052",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "index": 1,
+      "period": 1,
+      "minute": 10,
+      "second": 0,
+      "type": "Pass",
+      "location": [
+        60,
+        40
+      ],
+      "team": {
+        "id": 1,
+        "name": "A"
+      },
+      "possession_team": {
+        "id": 1,
+        "name": "A"
+      },
+      "player": {
+        "id": 1,
+        "name": "Giocatore",
+        "u23": null
+      },
+      "pass": {
+        "end_location": [
+          70,
+          40
+        ],
+        "recipient": {
+          "id": 2,
+          "name": "Ricevente"
+        }
+      }
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "test-5b27144fa5a5465d9753540607495052",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "player",
+                "details": [
+                  {
+                    "operatorName": "required",
+                    "specifiedAs": {
+                      "required": [
+                        "id",
+                        "name",
+                        "age",
+                        "u23"
+                      ]
+                    },
+                    "missingProperties": [
+                      "age"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "events",
+    "rule": "flag U23 stringa",
+    "document": {
+      "_id": "test-5e5d0d2ff6e24a95b37c072f9e898f67",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "index": 1,
+      "period": 1,
+      "minute": 10,
+      "second": 0,
+      "type": "Pass",
+      "location": [
+        60,
+        40
+      ],
+      "team": {
+        "id": 1,
+        "name": "A"
+      },
+      "possession_team": {
+        "id": 1,
+        "name": "A"
+      },
+      "player": {
+        "id": 1,
+        "name": "Giocatore",
+        "age": null,
+        "u23": "true"
+      },
+      "pass": {
+        "end_location": [
+          70,
+          40
+        ],
+        "recipient": {
+          "id": 2,
+          "name": "Ricevente"
+        }
+      }
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "test-5e5d0d2ff6e24a95b37c072f9e898f67",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "player",
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "u23",
+                        "details": [
+                          {
+                            "operatorName": "bsonType",
+                            "specifiedAs": {
+                              "bsonType": [
+                                "bool",
+                                "null"
+                              ]
+                            },
+                            "reason": "type did not match",
+                            "consideredValue": "true",
+                            "consideredType": "string"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "events",
+    "rule": "ID destinatario passaggio stringa",
+    "document": {
+      "_id": "test-cbae19b2a23d4a4194668cb488ce2bb0",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "index": 1,
+      "period": 1,
+      "minute": 10,
+      "second": 0,
+      "type": "Pass",
+      "location": [
+        60,
+        40
+      ],
+      "team": {
+        "id": 1,
+        "name": "A"
+      },
+      "possession_team": {
+        "id": 1,
+        "name": "A"
+      },
+      "player": {
+        "id": 1,
+        "name": "Giocatore",
+        "age": null,
+        "u23": null
+      },
+      "pass": {
+        "end_location": [
+          70,
+          40
+        ],
+        "recipient": {
+          "id": "2",
+          "name": "Ricevente"
+        }
+      }
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "test-cbae19b2a23d4a4194668cb488ce2bb0",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "oneOf",
+            "schemasNotSatisfied": [
+              {
+                "index": 0,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "type",
+                        "details": [
+                          {
+                            "operatorName": "enum",
+                            "specifiedAs": {
+                              "enum": [
+                                "Shot"
+                              ]
+                            },
+                            "reason": "value was not found in enum",
+                            "consideredValue": "Pass"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "operatorName": "required",
+                    "specifiedAs": {
+                      "required": [
+                        "shot",
+                        "location"
+                      ]
+                    },
+                    "missingProperties": [
+                      "shot"
+                    ]
+                  }
+                ]
+              },
+              {
+                "index": 1,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "pass",
+                        "details": [
+                          {
+                            "operatorName": "properties",
+                            "propertiesNotSatisfied": [
+                              {
+                                "propertyName": "recipient",
+                                "details": [
+                                  {
+                                    "operatorName": "properties",
+                                    "propertiesNotSatisfied": [
+                                      {
+                                        "propertyName": "id",
+                                        "details": [
+                                          {
+                                            "operatorName": "bsonType",
+                                            "specifiedAs": {
+                                              "bsonType": [
+                                                "int",
+                                                "long"
+                                              ]
+                                            },
+                                            "reason": "type did not match",
+                                            "consideredValue": "2",
+                                            "consideredType": "string"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "type",
+                        "details": [
+                          {
+                            "operatorName": "not",
+                            "reason": "child expression matched"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "matches",
+    "rule": "competizione non prevista",
+    "document": {
+      "_id": 134571423015151,
+      "competition": "Serie B",
+      "season": "2015/2016",
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "home": {
+        "team_id": 1,
+        "name": "A",
+        "score": 0,
+        "managers": [
+          {
+            "coach_id": 1,
+            "name": "Coach A"
+          }
+        ]
+      },
+      "away": {
+        "team_id": 2,
+        "name": "B",
+        "score": 0,
+        "managers": []
+      },
+      "lineups": [
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 1,
+          "name": "Giocatore 1",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 2,
+          "name": "Giocatore 2",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 3,
+          "name": "Giocatore 3",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 4,
+          "name": "Giocatore 4",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 5,
+          "name": "Giocatore 5",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 6,
+          "name": "Giocatore 6",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 7,
+          "name": "Giocatore 7",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 8,
+          "name": "Giocatore 8",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 9,
+          "name": "Giocatore 9",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 10,
+          "name": "Giocatore 10",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 11,
+          "name": "Giocatore 11",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 12,
+          "name": "Giocatore 12",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 13,
+          "name": "Giocatore 13",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 14,
+          "name": "Giocatore 14",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 15,
+          "name": "Giocatore 15",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 16,
+          "name": "Giocatore 16",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 17,
+          "name": "Giocatore 17",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 18,
+          "name": "Giocatore 18",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 19,
+          "name": "Giocatore 19",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 20,
+          "name": "Giocatore 20",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 21,
+          "name": "Giocatore 21",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 22,
+          "name": "Giocatore 22",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        }
+      ]
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": 134571423015151,
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "competition",
+                "details": [
+                  {
+                    "operatorName": "enum",
+                    "specifiedAs": {
+                      "enum": [
+                        "Serie A",
+                        "Premier League"
+                      ]
+                    },
+                    "reason": "value was not found in enum",
+                    "consideredValue": "Serie B"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "matches",
+    "rule": "formazione vuota",
+    "document": {
+      "_id": 249169111075981,
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "home": {
+        "team_id": 1,
+        "name": "A",
+        "score": 0,
+        "managers": [
+          {
+            "coach_id": 1,
+            "name": "Coach A"
+          }
+        ]
+      },
+      "away": {
+        "team_id": 2,
+        "name": "B",
+        "score": 0,
+        "managers": []
+      },
+      "lineups": []
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": 249169111075981,
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "lineups",
+                "details": [
+                  {
+                    "operatorName": "minItems",
+                    "specifiedAs": {
+                      "minItems": 22
+                    },
+                    "reason": "array did not match specified length",
+                    "consideredValue": [],
+                    "numberOfItems": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "matches",
+    "rule": "ID squadra casa stringa",
+    "document": {
+      "_id": 240548892752912,
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "home": {
+        "team_id": "1",
+        "name": "A",
+        "score": 0,
+        "managers": [
+          {
+            "coach_id": 1,
+            "name": "Coach A"
+          }
+        ]
+      },
+      "away": {
+        "team_id": 2,
+        "name": "B",
+        "score": 0,
+        "managers": []
+      },
+      "lineups": [
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 1,
+          "name": "Giocatore 1",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 2,
+          "name": "Giocatore 2",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 3,
+          "name": "Giocatore 3",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 4,
+          "name": "Giocatore 4",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 5,
+          "name": "Giocatore 5",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 6,
+          "name": "Giocatore 6",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 7,
+          "name": "Giocatore 7",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 8,
+          "name": "Giocatore 8",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 9,
+          "name": "Giocatore 9",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 10,
+          "name": "Giocatore 10",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 11,
+          "name": "Giocatore 11",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 12,
+          "name": "Giocatore 12",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 13,
+          "name": "Giocatore 13",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 14,
+          "name": "Giocatore 14",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 15,
+          "name": "Giocatore 15",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 16,
+          "name": "Giocatore 16",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 17,
+          "name": "Giocatore 17",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 18,
+          "name": "Giocatore 18",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 19,
+          "name": "Giocatore 19",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 20,
+          "name": "Giocatore 20",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 21,
+          "name": "Giocatore 21",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 22,
+          "name": "Giocatore 22",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        }
+      ]
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": 240548892752912,
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "home",
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "team_id",
+                        "details": [
+                          {
+                            "operatorName": "bsonType",
+                            "specifiedAs": {
+                              "bsonType": [
+                                "int",
+                                "long"
+                              ]
+                            },
+                            "reason": "type did not match",
+                            "consideredValue": "1",
+                            "consideredType": "string"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "matches",
+    "rule": "allenatore senza ID",
+    "document": {
+      "_id": 106672398815147,
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "home": {
+        "team_id": 1,
+        "name": "A",
+        "score": 0,
+        "managers": [
+          {
+            "name": "Coach A"
+          }
+        ]
+      },
+      "away": {
+        "team_id": 2,
+        "name": "B",
+        "score": 0,
+        "managers": []
+      },
+      "lineups": [
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 1,
+          "name": "Giocatore 1",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 2,
+          "name": "Giocatore 2",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 3,
+          "name": "Giocatore 3",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 4,
+          "name": "Giocatore 4",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 5,
+          "name": "Giocatore 5",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 6,
+          "name": "Giocatore 6",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 7,
+          "name": "Giocatore 7",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 8,
+          "name": "Giocatore 8",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 9,
+          "name": "Giocatore 9",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 10,
+          "name": "Giocatore 10",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 11,
+          "name": "Giocatore 11",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 12,
+          "name": "Giocatore 12",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 13,
+          "name": "Giocatore 13",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 14,
+          "name": "Giocatore 14",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 15,
+          "name": "Giocatore 15",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 16,
+          "name": "Giocatore 16",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 17,
+          "name": "Giocatore 17",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 18,
+          "name": "Giocatore 18",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 19,
+          "name": "Giocatore 19",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 20,
+          "name": "Giocatore 20",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 21,
+          "name": "Giocatore 21",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 22,
+          "name": "Giocatore 22",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        }
+      ]
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": 106672398815147,
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "home",
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "managers",
+                        "details": [
+                          {
+                            "operatorName": "items",
+                            "reason": "At least one item did not match the sub-schema",
+                            "itemIndex": 0,
+                            "details": [
+                              {
+                                "operatorName": "required",
+                                "specifiedAs": {
+                                  "required": [
+                                    "coach_id",
+                                    "name"
+                                  ]
+                                },
+                                "missingProperties": [
+                                  "coach_id"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "matches",
+    "rule": "ID giocatore formazione stringa",
+    "document": {
+      "_id": 105326207630444,
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "home": {
+        "team_id": 1,
+        "name": "A",
+        "score": 0,
+        "managers": [
+          {
+            "coach_id": 1,
+            "name": "Coach A"
+          }
+        ]
+      },
+      "away": {
+        "team_id": 2,
+        "name": "B",
+        "score": 0,
+        "managers": []
+      },
+      "lineups": [
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": "1",
+          "name": "Giocatore 1",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 2,
+          "name": "Giocatore 2",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 3,
+          "name": "Giocatore 3",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 4,
+          "name": "Giocatore 4",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 5,
+          "name": "Giocatore 5",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 6,
+          "name": "Giocatore 6",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 7,
+          "name": "Giocatore 7",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 8,
+          "name": "Giocatore 8",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 9,
+          "name": "Giocatore 9",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 10,
+          "name": "Giocatore 10",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 11,
+          "name": "Giocatore 11",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 12,
+          "name": "Giocatore 12",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 13,
+          "name": "Giocatore 13",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 14,
+          "name": "Giocatore 14",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 15,
+          "name": "Giocatore 15",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 16,
+          "name": "Giocatore 16",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 17,
+          "name": "Giocatore 17",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 18,
+          "name": "Giocatore 18",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 19,
+          "name": "Giocatore 19",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 20,
+          "name": "Giocatore 20",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 21,
+          "name": "Giocatore 21",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 22,
+          "name": "Giocatore 22",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        }
+      ]
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": 105326207630444,
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "lineups",
+                "details": [
+                  {
+                    "operatorName": "items",
+                    "reason": "At least one item did not match the sub-schema",
+                    "itemIndex": 0,
+                    "details": [
+                      {
+                        "operatorName": "properties",
+                        "propertiesNotSatisfied": [
+                          {
+                            "propertyName": "player_id",
+                            "details": [
+                              {
+                                "operatorName": "bsonType",
+                                "specifiedAs": {
+                                  "bsonType": [
+                                    "int",
+                                    "long"
+                                  ]
+                                },
+                                "reason": "type did not match",
+                                "consideredValue": "1",
+                                "consideredType": "string"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "matches",
+    "rule": "posizione in formazione senza nome ruolo",
+    "document": {
+      "_id": 176718035795744,
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "home": {
+        "team_id": 1,
+        "name": "A",
+        "score": 0,
+        "managers": [
+          {
+            "coach_id": 1,
+            "name": "Coach A"
+          }
+        ]
+      },
+      "away": {
+        "team_id": 2,
+        "name": "B",
+        "score": 0,
+        "managers": []
+      },
+      "lineups": [
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 1,
+          "name": "Giocatore 1",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {}
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 2,
+          "name": "Giocatore 2",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 3,
+          "name": "Giocatore 3",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 4,
+          "name": "Giocatore 4",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 5,
+          "name": "Giocatore 5",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 6,
+          "name": "Giocatore 6",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 7,
+          "name": "Giocatore 7",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 8,
+          "name": "Giocatore 8",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 9,
+          "name": "Giocatore 9",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 10,
+          "name": "Giocatore 10",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 1,
+          "team": "A",
+          "player_id": 11,
+          "name": "Giocatore 11",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 12,
+          "name": "Giocatore 12",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 13,
+          "name": "Giocatore 13",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 14,
+          "name": "Giocatore 14",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 15,
+          "name": "Giocatore 15",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 16,
+          "name": "Giocatore 16",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 17,
+          "name": "Giocatore 17",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 18,
+          "name": "Giocatore 18",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 19,
+          "name": "Giocatore 19",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 20,
+          "name": "Giocatore 20",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 21,
+          "name": "Giocatore 21",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        },
+        {
+          "team_id": 2,
+          "team": "B",
+          "player_id": 22,
+          "name": "Giocatore 22",
+          "country": "Italy",
+          "started": true,
+          "minutes": 90,
+          "positions": [
+            {
+              "position": "Center Forward"
+            }
+          ]
+        }
+      ]
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": 176718035795744,
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "lineups",
+                "details": [
+                  {
+                    "operatorName": "items",
+                    "reason": "At least one item did not match the sub-schema",
+                    "itemIndex": 0,
+                    "details": [
+                      {
+                        "operatorName": "properties",
+                        "propertiesNotSatisfied": [
+                          {
+                            "propertyName": "positions",
+                            "details": [
+                              {
+                                "operatorName": "items",
+                                "reason": "At least one item did not match the sub-schema",
+                                "itemIndex": 0,
+                                "details": [
+                                  {
+                                    "operatorName": "required",
+                                    "specifiedAs": {
+                                      "required": [
+                                        "position"
+                                      ]
+                                    },
+                                    "missingProperties": [
+                                      "position"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "appearances",
+    "rule": "minuti giocati oltre 130",
+    "document": {
+      "_id": "1-80253222788828",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "team_id": 1,
+      "team": "A",
+      "opponent_id": 2,
+      "player_id": 1,
+      "player_name": "Giocatore",
+      "nationality": null,
+      "age_at_match": null,
+      "started": false,
+      "minutes": 140,
+      "positions": []
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "1-80253222788828",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "minutes",
+                "details": [
+                  {
+                    "operatorName": "maximum",
+                    "specifiedAs": {
+                      "maximum": 130
+                    },
+                    "reason": "comparison failed",
+                    "consideredValue": 140
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "appearances",
+    "rule": "data partita come stringa",
+    "document": {
+      "_id": "1-61341498302938",
+      "match_id": 1,
+      "match_date": "2016-01-17",
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "team_id": 1,
+      "team": "A",
+      "opponent_id": 2,
+      "player_id": 1,
+      "player_name": "Giocatore",
+      "nationality": null,
+      "age_at_match": null,
+      "started": false,
+      "minutes": 0,
+      "positions": []
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "1-61341498302938",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "match_date",
+                "details": [
+                  {
+                    "operatorName": "bsonType",
+                    "specifiedAs": {
+                      "bsonType": "date"
+                    },
+                    "reason": "type did not match",
+                    "consideredValue": "2016-01-17",
+                    "consideredType": "string"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "appearances",
+    "rule": "nazionalita' assente (null invece ammesso)",
+    "document": {
+      "_id": "1-181221764366812",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "team_id": 1,
+      "team": "A",
+      "opponent_id": 2,
+      "player_id": 1,
+      "player_name": "Giocatore",
+      "age_at_match": null,
+      "started": false,
+      "minutes": 0,
+      "positions": []
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "1-181221764366812",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "required",
+            "specifiedAs": {
+              "required": [
+                "_id",
+                "match_id",
+                "match_date",
+                "competition",
+                "season",
+                "team_id",
+                "team",
+                "opponent_id",
+                "player_id",
+                "player_name",
+                "nationality",
+                "age_at_match",
+                "positions",
+                "started",
+                "minutes"
+              ]
+            },
+            "missingProperties": [
+              "nationality"
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "appearances",
+    "rule": "eta' assente (null invece ammesso)",
+    "document": {
+      "_id": "1-211109141361184",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "team_id": 1,
+      "team": "A",
+      "opponent_id": 2,
+      "player_id": 1,
+      "player_name": "Giocatore",
+      "nationality": null,
+      "started": false,
+      "minutes": 0,
+      "positions": []
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "1-211109141361184",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "required",
+            "specifiedAs": {
+              "required": [
+                "_id",
+                "match_id",
+                "match_date",
+                "competition",
+                "season",
+                "team_id",
+                "team",
+                "opponent_id",
+                "player_id",
+                "player_name",
+                "nationality",
+                "age_at_match",
+                "positions",
+                "started",
+                "minutes"
+              ]
+            },
+            "missingProperties": [
+              "age_at_match"
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "appearances",
+    "rule": "ruoli assenti",
+    "document": {
+      "_id": "1-124457210283871",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "team_id": 1,
+      "team": "A",
+      "opponent_id": 2,
+      "player_id": 1,
+      "player_name": "Giocatore",
+      "nationality": null,
+      "age_at_match": null,
+      "started": false,
+      "minutes": 0
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "1-124457210283871",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "required",
+            "specifiedAs": {
+              "required": [
+                "_id",
+                "match_id",
+                "match_date",
+                "competition",
+                "season",
+                "team_id",
+                "team",
+                "opponent_id",
+                "player_id",
+                "player_name",
+                "nationality",
+                "age_at_match",
+                "positions",
+                "started",
+                "minutes"
+              ]
+            },
+            "missingProperties": [
+              "positions"
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "appearances",
+    "rule": "ruoli non stringa",
+    "document": {
+      "_id": "1-187095589822013",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "team_id": 1,
+      "team": "A",
+      "opponent_id": 2,
+      "player_id": 1,
+      "player_name": "Giocatore",
+      "nationality": null,
+      "age_at_match": null,
+      "started": false,
+      "minutes": 0,
+      "positions": [
+        123
+      ]
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "1-187095589822013",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "positions",
+                "details": [
+                  {
+                    "operatorName": "items",
+                    "reason": "At least one item did not match the sub-schema",
+                    "itemIndex": 0,
+                    "details": [
+                      {
+                        "operatorName": "bsonType",
+                        "specifiedAs": {
+                          "bsonType": "string"
+                        },
+                        "reason": "type did not match",
+                        "consideredValue": 123,
+                        "consideredType": "int"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "appearances",
+    "rule": "ID avversario assente",
+    "document": {
+      "_id": "1-147455612304356",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "team_id": 1,
+      "team": "A",
+      "player_id": 1,
+      "player_name": "Giocatore",
+      "nationality": null,
+      "age_at_match": null,
+      "started": false,
+      "minutes": 0,
+      "positions": []
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "1-147455612304356",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "required",
+            "specifiedAs": {
+              "required": [
+                "_id",
+                "match_id",
+                "match_date",
+                "competition",
+                "season",
+                "team_id",
+                "team",
+                "opponent_id",
+                "player_id",
+                "player_name",
+                "nationality",
+                "age_at_match",
+                "positions",
+                "started",
+                "minutes"
+              ]
+            },
+            "missingProperties": [
+              "opponent_id"
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "appearances",
+    "rule": "stagione formato errato",
+    "document": {
+      "_id": "1-221071979066931",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015-16",
+      "team_id": 1,
+      "team": "A",
+      "opponent_id": 2,
+      "player_id": 1,
+      "player_name": "Giocatore",
+      "nationality": null,
+      "age_at_match": null,
+      "started": false,
+      "minutes": 0,
+      "positions": []
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "1-221071979066931",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "season",
+                "details": [
+                  {
+                    "operatorName": "pattern",
+                    "specifiedAs": {
+                      "pattern": "^[0-9]{4}/[0-9]{4}$"
+                    },
+                    "reason": "regular expression did not match",
+                    "consideredValue": "2015-16"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "players",
+    "rule": "nazionalita' mancante",
+    "document": {
+      "_id": 278480950316372,
+      "name": "Giocatore di prova",
+      "wikidata": {
+        "status": "abbinato",
+        "qid": "Q1",
+        "dob": null,
+        "birth_location": null
+      },
+      "teams_2015_16": [
+        {
+          "team_id": 1,
+          "team": "A"
+        }
+      ],
+      "season_totals": {
+        "minutes": 90,
+        "appearances": 1,
+        "starts": 1
+      },
+      "career": [
+        {
+          "club_qid": "Q2",
+          "club": "Club",
+          "loan": false,
+          "start": null,
+          "end": null,
+          "apps": null,
+          "national_team": false,
+          "youth_team": false
+        }
+      ]
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": 278480950316372,
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "required",
+            "specifiedAs": {
+              "required": [
+                "_id",
+                "name",
+                "nationality",
+                "wikidata",
+                "career",
+                "season_totals",
+                "teams_2015_16"
+              ]
+            },
+            "missingProperties": [
+              "nationality"
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "players",
+    "rule": "minuti stagionali negativi",
+    "document": {
+      "_id": 227647243310163,
+      "name": "Giocatore di prova",
+      "nationality": "Italy",
+      "wikidata": {
+        "status": "abbinato",
+        "qid": "Q1",
+        "dob": null,
+        "birth_location": null
+      },
+      "teams_2015_16": [
+        {
+          "team_id": 1,
+          "team": "A"
+        }
+      ],
+      "season_totals": {
+        "minutes": -82.1,
+        "appearances": 1,
+        "starts": 1
+      },
+      "career": [
+        {
+          "club_qid": "Q2",
+          "club": "Club",
+          "loan": false,
+          "start": null,
+          "end": null,
+          "apps": null,
+          "national_team": false,
+          "youth_team": false
+        }
+      ]
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": 227647243310163,
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "season_totals",
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "minutes",
+                        "details": [
+                          {
+                            "operatorName": "minimum",
+                            "specifiedAs": {
+                              "minimum": 0
+                            },
+                            "reason": "comparison failed",
+                            "consideredValue": -82.1
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "players",
+    "rule": "totali stagionali mancanti",
+    "document": {
+      "_id": 208203844692220,
+      "name": "Giocatore di prova",
+      "nationality": "Italy",
+      "wikidata": {
+        "status": "abbinato",
+        "qid": "Q1",
+        "dob": null,
+        "birth_location": null
+      },
+      "teams_2015_16": [
+        {
+          "team_id": 1,
+          "team": "A"
+        }
+      ],
+      "career": [
+        {
+          "club_qid": "Q2",
+          "club": "Club",
+          "loan": false,
+          "start": null,
+          "end": null,
+          "apps": null,
+          "national_team": false,
+          "youth_team": false
+        }
+      ]
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": 208203844692220,
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "required",
+            "specifiedAs": {
+              "required": [
+                "_id",
+                "name",
+                "nationality",
+                "wikidata",
+                "career",
+                "season_totals",
+                "teams_2015_16"
+              ]
+            },
+            "missingProperties": [
+              "season_totals"
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "players",
+    "rule": "presenze stagionali negative",
+    "document": {
+      "_id": 25531131115967,
+      "name": "Giocatore di prova",
+      "nationality": "Italy",
+      "wikidata": {
+        "status": "abbinato",
+        "qid": "Q1",
+        "dob": null,
+        "birth_location": null
+      },
+      "teams_2015_16": [
+        {
+          "team_id": 1,
+          "team": "A"
+        }
+      ],
+      "season_totals": {
+        "minutes": 90,
+        "appearances": -1,
+        "starts": 1
+      },
+      "career": [
+        {
+          "club_qid": "Q2",
+          "club": "Club",
+          "loan": false,
+          "start": null,
+          "end": null,
+          "apps": null,
+          "national_team": false,
+          "youth_team": false
+        }
+      ]
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": 25531131115967,
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "season_totals",
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "appearances",
+                        "details": [
+                          {
+                            "operatorName": "minimum",
+                            "specifiedAs": {
+                              "minimum": 0
+                            },
+                            "reason": "comparison failed",
+                            "consideredValue": -1
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "players",
+    "rule": "partite da titolare come stringa",
+    "document": {
+      "_id": 248806370111520,
+      "name": "Giocatore di prova",
+      "nationality": "Italy",
+      "wikidata": {
+        "status": "abbinato",
+        "qid": "Q1",
+        "dob": null,
+        "birth_location": null
+      },
+      "teams_2015_16": [
+        {
+          "team_id": 1,
+          "team": "A"
+        }
+      ],
+      "season_totals": {
+        "minutes": 90,
+        "appearances": 1,
+        "starts": "1"
+      },
+      "career": [
+        {
+          "club_qid": "Q2",
+          "club": "Club",
+          "loan": false,
+          "start": null,
+          "end": null,
+          "apps": null,
+          "national_team": false,
+          "youth_team": false
+        }
+      ]
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": 248806370111520,
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "season_totals",
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "starts",
+                        "details": [
+                          {
+                            "operatorName": "bsonType",
+                            "specifiedAs": {
+                              "bsonType": [
+                                "int",
+                                "long"
+                              ]
+                            },
+                            "reason": "type did not match",
+                            "consideredValue": "1",
+                            "consideredType": "string"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "players",
+    "rule": "ID squadra non numerico",
+    "document": {
+      "_id": 113801899741060,
+      "name": "Giocatore di prova",
+      "nationality": "Italy",
+      "wikidata": {
+        "status": "abbinato",
+        "qid": "Q1",
+        "dob": null,
+        "birth_location": null
+      },
+      "teams_2015_16": [
+        {
+          "team_id": "1",
+          "team": "A"
+        }
+      ],
+      "season_totals": {
+        "minutes": 90,
+        "appearances": 1,
+        "starts": 1
+      },
+      "career": [
+        {
+          "club_qid": "Q2",
+          "club": "Club",
+          "loan": false,
+          "start": null,
+          "end": null,
+          "apps": null,
+          "national_team": false,
+          "youth_team": false
+        }
+      ]
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": 113801899741060,
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "teams_2015_16",
+                "details": [
+                  {
+                    "operatorName": "items",
+                    "reason": "At least one item did not match the sub-schema",
+                    "itemIndex": 0,
+                    "details": [
+                      {
+                        "operatorName": "properties",
+                        "propertiesNotSatisfied": [
+                          {
+                            "propertyName": "team_id",
+                            "details": [
+                              {
+                                "operatorName": "bsonType",
+                                "specifiedAs": {
+                                  "bsonType": [
+                                    "int",
+                                    "long"
+                                  ]
+                                },
+                                "reason": "type did not match",
+                                "consideredValue": "1",
+                                "consideredType": "string"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "players",
+    "rule": "QID club non valido",
+    "document": {
+      "_id": 103298677610676,
+      "name": "Giocatore di prova",
+      "nationality": "Italy",
+      "wikidata": {
+        "status": "abbinato",
+        "qid": "Q1",
+        "dob": null,
+        "birth_location": null
+      },
+      "teams_2015_16": [
+        {
+          "team_id": 1,
+          "team": "A"
+        }
+      ],
+      "season_totals": {
+        "minutes": 90,
+        "appearances": 1,
+        "starts": 1
+      },
+      "career": [
+        {
+          "club_qid": "club",
+          "club": "Club",
+          "loan": false,
+          "start": null,
+          "end": null,
+          "apps": null,
+          "national_team": false,
+          "youth_team": false
+        }
+      ]
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": 103298677610676,
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "career",
+                "details": [
+                  {
+                    "operatorName": "items",
+                    "reason": "At least one item did not match the sub-schema",
+                    "itemIndex": 0,
+                    "details": [
+                      {
+                        "operatorName": "properties",
+                        "propertiesNotSatisfied": [
+                          {
+                            "propertyName": "club_qid",
+                            "details": [
+                              {
+                                "operatorName": "pattern",
+                                "specifiedAs": {
+                                  "pattern": "^Q[0-9]+$"
+                                },
+                                "reason": "regular expression did not match",
+                                "consideredValue": "club"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "players",
+    "rule": "data carriera stringa",
+    "document": {
+      "_id": 193098900224744,
+      "name": "Giocatore di prova",
+      "nationality": "Italy",
+      "wikidata": {
+        "status": "abbinato",
+        "qid": "Q1",
+        "dob": null,
+        "birth_location": null
+      },
+      "teams_2015_16": [
+        {
+          "team_id": 1,
+          "team": "A"
+        }
+      ],
+      "season_totals": {
+        "minutes": 90,
+        "appearances": 1,
+        "starts": 1
+      },
+      "career": [
+        {
+          "club_qid": "Q2",
+          "club": "Club",
+          "loan": false,
+          "start": "2016",
+          "end": null,
+          "apps": null,
+          "national_team": false,
+          "youth_team": false
+        }
+      ]
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": 193098900224744,
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "career",
+                "details": [
+                  {
+                    "operatorName": "items",
+                    "reason": "At least one item did not match the sub-schema",
+                    "itemIndex": 0,
+                    "details": [
+                      {
+                        "operatorName": "properties",
+                        "propertiesNotSatisfied": [
+                          {
+                            "propertyName": "start",
+                            "details": [
+                              {
+                                "operatorName": "bsonType",
+                                "specifiedAs": {
+                                  "bsonType": [
+                                    "date",
+                                    "null"
+                                  ]
+                                },
+                                "reason": "type did not match",
+                                "consideredValue": "2016",
+                                "consideredType": "string"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "players",
+    "rule": "presenze Wikidata mancanti (null invece ammesso)",
+    "document": {
+      "_id": 147558281567647,
+      "name": "Giocatore di prova",
+      "nationality": "Italy",
+      "wikidata": {
+        "status": "abbinato",
+        "qid": "Q1",
+        "dob": null,
+        "birth_location": null
+      },
+      "teams_2015_16": [
+        {
+          "team_id": 1,
+          "team": "A"
+        }
+      ],
+      "season_totals": {
+        "minutes": 90,
+        "appearances": 1,
+        "starts": 1
+      },
+      "career": [
+        {
+          "club_qid": "Q2",
+          "club": "Club",
+          "loan": false,
+          "start": null,
+          "end": null,
+          "national_team": false,
+          "youth_team": false
+        }
+      ]
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": 147558281567647,
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "career",
+                "details": [
+                  {
+                    "operatorName": "items",
+                    "reason": "At least one item did not match the sub-schema",
+                    "itemIndex": 0,
+                    "details": [
+                      {
+                        "operatorName": "required",
+                        "specifiedAs": {
+                          "required": [
+                            "club_qid",
+                            "club",
+                            "loan",
+                            "start",
+                            "end",
+                            "apps",
+                            "national_team",
+                            "youth_team"
+                          ]
+                        },
+                        "missingProperties": [
+                          "apps"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "players",
+    "rule": "punto GeoJSON con latitudine non valida",
+    "document": {
+      "_id": 197268706331505,
+      "name": "Giocatore di prova",
+      "nationality": "Italy",
+      "wikidata": {
+        "status": "abbinato",
+        "qid": "Q1",
+        "dob": null,
+        "birth_location": {
+          "type": "Point",
+          "coordinates": [
+            14.5,
+            91
+          ]
+        }
+      },
+      "teams_2015_16": [
+        {
+          "team_id": 1,
+          "team": "A"
+        }
+      ],
+      "season_totals": {
+        "minutes": 90,
+        "appearances": 1,
+        "starts": 1
+      },
+      "career": [
+        {
+          "club_qid": "Q2",
+          "club": "Club",
+          "loan": false,
+          "start": null,
+          "end": null,
+          "apps": null,
+          "national_team": false,
+          "youth_team": false
+        }
+      ]
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": 197268706331505,
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "wikidata",
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "birth_location",
+                        "details": [
+                          {
+                            "operatorName": "properties",
+                            "propertiesNotSatisfied": [
+                              {
+                                "propertyName": "coordinates",
+                                "details": [
+                                  {
+                                    "operatorName": "items",
+                                    "details": [
+                                      {
+                                        "itemIndex": 1,
+                                        "details": [
+                                          {
+                                            "operatorName": "maximum",
+                                            "specifiedAs": {
+                                              "maximum": 90
+                                            },
+                                            "reason": "comparison failed",
+                                            "consideredValue": 91
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "teams",
+    "rule": "nomi allenatori mancanti",
+    "document": {
+      "_id": 44201057896671,
+      "name": "A",
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "manager_spells": [
+        {
+          "coach_ids": [],
+          "from": {
+            "$date": "2016-01-17T00:00:00Z"
+          },
+          "to": {
+            "$date": "2016-01-17T00:00:00Z"
+          },
+          "matches": 1
+        }
+      ]
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": 44201057896671,
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "manager_spells",
+                "details": [
+                  {
+                    "operatorName": "items",
+                    "reason": "At least one item did not match the sub-schema",
+                    "itemIndex": 0,
+                    "details": [
+                      {
+                        "operatorName": "required",
+                        "specifiedAs": {
+                          "required": [
+                            "coach_ids",
+                            "names",
+                            "from",
+                            "to",
+                            "matches"
+                          ]
+                        },
+                        "missingProperties": [
+                          "names"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "teams",
+    "rule": "ID allenatore stringa",
+    "document": {
+      "_id": 219707409285203,
+      "name": "A",
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "manager_spells": [
+        {
+          "coach_ids": [
+            "1"
+          ],
+          "names": [],
+          "from": {
+            "$date": "2016-01-17T00:00:00Z"
+          },
+          "to": {
+            "$date": "2016-01-17T00:00:00Z"
+          },
+          "matches": 1
+        }
+      ]
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": 219707409285203,
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "manager_spells",
+                "details": [
+                  {
+                    "operatorName": "items",
+                    "reason": "At least one item did not match the sub-schema",
+                    "itemIndex": 0,
+                    "details": [
+                      {
+                        "operatorName": "properties",
+                        "propertiesNotSatisfied": [
+                          {
+                            "propertyName": "coach_ids",
+                            "details": [
+                              {
+                                "operatorName": "items",
+                                "reason": "At least one item did not match the sub-schema",
+                                "itemIndex": 0,
+                                "details": [
+                                  {
+                                    "operatorName": "bsonType",
+                                    "specifiedAs": {
+                                      "bsonType": [
+                                        "int",
+                                        "long"
+                                      ]
+                                    },
+                                    "reason": "type did not match",
+                                    "consideredValue": "1",
+                                    "consideredType": "string"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "teams",
+    "rule": "periodo con zero partite",
+    "document": {
+      "_id": 17785919793894,
+      "name": "A",
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "manager_spells": [
+        {
+          "coach_ids": [],
+          "names": [],
+          "from": {
+            "$date": "2016-01-17T00:00:00Z"
+          },
+          "to": {
+            "$date": "2016-01-17T00:00:00Z"
+          },
+          "matches": 0
+        }
+      ]
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": 17785919793894,
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "manager_spells",
+                "details": [
+                  {
+                    "operatorName": "items",
+                    "reason": "At least one item did not match the sub-schema",
+                    "itemIndex": 0,
+                    "details": [
+                      {
+                        "operatorName": "properties",
+                        "propertiesNotSatisfied": [
+                          {
+                            "propertyName": "matches",
+                            "details": [
+                              {
+                                "operatorName": "minimum",
+                                "specifiedAs": {
+                                  "minimum": 1
+                                },
+                                "reason": "comparison failed",
+                                "consideredValue": 0
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "coaches",
+    "rule": "status Wikidata sconosciuto",
+    "document": {
+      "_id": 62988135820238,
+      "name": "Coach A",
+      "dob": null,
+      "dob_source": null,
+      "wikidata": {
+        "status": "errore",
+        "qid": null
+      },
+      "teams_2015_16": [
+        1
+      ],
+      "playing_career": [],
+      "coaching_career": [
+        {
+          "club_qid": "Q2",
+          "club": "Club",
+          "start": {
+            "$date": "2016-01-17T00:00:00Z"
+          },
+          "end": null,
+          "source": [
+            "P6087"
+          ]
+        }
+      ]
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": 62988135820238,
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "wikidata",
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "status",
+                        "details": [
+                          {
+                            "operatorName": "enum",
+                            "specifiedAs": {
+                              "enum": [
+                                "abbinato",
+                                "manuale",
+                                "nessuna voce (verificato a mano)",
+                                "non trovato",
+                                "da rivedere"
+                              ]
+                            },
+                            "reason": "value was not found in enum",
+                            "consideredValue": "errore"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "coaches",
+    "rule": "squadra stagionale stringa",
+    "document": {
+      "_id": 227081786226808,
+      "name": "Coach A",
+      "dob": null,
+      "dob_source": null,
+      "wikidata": {
+        "status": "non trovato",
+        "qid": null
+      },
+      "teams_2015_16": [
+        "1"
+      ],
+      "playing_career": [],
+      "coaching_career": [
+        {
+          "club_qid": "Q2",
+          "club": "Club",
+          "start": {
+            "$date": "2016-01-17T00:00:00Z"
+          },
+          "end": null,
+          "source": [
+            "P6087"
+          ]
+        }
+      ]
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": 227081786226808,
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "teams_2015_16",
+                "details": [
+                  {
+                    "operatorName": "items",
+                    "reason": "At least one item did not match the sub-schema",
+                    "itemIndex": 0,
+                    "details": [
+                      {
+                        "operatorName": "bsonType",
+                        "specifiedAs": {
+                          "bsonType": [
+                            "int",
+                            "long"
+                          ]
+                        },
+                        "reason": "type did not match",
+                        "consideredValue": "1",
+                        "consideredType": "string"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  },
+  {
+    "collection": "coaches",
+    "rule": "fonte carriera allenatore non array",
+    "document": {
+      "_id": 91634867560834,
+      "name": "Coach A",
+      "dob": null,
+      "dob_source": null,
+      "wikidata": {
+        "status": "non trovato",
+        "qid": null
+      },
+      "teams_2015_16": [
+        1
+      ],
+      "playing_career": [],
+      "coaching_career": [
+        {
+          "club_qid": "Q2",
+          "club": "Club",
+          "start": {
+            "$date": "2016-01-17T00:00:00Z"
+          },
+          "end": null,
+          "source": "P6087"
+        }
+      ]
+    },
+    "atteso": "rifiutato",
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": 91634867560834,
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "coaching_career",
+                "details": [
+                  {
+                    "operatorName": "items",
+                    "reason": "At least one item did not match the sub-schema",
+                    "itemIndex": 0,
+                    "details": [
+                      {
+                        "operatorName": "properties",
+                        "propertiesNotSatisfied": [
+                          {
+                            "propertyName": "source",
+                            "details": [
+                              {
+                                "operatorName": "bsonType",
+                                "specifiedAs": {
+                                  "bsonType": "array"
+                                },
+                                "reason": "type did not match",
+                                "consideredValue": "P6087",
+                                "consideredType": "string"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test_superato": true
+  }
+]

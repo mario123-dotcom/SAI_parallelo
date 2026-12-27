@@ -1,0 +1,7 @@
+OP8 - con tutti i vincoli e gli indici: 588 db hits, 1 righe, mediana 5.5 ms su 20 esecuzioni (min 4.7, max 24.5)
+
+operatore                                            righe    db hits  dettagli
+ProduceResults                                           1          0  club_intermedi, catena, ids
+  Projection                                             1         30  length(cammino) / $autoint_3 AS club_intermedi, [n IN nodes(cammino) | n.nome] AS catena, [n IN nodes(cammino)
+    ShortestPath                                         1        554  cammino = (a)-[anon_0:CARRIERA*..12]-(b) WHERE all(r IN relationships(cammino) WHERE r.presenze > $autoint_2)
+      MultiNodeIndexSeek                                 1          4  RANGE INDEX a:Giocatore(nome) WHERE nome = $autostring_0, RANGE INDEX b:Giocatore(nome) WHERE nome = $autostri

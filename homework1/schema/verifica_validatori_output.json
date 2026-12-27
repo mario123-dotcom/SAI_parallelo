@@ -1,0 +1,40 @@
+{
+  "database": "dms_giovani",
+  "eseguito_utc": "2026-12-23T11:11:17+00:00",
+  "collezioni": {
+    "events": {
+      "documenti": 2667508,
+      "non_conformi": 0,
+      "esempi_id_non_conformi": []
+    },
+    "matches": {
+      "documenti": 760,
+      "non_conformi": 0,
+      "esempi_id_non_conformi": []
+    },
+    "appearances": {
+      "documenti": 30428,
+      "non_conformi": 0,
+      "esempi_id_non_conformi": []
+    },
+    "players": {
+      "documenti": 1335,
+      "non_conformi": 0,
+      "esempi_id_non_conformi": []
+    },
+    "teams": {
+      "documenti": 40,
+      "non_conformi": 0,
+      "esempi_id_non_conformi": []
+    },
+    "coaches": {
+      "documenti": 64,
+      "non_conformi": 0,
+      "esempi_id_non_conformi": []
+    }
+  },
+  "nota": "Query in sola lettura; nessun collMod eseguito. Richiede assenza di scritture concorrenti.",
+  "documenti_totali": 2700135,
+  "non_conformi": 0,
+  "secondi": 18.4
+}

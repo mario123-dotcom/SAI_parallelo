@@ -1,0 +1,139 @@
+{
+ "explainVersion": "1",
+ "queryPlanner": {
+  "namespace": "dms_giovani.matches",
+  "parsedQuery": {
+   "_id": {
+    "$eq": 3754078
+   }
+  },
+  "indexFilterSet": false,
+  "queryHash": "E7CB96F4",
+  "planCacheShapeHash": "E7CB96F4",
+  "planCacheKey": "326E1C10",
+  "optimizationTimeMillis": 0,
+  "optimizationTimeMicros": 196,
+  "maxIndexedOrSolutionsReached": false,
+  "maxIndexedAndSolutionsReached": false,
+  "maxScansToExplodeReached": false,
+  "prunedSimilarIndexes": false,
+  "winningPlan": {
+   "isCached": false,
+   "stage": "PROJECTION_DEFAULT",
+   "transformBy": {
+    "match_date": 1,
+    "home": 1,
+    "away": 1,
+    "lineups.team_id": 1,
+    "lineups.player_id": 1,
+    "lineups.name": 1,
+    "lineups.started": 1,
+    "lineups.minutes": 1
+   },
+   "inputStage": {
+    "stage": "IDHACK"
+   }
+  },
+  "rejectedPlans": []
+ },
+ "executionStats": {
+  "executionSuccess": true,
+  "nReturned": 1,
+  "executionTimeMillis": 0,
+  "executionTimeMicros": 376,
+  "totalKeysExamined": 1,
+  "totalDocsExamined": 1,
+  "executionStages": {
+   "isCached": false,
+   "stage": "PROJECTION_DEFAULT",
+   "nReturned": 1,
+   "executionTimeMillisEstimate": 0,
+   "works": 2,
+   "advanced": 1,
+   "needTime": 0,
+   "needYield": 0,
+   "saveState": 0,
+   "restoreState": 0,
+   "isEOF": 1,
+   "transformBy": {
+    "match_date": 1,
+    "home": 1,
+    "away": 1,
+    "lineups.team_id": 1,
+    "lineups.player_id": 1,
+    "lineups.name": 1,
+    "lineups.started": 1,
+    "lineups.minutes": 1
+   },
+   "peakTrackedMemBytes": 0,
+   "inputStage": {
+    "stage": "IDHACK",
+    "nReturned": 1,
+    "executionTimeMillisEstimate": 0,
+    "works": 2,
+    "advanced": 1,
+    "needTime": 0,
+    "needYield": 0,
+    "saveState": 0,
+    "restoreState": 0,
+    "isEOF": 1,
+    "keysExamined": 1,
+    "docsExamined": 1
+   }
+  }
+ },
+ "command": {
+  "find": "matches",
+  "filter": {
+   "_id": 3754078
+  },
+  "projection": {
+   "match_date": 1,
+   "home": 1,
+   "away": 1,
+   "lineups.team_id": 1,
+   "lineups.player_id": 1,
+   "lineups.name": 1,
+   "lineups.started": 1,
+   "lineups.minutes": 1
+  },
+  "$db": "dms_giovani"
+ },
+ "serverInfo": {
+  "host": "DESKTOP-PJB7R9A",
+  "port": 27017,
+  "version": "9.0.8",
+  "gitVersion": "115a0fe2dcd8edd5bacd4557bd2e741a8e080665"
+ },
+ "serverParameters": {
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryFrameworkControl": "trySbeRestricted",
+  "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+ },
+ "ok": 1,
+ "$clusterTime": {
+  "clusterTime": {
+   "$timestamp": {
+    "t": 1798045947,
+    "i": 1
+   }
+  },
+  "signature": {
+   "hash": {
+    "$binary": {
+     "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+     "subType": "00"
+    }
+   },
+   "keyId": 0
+  }
+ },
+ "operationTime": {
+  "$timestamp": {
+   "t": 1798045947,
+   "i": 1
+  }
+ }
+}

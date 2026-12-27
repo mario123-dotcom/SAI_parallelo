@@ -1,0 +1,72 @@
+{
+  "database": "dms_giovani",
+  "eseguito_utc": "2026-12-22T09:37:44.880404+00:00",
+  "collezioni": {
+    "events": {
+      "documenti_prima": 2667508,
+      "non_conformi_prima": 0,
+      "documenti_dopo": 2667508,
+      "indici": 5,
+      "indici_invariati": true,
+      "uuid_invariato": true,
+      "validatore_allineato": true
+    },
+    "matches": {
+      "documenti_prima": 760,
+      "non_conformi_prima": 0,
+      "documenti_dopo": 760,
+      "indici": 1,
+      "indici_invariati": true,
+      "uuid_invariato": true,
+      "validatore_allineato": true
+    },
+    "appearances": {
+      "documenti_prima": 30428,
+      "non_conformi_prima": 0,
+      "documenti_dopo": 30428,
+      "indici": 3,
+      "indici_invariati": true,
+      "uuid_invariato": true,
+      "validatore_allineato": true
+    },
+    "players": {
+      "documenti_prima": 1335,
+      "non_conformi_prima": 0,
+      "documenti_dopo": 1335,
+      "indici": 3,
+      "indici_invariati": true,
+      "uuid_invariato": true,
+      "validatore_allineato": true
+    },
+    "teams": {
+      "documenti_prima": 40,
+      "non_conformi_prima": 0,
+      "documenti_dopo": 40,
+      "indici": 1,
+      "indici_invariati": true,
+      "uuid_invariato": true,
+      "validatore_allineato": true
+    },
+    "coaches": {
+      "documenti_prima": 64,
+      "non_conformi_prima": 0,
+      "documenti_dopo": 64,
+      "indici": 1,
+      "indici_invariati": true,
+      "uuid_invariato": true,
+      "validatore_allineato": true
+    }
+  },
+  "esito": "ok",
+  "nota": "Nessuna scrittura di documenti; collMod modifica solo i metadati.",
+  "backup": "validatori_backup_20261222T093744880404Z.json",
+  "collMod_eseguiti": [
+    "events",
+    "matches",
+    "appearances",
+    "players",
+    "teams",
+    "coaches"
+  ],
+  "documenti_totali": 2700135
+}

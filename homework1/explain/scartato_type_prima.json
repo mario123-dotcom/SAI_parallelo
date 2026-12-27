@@ -1,0 +1,135 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "dms_giovani.events",
+    "parsedQuery": {
+      "type": {
+        "$eq": "Pass"
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "04B0DE0E",
+    "planCacheShapeHash": "04B0DE0E",
+    "planCacheKey": "AAE52486",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 223,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 1,
+        "type": 1
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "type": {
+            "$eq": "Pass"
+          }
+        },
+        "nss": "dms_giovani.events",
+        "direction": "forward"
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 742283,
+    "executionTimeMillis": 1165,
+    "executionTimeMicros": 1165152,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 2667508,
+    "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "nReturned": 742283,
+      "executionTimeMillisEstimate": 1116,
+      "works": 2667509,
+      "advanced": 742283,
+      "needTime": 1925225,
+      "needYield": 0,
+      "saveState": 59,
+      "restoreState": 59,
+      "isEOF": 1,
+      "transformBy": {
+        "_id": 1,
+        "type": 1
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "type": {
+            "$eq": "Pass"
+          }
+        },
+        "nReturned": 742283,
+        "executionTimeMillisEstimate": 934,
+        "works": 2667509,
+        "advanced": 742283,
+        "needTime": 1925225,
+        "needYield": 0,
+        "saveState": 59,
+        "restoreState": 59,
+        "isEOF": 1,
+        "nss": "dms_giovani.events",
+        "direction": "forward",
+        "docsExamined": 2667508,
+        "seeks": 0
+      }
+    }
+  },
+  "queryShapeHash": "DDE1B43D27196650E2E9EB4FDFFCE9D00A8729D7D284D7DCA2AA0A7CDCA1A73B",
+  "command": {
+    "find": "events",
+    "filter": {
+      "type": "Pass"
+    },
+    "projection": {
+      "_id": 1,
+      "type": 1
+    },
+    "$db": "dms_giovani"
+  },
+  "serverInfo": {
+    "host": "vm",
+    "port": 27017,
+    "version": "9.0.9",
+    "gitVersion": "nogitversion"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1798024198,
+        "i": 4
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1798024198,
+      "i": 4
+    }
+  }
+}

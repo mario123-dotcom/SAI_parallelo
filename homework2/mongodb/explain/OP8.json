@@ -1,0 +1,187 @@
+{
+ "explainVersion": "1",
+ "queryPlanner": {
+  "namespace": "dms_giovani.players",
+  "parsedQuery": {
+   "career": {
+    "$elemMatch": {
+     "$and": [
+      {
+       "club_qid": {
+        "$eq": "Q8603"
+       }
+      },
+      {
+       "apps": {
+        "$gt": 0
+       }
+      }
+     ]
+    }
+   }
+  },
+  "indexFilterSet": false,
+  "queryHash": "2E40B35E",
+  "planCacheShapeHash": "2E40B35E",
+  "planCacheKey": "E4E0829C",
+  "optimizationTimeMillis": 0,
+  "optimizationTimeMicros": 278,
+  "maxIndexedOrSolutionsReached": false,
+  "maxIndexedAndSolutionsReached": false,
+  "maxScansToExplodeReached": false,
+  "prunedSimilarIndexes": false,
+  "winningPlan": {
+   "isCached": false,
+   "stage": "PROJECTION_SIMPLE",
+   "transformBy": {
+    "name": 1,
+    "career": 1
+   },
+   "inputStage": {
+    "stage": "COLLSCAN",
+    "filter": {
+     "career": {
+      "$elemMatch": {
+       "$and": [
+        {
+         "club_qid": {
+          "$eq": "Q8603"
+         }
+        },
+        {
+         "apps": {
+          "$gt": 0
+         }
+        }
+       ]
+      }
+     }
+    },
+    "nss": "dms_giovani.players",
+    "direction": "forward"
+   }
+  },
+  "rejectedPlans": []
+ },
+ "executionStats": {
+  "executionSuccess": true,
+  "nReturned": 31,
+  "executionTimeMillis": 3,
+  "executionTimeMicros": 3600,
+  "totalKeysExamined": 0,
+  "totalDocsExamined": 1335,
+  "executionStages": {
+   "isCached": false,
+   "stage": "PROJECTION_SIMPLE",
+   "nReturned": 31,
+   "executionTimeMillisEstimate": 0,
+   "works": 1336,
+   "advanced": 31,
+   "needTime": 1304,
+   "needYield": 0,
+   "saveState": 0,
+   "restoreState": 0,
+   "isEOF": 1,
+   "transformBy": {
+    "name": 1,
+    "career": 1
+   },
+   "inputStage": {
+    "stage": "COLLSCAN",
+    "filter": {
+     "career": {
+      "$elemMatch": {
+       "$and": [
+        {
+         "club_qid": {
+          "$eq": "Q8603"
+         }
+        },
+        {
+         "apps": {
+          "$gt": 0
+         }
+        }
+       ]
+      }
+     }
+    },
+    "nReturned": 31,
+    "executionTimeMillisEstimate": 0,
+    "works": 1336,
+    "advanced": 31,
+    "needTime": 1304,
+    "needYield": 0,
+    "saveState": 0,
+    "restoreState": 0,
+    "isEOF": 1,
+    "nss": "dms_giovani.players",
+    "direction": "forward",
+    "docsExamined": 1335,
+    "seeks": 0
+   }
+  }
+ },
+ "queryShapeHash": "F947A09CFFA1FB5D39209969FB4428910EA92699942441BC5B3C3D0AABD9879D",
+ "command": {
+  "find": "players",
+  "filter": {
+   "career": {
+    "$elemMatch": {
+     "club_qid": {
+      "$in": [
+       "Q8603",
+       "Q8603",
+       "Q8603"
+      ]
+     },
+     "apps": {
+      "$gt": 0
+     }
+    }
+   }
+  },
+  "projection": {
+   "name": 1,
+   "career": 1
+  },
+  "$db": "dms_giovani"
+ },
+ "serverInfo": {
+  "host": "DESKTOP-PJB7R9A",
+  "port": 27017,
+  "version": "9.0.8",
+  "gitVersion": "115a0fe2dcd8edd5bacd4557bd2e741a8e080665"
+ },
+ "serverParameters": {
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryFrameworkControl": "trySbeRestricted",
+  "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+ },
+ "ok": 1,
+ "$clusterTime": {
+  "clusterTime": {
+   "$timestamp": {
+    "t": 1798045947,
+    "i": 1
+   }
+  },
+  "signature": {
+   "hash": {
+    "$binary": {
+     "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+     "subType": "00"
+    }
+   },
+   "keyId": 0
+  }
+ },
+ "operationTime": {
+  "$timestamp": {
+   "t": 1798045947,
+   "i": 1
+  }
+ }
+}

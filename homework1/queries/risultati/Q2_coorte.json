@@ -1,0 +1,916 @@
+{
+ "comando": {
+  "aggregate": "appearances",
+  "pipeline": [
+   {
+    "$match": {
+     "season": "2015/2016",
+     "age_at_match": {
+      "$gte": 18,
+      "$lt": 23
+     },
+     "minutes": {
+      "$gt": 0
+     },
+     "$or": [
+      {
+       "competition": "Serie A",
+       "nationality": "Italy"
+      },
+      {
+       "competition": "Premier League",
+       "nationality": "England"
+      }
+     ]
+    }
+   },
+   {
+    "$group": {
+     "_id": {
+      "player": "$player_id",
+      "naz": "$nationality"
+     },
+     "nome": {
+      "$first": "$player_name"
+     },
+     "minuti": {
+      "$sum": "$minutes"
+     }
+    }
+   },
+   {
+    "$sort": {
+     "_id.naz": 1,
+     "_id.player": 1
+    }
+   }
+  ],
+  "cursor": {}
+ },
+ "risultato": [
+  {
+   "_id": {
+    "player": 3081,
+    "naz": "England"
+   },
+   "nome": "Jamaal Lascelles",
+   "minuti": 1245.5
+  },
+  {
+   "_id": {
+    "player": 3094,
+    "naz": "England"
+   },
+   "nome": "Bamidele Alli",
+   "minuti": 2581.6
+  },
+  {
+   "_id": {
+    "player": 3233,
+    "naz": "England"
+   },
+   "nome": "Raheem Sterling",
+   "minuti": 2036.2
+  },
+  {
+   "_id": {
+    "player": 3244,
+    "naz": "England"
+   },
+   "nome": "John Stones",
+   "minuti": 2981.4
+  },
+  {
+   "_id": {
+    "player": 3286,
+    "naz": "England"
+   },
+   "nome": "Nathan Redmond",
+   "minuti": 2511.1
+  },
+  {
+   "_id": {
+    "player": 3293,
+    "naz": "England"
+   },
+   "nome": "Jesse Lingard",
+   "minuti": 408.6
+  },
+  {
+   "_id": {
+    "player": 3312,
+    "naz": "England"
+   },
+   "nome": "Demarai Gray",
+   "minuti": 194.20000000000002
+  },
+  {
+   "_id": {
+    "player": 3318,
+    "naz": "England"
+   },
+   "nome": "Marcus Rashford",
+   "minuti": 892.2
+  },
+  {
+   "_id": {
+    "player": 3323,
+    "naz": "England"
+   },
+   "nome": "Tyrone Mings",
+   "minuti": 11.2
+  },
+  {
+   "_id": {
+    "player": 3328,
+    "naz": "England"
+   },
+   "nome": "James Ward-Prowse",
+   "minuti": 1682.0
+  },
+  {
+   "_id": {
+    "player": 3382,
+    "naz": "England"
+   },
+   "nome": "Luke Shaw",
+   "minuti": 475.4
+  },
+  {
+   "_id": {
+    "player": 3391,
+    "naz": "England"
+   },
+   "nome": "Rolando Aarons",
+   "minuti": 419.2
+  },
+  {
+   "_id": {
+    "player": 3440,
+    "naz": "England"
+   },
+   "nome": "Tammy Bakumo-Abraham",
+   "minuti": 62.2
+  },
+  {
+   "_id": {
+    "player": 3468,
+    "naz": "England"
+   },
+   "nome": "Jordan Pickford",
+   "minuti": 190.1
+  },
+  {
+   "_id": {
+    "player": 3479,
+    "naz": "England"
+   },
+   "nome": "Sam Field",
+   "minuti": 6.2
+  },
+  {
+   "_id": {
+    "player": 3495,
+    "naz": "England"
+   },
+   "nome": "Joe Gomez",
+   "minuti": 462.7
+  },
+  {
+   "_id": {
+    "player": 3504,
+    "naz": "England"
+   },
+   "nome": "Ruben Loftus-Cheek",
+   "minuti": 457.8
+  },
+  {
+   "_id": {
+    "player": 3525,
+    "naz": "England"
+   },
+   "nome": "Alex Oxlade-Chamberlain",
+   "minuti": 1000.8
+  },
+  {
+   "_id": {
+    "player": 3537,
+    "naz": "England"
+   },
+   "nome": "Jack Butland",
+   "minuti": 2795.8
+  },
+  {
+   "_id": {
+    "player": 3542,
+    "naz": "England"
+   },
+   "nome": "Jonjoe Kenny",
+   "minuti": 66.2
+  },
+  {
+   "_id": {
+    "player": 3586,
+    "naz": "England"
+   },
+   "nome": "Samuel Mark Byram",
+   "minuti": 312.8
+  },
+  {
+   "_id": {
+    "player": 3635,
+    "naz": "England"
+   },
+   "nome": "Jordon Ibe",
+   "minuti": 1285.4
+  },
+  {
+   "_id": {
+    "player": 3651,
+    "naz": "England"
+   },
+   "nome": "Matt Targett",
+   "minuti": 1130.1
+  },
+  {
+   "_id": {
+    "player": 3656,
+    "naz": "England"
+   },
+   "nome": "Alex Pritchard",
+   "minuti": 83.2
+  },
+  {
+   "_id": {
+    "player": 3713,
+    "naz": "England"
+   },
+   "nome": "Calum Chambers",
+   "minuti": 373.2
+  },
+  {
+   "_id": {
+    "player": 3834,
+    "naz": "England"
+   },
+   "nome": "Ivan Toney",
+   "minuti": 22.9
+  },
+  {
+   "_id": {
+    "player": 3908,
+    "naz": "England"
+   },
+   "nome": "Nick Powell",
+   "minuti": 22.9
+  },
+  {
+   "_id": {
+    "player": 4097,
+    "naz": "England"
+   },
+   "nome": "Matt Grimes",
+   "minuti": 95.4
+  },
+  {
+   "_id": {
+    "player": 4243,
+    "naz": "England"
+   },
+   "nome": "Cameron Brannagan",
+   "minuti": 123.80000000000001
+  },
+  {
+   "_id": {
+    "player": 4275,
+    "naz": "England"
+   },
+   "nome": "Ross Barkley",
+   "minuti": 3265.6
+  },
+  {
+   "_id": {
+    "player": 4700,
+    "naz": "England"
+   },
+   "nome": "Matthew Pennington",
+   "minuti": 315.59999999999997
+  },
+  {
+   "_id": {
+    "player": 4808,
+    "naz": "England"
+   },
+   "nome": "Andre Wisdom",
+   "minuti": 885.5
+  },
+  {
+   "_id": {
+    "player": 6296,
+    "naz": "England"
+   },
+   "nome": "Joe Dodoo",
+   "minuti": 27.6
+  },
+  {
+   "_id": {
+    "player": 6361,
+    "naz": "England"
+   },
+   "nome": "James Wilson",
+   "minuti": 10.4
+  },
+  {
+   "_id": {
+    "player": 9070,
+    "naz": "England"
+   },
+   "nome": "Hiram Boateng",
+   "minuti": 22.9
+  },
+  {
+   "_id": {
+    "player": 9638,
+    "naz": "England"
+   },
+   "nome": "Jack Grealish",
+   "minuti": 900.1
+  },
+  {
+   "_id": {
+    "player": 10457,
+    "naz": "England"
+   },
+   "nome": "Patrick Bamford",
+   "minuti": 411.7
+  },
+  {
+   "_id": {
+    "player": 10458,
+    "naz": "England"
+   },
+   "nome": "Fikayo Tomori",
+   "minuti": 33.5
+  },
+  {
+   "_id": {
+    "player": 10484,
+    "naz": "England"
+   },
+   "nome": "Callum Connolly",
+   "minuti": 40.4
+  },
+  {
+   "_id": {
+    "player": 10771,
+    "naz": "England"
+   },
+   "nome": "George Honeyman",
+   "minuti": 42.9
+  },
+  {
+   "_id": {
+    "player": 10779,
+    "naz": "England"
+   },
+   "nome": "Cameron Borthwick-Jackson",
+   "minuti": 749.1999999999999
+  },
+  {
+   "_id": {
+    "player": 10955,
+    "naz": "England"
+   },
+   "nome": "Harry Kane",
+   "minuti": 3556.7
+  },
+  {
+   "_id": {
+    "player": 10956,
+    "naz": "England"
+   },
+   "nome": "Eric Dier",
+   "minuti": 3463.3
+  },
+  {
+   "_id": {
+    "player": 11295,
+    "naz": "England"
+   },
+   "nome": "Patrick Roberts",
+   "minuti": 8.6
+  },
+  {
+   "_id": {
+    "player": 11936,
+    "naz": "England"
+   },
+   "nome": "Harrison Reed",
+   "minuti": 13.9
+  },
+  {
+   "_id": {
+    "player": 13200,
+    "naz": "England"
+   },
+   "nome": "Oluwaseyi Babajide Ojo",
+   "minuti": 425.6
+  },
+  {
+   "_id": {
+    "player": 15542,
+    "naz": "England"
+   },
+   "nome": "Jake-Liam Clarke-Salter",
+   "minuti": 19.4
+  },
+  {
+   "_id": {
+    "player": 16067,
+    "naz": "England"
+   },
+   "nome": "Josh Onomah",
+   "minuti": 107.6
+  },
+  {
+   "_id": {
+    "player": 20641,
+    "naz": "England"
+   },
+   "nome": "Connor Wickham",
+   "minuti": 1079.6
+  },
+  {
+   "_id": {
+    "player": 20781,
+    "naz": "England"
+   },
+   "nome": "Jordan Rossiter",
+   "minuti": 18.8
+  },
+  {
+   "_id": {
+    "player": 22058,
+    "naz": "England"
+   },
+   "nome": "Connor Steven Randall",
+   "minuti": 176.70000000000002
+  },
+  {
+   "_id": {
+    "player": 22281,
+    "naz": "England"
+   },
+   "nome": "Duncan Watmore",
+   "minuti": 1014.0
+  },
+  {
+   "_id": {
+    "player": 22622,
+    "naz": "England"
+   },
+   "nome": "Kieran O'Neill Dowell",
+   "minuti": 79.8
+  },
+  {
+   "_id": {
+    "player": 24120,
+    "naz": "England"
+   },
+   "nome": "Jamie Sterry",
+   "minuti": 9.3
+  },
+  {
+   "_id": {
+    "player": 29384,
+    "naz": "England"
+   },
+   "nome": "James Weir",
+   "minuti": 0.9
+  },
+  {
+   "_id": {
+    "player": 45389,
+    "naz": "England"
+   },
+   "nome": "Thomas Robson",
+   "minuti": 95.1
+  },
+  {
+   "_id": {
+    "player": 129559,
+    "naz": "England"
+   },
+   "nome": "Rees Greenwood",
+   "minuti": 52.2
+  },
+  {
+   "_id": {
+    "player": 4355,
+    "naz": "Italy"
+   },
+   "nome": "Emerson Palmieri dos Santos",
+   "minuti": 212.3
+  },
+  {
+   "_id": {
+    "player": 6944,
+    "naz": "Italy"
+   },
+   "nome": "Mattia De Sciglio",
+   "minuti": 671.2
+  },
+  {
+   "_id": {
+    "player": 6951,
+    "naz": "Italy"
+   },
+   "nome": "Filippo Costa",
+   "minuti": 152.4
+  },
+  {
+   "_id": {
+    "player": 6952,
+    "naz": "Italy"
+   },
+   "nome": "Alberto Grassi",
+   "minuti": 1010.0
+  },
+  {
+   "_id": {
+    "player": 6953,
+    "naz": "Italy"
+   },
+   "nome": "Daniele Rugani",
+   "minuti": 1244.8
+  },
+  {
+   "_id": {
+    "player": 6963,
+    "naz": "Italy"
+   },
+   "nome": "Lorenzo Pellegrini",
+   "minuti": 1207.1
+  },
+  {
+   "_id": {
+    "player": 6993,
+    "naz": "Italy"
+   },
+   "nome": "Bryan Cristante",
+   "minuti": 104.80000000000001
+  },
+  {
+   "_id": {
+    "player": 7003,
+    "naz": "Italy"
+   },
+   "nome": "Roberto Gagliardini",
+   "minuti": 81.4
+  },
+  {
+   "_id": {
+    "player": 7013,
+    "naz": "Italy"
+   },
+   "nome": "Stefano Sturaro",
+   "minuti": 969.0
+  },
+  {
+   "_id": {
+    "player": 7032,
+    "naz": "Italy"
+   },
+   "nome": "Davide Calabria",
+   "minuti": 402.8
+  },
+  {
+   "_id": {
+    "player": 7038,
+    "naz": "Italy"
+   },
+   "nome": "Manuel Locatelli",
+   "minuti": 102.5
+  },
+  {
+   "_id": {
+    "player": 7107,
+    "naz": "Italy"
+   },
+   "nome": "Danilo Cataldi",
+   "minuti": 1414.4
+  },
+  {
+   "_id": {
+    "player": 7109,
+    "naz": "Italy"
+   },
+   "nome": "Matteo Politano",
+   "minuti": 1114.9
+  },
+  {
+   "_id": {
+    "player": 7131,
+    "naz": "Italy"
+   },
+   "nome": "Domenico Berardi",
+   "minuti": 2305.1
+  },
+  {
+   "_id": {
+    "player": 7148,
+    "naz": "Italy"
+   },
+   "nome": "Mattia Perin",
+   "minuti": 480.5
+  },
+  {
+   "_id": {
+    "player": 7149,
+    "naz": "Italy"
+   },
+   "nome": "Marco Benassi",
+   "minuti": 2025.9
+  },
+  {
+   "_id": {
+    "player": 7458,
+    "naz": "Italy"
+   },
+   "nome": "Alessio Romagnoli",
+   "minuti": 3184.5
+  },
+  {
+   "_id": {
+    "player": 7466,
+    "naz": "Italy"
+   },
+   "nome": "Simone Edera",
+   "minuti": 6.5
+  },
+  {
+   "_id": {
+    "player": 7471,
+    "naz": "Italy"
+   },
+   "nome": "Andrea Belotti",
+   "minuti": 2732.5
+  },
+  {
+   "_id": {
+    "player": 7699,
+    "naz": "Italy"
+   },
+   "nome": "Daniele Verde",
+   "minuti": 156.1
+  },
+  {
+   "_id": {
+    "player": 7704,
+    "naz": "Italy"
+   },
+   "nome": "Alex Ferrari",
+   "minuti": 1345.1
+  },
+  {
+   "_id": {
+    "player": 7769,
+    "naz": "Italy"
+   },
+   "nome": "Federico Mattiello",
+   "minuti": 95.5
+  },
+  {
+   "_id": {
+    "player": 7773,
+    "naz": "Italy"
+   },
+   "nome": "Federico Bonazzoli",
+   "minuti": 84.9
+  },
+  {
+   "_id": {
+    "player": 7777,
+    "naz": "Italy"
+   },
+   "nome": "Federico Bernardeschi",
+   "minuti": 2384.6
+  },
+  {
+   "_id": {
+    "player": 7792,
+    "naz": "Italy"
+   },
+   "nome": "Giuseppe Pezzella",
+   "minuti": 630.3
+  },
+  {
+   "_id": {
+    "player": 7965,
+    "naz": "Italy"
+   },
+   "nome": "Lorenzo Crisetig",
+   "minuti": 275.6
+  },
+  {
+   "_id": {
+    "player": 8102,
+    "naz": "Italy"
+   },
+   "nome": "Edoardo Goldaniga",
+   "minuti": 1278.4
+  },
+  {
+   "_id": {
+    "player": 8274,
+    "naz": "Italy"
+   },
+   "nome": "Pierluigi Gollini",
+   "minuti": 2457.6
+  },
+  {
+   "_id": {
+    "player": 8421,
+    "naz": "Italy"
+   },
+   "nome": "Matteo Bianchetti",
+   "minuti": 934.9
+  },
+  {
+   "_id": {
+    "player": 8653,
+    "naz": "Italy"
+   },
+   "nome": "José Mauri",
+   "minuti": 260.7
+  },
+  {
+   "_id": {
+    "player": 8657,
+    "naz": "Italy"
+   },
+   "nome": "Andrea Conti",
+   "minuti": 859.8
+  },
+  {
+   "_id": {
+    "player": 8792,
+    "naz": "Italy"
+   },
+   "nome": "Mattia Zaccagni",
+   "minuti": 61.4
+  },
+  {
+   "_id": {
+    "player": 11519,
+    "naz": "Italy"
+   },
+   "nome": "Antonino La Gumina",
+   "minuti": 79.60000000000001
+  },
+  {
+   "_id": {
+    "player": 13428,
+    "naz": "Italy"
+   },
+   "nome": "Andrea Favilli",
+   "minuti": 1.9
+  },
+  {
+   "_id": {
+    "player": 17520,
+    "naz": "Italy"
+   },
+   "nome": "Federico Barba",
+   "minuti": 939.7
+  },
+  {
+   "_id": {
+    "player": 20636,
+    "naz": "Italy"
+   },
+   "nome": "Mirko Gori",
+   "minuti": 1204.6
+  },
+  {
+   "_id": {
+    "player": 23470,
+    "naz": "Italy"
+   },
+   "nome": "Luca Paganini",
+   "minuti": 1941.6
+  },
+  {
+   "_id": {
+    "player": 30830,
+    "naz": "Italy"
+   },
+   "nome": "Luca Lezzerini",
+   "minuti": 116.0
+  },
+  {
+   "_id": {
+    "player": 31172,
+    "naz": "Italy"
+   },
+   "nome": "Luca Bittante",
+   "minuti": 582.0
+  },
+  {
+   "_id": {
+    "player": 31265,
+    "naz": "Italy"
+   },
+   "nome": "Michele Rocca",
+   "minuti": 32.8
+  },
+  {
+   "_id": {
+    "player": 31335,
+    "naz": "Italy"
+   },
+   "nome": "Giuseppe Panico",
+   "minuti": 10.4
+  },
+  {
+   "_id": {
+    "player": 31725,
+    "naz": "Italy"
+   },
+   "nome": "Gaetano Monachello",
+   "minuti": 397.5
+  },
+  {
+   "_id": {
+    "player": 32037,
+    "naz": "Italy"
+   },
+   "nome": "Nicola Leali",
+   "minuti": 2195.3
+  },
+  {
+   "_id": {
+    "player": 34355,
+    "naz": "Italy"
+   },
+   "nome": "Riccardo Fiamozzi",
+   "minuti": 505.2
+  },
+  {
+   "_id": {
+    "player": 36465,
+    "naz": "Italy"
+   },
+   "nome": "Fabrizio Alastra",
+   "minuti": 152.89999999999998
+  },
+  {
+   "_id": {
+    "player": 40419,
+    "naz": "Italy"
+   },
+   "nome": "Accursio Bentivegna",
+   "minuti": 12.5
+  },
+  {
+   "_id": {
+    "player": 42271,
+    "naz": "Italy"
+   },
+   "nome": "Fabio Della Giovanna",
+   "minuti": 11.0
+  },
+  {
+   "_id": {
+    "player": 352172,
+    "naz": "Italy"
+   },
+   "nome": "Raffaele Bianco",
+   "minuti": 723.1
+  },
+  {
+   "_id": {
+    "player": 386516,
+    "naz": "Italy"
+   },
+   "nome": "Alessandro Piu",
+   "minuti": 254.7
+  },
+  {
+   "_id": {
+    "player": 386652,
+    "naz": "Italy"
+   },
+   "nome": "Luca Checchin",
+   "minuti": 113.3
+  },
+  {
+   "_id": {
+    "player": 390310,
+    "naz": "Italy"
+   },
+   "nome": "Lorenzo Di Livio",
+   "minuti": 24.5
+  }
+ ]
+}

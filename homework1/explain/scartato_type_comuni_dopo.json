@@ -1,0 +1,172 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "dms_giovani.events",
+    "parsedQuery": {
+      "type": {
+        "$in": [
+          "Ball Receipt*",
+          "Carry",
+          "Pass",
+          "Pressure"
+        ]
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "6D8C8014",
+    "planCacheShapeHash": "6D8C8014",
+    "planCacheKey": "711310EF",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 220,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "FETCH",
+      "nss": "dms_giovani.events",
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nss": "dms_giovani.events",
+        "keyPattern": {
+          "type": 1
+        },
+        "indexName": "scartato_type",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "type": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "type": [
+            "[\"Ball Receipt*\", \"Ball Receipt*\"]",
+            "[\"Carry\", \"Carry\"]",
+            "[\"Pass\", \"Pass\"]",
+            "[\"Pressure\", \"Pressure\"]"
+          ]
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 2244576,
+    "executionTimeMillis": 2091,
+    "executionTimeMicros": 2091397,
+    "totalKeysExamined": 2244580,
+    "totalDocsExamined": 2244576,
+    "executionStages": {
+      "isCached": false,
+      "stage": "FETCH",
+      "nReturned": 2244576,
+      "executionTimeMillisEstimate": 2002,
+      "works": 2244580,
+      "advanced": 2244576,
+      "needTime": 3,
+      "needYield": 0,
+      "saveState": 104,
+      "restoreState": 104,
+      "isEOF": 1,
+      "nss": "dms_giovani.events",
+      "docsExamined": 2244576,
+      "alreadyHasObj": 0,
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 2244576,
+        "executionTimeMillisEstimate": 639,
+        "works": 2244580,
+        "advanced": 2244576,
+        "needTime": 3,
+        "needYield": 0,
+        "saveState": 104,
+        "restoreState": 104,
+        "isEOF": 1,
+        "nss": "dms_giovani.events",
+        "keyPattern": {
+          "type": 1
+        },
+        "indexName": "scartato_type",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "type": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "type": [
+            "[\"Ball Receipt*\", \"Ball Receipt*\"]",
+            "[\"Carry\", \"Carry\"]",
+            "[\"Pass\", \"Pass\"]",
+            "[\"Pressure\", \"Pressure\"]"
+          ]
+        },
+        "keysExamined": 2244580,
+        "seeks": 4,
+        "dupsTested": 0,
+        "dupsDropped": 0,
+        "peakTrackedMemBytes": 0
+      }
+    }
+  },
+  "queryShapeHash": "5F84639425F4207B3E8586A82F5D1262E027B16143E606B56C2402375F9F820F",
+  "command": {
+    "find": "events",
+    "filter": {
+      "type": {
+        "$in": [
+          "Pass",
+          "Ball Receipt*",
+          "Carry",
+          "Pressure"
+        ]
+      }
+    },
+    "$db": "dms_giovani"
+  },
+  "serverInfo": {
+    "host": "vm",
+    "port": 27017,
+    "version": "9.0.9",
+    "gitVersion": "nogitversion"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1798024212,
+        "i": 3
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1798024212,
+      "i": 3
+    }
+  }
+}

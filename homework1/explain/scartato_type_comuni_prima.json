@@ -1,0 +1,130 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "dms_giovani.events",
+    "parsedQuery": {
+      "type": {
+        "$in": [
+          "Ball Receipt*",
+          "Carry",
+          "Pass",
+          "Pressure"
+        ]
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "6D8C8014",
+    "planCacheShapeHash": "6D8C8014",
+    "planCacheKey": "C3DB51FB",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 211,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "type": {
+          "$in": [
+            "Ball Receipt*",
+            "Carry",
+            "Pass",
+            "Pressure"
+          ]
+        }
+      },
+      "nss": "dms_giovani.events",
+      "direction": "forward"
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 2244576,
+    "executionTimeMillis": 1082,
+    "executionTimeMicros": 1082414,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 2667508,
+    "executionStages": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "type": {
+          "$in": [
+            "Ball Receipt*",
+            "Carry",
+            "Pass",
+            "Pressure"
+          ]
+        }
+      },
+      "nReturned": 2244576,
+      "executionTimeMillisEstimate": 961,
+      "works": 2667509,
+      "advanced": 2244576,
+      "needTime": 422932,
+      "needYield": 0,
+      "saveState": 55,
+      "restoreState": 55,
+      "isEOF": 1,
+      "nss": "dms_giovani.events",
+      "direction": "forward",
+      "docsExamined": 2667508,
+      "seeks": 0
+    }
+  },
+  "queryShapeHash": "5F84639425F4207B3E8586A82F5D1262E027B16143E606B56C2402375F9F820F",
+  "command": {
+    "find": "events",
+    "filter": {
+      "type": {
+        "$in": [
+          "Pass",
+          "Ball Receipt*",
+          "Carry",
+          "Pressure"
+        ]
+      }
+    },
+    "$db": "dms_giovani"
+  },
+  "serverInfo": {
+    "host": "vm",
+    "port": 27017,
+    "version": "9.0.9",
+    "gitVersion": "nogitversion"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1798024198,
+        "i": 4
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1798024198,
+      "i": 4
+    }
+  }
+}

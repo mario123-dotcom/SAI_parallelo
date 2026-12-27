@@ -1,0 +1,459 @@
+{
+ "explainVersion": "1",
+ "stages": [
+  {
+   "$cursor": {
+    "queryPlanner": {
+     "namespace": "dms_giovani.players",
+     "parsedQuery": {
+      "career": {
+       "$elemMatch": {
+        "$and": [
+         {
+          "club_qid": {
+           "$eq": "Q1886"
+          }
+         },
+         {
+          "national_team": {
+           "$eq": false
+          }
+         },
+         {
+          "youth_team": {
+           "$eq": false
+          }
+         },
+         {
+          "apps": {
+           "$gt": 0
+          }
+         }
+        ]
+       }
+      }
+     },
+     "indexFilterSet": false,
+     "queryHash": "A8F1AC1D",
+     "planCacheShapeHash": "A8F1AC1D",
+     "planCacheKey": "2C0AB92A",
+     "optimizationTimeMillis": 0,
+     "optimizationTimeMicros": 375,
+     "cursorType": "regular",
+     "maxIndexedOrSolutionsReached": false,
+     "maxIndexedAndSolutionsReached": false,
+     "maxScansToExplodeReached": false,
+     "prunedSimilarIndexes": false,
+     "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+       "_id": 1,
+       "career": 1
+      },
+      "inputStage": {
+       "stage": "COLLSCAN",
+       "filter": {
+        "career": {
+         "$elemMatch": {
+          "$and": [
+           {
+            "club_qid": {
+             "$eq": "Q1886"
+            }
+           },
+           {
+            "national_team": {
+             "$eq": false
+            }
+           },
+           {
+            "youth_team": {
+             "$eq": false
+            }
+           },
+           {
+            "apps": {
+             "$gt": 0
+            }
+           }
+          ]
+         }
+        }
+       },
+       "nss": "dms_giovani.players",
+       "direction": "forward"
+      }
+     },
+     "rejectedPlans": []
+    },
+    "executionStats": {
+     "executionSuccess": true,
+     "nReturned": 53,
+     "executionTimeMillis": 12,
+     "executionTimeMicros": 12279,
+     "totalKeysExamined": 0,
+     "totalDocsExamined": 1335,
+     "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "nReturned": 53,
+      "executionTimeMillisEstimate": 1,
+      "works": 1336,
+      "advanced": 53,
+      "needTime": 1282,
+      "needYield": 0,
+      "saveState": 3,
+      "restoreState": 2,
+      "isEOF": 1,
+      "transformBy": {
+       "_id": 1,
+       "career": 1
+      },
+      "inputStage": {
+       "stage": "COLLSCAN",
+       "filter": {
+        "career": {
+         "$elemMatch": {
+          "$and": [
+           {
+            "club_qid": {
+             "$eq": "Q1886"
+            }
+           },
+           {
+            "national_team": {
+             "$eq": false
+            }
+           },
+           {
+            "youth_team": {
+             "$eq": false
+            }
+           },
+           {
+            "apps": {
+             "$gt": 0
+            }
+           }
+          ]
+         }
+        }
+       },
+       "nReturned": 53,
+       "executionTimeMillisEstimate": 1,
+       "works": 1336,
+       "advanced": 53,
+       "needTime": 1282,
+       "needYield": 0,
+       "saveState": 3,
+       "restoreState": 2,
+       "isEOF": 1,
+       "nss": "dms_giovani.players",
+       "direction": "forward",
+       "docsExamined": 1335,
+       "seeks": 0
+      }
+     }
+    }
+   },
+   "nReturned": 53,
+   "executionTimeMillisEstimate": 2
+  },
+  {
+   "$unwind": {
+    "path": "$career"
+   },
+   "nReturned": 661,
+   "executionTimeMillisEstimate": 2
+  },
+  {
+   "$match": {
+    "$and": [
+     {
+      "career.apps": {
+       "$gt": 0
+      }
+     },
+     {
+      "career.youth_team": {
+       "$eq": false
+      }
+     },
+     {
+      "career.club_qid": {
+       "$not": {
+        "$eq": "Q1886"
+       }
+      }
+     },
+     {
+      "$or": [
+       {
+        "career.club_qid": {
+         "$in": [
+          "Q1051147",
+          "Q6048161"
+         ]
+        }
+       },
+       {
+        "career.national_team": {
+         "$eq": false
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "nReturned": 348,
+   "executionTimeMillisEstimate": 2,
+   "expressionEvaluationPeakMemoryBytes": 512
+  },
+  {
+   "$group": {
+    "_id": {
+     "club": "$career.club_qid",
+     "giocatore": "$_id"
+    },
+    "nome": {
+     "$first": "$career.club"
+    },
+    "$willBeMerged": false
+   },
+   "nReturned": 315,
+   "executionTimeMillisEstimate": 6,
+   "maxAccumulatorMemoryUsageBytes": {
+    "nome": 65114
+   },
+   "totalOutputDataSizeBytes": 158984,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledDataStorageSize": 0,
+   "spilledBytes": 0,
+   "spilledRecords": 0,
+   "peakTrackedMemBytes": 92834
+  },
+  {
+   "$group": {
+    "_id": "$_id.club",
+    "nome": {
+     "$first": "$nome"
+    },
+    "giocatori": {
+     "$sum": {
+      "$const": 1
+     }
+    },
+    "$willBeMerged": false
+   },
+   "nReturned": 153,
+   "executionTimeMillisEstimate": 6,
+   "maxAccumulatorMemoryUsageBytes": {
+    "nome": 33013,
+    "giocatori": 35496
+   },
+   "totalOutputDataSizeBytes": 47242,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledDataStorageSize": 0,
+   "spilledBytes": 0,
+   "spilledRecords": 0,
+   "peakTrackedMemBytes": 70957
+  },
+  {
+   "$sort": {
+    "sortKey": {
+     "giocatori": -1,
+     "_id": 1
+    },
+    "limit": 10
+   },
+   "totalDataSizeSortedBytesEstimate": 3652,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledBytes": 0,
+   "spilledRecords": 0,
+   "spilledDataStorageSize": 0,
+   "nReturned": 10,
+   "executionTimeMillisEstimate": 6,
+   "peakTrackedMemBytes": 3936
+  },
+  {
+   "$lookup": {
+    "from": "teams",
+    "as": "t",
+    "localField": "_id",
+    "foreignField": "wikidata_qid"
+   },
+   "nReturned": 10,
+   "executionTimeMillisEstimate": 12,
+   "totalDocsExamined": 400,
+   "totalKeysExamined": 0,
+   "collectionScans": 10,
+   "indexesUsed": [],
+   "expressionEvaluationPeakMemoryBytes": 0
+  },
+  {
+   "$project": {
+    "giocatori": true,
+    "qid": "$_id",
+    "club": {
+     "$ifNull": [
+      {
+       "$first": [
+        "$t.name"
+       ]
+      },
+      "$nome"
+     ]
+    },
+    "_id": false
+   },
+   "nReturned": 10,
+   "executionTimeMillisEstimate": 12,
+   "expressionEvaluationPeakMemoryBytes": 0
+  }
+ ],
+ "queryShapeHash": "F5593C2C472B3938CCFF0DA68E73539BBB49D334FD06DEDC3902BDFBE6C25267",
+ "peakTrackedMemBytes": 164303,
+ "serverInfo": {
+  "host": "DESKTOP-PJB7R9A",
+  "port": 27017,
+  "version": "9.0.8",
+  "gitVersion": "115a0fe2dcd8edd5bacd4557bd2e741a8e080665"
+ },
+ "serverParameters": {
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryFrameworkControl": "trySbeRestricted",
+  "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+ },
+ "command": {
+  "aggregate": "players",
+  "pipeline": [
+   {
+    "$match": {
+     "career": {
+      "$elemMatch": {
+       "club_qid": "Q1886",
+       "apps": {
+        "$gt": 0
+       },
+       "youth_team": false,
+       "national_team": false
+      }
+     }
+    }
+   },
+   {
+    "$unwind": "$career"
+   },
+   {
+    "$match": {
+     "career.apps": {
+      "$gt": 0
+     },
+     "career.youth_team": false,
+     "career.club_qid": {
+      "$ne": "Q1886"
+     },
+     "$or": [
+      {
+       "career.national_team": false
+      },
+      {
+       "career.club_qid": {
+        "$in": [
+         "Q1051147",
+         "Q6048161"
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "$group": {
+     "_id": {
+      "club": "$career.club_qid",
+      "giocatore": "$_id"
+     },
+     "nome": {
+      "$first": "$career.club"
+     }
+    }
+   },
+   {
+    "$group": {
+     "_id": "$_id.club",
+     "nome": {
+      "$first": "$nome"
+     },
+     "giocatori": {
+      "$sum": 1
+     }
+    }
+   },
+   {
+    "$sort": {
+     "giocatori": -1,
+     "_id": 1
+    }
+   },
+   {
+    "$limit": 10
+   },
+   {
+    "$lookup": {
+     "from": "teams",
+     "localField": "_id",
+     "foreignField": "wikidata_qid",
+     "as": "t"
+    }
+   },
+   {
+    "$project": {
+     "_id": 0,
+     "qid": "$_id",
+     "club": {
+      "$ifNull": [
+       {
+        "$first": "$t.name"
+       },
+       "$nome"
+      ]
+     },
+     "giocatori": 1
+    }
+   }
+  ],
+  "cursor": {},
+  "$db": "dms_giovani"
+ },
+ "ok": 1,
+ "$clusterTime": {
+  "clusterTime": {
+   "$timestamp": {
+    "t": 1798045947,
+    "i": 1
+   }
+  },
+  "signature": {
+   "hash": {
+    "$binary": {
+     "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+     "subType": "00"
+    }
+   },
+   "keyId": 0
+  }
+ },
+ "operationTime": {
+  "$timestamp": {
+   "t": 1798045947,
+   "i": 1
+  }
+ }
+}

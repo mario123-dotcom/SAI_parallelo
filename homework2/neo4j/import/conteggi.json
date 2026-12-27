@@ -1,0 +1,14 @@
+{
+  "(:Giocatore)": 1335,
+  "(:Partita)": 760,
+  "(:Club)": 1483,
+  "(:Nazionale)": 337,
+  "(:Allenatore)": 64,
+  "[:HA_GIOCATO]": 30428,
+  "[:GIOCA_PER]": 1403,
+  "[:PASSA_A]": 22049,
+  "[:CARRIERA]": 9554,
+  "[:CONVOCATO]": 3330,
+  "[:DISPUTA]": 1520,
+  "[:HA_ALLENATO]": 70
+}

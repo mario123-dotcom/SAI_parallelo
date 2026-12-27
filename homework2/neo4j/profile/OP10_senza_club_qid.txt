@@ -1,0 +1,14 @@
+OP10 - senza club_qid: 6285 db hits, 10 righe, mediana 11.7 ms su 20 esecuzioni (min 7.9, max 50.2)
+
+operatore                                            righe    db hits  dettagli
+ProduceResults                                          10          0  qid, club, giocatori
+  Projection                                            10         20  y.nome AS club
+    Top                                                 10          0  giocatori DESC, qid ASC LIMIT 10
+      Projection                                       153        306  y.qid AS qid
+        EagerAggregation                               153          0  y, count(DISTINCT g) AS giocatori
+          Filter                                       397       1880  NOT c2 = c1 AND NOT y = x AND NOT c2.giovanile AND c2.presenze > $autoint_2 AND y:Club
+            Expand(All)                                586        647  (g)-[c2:CARRIERA]->(y)
+              Filter                                    61        363  NOT c1.giovanile AND c1.presenze > $autoint_1 AND g:Giocatore
+                Expand(All)                            102        102  (x)<-[c1:CARRIERA]-(g)
+                  Filter                                 1       1483  x.qid = $autostring_0
+                    NodeByLabelScan                   1483       1484  x:Club

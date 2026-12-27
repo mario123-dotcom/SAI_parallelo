@@ -1,0 +1,272 @@
+{
+  "explainVersion": "1",
+  "stages": [
+    {
+      "$cursor": {
+        "queryPlanner": {
+          "namespace": "dms_giovani.teams",
+          "parsedQuery": {
+            "manager_spells.1": {
+              "$exists": true
+            }
+          },
+          "indexFilterSet": false,
+          "queryHash": "CB174C7E",
+          "planCacheShapeHash": "CB174C7E",
+          "planCacheKey": "56DF1C03",
+          "optimizationTimeMillis": 0,
+          "optimizationTimeMicros": 55,
+          "cursorType": "regular",
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "prunedSimilarIndexes": false,
+          "winningPlan": {
+            "isCached": false,
+            "stage": "COLLSCAN",
+            "filter": {
+              "manager_spells.1": {
+                "$exists": true
+              }
+            },
+            "nss": "dms_giovani.teams",
+            "direction": "forward"
+          },
+          "rejectedPlans": []
+        },
+        "executionStats": {
+          "executionSuccess": true,
+          "nReturned": 16,
+          "executionTimeMillis": 702,
+          "executionTimeMicros": 702844,
+          "totalKeysExamined": 0,
+          "totalDocsExamined": 40,
+          "executionStages": {
+            "isCached": false,
+            "stage": "COLLSCAN",
+            "filter": {
+              "manager_spells.1": {
+                "$exists": true
+              }
+            },
+            "nReturned": 16,
+            "executionTimeMillisEstimate": 0,
+            "works": 41,
+            "advanced": 16,
+            "needTime": 24,
+            "needYield": 0,
+            "saveState": 2,
+            "restoreState": 1,
+            "isEOF": 1,
+            "nss": "dms_giovani.teams",
+            "direction": "forward",
+            "docsExamined": 40,
+            "seeks": 0
+          }
+        }
+      },
+      "nReturned": 16,
+      "executionTimeMillisEstimate": 0
+    },
+    {
+      "$unwind": {
+        "path": "$manager_spells"
+      },
+      "nReturned": 46,
+      "executionTimeMillisEstimate": 0
+    },
+    {
+      "$lookup": {
+        "from": "appearances",
+        "as": "m",
+        "let": {
+          "t": "$_id",
+          "da": "$manager_spells.from",
+          "a": "$manager_spells.to"
+        },
+        "pipeline": [
+          {
+            "$match": {
+              "$and": [
+                {
+                  "$expr": {
+                    "$and": [
+                      {
+                        "$eq": [
+                          "$team_id",
+                          {
+                            "$const": 2256
+                          }
+                        ]
+                      },
+                      {
+                        "$gte": [
+                          "$match_date",
+                          {
+                            "$const": {
+                              "$date": "2016-04-17T00:00:00Z"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "$lte": [
+                          "$match_date",
+                          {
+                            "$const": {
+                              "$date": "2016-05-15T00:00:00Z"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "team_id": {
+                    "$_internalExprEq": 2256
+                  }
+                },
+                {
+                  "match_date": {
+                    "$_internalExprGte": {
+                      "$date": "2016-04-17T00:00:00Z"
+                    }
+                  }
+                },
+                {
+                  "match_date": {
+                    "$_internalExprLte": {
+                      "$date": "2016-05-15T00:00:00Z"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "$group": {
+              "_id": {
+                "$const": null
+              },
+              "tot": {
+                "$sum": "$minutes"
+              },
+              "$willBeMerged": false
+            }
+          }
+        ]
+      },
+      "nReturned": 46,
+      "executionTimeMillisEstimate": 702,
+      "totalDocsExamined": 1399688,
+      "totalKeysExamined": 0,
+      "collectionScans": 46,
+      "indexesUsed": [],
+      "expressionEvaluationPeakMemoryBytes": 0
+    }
+  ],
+  "queryShapeHash": "435B5CA75394C9F5B1C5BBF3E059ACDCD76150D4CD737588735AC3B245E2F194",
+  "peakTrackedMemBytes": 216,
+  "serverInfo": {
+    "host": "vm",
+    "port": 27017,
+    "version": "9.0.9",
+    "gitVersion": "nogitversion"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "command": {
+    "aggregate": "teams",
+    "pipeline": [
+      {
+        "$match": {
+          "manager_spells.1": {
+            "$exists": true
+          }
+        }
+      },
+      {
+        "$unwind": "$manager_spells"
+      },
+      {
+        "$lookup": {
+          "from": "appearances",
+          "let": {
+            "t": "$_id",
+            "da": "$manager_spells.from",
+            "a": "$manager_spells.to"
+          },
+          "pipeline": [
+            {
+              "$match": {
+                "$expr": {
+                  "$and": [
+                    {
+                      "$eq": [
+                        "$team_id",
+                        "$$t"
+                      ]
+                    },
+                    {
+                      "$gte": [
+                        "$match_date",
+                        "$$da"
+                      ]
+                    },
+                    {
+                      "$lte": [
+                        "$match_date",
+                        "$$a"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "$group": {
+                "_id": null,
+                "tot": {
+                  "$sum": "$minutes"
+                }
+              }
+            }
+          ],
+          "as": "m"
+        }
+      }
+    ],
+    "cursor": {},
+    "$db": "dms_giovani"
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1798024222,
+        "i": 16
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1798024222,
+      "i": 16
+    }
+  }
+}

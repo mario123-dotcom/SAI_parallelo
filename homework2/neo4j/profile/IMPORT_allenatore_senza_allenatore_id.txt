@@ -1,0 +1,7 @@
+IMPORT_allenatore - senza allenatore_id: 130 db hits, 1 righe, mediana 7.0 ms su 20 esecuzioni (min 5.2, max 51.8)
+
+operatore                                            righe    db hits  dettagli
+ProduceResults                                           1          0  nome
+  Projection                                             1          1  n.nome AS nome
+    Filter                                               1         64  n.id = $autoint_0
+      NodeByLabelScan                                   64         65  n:Allenatore

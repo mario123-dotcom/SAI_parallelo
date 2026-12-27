@@ -1,0 +1,111 @@
+# Homework 2 – Neo4j e confronto con MongoDB
+
+Tutti i comandi si lanciano dalla cartella principale del repository, quella che contiene `homework1/` e `homework2/`. Sono scritti per Windows (PowerShell); su Linux e macOS usare `.venv/bin/python` al posto di `.\.venv\Scripts\python.exe`.
+
+## 1. Cosa serve
+
+- MongoDB con il database `dms_giovani`, costruito seguendo `homework1/README.md` (sezioni 2 e 3) **compresi gli indici**, e `mongosh` nel PATH. I comandi dell'homework 1 si lanciano dentro `homework1/`: alla fine tornare nella cartella principale (`cd ..`).
+- Python 3.10 o successivo.
+- Neo4j 5.13 o successivo, acceso, con un database **vuoto** (per esempio un'istanza nuova di Neo4j Desktop).
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r homework2/requirements.txt
+```
+
+Gli script chiedono la password di Neo4j. Se l'indirizzo non è quello predefinito: `--neo4j neo4j://127.0.0.1:7687`.
+
+## 2. Costruire il grafo
+
+```powershell
+mongosh dms_giovani --quiet homework2/mongodb/00_passaggi.js
+.\.venv\Scripts\python.exe -X utf8 homework2/neo4j/import/01_mongodb_to_neo4j.py
+```
+
+Il primo comando conta i passaggi per coppia nella nuova collezione `passes`: 22.049 coppie, 571.674 passaggi. Le collezioni dell'homework 1 non cambiano.
+Il secondo crea vincoli, nodi, relazioni e indici, e termina con `Conteggi uguali a MongoDB`. Se il database Neo4j non è vuoto si ferma; `--ricrea` **cancella** i dati presenti e riparte.
+
+| Nodo | Numero | Relazione | Numero |
+| --- | ---: | --- | ---: |
+| `Giocatore` | 1.335 | `HA_GIOCATO` | 30.428 |
+| `Partita` | 760 | `GIOCA_PER` | 1.403 |
+| `Club` | 1.483 | `PASSA_A` | 22.049 |
+| `Nazionale` | 337 | `CARRIERA` | 9.554 |
+| `Allenatore` | 64 | `CONVOCATO` | 3.330 |
+| | | `DISPUTA` | 1.520 |
+| | | `HA_ALLENATO` | 70 |
+
+## 3. Eseguire e misurare le operazioni
+
+Un solo comando ripete tutto, in ordine, e si ferma al primo errore:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 homework2/misura_tutto.py
+```
+
+| Passo | Script | Cosa produce |
+| --- | --- | --- |
+| Explain MongoDB | `mongodb/OP*.js` | risultato e `mongodb/explain/OP*.json` |
+| Equivalenza | `test_equivalenza.py` | verifica che i due database diano gli stessi risultati |
+| PROFILE Neo4j | `neo4j/02_profile.py` | `neo4j/profile/`: controlli di qualità, prima, dopo e senza ogni singolo indice, supernodi |
+| Tempi | `benchmark.py` | `benchmark_risultati.md` e `.json` |
+
+Ogni script si può lanciare anche da solo. MongoDB e Neo4j devono stare **sullo stesso computer**, senza altri programmi pesanti aperti: i tempi si confrontano solo così. Il benchmark usa Python per entrambi, alterna le esecuzioni e riporta mediana, minimo e massimo. MongoDB è misurato con gli indici dell'homework 1 e, per OP7–OP10, anche con indici dedicati, creati e tolti dallo script.
+
+`02_profile.py` toglie e ricrea i vincoli e gli indici del progetto: va usato su un database Neo4j dedicato. Se ne trova altri si ferma senza modificare nulla.
+
+| OP | Operazione | Requisito |
+| --- | --- | --- |
+| OP1 | Scheda partita | operazione dell'homework 1 |
+| OP3 | Minuti dei giovani e ingresso in nazionale | pipeline A3 dell'homework 1; `WITH`, `collect`, `count` |
+| OP7 | Catena di passaggi più corta | `shortestPath` |
+| OP8 | Catena di carriera più corta | `shortestPath`, lunghezza variabile |
+| OP9 | Giovani italiani che ritrovano un compagno in un altro club | 4 livelli |
+| OP10 | Chi è passato da X è passato anche da Y | raccomandazione |
+
+## 4. Struttura
+
+| Percorso | Contenuto |
+| --- | --- |
+| `mongodb/` | conteggio dei passaggi, versione MongoDB delle operazioni, explain |
+| `neo4j/import/` | lettura da MongoDB, trasformazione e scrittura del grafo |
+| `neo4j/schema/` | vincoli, indici, controlli di qualità, supernodi |
+| `neo4j/queries/` | query Cypher, una per operazione |
+| `neo4j/profile/` | output di `PROFILE`, prima e dopo |
+| `misura_tutto.py`, `test_equivalenza.py`, `benchmark.py` | esecuzione completa, verifica dei risultati, tempi |
+
+## 5. Scelte di trasformazione
+
+- Gli eventi non diventano nodi: i passaggi riusciti sono accorpati in `PASSA_A`; gli altri eventi restano in MongoDB.
+- `career` si divide in `CARRIERA` (club) e `CONVOCATO` (nazionali).
+- Enyimba International e International Allies, segnati per errore come nazionali nell'homework 1, sono importati come club.
+- Non sono importati: coordinate e cronologia degli eventi, stadio e arbitro delle partite, luogo di nascita dei giocatori, carriera storica degli allenatori. Le query dell'homework 1 che li usano (Q3, Q4, A4, A6) restano in MongoDB.
+- Un valore `null` in MongoDB diventa una proprietà assente in Neo4j.
+
+## 6. Equivalenza semantica delle operazioni
+
+Le due versioni usano gli stessi identificatori e gli stessi criteri. Le
+misure hanno senso soltanto dopo aver verificato questa equivalenza.
+
+| Operazione | Contratto comune |
+| --- | --- |
+| OP1 | Stessa partita (3754078), risultato per squadra, allenatori **effettivamente riportati per quella partita**, formazione completa con ID, nome, titolarita' e minuti. Gli allenatori non vengono ricostruiti dai periodi di panchina. |
+| OP3 | Stagione 2015/16, eta' 18-22, minuti positivi, nazionalita' della singola presenza (non quella di profilo); stesse fasce e categorie di evidenza. |
+| OP7 | Cammino minimo diretto Berardi-Kane, massimo 15 archi di passaggi riusciti. Nessun cammino se la destinazione non e' raggiunta entro il limite. |
+| OP8 | Cammino minimo Berardi-Kane alternando giocatori e club con presenze positive, massimo 6 club (12 archi); nazionali escluse, anche se sono ammessi club giovanili per questa specifica analisi di carriera. |
+| OP9 | Giovani italiani impiegati in Serie A 2015/16, compagni con minuti positivi nella loro squadra di Serie A, poi entrambi in un altro club non giovanile, con presenze positive, inizio dal 1/7/2016 e periodi sovrapposti (intervalli semiaperti). Coppie non orientate, identificate dagli ID; ogni ricongiungimento conta una sola volta, anche quando entrambi sono giovani. Il campo `compagni` conta invece gli ex compagni distinti ritrovati. Classifica per numero di coppie e, a parita', QID dei club. |
+| OP10 | Club non giovanili con almeno una presenza sia all'Atalanta sia al club raccomandato; un giocatore contato una sola volta per club. Ordinamento decrescente per conteggio e, a parita', per QID. |
+
+Per OP3 e OP9 il grafo conserva la stagione in `Partita.stagione` e la
+nazionalita' in `HA_GIOCATO.nazionalita`; quest'ultima puo' differire da quella
+del profilo. OP1 conserva sulla relazione `DISPUTA` gli ID e i nomi degli
+allenatori della gara, la squadra e il suo ID; `HA_GIOCATO.nome` conserva il
+nome della presenza. Il flag giovanile e' mantenuto a livello della singola
+voce di carriera (`CARRIERA.giovanile`), evitando di confondere la
+classificazione del club con quella della singola esperienza.
+
+### Test di equivalenza
+
+`test_equivalenza.py` esegue gli stessi file `.js` e `.cypher` in sola lettura (`--solo-mongo` limita la prova a MongoDB). Per OP7 e OP8 possono esistere più cammini minimi: si controllano lunghezza, estremi e ogni arco contro una ricerca in ampiezza indipendente. Per le altre operazioni il riferimento è calcolato in Python dai documenti sorgente. Codice di uscita: 0 superato, 1 differenze, 2 prova non conclusiva.
+
+Se il grafo è stato importato con una versione precedente degli script, `01_mongodb_to_neo4j.py --allinea-proprieta` aggiunge le proprietà mancanti senza cancellare nulla.

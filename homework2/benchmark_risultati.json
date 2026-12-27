@@ -1,0 +1,106 @@
+{
+  "ambiente": {
+    "data": "2026-12-23 18:14",
+    "sistema": "Windows-10-10.0.19045-SP0",
+    "processore": "Intel64 Family 6 Model 78 Stepping 3, GenuineIntel",
+    "cpu": 4,
+    "python": "3.13.3",
+    "mongodb": "9.0.8",
+    "ripetizioni": 30,
+    "neo4j": "2026.11.0 enterprise"
+  },
+  "ms": {
+    "OP1": {
+      "MongoDB": {
+        "mediana": 1.22,
+        "min": 1.07,
+        "max": 1.5
+      },
+      "Neo4j": {
+        "mediana": 6.86,
+        "min": 6.06,
+        "max": 31.2
+      }
+    },
+    "OP3": {
+      "MongoDB": {
+        "mediana": 27.53,
+        "min": 24.68,
+        "max": 57.64
+      },
+      "Neo4j": {
+        "mediana": 35.38,
+        "min": 27.45,
+        "max": 89.19
+      }
+    },
+    "OP7": {
+      "MongoDB": {
+        "mediana": 193.97,
+        "min": 176.07,
+        "max": 387.72
+      },
+      "Neo4j": {
+        "mediana": 5.46,
+        "min": 4.86,
+        "max": 16.68
+      },
+      "MongoDB con indici dedicati": {
+        "mediana": 186.61,
+        "min": 170.66,
+        "max": 256.99
+      }
+    },
+    "OP8": {
+      "MongoDB": {
+        "mediana": 48.24,
+        "min": 31.33,
+        "max": 76.99
+      },
+      "Neo4j": {
+        "mediana": 6.38,
+        "min": 5.1,
+        "max": 31.72
+      },
+      "MongoDB con indici dedicati": {
+        "mediana": 32.36,
+        "min": 31.0,
+        "max": 63.56
+      }
+    },
+    "OP9": {
+      "MongoDB": {
+        "mediana": 989.9,
+        "min": 853.56,
+        "max": 1306.66
+      },
+      "Neo4j": {
+        "mediana": 40.31,
+        "min": 29.52,
+        "max": 100.89
+      },
+      "MongoDB con indici dedicati": {
+        "mediana": 238.82,
+        "min": 219.53,
+        "max": 450.46
+      }
+    },
+    "OP10": {
+      "MongoDB": {
+        "mediana": 16.38,
+        "min": 8.68,
+        "max": 40.84
+      },
+      "Neo4j": {
+        "mediana": 8.74,
+        "min": 6.26,
+        "max": 31.08
+      },
+      "MongoDB con indici dedicati": {
+        "mediana": 6.62,
+        "min": 6.23,
+        "max": 9.92
+      }
+    }
+  }
+}

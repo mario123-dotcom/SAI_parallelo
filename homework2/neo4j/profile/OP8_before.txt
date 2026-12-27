@@ -1,0 +1,11 @@
+OP8 - senza vincoli e indici: 5926 db hits, 1 righe, mediana 9.9 ms su 20 esecuzioni (min 7.4, max 41.8)
+
+operatore                                            righe    db hits  dettagli
+ProduceResults                                           1          0  club_intermedi, catena, ids
+  Projection                                             1         30  length(cammino) / $autoint_3 AS club_intermedi, [n IN nodes(cammino) | n.nome] AS catena, [n IN nodes(cammino)
+    ShortestPath                                         1        554  cammino = (a)-[anon_0:CARRIERA*..12]-(b) WHERE all(r IN relationships(cammino) WHERE r.presenze > $autoint_2)
+      CartesianProduct                                   1          0  
+        Filter                                           1       1335  a.nome = $autostring_0
+          NodeByLabelScan                             1335       1336  a:Giocatore
+        Filter                                           1       1335  b.nome = $autostring_1
+          NodeByLabelScan                             1335       1336  b:Giocatore

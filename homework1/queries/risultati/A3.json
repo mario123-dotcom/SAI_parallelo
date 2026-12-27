@@ -1,0 +1,497 @@
+{
+ "comando": {
+  "aggregate": "appearances",
+  "pipeline": [
+   {
+    "$match": {
+     "season": "2015/2016",
+     "age_at_match": {
+      "$gte": 18,
+      "$lt": 23
+     },
+     "minutes": {
+      "$gt": 0
+     },
+     "$or": [
+      {
+       "competition": "Serie A",
+       "nationality": "Italy"
+      },
+      {
+       "competition": "Premier League",
+       "nationality": "England"
+      }
+     ]
+    }
+   },
+   {
+    "$group": {
+     "_id": {
+      "player": "$player_id",
+      "naz": "$nationality"
+     },
+     "nome": {
+      "$first": "$player_name"
+     },
+     "minuti": {
+      "$sum": "$minutes"
+     }
+    }
+   },
+   {
+    "$lookup": {
+     "from": "players",
+     "localField": "_id.player",
+     "foreignField": "_id",
+     "pipeline": [
+      {
+       "$project": {
+        "_id": 0,
+        "career": 1
+       }
+      }
+     ],
+     "as": "p"
+    }
+   },
+   {
+    "$set": {
+     "career": {
+      "$ifNull": [
+       {
+        "$first": "$p.career"
+       },
+       []
+      ]
+     }
+    }
+   },
+   {
+    "$set": {
+     "senior": {
+      "$filter": {
+       "input": "$career",
+       "cond": {
+        "$eq": [
+         "$$this.club_qid",
+         {
+          "$cond": [
+           {
+            "$eq": [
+             "$_id.naz",
+             "Italy"
+            ]
+           },
+           "Q676899",
+           "Q47762"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "$set": {
+     "esito": {
+      "$switch": {
+       "branches": [
+        {
+         "case": {
+          "$gt": [
+           {
+            "$size": {
+             "$filter": {
+              "input": "$senior",
+              "cond": {
+               "$and": [
+                {
+                 "$eq": [
+                  {
+                   "$type": "$$this.start"
+                  },
+                  "date"
+                 ]
+                },
+                {
+                 "$and": [
+                  {
+                   "$isNumber": "$$this.apps"
+                  },
+                  {
+                   "$gt": [
+                    "$$this.apps",
+                    0
+                   ]
+                  }
+                 ]
+                },
+                {
+                 "$lt": [
+                  "$$this.start",
+                  {
+                   "$date": "2016-07-01T00:00:00Z"
+                  }
+                 ]
+                },
+                {
+                 "$ne": [
+                  "$$this.start",
+                  {
+                   "$date": "2016-01-01T00:00:00Z"
+                  }
+                 ]
+                }
+               ]
+              }
+             }
+            }
+           },
+           0
+          ]
+         },
+         "then": "gia_prima"
+        },
+        {
+         "case": {
+          "$and": [
+           {
+            "$gt": [
+             {
+              "$size": {
+               "$filter": {
+                "input": "$senior",
+                "cond": {
+                 "$and": [
+                  {
+                   "$eq": [
+                    {
+                     "$type": "$$this.start"
+                    },
+                    "date"
+                   ]
+                  },
+                  {
+                   "$and": [
+                    {
+                     "$isNumber": "$$this.apps"
+                    },
+                    {
+                     "$gt": [
+                      "$$this.apps",
+                      0
+                     ]
+                    }
+                   ]
+                  },
+                  {
+                   "$gte": [
+                    "$$this.start",
+                    {
+                     "$date": "2016-07-01T00:00:00Z"
+                    }
+                   ]
+                  }
+                 ]
+                }
+               }
+              }
+             },
+             0
+            ]
+           },
+           {
+            "$not": [
+             {
+              "$gt": [
+               {
+                "$size": {
+                 "$filter": {
+                  "input": "$senior",
+                  "cond": {
+                   "$or": [
+                    {
+                     "$not": [
+                      {
+                       "$eq": [
+                        {
+                         "$type": "$$this.start"
+                        },
+                        "date"
+                       ]
+                      }
+                     ]
+                    },
+                    {
+                     "$lt": [
+                      "$$this.start",
+                      {
+                       "$date": "2016-07-01T00:00:00Z"
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 }
+                }
+               },
+               0
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         "then": "dopo"
+        },
+        {
+         "case": {
+          "$gt": [
+           {
+            "$size": "$senior"
+           },
+           0
+          ]
+         },
+         "then": "incerto"
+        },
+        {
+         "case": {
+          "$eq": [
+           {
+            "$size": "$career"
+           },
+           0
+          ]
+         },
+         "then": "carriera_assente"
+        }
+       ],
+       "default": "nessuna_evidenza"
+      }
+     }
+    }
+   },
+   {
+    "$group": {
+     "_id": {
+      "naz": "$_id.naz",
+      "fascia": {
+       "$switch": {
+        "branches": [
+         {
+          "case": {
+           "$lt": [
+            "$minuti",
+            500
+           ]
+          },
+          "then": "1) meno di 500"
+         },
+         {
+          "case": {
+           "$lt": [
+            "$minuti",
+            1500
+           ]
+          },
+          "then": "2) 500-1500"
+         },
+         {
+          "case": {
+           "$lt": [
+            "$minuti",
+            2500
+           ]
+          },
+          "then": "3) 1500-2500"
+         }
+        ],
+        "default": "4) da 2500"
+       }
+      }
+     },
+     "giocatori": {
+      "$sum": 1
+     },
+     "dopo": {
+      "$sum": {
+       "$cond": [
+        {
+         "$eq": [
+          "$esito",
+          "dopo"
+         ]
+        },
+        1,
+        0
+       ]
+      }
+     },
+     "gia_prima": {
+      "$sum": {
+       "$cond": [
+        {
+         "$eq": [
+          "$esito",
+          "gia_prima"
+         ]
+        },
+        1,
+        0
+       ]
+      }
+     },
+     "incerto": {
+      "$sum": {
+       "$cond": [
+        {
+         "$eq": [
+          "$esito",
+          "incerto"
+         ]
+        },
+        1,
+        0
+       ]
+      }
+     },
+     "carriera_assente": {
+      "$sum": {
+       "$cond": [
+        {
+         "$eq": [
+          "$esito",
+          "carriera_assente"
+         ]
+        },
+        1,
+        0
+       ]
+      }
+     },
+     "nessuna_evidenza": {
+      "$sum": {
+       "$cond": [
+        {
+         "$eq": [
+          "$esito",
+          "nessuna_evidenza"
+         ]
+        },
+        1,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "$sort": {
+     "_id.naz": 1,
+     "_id.fascia": 1
+    }
+   }
+  ],
+  "cursor": {}
+ },
+ "risultato": [
+  {
+   "_id": {
+    "naz": "England",
+    "fascia": "1) meno di 500"
+   },
+   "giocatori": 38,
+   "dopo": 6,
+   "gia_prima": 1,
+   "incerto": 4,
+   "carriera_assente": 0,
+   "nessuna_evidenza": 27
+  },
+  {
+   "_id": {
+    "naz": "England",
+    "fascia": "2) 500-1500"
+   },
+   "giocatori": 10,
+   "dopo": 1,
+   "gia_prima": 2,
+   "incerto": 0,
+   "carriera_assente": 0,
+   "nessuna_evidenza": 7
+  },
+  {
+   "_id": {
+    "naz": "England",
+    "fascia": "3) 1500-2500"
+   },
+   "giocatori": 2,
+   "dopo": 1,
+   "gia_prima": 1,
+   "incerto": 0,
+   "carriera_assente": 0,
+   "nessuna_evidenza": 0
+  },
+  {
+   "_id": {
+    "naz": "England",
+    "fascia": "4) da 2500"
+   },
+   "giocatori": 7,
+   "dopo": 1,
+   "gia_prima": 5,
+   "incerto": 1,
+   "carriera_assente": 0,
+   "nessuna_evidenza": 0
+  },
+  {
+   "_id": {
+    "naz": "Italy",
+    "fascia": "1) meno di 500"
+   },
+   "giocatori": 26,
+   "dopo": 4,
+   "gia_prima": 1,
+   "incerto": 0,
+   "carriera_assente": 0,
+   "nessuna_evidenza": 21
+  },
+  {
+   "_id": {
+    "naz": "Italy",
+    "fascia": "2) 500-1500"
+   },
+   "giocatori": 17,
+   "dopo": 2,
+   "gia_prima": 1,
+   "incerto": 1,
+   "carriera_assente": 0,
+   "nessuna_evidenza": 13
+  },
+  {
+   "_id": {
+    "naz": "Italy",
+    "fascia": "3) 1500-2500"
+   },
+   "giocatori": 6,
+   "dopo": 1,
+   "gia_prima": 0,
+   "incerto": 1,
+   "carriera_assente": 0,
+   "nessuna_evidenza": 4
+  },
+  {
+   "_id": {
+    "naz": "Italy",
+    "fascia": "4) da 2500"
+   },
+   "giocatori": 2,
+   "dopo": 1,
+   "gia_prima": 0,
+   "incerto": 1,
+   "carriera_assente": 0,
+   "nessuna_evidenza": 0
+  }
+ ]
+}
