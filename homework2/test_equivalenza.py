@@ -2,8 +2,9 @@
 """Confronto di tutte le query HW2 con risultati di riferimento Python indipendenti.
 
 Non modifica i database, gli indici o i file explain/profile.
-Usa esattamente i file JS e Cypher del benchmark. Exit code 1 se un risultato
-non coincide, 2 se l'esecuzione non e' possibile. --solo-mongo limita il test a MongoDB.
+Esegue i file mongodb/OP*.js e neo4j/queries/OP*.cypher. Exit code 1 se un'operazione da' un
+risultato diverso o va in errore, 2 se il test non puo' iniziare o si interrompe
+(per esempio per la connessione) --solo-mongo limita il test a MongoDB.
 """
 import argparse
 from collections import defaultdict, deque
@@ -36,7 +37,7 @@ def senior(v):
 
 
 def distanza(grafo, limite):
-    """BFS indipendente su ID, utilizzata anche per controllare i cammini minimi."""
+    """Ricerca in ampiezza indipendente, per controllare i cammini minimi."""
     coda = deque([(DA, 0)])
     visitati = {DA}
     while coda:
@@ -106,7 +107,7 @@ def riferimenti(db):
                 q = v["club_qid"]
                 carriere[pid].add(q)
                 carriere[q].add(pid)
-    # OP9: coppia di persone non orientata; compagni distinti resta una metrica direzionale.
+    #OP9: ogni coppia conta una volta sola; "compagni" conta gli ex compagni distinti.
     dopo = defaultdict(lambda: defaultdict(list))
     for pid, p in players.items():
         for v in p["career"]:

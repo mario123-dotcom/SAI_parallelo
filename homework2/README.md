@@ -76,7 +76,7 @@ python3 homework2/benchmark.py                          # tempi a confronto
 
 `02_profile.py` elimina e ricrea vincoli e indici del progetto; se ne trova altri si ferma senza modificare nulla. `benchmark.py` crea alcuni indici temporanei in MongoDB e li toglie alla fine. Per tempi confrontabili i due database devono stare sullo stesso computer, senza altri programmi pesanti aperti.
 
-`test_equivalenza.py` esegue gli stessi file `.js` e `.cypher` e li confronta con un riferimento calcolato a parte in Python; per OP7 e OP8 controlla lunghezza, estremi e ogni collegamento del cammino. Termina con codice 0 se i risultati coincidono, 1 se ci sono differenze, 2 se la prova non è conclusiva; con `--solo-mongo` controlla solo MongoDB.
+`test_equivalenza.py` esegue gli stessi file `.js` e `.cypher` e li confronta con un riferimento calcolato a parte in Python; per OP7 e OP8 controlla lunghezza, estremi e ogni collegamento del cammino. Termina con codice 0 se i risultati coincidono, 1 se ci sono differenze o errori in un'operazione, 2 se la prova non può iniziare o si interrompe; con `--solo-mongo` controlla solo MongoDB.
 
 Tutti gli script si possono rilanciare; per ripetere l'import serve `--ricrea`.
 
@@ -84,29 +84,29 @@ Tutti gli script si possono rilanciare; per ripetere l'import serve `--ricrea`.
 
 Dopo l'import il grafo contiene:
 
-| Nodo | Numero | Relazione | Numero |
-|------|-------:|-----------|-------:|
-| `Giocatore` | 1.335 | `HA_GIOCATO` | 30.428 |
-| `Partita` | 760 | `GIOCA_PER` | 1.403 |
-| `Club` | 1.483 | `PASSA_A` | 22.049 |
-| `Nazionale` | 337 | `CARRIERA` | 9.554 |
-| `Allenatore` | 64 | `CONVOCATO` | 3.330 |
-| | | `DISPUTA` | 1.520 |
-| | | `HA_ALLENATO` | 70 |
+| Nodo         | Numero | Relazione     | Numero |
+| ------------ | -----: | ------------- | -----: |
+| `Giocatore`  |  1.335 | `HA_GIOCATO`  | 30.428 |
+| `Partita`    |    760 | `GIOCA_PER`   |  1.403 |
+| `Club`       |  1.483 | `PASSA_A`     | 22.049 |
+| `Nazionale`  |    337 | `CARRIERA`    |  9.554 |
+| `Allenatore` |     64 | `CONVOCATO`   |  3.330 |
+|              |        | `DISPUTA`     |  1.520 |
+|              |        | `HA_ALLENATO` |     70 |
 
 Il test di equivalenza stampa `MongoDB + Neo4j: 0 errori`. Per OP7 e OP8 i due database possono mostrare cammini diversi, ma della stessa lunghezza.
 
 ## 5. Dove sono i risultati
 
-| Percorso | Contenuto |
-|----------|-----------|
-| `RELAZIONE_HW2.md`, `modello_grafo.png` | relazione e diagramma del modello |
-| `mongodb/` | conteggio dei passaggi e versione MongoDB delle operazioni (`OP*.js`); explain completi in `mongodb/explain/` |
-| `neo4j/import/` | script di import e `conteggi.json` |
-| `neo4j/schema/` | vincoli, indici, controlli di qualità, supernodi |
-| `neo4j/queries/` | query Cypher, una per operazione |
-| `neo4j/profile/` | output di `PROFILE` prima e dopo, senza ogni singolo indice, controlli e supernodi; tabelle in `riepilogo.md` |
-| `benchmark_risultati.md`, `.json` | tempi a confronto; `benchmark_risultati_windows.md` è la stessa misura su un secondo computer |
+| Percorso                                | Contenuto                                                                                                     |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `RELAZIONE_HW2.md`, `modello_grafo.png` | relazione e diagramma del modello                                                                             |
+| `mongodb/`                              | conteggio dei passaggi e versione MongoDB delle operazioni (`OP*.js`); explain completi in `mongodb/explain/` |
+| `neo4j/import/`                         | script di import e `conteggi.json`                                                                            |
+| `neo4j/schema/`                         | vincoli, indici, controlli di qualità, supernodi                                                              |
+| `neo4j/queries/`                        | query Cypher, una per operazione                                                                              |
+| `neo4j/profile/`                        | output di `PROFILE` prima e dopo, senza ogni singolo indice, controlli e supernodi; tabelle in `riepilogo.md` |
+| `benchmark_risultati.md`, `.json`       | tempi a confronto; `benchmark_risultati_windows.md` è la stessa misura su un secondo computer                 |
 
 ## 6. Fonti
 

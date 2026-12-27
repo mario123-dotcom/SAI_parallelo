@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Tempi di MongoDB e Neo4j misurati nello stesso modo: stesso computer, stesso client (Python), esecuzioni alternate.
+Tempi di MongoDB e Neo4j misurati nello stesso modo: stesso computer, stesso client (Python),MongoDB con gli indici
+'homework 1 e Neo4j si alternano; MongoDB con indici dedicati si misura subito dopo
 
 Le pipeline MongoDB si leggono dai file mongodb/OP*.js e le query da neo4j/queries/. OP1, OP7 e OP8 hanno anche una
 parte svolta dall'applicazione: qui e' riscritta in Python ed e' compresa nel tempo. Prima di misurare, ogni risultato
@@ -26,7 +27,7 @@ from test_equivalenza import FALSE_NAZIONALI, ORDINE, QUI, controlla, riferiment
 from connessione import MongoClient, apri_neo4j, istruzioni, opzioni
 
 BERARDI, KANE = "Domenico Berardi", "Harry Kane"
-# indici dedicati, l'equivalente di quelli che Neo4j ha per le stesse operazioni
+# indici dedicati alle nuove operazioni
 NOME, CARRIERA = ("players", "name", "hw2_nome"), ("players", "career.club_qid", "hw2_career_club")
 DEDICATI = {"OP7": [NOME], "OP8": [NOME, CARRIERA], "OP9": [("appearances", "player_id", "op9_player")], "OP10": [CARRIERA]}
 CON_INDICI = "MongoDB con indici dedicati"
