@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Audit e migrazione delle copie dei nomi da players.name, senza dati grezzi.
-Default: sola lettura. --applica salva un backup delle differenze e aggiorna in
-transazione solo i campi discordanti; eseguire senza scritture concorrenti.
+Default: non modifica il database e salva l'esito in schema/verifica_nomi_output.json.
+--applica salva un backup delle differenze e aggiorna in transazione solo i campi discordanti; eseguire senza scritture concorrenti.
 """
 import argparse
 import sys
