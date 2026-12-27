@@ -58,7 +58,7 @@ Ogni script si può lanciare anche da solo. MongoDB e Neo4j devono stare **sullo
 | --- | --- | --- |
 | OP1 | Scheda partita | operazione dell'homework 1 |
 | OP3 | Variante A3 del cruscotto giovani: minuti e ingresso in nazionale | pipeline A3 dell'homework 1, con coorte corretta; `WITH`, `collect`, `count` |
-| OP7 | Catena di passaggi più corta | `shortestPath` |
+| OP7 | Collegamento più corto tra due giovani nella rete dei passaggi | nuova operazione; `shortestPath` |
 | OP8 | Catena di carriera più corta | `shortestPath`, lunghezza variabile |
 | OP9 | Giovani italiani che ritrovano un compagno in un altro club | 4 livelli |
 | OP10 | Chi è passato da X è passato anche da Y | raccomandazione |
@@ -91,12 +91,19 @@ misure hanno senso soltanto dopo aver verificato questa equivalenza.
 | --- | --- |
 | OP1 | Stessa partita (3754078), risultato per squadra, allenatori **effettivamente riportati per quella partita**, formazione completa con ID, nome, titolarita' e minuti. Gli allenatori non vengono ricostruiti dai periodi di panchina. |
 | OP3 | Stagione 2015/16, eta' 18-22, minuti positivi, nazionalita' della singola presenza (non quella di profilo); stesse fasce e categorie di evidenza. |
-| OP7 | Cammino minimo diretto Berardi-Kane, massimo 15 archi di passaggi riusciti. Nessun cammino se la destinazione non e' raggiunta entro il limite. |
+| OP7 | Cammino minimo orientato Berardi-Kane, massimo 15 archi di passaggi riusciti. Nessun cammino se la destinazione non e' raggiunta entro il limite. |
 | OP8 | Cammino minimo Berardi-Kane alternando giocatori e club con presenze positive, massimo 6 club (12 archi); nazionali escluse, anche se sono ammessi club giovanili per questa specifica analisi di carriera. |
 | OP9 | Giovani italiani impiegati in Serie A 2015/16, compagni con minuti positivi nella loro squadra di Serie A, poi entrambi in un altro club non giovanile, con presenze positive, inizio dal 1/7/2016 e periodi sovrapposti (intervalli semiaperti). Coppie non orientate, identificate dagli ID; ogni ricongiungimento conta una sola volta, anche quando entrambi sono giovani. Il campo `compagni` conta invece gli ex compagni distinti ritrovati. Classifica per numero di coppie e, a parita', QID dei club. |
 | OP10 | Club non giovanili con almeno una presenza sia all'Atalanta sia al club raccomandato; un giocatore contato una sola volta per club. Ordinamento decrescente per conteggio e, a parita', per QID. |
 
 Rispetto alla versione consegnata dell'homework 1, OP3 esclude i giocatori con 0 minuti (da 200 a 108) e distingue chi è entrato in nazionale dopo il 2015/16 da chi c'era già o ha dati incerti.
+
+OP7 è una nuova operazione: collega Berardi e Kane, due Under 23 del 2015/16. In Q3 dell'homework 1 Kane è primo per azioni decisive e Berardi è il primo italiano. Servono 7 passaggi:
+Domenico Berardi → Antonio Floro Flores → Roberto Inglese → Alberto Paloschi → Jack Cork → Jonjo Shelvey → Andros Townsend → Harry Kane
+
+Il collegamento tra i due campionati è Paloschi, passato dal Chievo allo Swansea a stagione in corso. La catena non è un'azione di gioco: unisce passaggi di partite diverse, senza ordine temporale. Per esempio Paloschi e Cork giocano insieme dal 2 febbraio 2016, mentre Cork e Shelvey solo fino al 28 dicembre 2015. Esistono più catene della stessa lunghezza: Neo4j ne restituisce una con Nicola Rigoni e Modou Barrow al posto di Inglese e Cork.
+
+In MongoDB `$graphLookup` restituisce 17.607 dei 22.049 collegamenti e il cammino si ricostruisce nell'applicazione; `shortestPath` restituisce direttamente il cammino. OP7 usa l'indice `op7_from` su `passes`, creato nell'homework 2. Se una partita viene ricaricata con OP5, vanno rigenerati `passes` e il grafo.
 
 Per OP3 e OP9 il grafo conserva la stagione in `Partita.stagione` e la
 nazionalita' in `HA_GIOCATO.nazionalita`; quest'ultima puo' differire da quella

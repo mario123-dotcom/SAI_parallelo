@@ -1,4 +1,7 @@
-// OP7 - Catena di passaggi piu' corta tra due giocatori.
+// OP7 - Catena di passaggi piu' corta tra Berardi e Kane, due Under 23 del 2015/16: nella Q3 dell'homework 1
+// Kane e' il primo per azioni decisive, Berardi il primo italiano.
+// Non hanno mai giocato insieme: ogni passaggio e' tra compagni e chi cambia squadra fa da ponte.
+// I passaggi sono di partite diverse, senza ordine temporale: non e' un'azione di gioco.
 // $graphLookup restituisce TUTTI i collegamenti raggiunti con la loro profondita', non il cammino:
 // il cammino va ricostruito nell'applicazione, andando a ritroso dal giocatore di arrivo.
 load(__dirname + "/comune.js");
