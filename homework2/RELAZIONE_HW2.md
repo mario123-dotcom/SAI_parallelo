@@ -154,7 +154,7 @@ Misure prodotte da `neo4j/02_profile.py`, che toglie e ricrea un indice alla vol
 
 **Indici da vincolo (`Partita(id)`, `Nazionale(qid)`, `Club(qid)`, `Giocatore(id)`, `Allenatore(id)`)**
 - *A cosa servono:* trovano il nodo di partenza di OP1 e OP10, la nazionale di OP3 e, durante l'import, i due nodi da collegare.
-- *Cosa cambia:* senza indice Neo4j legge tutti i nodi della label. Sull'import l'indice fa risparmiare al massimo 1,6 ms a ricerca, ma la ricerca si ripete per ognuna delle 68.354 relazioni.
+- *Cosa cambia:* senza indice Neo4j legge tutti i nodi della label, tranne in OP3, dove il guadagno è minimo. Sull'import l'indice fa risparmiare al massimo 1,6 ms a ricerca, ma la ricerca si ripete per ognuna delle 68.354 relazioni.
 
 **Indice `Giocatore(nome)`**
 - *A cosa serve:* trova i due giocatori agli estremi del cammino in OP7 e OP8.
@@ -163,7 +163,7 @@ Misure prodotte da `neo4j/02_profile.py`, che toglie e ricrea un indice alla vol
 **Indice `HA_GIOCATO(nazionalita, eta)` (composto, su relazione)**
 - *A cosa serve:* seleziona subito le presenze dei giovani di un paese, per OP3 e OP9, senza partire da tutti i giocatori.
 - *Come funziona:* prima l'uguaglianza (nazionalità), poi l'intervallo (età): è la stessa regola ESR dell'homework 1.
-- *Cosa cambia:* in OP3 i db hits si riducono a circa un sesto. In OP9 il guadagno è minore, perché il costo maggiore è attraversare le carriere dei compagni.
+- *Cosa cambia:* in OP3 i db hits si riducono a circa un sesto. In OP9 il guadagno è minore, perché il costo maggiore è attraversare le carriere.
 
 **Indice scartato: `Club(nome)`**
 - *A cosa servirebbe:* trovare il club di OP10 per nome.
@@ -229,11 +229,11 @@ Mediane di 30 esecuzioni alternate (`benchmark.py`), dopo aver verificato con `t
 - **Esecuzione:** in OP9 l'indice dedicato riduce i documenti di un `$lookup` da 251.250 a 488. In OP11 Neo4j parte avvantaggiato: i minuti sono già sommati.
 - **Risorse:** il grafo è un secondo database da occupare e allineare.
 
-Su un secondo computer (`benchmark_risultati_windows.md`) i rapporti cambiano: OP7 50,9x, OP9 5,5x, OP11 24,4x. Contano quindi il verso e l'ordine di grandezza, non il numero esatto.
+Su un secondo computer (`benchmark_risultati_windows.md`) i rapporti cambiano: OP7 50,9x, OP9 5,5x, OP11 24,4x. Il verso è lo stesso in tutte le operazioni tranne OP10, dove i due database sono vicini.
 
 ### Un'idea diffusa smentita o ridimensionata dai nostri dati
 
-*«Se ci sono relazioni, il database a grafo è sempre più veloce.»* OP10 è una raccomandazione, l'esempio classico per i grafi, eppure vince MongoDB (1,5x); sul secondo computer Neo4j è avanti, ma solo di 1,3x. La carriera è incorporata nel giocatore, quindi il primo salto è già nel documento. Il grafo vince quando i salti sono molti o il loro numero non è noto.
+*«Se ci sono relazioni, il database a grafo è sempre più veloce.»* OP10 è una raccomandazione, l'esempio classico per i grafi, eppure qui il grafo non vince: MongoDB è avanti di 1,5x con un indice dedicato e quasi alla pari senza; sul secondo computer Neo4j è avanti, ma solo di 1,3x. La carriera è incorporata nel giocatore, quindi il primo salto è già nel documento. Il grafo vince quando i salti sono molti o il loro numero non è noto.
 
 ## 7. Riflessione critica e uso dell'AI (max 250 parole)
 
