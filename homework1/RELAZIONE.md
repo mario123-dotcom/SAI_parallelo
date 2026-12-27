@@ -202,9 +202,15 @@ Ogni regola del validatore (`schema/validators.json`) blocca un errore preciso:
 - **`players`:** `nationality` obbligatoria, minuti stagionali ≥ 0, luogo di nascita GeoJSON con coordinate valide;
 - **`teams`, `coaches`:** periodi in panchina e carriere con date e identificativi del tipo giusto.
 
-Esempio di inserimento rifiutato: `schema/test_rifiutati.py` → tiro con `location: [130, 40]` senza xG (`maximum`, `oneOf`) → codice 121 `Document failed validation`:
+Esempi di inserimento rifiutato (`schema/test_rifiutati.py`), entrambi con codice 121 `Document failed validation`:
+
+Tiro fuori dal campo, con `location: [130, 40]` (`maximum`):
 ```
 location: items[0] maximum 120, consideredValue 130 ("comparison failed")
+```
+
+Tiro senza xG (`oneOf`):
+```
 oneOf[0] shot: missingProperties ["statsbomb_xg"]
 ```
 
@@ -551,7 +557,7 @@ Tiri esclusi i rigori, totali per gruppo:
 
 ## 8. Riflessione critica e uso dell'AI
 
-Nelle parti più tecniche e legate all'ottenimento dei dati e a migliorie al formato dell'homework (script di download, import e preprocessing dei dati StatsBomb e Wikidata e salvataggio automatico degli output di explain() e stats()) è stato utile considerare suggerimenti attraverso l'utilizzo dell'AI. Lo stesso vale per i validatori, per la sincronizzazione tra OP5 e OP6 con i relativi test, per l'esecuzione delle misure e per la revisione finale di script e relazione.
+Nelle parti più tecniche e legate all'ottenimento dei dati e a migliorie al formato dell'homework (script di download, import e preprocessing dei dati StatsBomb e Wikidata e salvataggio automatico degli output di explain() e stats()) è stato utile considerare suggerimenti attraverso l'utilizzo dell'AI. 
 
 Un suggerimento rifiutato riguarda la pipeline A4: usare $geoNear sull'indice 2d di OP4. Sembrava la scelta naturale, ma $geoNear serve a trovare i punti più vicini a un riferimento, mentre A4 ha bisogno della distanza di tutti i tiri. L'unico modo per renderlo veloce era fissare un raggio, che però avrebbe escluso quasi un terzo dei tiri, proprio quelli da lontano. Abbiamo quindi scartato questa soluzione: la distanza dalla porta è un attributo di ogni tiro, da calcolare, non qualcosa da cercare.
 
