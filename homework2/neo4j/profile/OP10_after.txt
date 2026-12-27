@@ -1,13 +1,13 @@
-OP10 - con tutti i vincoli e gli indici: 2196 db hits, 10 righe, mediana 10.1 ms su 20 esecuzioni (min 7.7, max 47.1)
+OP10 - con tutti i vincoli e gli indici: 1933 db hits, 10 righe, mediana 1.6 ms su 20 esecuzioni (min 1.5, max 5.7)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                          10          0  qid, club, giocatori
-  Projection                                            10         20  y.nome AS club
+  Projection                                            10         10  y.nome AS club
     Top                                                 10          0  giocatori DESC, qid ASC LIMIT 10
-      Projection                                        87        174  y.qid AS qid
+      Projection                                        87         87  y.qid AS qid
         EagerAggregation                                87          0  y, count(DISTINCT g) AS giocatori
-          Filter                                       239       1095  NOT c2 = c1 AND NOT y = x AND NOT c2.giovanile AND c2.presenze > $autoint_3 AND y:Club
-            Expand(All)                                337        373  (g)-[c2:CARRIERA]->(y)
-              Filter                                    36        430  g.nazionalita = $autostring_1 AND NOT c1.giovanile AND c1.presenze > $autoint_2 AND g:Giocatore
-                Expand(All)                            102        102  (x)<-[c1:CARRIERA]-(g)
+          Filter                                       239        856  NOT c2 = c1 AND NOT y = x AND NOT c2.giovanile AND c2.presenze > $autoint_3 AND y:Club
+            Expand(All)                                337        580  (g)-[c2:CARRIERA]->(y)
+              Filter                                    36        292  g.nazionalita = $autostring_1 AND NOT c1.giovanile AND c1.presenze > $autoint_2 AND g:Giocatore
+                Expand(All)                            102        106  (x)<-[c1:CARRIERA]-(g)
                   NodeUniqueIndexSeek                    1          2  UNIQUE x:Club(qid) WHERE qid = $autostring_0

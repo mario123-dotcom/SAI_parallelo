@@ -4,27 +4,27 @@ Mediane di 20 esecuzioni.
 
 | Indice | OP | Operatore prima → dopo | db hits prima → dopo | righe | ms prima → dopo |
 | --- | --- | --- | --- | --- | --- |
-| `partita_id` | OP1 | NodeByLabelScan → NodeUniqueIndexSeek | 1972 → 453 | 2 | 13.8 → 9.7 |
-| `nazionale_qid` | OP3 | DirectedRelationshipIndexSeek → DirectedRelationshipIndexSeek, NodeUniqueIndexSeek | 21474 → 20016 | 8 | 64.7 → 57.3 |
-| `club_qid` | OP10 | NodeByLabelScan → NodeUniqueIndexSeek | 11342 → 2196 | 10 | 17.7 → 10.1 |
-| `giocatore_nome` | OP7 | NodeByLabelScan → MultiNodeIndexSeek | 7943 → 2601 | 1 | 10.3 → 6.9 |
-| `giocatore_nome` | OP8 | NodeByLabelScan → MultiNodeIndexSeek | 5926 → 588 | 1 | 13.3 → 6.9 |
-| `presenza_naz_eta` | OP3 | NodeByLabelScan, NodeUniqueIndexSeek → DirectedRelationshipIndexSeek, NodeUniqueIndexSeek | 81114 → 20016 | 8 | 106.3 → 57.3 |
-| `presenza_naz_eta` | OP9 | NodeByLabelScan → DirectedRelationshipIndexSeek | 112898 → 77971 | 5 | 108.7 → 98.5 |
-| `giocatore_id` | IMPORT_giocatore | NodeByLabelScan → NodeUniqueIndexSeek | 2672 → 3 | 1 | 7.2 → 7.3 |
-| `allenatore_id` | IMPORT_allenatore | NodeByLabelScan → NodeUniqueIndexSeek | 130 → 3 | 1 | 6.2 → 7.0 |
+| `partita_id` | OP1 | NodeByLabelScan → NodeUniqueIndexSeek | 1905 → 386 | 2 | 1.8 → 1.9 |
+| `nazionale_qid` | OP3 | DirectedRelationshipIndexSeek → DirectedRelationshipIndexSeek, NodeUniqueIndexSeek | 14794 → 14434 | 8 | 5.2 → 6.8 |
+| `club_qid` | OP10 | NodeByLabelScan → NodeUniqueIndexSeek | 11649 → 1933 | 10 | 3.6 → 1.6 |
+| `giocatore_nome` | OP7 | NodeByLabelScan → NodeIndexSeek | 8315 → 2977 | 1 | 2.7 → 1.4 |
+| `giocatore_nome` | OP8 | NodeByLabelScan → NodeIndexSeek | 5749 → 411 | 1 | 1.6 → 1.8 |
+| `presenza_naz_eta` | OP3 | NodeByLabelScan, NodeUniqueIndexSeek → DirectedRelationshipIndexSeek, NodeUniqueIndexSeek | 84725 → 14434 | 8 | 20.7 → 6.8 |
+| `presenza_naz_eta` | OP9 | NodeByLabelScan → DirectedRelationshipIndexSeek | 179051 → 138420 | 5 | 23.6 → 16.6 |
+| `giocatore_id` | IMPORT_giocatore | NodeByLabelScan → NodeUniqueIndexSeek | 2672 → 3 | 1 | 2.6 → 1.0 |
+| `allenatore_id` | IMPORT_allenatore | NodeByLabelScan → NodeUniqueIndexSeek | 130 → 3 | 1 | 1.4 → 1.0 |
 
 ## Solo indici LOOKUP predefiniti → tutti i vincoli e gli indici
 
 | OP | Operatore prima → dopo | db hits prima → dopo | righe | ms prima → dopo |
 | --- | --- | --- | --- | --- |
-| OP1 | NodeByLabelScan → NodeUniqueIndexSeek | 1972 → 453 | 2 | 9.8 → 9.7 |
-| OP3 | NodeByLabelScan → DirectedRelationshipIndexSeek, NodeUniqueIndexSeek | 82572 → 20016 | 8 | 95.0 → 57.3 |
-| OP7 | NodeByLabelScan → MultiNodeIndexSeek | 7943 → 2601 | 1 | 12.1 → 6.9 |
-| OP8 | NodeByLabelScan → MultiNodeIndexSeek | 5926 → 588 | 1 | 12.3 → 6.9 |
-| OP9 | NodeByLabelScan → DirectedRelationshipIndexSeek | 112956 → 77971 | 5 | 136.2 → 98.5 |
-| OP10 | NodeByLabelScan → NodeUniqueIndexSeek | 11342 → 2196 | 10 | 18.5 → 10.1 |
-| OP11 | NodeByLabelScan → NodeByLabelScan | 20283 → 20283 | 2 | 32.1 → 49.9 |
+| OP1 | NodeByLabelScan → NodeUniqueIndexSeek | 1905 → 386 | 2 | 2.1 → 1.9 |
+| OP3 | NodeByLabelScan → DirectedRelationshipIndexSeek, NodeUniqueIndexSeek | 85085 → 14434 | 8 | 21.7 → 6.8 |
+| OP7 | NodeByLabelScan → NodeIndexSeek | 8315 → 2977 | 1 | 2.2 → 1.4 |
+| OP8 | NodeByLabelScan → NodeIndexSeek | 5749 → 411 | 1 | 2.2 → 1.8 |
+| OP9 | NodeByLabelScan → DirectedRelationshipIndexSeek | 178930 → 138420 | 5 | 24.1 → 16.6 |
+| OP10 | NodeByLabelScan → NodeUniqueIndexSeek | 11649 → 1933 | 10 | 2.7 → 1.6 |
+| OP11 | NodeByLabelScan → NodeByLabelScan | 21218 → 21218 | 2 | 6.2 → 4.9 |
 
 ## Indice scartato
 
@@ -32,7 +32,7 @@ OP10 con QID e nome del club, senza → con `club_nome`:
 
 | Operatore | db hits | righe | ms |
 | --- | --- | --- | --- |
-| NodeUniqueIndexSeek → NodeUniqueIndexSeek | 2198 → 2198 | 10 | 9.0 → 12.3 |
+| NodeUniqueIndexSeek → NodeUniqueIndexSeek | 1934 → 1934 | 10 | 1.6 → 1.6 |
 
 ## Supernodi
 

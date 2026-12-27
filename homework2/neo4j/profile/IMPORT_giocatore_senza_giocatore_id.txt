@@ -1,4 +1,4 @@
-IMPORT_giocatore - senza giocatore_id: 2672 db hits, 1 righe, mediana 7.2 ms su 20 esecuzioni (min 6.5, max 23.6)
+IMPORT_giocatore - senza giocatore_id: 2672 db hits, 1 righe, mediana 2.6 ms su 20 esecuzioni (min 2.4, max 5.5)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           1          0  nome

@@ -20,12 +20,10 @@
       ]
      },
      "indexFilterSet": false,
-     "queryHash": "71D4F5DC",
-     "planCacheShapeHash": "71D4F5DC",
-     "planCacheKey": "D6BBE9A7",
-     "optimizationTimeMillis": 1,
-     "optimizationTimeMicros": 1525,
-     "cursorType": "regular",
+     "queryHash": "F360A068",
+     "planCacheShapeHash": "F360A068",
+     "planCacheKey": "CF2D7898",
+     "optimizationTimeMillis": 0,
      "maxIndexedOrSolutionsReached": false,
      "maxIndexedAndSolutionsReached": false,
      "maxScansToExplodeReached": false,
@@ -52,13 +50,12 @@
           }
          ]
         },
-        "nss": "dms_giovani.appearances",
         "direction": "forward"
        }
       },
       "slotBasedPlan": {
        "slots": "$$RESULT=s14 env: {  }",
-       "stages": "[3] project [s14 = newObj(\"_id\", s12, \"campionato\", s8, \"minuti\", s13)] \n[3] project [s12 = newObj(\"giocatore\", s5, \"squadra\", s6), s13 = doubleDoubleSumFinalize(s11)] \n[3] group [s5, s6] [s8 = _internalFirst::accumulate(s8, s3), s11 = aggDoubleDoubleSum(s4)] spillSlots[s9, s10] mergingExprs[_internalFirst::merge(s9), aggMergeDoubleDoubleSums(s10)] \n[1] filter {(traverseF(s7, lambda(l3.0) { ((move(l3.0) == \"2015/2016\") ?: false) }, false) && traverseF(s4, lambda(l4.0) { ((move(l4.0) > 0) ?: false) }, false))} \n[1] scan generic [s1 = record, s2 = recordId] [s3 = competition, s4 = minutes, s5 = player_id, s6 = team_id, s7 = season] @\"8bfbe469-544e-4a4c-b9d9-5c7923d27608\" "
+       "stages": "[3] project [s14 = newObj(\"_id\", s12, \"campionato\", s10, \"minuti\", s13)] \n[3] project [s12 = newObj(\"giocatore\", s3, \"squadra\", s4), s13 = doubleDoubleSumFinalize(s11)] \n[3] group [s3, s4] [s10 = first((s1 ?: null)), s11 = aggDoubleDoubleSum(s2)] spillSlots[s8, s9] mergingExprs[first((s8 ?: null)), aggMergeDoubleDoubleSums(s9)] \n[1] filter {(traverseF(s5, lambda(l3.0) { ((move(l3.0) == \"2015/2016\") ?: false) }, false) && traverseF(s2, lambda(l4.0) { ((move(l4.0) > 0) ?: false) }, false))} \n[1] scan s6 s7 none none none none none none lowPriority [s1 = competition, s2 = minutes, s3 = player_id, s4 = team_id, s5 = season] @\"e2663c5d-0995-4459-a457-e66479cb5273\" true false "
       }
      },
      "rejectedPlans": []
@@ -66,94 +63,92 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 1145,
-     "executionTimeMillis": 622,
-     "executionTimeMicros": 622464,
+     "executionTimeMillis": 69,
      "totalKeysExamined": 0,
      "totalDocsExamined": 30428,
      "executionStages": {
       "stage": "project",
       "planNodeId": 3,
       "nReturned": 1145,
-      "executionTimeMillisEstimate": 86,
+      "executionTimeMillisEstimate": 11,
       "opens": 1,
       "closes": 1,
-      "saveState": 17,
-      "restoreState": 16,
+      "saveState": 10,
+      "restoreState": 10,
       "isEOF": 1,
       "projections": {
-       "14": "newObj(\"_id\", s12, \"campionato\", s8, \"minuti\", s13) "
+       "14": "newObj(\"_id\", s12, \"campionato\", s10, \"minuti\", s13) "
       },
       "inputStage": {
        "stage": "project",
        "planNodeId": 3,
        "nReturned": 1145,
-       "executionTimeMillisEstimate": 86,
+       "executionTimeMillisEstimate": 11,
        "opens": 1,
        "closes": 1,
-       "saveState": 17,
-       "restoreState": 16,
+       "saveState": 10,
+       "restoreState": 10,
        "isEOF": 1,
        "projections": {
-        "12": "newObj(\"giocatore\", s5, \"squadra\", s6) ",
+        "12": "newObj(\"giocatore\", s3, \"squadra\", s4) ",
         "13": "doubleDoubleSumFinalize(s11) "
        },
        "inputStage": {
         "stage": "group",
         "planNodeId": 3,
         "nReturned": 1145,
-        "executionTimeMillisEstimate": 86,
+        "executionTimeMillisEstimate": 11,
         "opens": 1,
         "closes": 1,
-        "saveState": 17,
-        "restoreState": 16,
+        "saveState": 10,
+        "restoreState": 10,
         "isEOF": 1,
         "groupBySlots": [
-         5,
-         6
+         3,
+         4
         ],
         "expressions": {
-         "8": "_internalFirst::accumulate(s8, s3) ",
-         "11": "aggDoubleDoubleSum(s4) ",
+         "10": "first((s1 ?: null)) ",
+         "11": "aggDoubleDoubleSum(s2) ",
          "initExprs": {
-          "8": null,
-          "11": null,
-          "mergingExprs": {
-           "9": "_internalFirst::merge(s9) ",
-           "10": "aggMergeDoubleDoubleSums(s10) "
-          }
+          "10": null,
+          "11": null
          }
+        },
+        "mergingExprs": {
+         "8": "first((s8 ?: null)) ",
+         "9": "aggMergeDoubleDoubleSums(s9) "
         },
         "usedDisk": false,
         "spills": 0,
         "spilledBytes": 0,
         "spilledRecords": 0,
         "spilledDataStorageSize": 0,
-        "peakTrackedMemBytes": 154974,
         "inputStage": {
          "stage": "filter",
          "planNodeId": 1,
          "nReturned": 21067,
-         "executionTimeMillisEstimate": 84,
+         "executionTimeMillisEstimate": 0,
          "opens": 1,
-         "closes": 2,
-         "saveState": 17,
-         "restoreState": 16,
+         "closes": 1,
+         "saveState": 10,
+         "restoreState": 10,
          "isEOF": 1,
          "numTested": 30428,
-         "filter": "(traverseF(s7, lambda(l3.0) { ((move(l3.0) == \"2015/2016\") ?: false) }, false) && traverseF(s4, lambda(l4.0) { ((move(l4.0) > 0) ?: false) }, false)) ",
+         "filter": "(traverseF(s5, lambda(l3.0) { ((move(l3.0) == \"2015/2016\") ?: false) }, false) && traverseF(s2, lambda(l4.0) { ((move(l4.0) > 0) ?: false) }, false)) ",
          "inputStage": {
           "stage": "scan",
           "planNodeId": 1,
           "nReturned": 30428,
-          "executionTimeMillisEstimate": 61,
+          "executionTimeMillisEstimate": 0,
           "opens": 1,
           "closes": 1,
-          "saveState": 17,
-          "restoreState": 16,
+          "saveState": 10,
+          "restoreState": 10,
           "isEOF": 1,
           "numReads": 30428,
-          "recordSlot": 1,
-          "recordIdSlot": 2,
+          "recordSlot": 6,
+          "recordIdSlot": 7,
           "scanFieldNames": [
            "competition",
            "minutes",
@@ -162,11 +157,11 @@
            "season"
           ],
           "scanFieldSlots": [
+           1,
+           2,
            3,
            4,
-           5,
-           6,
-           7
+           5
           ]
          }
         }
@@ -176,7 +171,7 @@
     }
    },
    "nReturned": 1145,
-   "executionTimeMillisEstimate": 90
+   "executionTimeMillisEstimate": 13
   },
   {
    "$lookup": {
@@ -188,11 +183,8 @@
     "pipeline": [
      {
       "$project": {
-       "_id": true,
-       "nationality": true,
-       "wikidata": {
-        "dob": true
-       }
+       "nationality": 1,
+       "wikidata.dob": 1
       }
      }
     ],
@@ -200,15 +192,14 @@
      "preserveNullAndEmptyArrays": false
     }
    },
-   "nReturned": 1145,
-   "executionTimeMillisEstimate": 592,
    "totalDocsExamined": 1146,
    "totalKeysExamined": 1146,
    "collectionScans": 0,
    "indexesUsed": [
     "_id_"
    ],
-   "expressionEvaluationPeakMemoryBytes": 0
+   "nReturned": 1145,
+   "executionTimeMillisEstimate": 68
   },
   {
    "$set": {
@@ -246,8 +237,7 @@
     }
    },
    "nReturned": 1145,
-   "executionTimeMillisEstimate": 592,
-   "expressionEvaluationPeakMemoryBytes": 0
+   "executionTimeMillisEstimate": 68
   },
   {
    "$group": {
@@ -309,23 +299,21 @@
        }
       ]
      }
-    },
-    "$willBeMerged": false
+    }
    },
-   "nReturned": 40,
-   "executionTimeMillisEstimate": 593,
    "maxAccumulatorMemoryUsageBytes": {
-    "campionato": 7800,
-    "rosa": 370005,
-    "soglia": 7040
+    "campionato": 3640,
+    "rosa": 448285,
+    "soglia": 2880
    },
-   "totalOutputDataSizeBytes": 377365,
+   "totalOutputDataSizeBytes": 460125,
    "usedDisk": false,
    "spills": 0,
    "spilledDataStorageSize": 0,
-   "spilledBytes": 0,
+   "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
-   "peakTrackedMemBytes": 385485
+   "nReturned": 40,
+   "executionTimeMillisEstimate": 68
   },
   {
    "$match": {
@@ -336,15 +324,14 @@
     }
    },
    "nReturned": 37,
-   "executionTimeMillisEstimate": 593,
-   "expressionEvaluationPeakMemoryBytes": 512
+   "executionTimeMillisEstimate": 68
   },
   {
    "$unwind": {
     "path": "$rosa"
    },
    "nReturned": 1070,
-   "executionTimeMillisEstimate": 593
+   "executionTimeMillisEstimate": 68
   },
   {
    "$match": {
@@ -356,8 +343,7 @@
     }
    },
    "nReturned": 951,
-   "executionTimeMillisEstimate": 595,
-   "expressionEvaluationPeakMemoryBytes": 512
+   "executionTimeMillisEstimate": 68
   },
   {
    "$group": {
@@ -370,22 +356,20 @@
     },
     "veterano": {
      "$first": "$rosa.veterano"
-    },
-    "$willBeMerged": false
+    }
    },
-   "nReturned": 921,
-   "executionTimeMillisEstimate": 608,
    "maxAccumulatorMemoryUsageBytes": {
-    "del_paese": 162096,
-    "veterano": 162096
+    "del_paese": 66312,
+    "veterano": 66312
    },
-   "totalOutputDataSizeBytes": 483810,
+   "totalOutputDataSizeBytes": 498546,
    "usedDisk": false,
    "spills": 0,
    "spilledDataStorageSize": 0,
-   "spilledBytes": 0,
+   "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
-   "peakTrackedMemBytes": 423024
+   "nReturned": 921,
+   "executionTimeMillisEstimate": 68
   },
   {
    "$group": {
@@ -420,23 +404,21 @@
        }
       ]
      }
-    },
-    "$willBeMerged": false
+    }
    },
-   "nReturned": 2,
-   "executionTimeMillisEstimate": 610,
    "maxAccumulatorMemoryUsageBytes": {
-    "davanti": 464,
-    "stranieri": 464,
-    "veterani": 464
+    "davanti": 256,
+    "stranieri": 256,
+    "veterani": 256
    },
-   "totalOutputDataSizeBytes": 640,
+   "totalOutputDataSizeBytes": 656,
    "usedDisk": false,
    "spills": 0,
    "spilledDataStorageSize": 0,
-   "spilledBytes": 0,
+   "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
-   "peakTrackedMemBytes": 1462
+   "nReturned": 2,
+   "executionTimeMillisEstimate": 68
   },
   {
    "$sort": {
@@ -444,15 +426,12 @@
      "_id": -1
     }
    },
-   "totalDataSizeSortedBytesEstimate": 694,
+   "totalDataSizeSortedBytesEstimate": 710,
    "usedDisk": false,
    "spills": 0,
-   "spilledBytes": 0,
-   "spilledRecords": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 2,
-   "executionTimeMillisEstimate": 610,
-   "peakTrackedMemBytes": 694
+   "executionTimeMillisEstimate": 68
   },
   {
    "$project": {
@@ -501,22 +480,25 @@
     "_id": false
    },
    "nReturned": 2,
-   "executionTimeMillisEstimate": 610,
-   "expressionEvaluationPeakMemoryBytes": 0
+   "executionTimeMillisEstimate": 68
   }
  ],
  "queryShapeHash": "3F95F27C89975D9F06520C1A4D32CD1FED3F7CB20B6AE2BB5E4C7D108A6F328D",
- "peakTrackedMemBytes": 809533,
  "serverInfo": {
-  "host": "DESKTOP-PJB7R9A",
+  "host": "armann",
   "port": 27017,
-  "version": "9.0.8",
-  "gitVersion": "115a0fe2dcd8edd5bacd4557bd2e741a8e080665"
+  "version": "8.0.38",
+  "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
  },
  "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
   "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
   "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
   "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
   "internalQueryFrameworkControl": "trySbeRestricted",
   "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
  },
@@ -759,7 +741,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798374042,
+    "t": 1798384640,
     "i": 1
    }
   },
@@ -775,7 +757,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798374042,
+   "t": 1798384640,
    "i": 1
   }
  }

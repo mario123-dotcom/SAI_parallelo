@@ -1,19 +1,19 @@
-OP9 - con tutti i vincoli e gli indici: 77971 db hits, 5 righe, mediana 98.5 ms su 20 esecuzioni (min 66.0, max 435.0)
+OP9 - con tutti i vincoli e gli indici: 138420 db hits, 5 righe, mediana 16.6 ms su 20 esecuzioni (min 15.3, max 37.4)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           5          0  da, da_qid, a, a_qid, compagni, coppie, numero
-  Projection                                             5         20  nuovo.nome AS a, vecchio.nome AS da
+  Projection                                             5         10  nuovo.nome AS a, vecchio.nome AS da
     Top                                                  5          0  numero DESC, da_qid ASC, a_qid ASC LIMIT 10
-      Projection                                         5         20  size(coppie) AS numero, vecchio.qid AS da_qid, nuovo.qid AS a_qid
-        EagerAggregation                                 5         96  vecchio, nuovo, count(DISTINCT compagno) AS compagni, collect_distinct(CaseExpression(None,ArraySeq((LessThan(
-          Filter                                         8        767  NOT c1 = c2 AND NOT c1.giovanile AND (c1.presenze > $autoint_9 AND cache[c2.inizio] >= RuntimeConstant(date($a
-            Expand(Into)                               280       7950  (nuovo)<-[c1:CARRIERA]-(g)
-              Filter                                  7670      37561  NOT nuovo = vecchio AND NOT c2.giovanile AND c2.presenze > $autoint_10 AND nuovo:Club
-                Expand(All)                          11930      13397  (compagno)-[c2:CARRIERA]->(nuovo)
-                  Filter                              1467       4796  NOT g = compagno AND NOT s2 = s1 AND s2.minuti > $autoint_8 AND compagno:Giocatore
-                    Expand(All)                       1913       1964  (vecchio)<-[s2:GIOCA_PER]-(compagno)
-                      Filter                            51        261  vecchio.campionato = $autostring_6 AND s1.minuti > $autoint_7 AND vecchio:Club
-                        Expand(All)                     53        104  (g)-[s1:GIOCA_PER]->(vecchio)
+      Projection                                         5         10  size(coppie) AS numero, vecchio.qid AS da_qid, nuovo.qid AS a_qid
+        EagerAggregation                                 5         48  vecchio, nuovo, count(DISTINCT compagno) AS compagni, collect_distinct(CaseExpression(None,ArraySeq((LessThan(
+          Filter                                         8       1047  NOT c1 = c2 AND NOT c1.giovanile AND (c1.presenze > $autoint_9 AND cache[c1.inizio] >= RuntimeConstant(date($a
+            Expand(Into)                               280      71034  (nuovo)<-[c1:CARRIERA]-(g)
+              Filter                                  7670      29891  NOT nuovo = vecchio AND NOT c2.giovanile AND c2.presenze > $autoint_10 AND nuovo:Club
+                Expand(All)                          11930      23297  (compagno)-[c2:CARRIERA]->(nuovo)
+                  Filter                              1467       3329  NOT g = compagno AND NOT s2 = s1 AND s2.minuti > $autoint_8 AND compagno:Giocatore
+                    Expand(All)                       1913       2066  (vecchio)<-[s2:GIOCA_PER]-(compagno)
+                      Filter                            51        157  vecchio.campionato = $autostring_6 AND s1.minuti > $autoint_7 AND vecchio:Club
+                        Expand(All)                     53        566  (g)-[s1:GIOCA_PER]->(vecchio)
                           Distinct                      51          0  g
-                            Filter                     588       9587  (anon_0.stagione = $autostring_1 AND anon_0.campionato = $autostring_0) AND h.minuti > $autoint_5 AND (anon_0:
+                            Filter                     588       5517  (anon_0.stagione = $autostring_1 AND anon_0.campionato = $autostring_0) AND h.minuti > $autoint_5 AND (anon_0:
                               DirectedRelationshipIndexSeek      1447       1448  RANGE INDEX (g)-[h:HA_GIOCATO(nazionalita, eta)]->(anon_0) WHERE nazionalita = $autostring_2 AND eta >= $autoi

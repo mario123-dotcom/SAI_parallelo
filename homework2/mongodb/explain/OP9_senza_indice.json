@@ -40,12 +40,10 @@
       ]
      },
      "indexFilterSet": false,
-     "queryHash": "2463A909",
-     "planCacheShapeHash": "2463A909",
-     "planCacheKey": "7B924803",
-     "optimizationTimeMillis": 3,
-     "optimizationTimeMicros": 3731,
-     "cursorType": "regular",
+     "queryHash": "10DD58D6",
+     "planCacheShapeHash": "10DD58D6",
+     "planCacheKey": "A4BBA18C",
+     "optimizationTimeMillis": 0,
      "maxIndexedOrSolutionsReached": false,
      "maxIndexedAndSolutionsReached": false,
      "maxScansToExplodeReached": false,
@@ -72,11 +70,9 @@
           }
          ]
         },
-        "nss": "dms_giovani.appearances",
         "inputStage": {
          "stage": "IXSCAN",
          "planNodeId": 1,
-         "nss": "dms_giovani.appearances",
          "keyPattern": {
           "competition": 1,
           "nationality": 1,
@@ -110,7 +106,7 @@
       },
       "slotBasedPlan": {
        "slots": "$$RESULT=s12 env: { s5 = {\"competition\" : 1, \"nationality\" : 1, \"age_at_match\" : 1} }",
-       "stages": "[4] project [s12 = newObj(\"_id\", s11)] \n[4] group [s11] [] spillSlots[] mergingExprs[] \n[4] project [s11 = (s8 ?: null)] \n[2] filter {(traverseF(s9, lambda(l3.0) { ((move(l3.0) > 0) ?: false) }, false) && traverseF(s10, lambda(l4.0) { ((move(l4.0) == \"2015/2016\") ?: false) }, false))} \n[2] fetch s1 = seek, s6 = result, s7 = recordId, s4 = inSnapshotId, s2 = inIndexIdent, s3 = inIndexKey, s5 = inIndexKeyPattern [s8 = player_id, s9 = minutes, s10 = season] @\"8bfbe469-544e-4a4c-b9d9-5c7923d27608\" \n[1] ixseek seekKeyLow = KS(3C53657269652041003C4974616C79002B2401) seekKeyHigh = KS(3C53657269652041003C4974616C79002B2E01) [s3 = indexKey, s1 = recordId, s4 = snapshotId, s2 = indexIdent] [] @\"8bfbe469-544e-4a4c-b9d9-5c7923d27608\" @\"op3_comp_naz_eta\" forward "
+       "stages": "[4] project [s12 = newObj(\"_id\", s11)] \n[4] group [s11] [] \n[4] project [s11 = (s8 ?: null)] \n[2] filter {(traverseF(s9, lambda(l3.0) { ((move(l3.0) > 0) ?: false) }, false) && traverseF(s10, lambda(l4.0) { ((move(l4.0) == \"2015/2016\") ?: false) }, false))} \n[2] nlj inner [] [s1, s2, s3, s4, s5] \n    left \n        [1] ixseek KS(3C53657269652041003C4974616C79002B240104) KS(3C53657269652041003C4974616C79002B2E0104) s4 s1 s2 s3 [] @\"e2663c5d-0995-4459-a457-e66479cb5273\" @\"op3_comp_naz_eta\" true \n    right \n        [2] limit 1ll \n        [2] seek s1 s6 s7 s2 s3 s4 s5 none none [s8 = player_id, s9 = minutes, s10 = season] @\"e2663c5d-0995-4459-a457-e66479cb5273\" true false \n"
       }
      },
      "rejectedPlans": []
@@ -118,19 +114,18 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 51,
-     "executionTimeMillis": 2426,
-     "executionTimeMicros": 2426190,
+     "executionTimeMillis": 329,
      "totalKeysExamined": 1447,
      "totalDocsExamined": 1447,
      "executionStages": {
       "stage": "project",
       "planNodeId": 4,
       "nReturned": 51,
-      "executionTimeMillisEstimate": 11,
+      "executionTimeMillisEstimate": 2,
       "opens": 1,
       "closes": 1,
-      "saveState": 5,
-      "restoreState": 4,
+      "saveState": 3,
+      "restoreState": 3,
       "isEOF": 1,
       "projections": {
        "12": "newObj(\"_id\", s11) "
@@ -139,11 +134,11 @@
        "stage": "group",
        "planNodeId": 4,
        "nReturned": 51,
-       "executionTimeMillisEstimate": 11,
+       "executionTimeMillisEstimate": 2,
        "opens": 1,
        "closes": 1,
-       "saveState": 5,
-       "restoreState": 4,
+       "saveState": 3,
+       "restoreState": 3,
        "isEOF": 1,
        "groupBySlots": [
         11
@@ -153,16 +148,15 @@
        "spilledBytes": 0,
        "spilledRecords": 0,
        "spilledDataStorageSize": 0,
-       "peakTrackedMemBytes": 1968,
        "inputStage": {
         "stage": "project",
         "planNodeId": 4,
         "nReturned": 588,
-        "executionTimeMillisEstimate": 11,
+        "executionTimeMillisEstimate": 2,
         "opens": 1,
-        "closes": 2,
-        "saveState": 5,
-        "restoreState": 4,
+        "closes": 1,
+        "saveState": 3,
+        "restoreState": 3,
         "isEOF": 1,
         "projections": {
          "11": "(s8 ?: null) "
@@ -171,47 +165,106 @@
          "stage": "filter",
          "planNodeId": 2,
          "nReturned": 588,
-         "executionTimeMillisEstimate": 11,
+         "executionTimeMillisEstimate": 2,
          "opens": 1,
-         "closes": 2,
-         "saveState": 5,
-         "restoreState": 4,
+         "closes": 1,
+         "saveState": 3,
+         "restoreState": 3,
          "isEOF": 1,
          "numTested": 1447,
          "filter": "(traverseF(s9, lambda(l3.0) { ((move(l3.0) > 0) ?: false) }, false) && traverseF(s10, lambda(l4.0) { ((move(l4.0) == \"2015/2016\") ?: false) }, false)) ",
          "inputStage": {
-          "stage": "fetch",
+          "stage": "nlj",
           "planNodeId": 2,
           "nReturned": 1447,
-          "executionTimeMillisEstimate": 0,
+          "executionTimeMillisEstimate": 2,
           "opens": 1,
           "closes": 1,
-          "saveState": 5,
-          "restoreState": 4,
+          "saveState": 3,
+          "restoreState": 3,
           "isEOF": 1,
-          "numReads": 1447,
-          "inputStage": {
+          "totalDocsExamined": 1447,
+          "totalKeysExamined": 1447,
+          "collectionScans": 0,
+          "collectionSeeks": 1447,
+          "indexScans": 0,
+          "indexSeeks": 1,
+          "indexesUsed": [
+           "op3_comp_naz_eta"
+          ],
+          "innerOpens": 1447,
+          "innerCloses": 1,
+          "outerProjects": [],
+          "outerCorrelated": [
+           1,
+           2,
+           3,
+           4,
+           5
+          ],
+          "outerStage": {
            "stage": "ixseek",
            "planNodeId": 1,
            "nReturned": 1447,
            "executionTimeMillisEstimate": 0,
            "opens": 1,
            "closes": 1,
-           "saveState": 5,
-           "restoreState": 4,
+           "saveState": 3,
+           "restoreState": 3,
            "isEOF": 1,
            "indexName": "op3_comp_naz_eta",
            "keysExamined": 1447,
            "seeks": 1,
            "numReads": 1448,
-           "indexKeySlot": 3,
+           "indexKeySlot": 4,
            "recordIdSlot": 1,
-           "snapshotIdSlot": 4,
-           "indexIdentSlot": 2,
+           "snapshotIdSlot": 2,
+           "indexIdentSlot": 3,
            "outputSlots": [],
            "indexKeysToInclude": "00000000000000000000000000000000",
-           "seekKeyLow": "KS(3C53657269652041003C4974616C79002B2401) ",
-           "seekKeyHigh": "KS(3C53657269652041003C4974616C79002B2E01) "
+           "seekKeyLow": "KS(3C53657269652041003C4974616C79002B240104) ",
+           "seekKeyHigh": "KS(3C53657269652041003C4974616C79002B2E0104) "
+          },
+          "innerStage": {
+           "stage": "limit",
+           "planNodeId": 2,
+           "nReturned": 1447,
+           "executionTimeMillisEstimate": 2,
+           "opens": 1447,
+           "closes": 1,
+           "saveState": 3,
+           "restoreState": 3,
+           "isEOF": 1,
+           "limit": 1,
+           "inputStage": {
+            "stage": "seek",
+            "planNodeId": 2,
+            "nReturned": 1447,
+            "executionTimeMillisEstimate": 2,
+            "opens": 1447,
+            "closes": 1,
+            "saveState": 3,
+            "restoreState": 3,
+            "isEOF": 0,
+            "numReads": 1447,
+            "recordSlot": 6,
+            "recordIdSlot": 7,
+            "seekRecordIdSlot": 1,
+            "snapshotIdSlot": 2,
+            "indexIdentSlot": 3,
+            "indexKeySlot": 4,
+            "indexKeyPatternSlot": 5,
+            "scanFieldNames": [
+             "player_id",
+             "minutes",
+             "season"
+            ],
+            "scanFieldSlots": [
+             8,
+             9,
+             10
+            ]
+           }
           }
          }
         }
@@ -221,7 +274,7 @@
     }
    },
    "nReturned": 51,
-   "executionTimeMillisEstimate": 11
+   "executionTimeMillisEstimate": 3
   },
   {
    "$lookup": {
@@ -233,8 +286,7 @@
     "pipeline": [
      {
       "$project": {
-       "_id": true,
-       "name": true,
+       "name": 1,
        "voci": {
         "$filter": {
          "input": "$career",
@@ -244,22 +296,16 @@
            {
             "$eq": [
              {
-              "$type": [
-               "$$v.start"
-              ]
+              "$type": "$$v.start"
              },
-             {
-              "$const": "date"
-             }
+             "date"
             ]
            },
            {
             "$gte": [
              "$$v.start",
              {
-              "$const": {
-               "$date": "2016-07-01T00:00:00Z"
-              }
+              "$date": "2016-07-01T00:00:00Z"
              }
             ]
            },
@@ -268,22 +314,16 @@
              {
               "$ifNull": [
                "$$v.apps",
-               {
-                "$const": 0
-               }
+               0
               ]
              },
-             {
-              "$const": 0
-             }
+             0
             ]
            },
            {
             "$eq": [
              "$$v.youth_team",
-             {
-              "$const": false
-             }
+             false
             ]
            },
            {
@@ -291,20 +331,16 @@
              {
               "$eq": [
                "$$v.national_team",
-               {
-                "$const": false
-               }
+               false
               ]
              },
              {
               "$in": [
                "$$v.club_qid",
-               {
-                "$const": [
-                 "Q1051147",
-                 "Q6048161"
-                ]
-               }
+               [
+                "Q1051147",
+                "Q6048161"
+               ]
               ]
              }
             ]
@@ -327,15 +363,14 @@
      "preserveNullAndEmptyArrays": false
     }
    },
-   "nReturned": 14,
-   "executionTimeMillisEstimate": 57,
    "totalDocsExamined": 52,
    "totalKeysExamined": 52,
    "collectionScans": 0,
    "indexesUsed": [
     "_id_"
    ],
-   "expressionEvaluationPeakMemoryBytes": 0
+   "nReturned": 14,
+   "executionTimeMillisEstimate": 9
   },
   {
    "$lookup": {
@@ -347,23 +382,11 @@
     "pipeline": [
      {
       "$match": {
-       "$and": [
-        {
-         "season": {
-          "$eq": "2015/2016"
-         }
-        },
-        {
-         "competition": {
-          "$eq": "Serie A"
-         }
-        },
-        {
-         "minutes": {
-          "$gt": 0
-         }
-        }
-       ]
+       "season": "2015/2016",
+       "competition": "Serie A",
+       "minutes": {
+        "$gt": 0
+       }
       }
      },
      {
@@ -371,8 +394,7 @@
        "_id": "$team_id",
        "squadra": {
         "$first": "$team"
-       },
-       "$willBeMerged": false
+       }
       }
      }
     ],
@@ -380,15 +402,14 @@
      "preserveNullAndEmptyArrays": false
     }
    },
-   "nReturned": 14,
-   "executionTimeMillisEstimate": 1898,
    "totalDocsExamined": 251250,
    "totalKeysExamined": 251250,
    "collectionScans": 0,
    "indexesUsed": [
     "op3_comp_naz_eta"
    ],
-   "expressionEvaluationPeakMemoryBytes": 0
+   "nReturned": 14,
+   "executionTimeMillisEstimate": 272
   },
   {
    "$lookup": {
@@ -397,15 +418,14 @@
     "localField": "sue._id",
     "foreignField": "_id"
    },
-   "nReturned": 14,
-   "executionTimeMillisEstimate": 1900,
    "totalDocsExamined": 14,
    "totalKeysExamined": 14,
    "collectionScans": 0,
    "indexesUsed": [
     "_id_"
    ],
-   "expressionEvaluationPeakMemoryBytes": 0
+   "nReturned": 14,
+   "executionTimeMillisEstimate": 272
   },
   {
    "$set": {
@@ -416,8 +436,7 @@
     }
    },
    "nReturned": 14,
-   "executionTimeMillisEstimate": 1900,
-   "expressionEvaluationPeakMemoryBytes": 0
+   "executionTimeMillisEstimate": 272
   },
   {
    "$lookup": {
@@ -429,24 +448,15 @@
     "pipeline": [
      {
       "$match": {
-       "$and": [
-        {
-         "season": {
-          "$eq": "2015/2016"
-         }
-        },
-        {
-         "minutes": {
-          "$gt": 0
-         }
-        }
-       ]
+       "season": "2015/2016",
+       "minutes": {
+        "$gt": 0
+       }
       }
      },
      {
       "$group": {
-       "_id": "$player_id",
-       "$willBeMerged": false
+       "_id": "$player_id"
       }
      }
     ],
@@ -454,15 +464,14 @@
      "preserveNullAndEmptyArrays": false
     }
    },
-   "nReturned": 407,
-   "executionTimeMillisEstimate": 2004,
-   "totalDocsExamined": 12460,
-   "totalKeysExamined": 12460,
+   "totalDocsExamined": 12478,
+   "totalKeysExamined": 12478,
    "collectionScans": 0,
    "indexesUsed": [
     "op3_team_data"
    ],
-   "expressionEvaluationPeakMemoryBytes": 0
+   "nReturned": 407,
+   "executionTimeMillisEstimate": 284
   },
   {
    "$match": {
@@ -474,8 +483,7 @@
     }
    },
    "nReturned": 393,
-   "executionTimeMillisEstimate": 2004,
-   "expressionEvaluationPeakMemoryBytes": 512
+   "executionTimeMillisEstimate": 284
   },
   {
    "$lookup": {
@@ -487,8 +495,7 @@
     "pipeline": [
      {
       "$project": {
-       "_id": true,
-       "name": true,
+       "name": 1,
        "voci": {
         "$filter": {
          "input": "$career",
@@ -498,22 +505,16 @@
            {
             "$eq": [
              {
-              "$type": [
-               "$$v.start"
-              ]
+              "$type": "$$v.start"
              },
-             {
-              "$const": "date"
-             }
+             "date"
             ]
            },
            {
             "$gte": [
              "$$v.start",
              {
-              "$const": {
-               "$date": "2016-07-01T00:00:00Z"
-              }
+              "$date": "2016-07-01T00:00:00Z"
              }
             ]
            },
@@ -522,22 +523,16 @@
              {
               "$ifNull": [
                "$$v.apps",
-               {
-                "$const": 0
-               }
+               0
               ]
              },
-             {
-              "$const": 0
-             }
+             0
             ]
            },
            {
             "$eq": [
              "$$v.youth_team",
-             {
-              "$const": false
-             }
+             false
             ]
            },
            {
@@ -545,20 +540,16 @@
              {
               "$eq": [
                "$$v.national_team",
-               {
-                "$const": false
-               }
+               false
               ]
              },
              {
               "$in": [
                "$$v.club_qid",
-               {
-                "$const": [
-                 "Q1051147",
-                 "Q6048161"
-                ]
-               }
+               [
+                "Q1051147",
+                "Q6048161"
+               ]
               ]
              }
             ]
@@ -581,22 +572,21 @@
      "preserveNullAndEmptyArrays": false
     }
    },
-   "nReturned": 168,
-   "executionTimeMillisEstimate": 2393,
    "totalDocsExamined": 394,
    "totalKeysExamined": 394,
    "collectionScans": 0,
    "indexesUsed": [
     "_id_"
    ],
-   "expressionEvaluationPeakMemoryBytes": 0
+   "nReturned": 168,
+   "executionTimeMillisEstimate": 329
   },
   {
    "$unwind": {
     "path": "$g.voci"
    },
    "nReturned": 423,
-   "executionTimeMillisEstimate": 2393
+   "executionTimeMillisEstimate": 329
   },
   {
    "$match": {
@@ -608,15 +598,14 @@
     }
    },
    "nReturned": 411,
-   "executionTimeMillisEstimate": 2394,
-   "expressionEvaluationPeakMemoryBytes": 512
+   "executionTimeMillisEstimate": 329
   },
   {
    "$unwind": {
     "path": "$c.voci"
    },
    "nReturned": 1533,
-   "executionTimeMillisEstimate": 2394
+   "executionTimeMillisEstimate": 329
   },
   {
    "$match": {
@@ -662,8 +651,7 @@
     }
    },
    "nReturned": 8,
-   "executionTimeMillisEstimate": 2414,
-   "expressionEvaluationPeakMemoryBytes": 1012
+   "executionTimeMillisEstimate": 329
   },
   {
    "$group": {
@@ -711,24 +699,22 @@
        }
       ]
      }
-    },
-    "$willBeMerged": false
+    }
    },
-   "nReturned": 5,
-   "executionTimeMillisEstimate": 2414,
    "maxAccumulatorMemoryUsageBytes": {
-    "da": 880,
-    "a": 1024,
-    "compagni": 1096,
-    "coppie": 3403
+    "da": 360,
+    "a": 504,
+    "compagni": 576,
+    "coppie": 2923
    },
-   "totalOutputDataSizeBytes": 5893,
+   "totalOutputDataSizeBytes": 6013,
    "usedDisk": false,
    "spills": 0,
    "spilledDataStorageSize": 0,
-   "spilledBytes": 0,
+   "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
-   "peakTrackedMemBytes": 6843
+   "nReturned": 5,
+   "executionTimeMillisEstimate": 329
   },
   {
    "$set": {
@@ -739,8 +725,7 @@
     }
    },
    "nReturned": 5,
-   "executionTimeMillisEstimate": 2414,
-   "expressionEvaluationPeakMemoryBytes": 0
+   "executionTimeMillisEstimate": 329
   },
   {
    "$sort": {
@@ -751,15 +736,12 @@
     },
     "limit": 10
    },
-   "totalDataSizeSortedBytesEstimate": 7813,
+   "totalDataSizeSortedBytesEstimate": 7933,
    "usedDisk": false,
    "spills": 0,
-   "spilledBytes": 0,
-   "spilledRecords": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 5,
-   "executionTimeMillisEstimate": 2414,
-   "peakTrackedMemBytes": 7813
+   "executionTimeMillisEstimate": 329
   },
   {
    "$lookup": {
@@ -768,13 +750,12 @@
     "localField": "_id.qid",
     "foreignField": "wikidata_qid"
    },
-   "nReturned": 5,
-   "executionTimeMillisEstimate": 2416,
    "totalDocsExamined": 200,
    "totalKeysExamined": 0,
    "collectionScans": 5,
    "indexesUsed": [],
-   "expressionEvaluationPeakMemoryBytes": 0
+   "nReturned": 5,
+   "executionTimeMillisEstimate": 329
   },
   {
    "$project": {
@@ -801,22 +782,25 @@
     "_id": false
    },
    "nReturned": 5,
-   "executionTimeMillisEstimate": 2416,
-   "expressionEvaluationPeakMemoryBytes": 0
+   "executionTimeMillisEstimate": 329
   }
  ],
  "queryShapeHash": "2A4EC184027A942F9C531405B67B9C865E62156CC5119ECB7347717078AA4722",
- "peakTrackedMemBytes": 30900,
  "serverInfo": {
-  "host": "DESKTOP-PJB7R9A",
+  "host": "armann",
   "port": 27017,
-  "version": "9.0.8",
-  "gitVersion": "115a0fe2dcd8edd5bacd4557bd2e741a8e080665"
+  "version": "8.0.38",
+  "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
  },
  "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
   "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
   "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
   "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
   "internalQueryFrameworkControl": "trySbeRestricted",
   "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
  },
@@ -1257,7 +1241,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798374062,
+    "t": 1798384640,
     "i": 1
    }
   },
@@ -1273,7 +1257,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798374062,
+   "t": 1798384640,
    "i": 1
   }
  }

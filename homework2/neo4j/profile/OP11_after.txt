@@ -1,17 +1,17 @@
-OP11 - con tutti i vincoli e gli indici: 20283 db hits, 2 righe, mediana 49.9 ms su 20 esecuzioni (min 22.4, max 246.4)
+OP11 - con tutti i vincoli e gli indici: 21218 db hits, 2 righe, mediana 4.9 ms su 20 esecuzioni (min 4.3, max 10.2)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  campionato, davanti, stranieri, veterani_del_paese
-  Projection                                             2          0  round((anon_27 * $autodouble_7) / anon_25, $autoint_8) AS stranieri, round((anon_26 * $autodouble_12) / anon_2
+  Projection                                             2          0  round((anon_11 * $autodouble_7) / anon_10, $autoint_8) AS stranieri, round((anon_12 * $autodouble_12) / anon_1
     Sort                                                 2          0  campionato DESC
-      EagerAggregation                                   2       2544  campionato, count(*) AS davanti, count(*) AS anon_25, sum(CASE
-  WHEN cache[compagno.nazionalita] = paese AND 
+      EagerAggregation                                   2       1273  campionato, count(*) AS davanti, sum(CASE
+  WHEN cache[compagno.nazionalita] = paese AND compagno.nascita < Ru
         Distinct                                       921          0  cache[c.campionato] AS campionato, cache[g.nazionalita] AS paese, compagno
-          Filter                                      2362       8792  NOT lui = io AND lui.minuti > cache[io.minuti] AND compagno:Giocatore
-            Expand(All)                               4186       4304  (c)<-[lui:GIOCA_PER]-(compagno)
-              Filter                                   118       1166  cache[io.minuti] > $autoint_1 AND cache[g.nazionalita] = CASE c.campionato
+          Filter                                      2362       6430  NOT lui = io AND lui.minuti > cache[io.minuti] AND compagno:Giocatore
+            Expand(All)                               4186       4540  (c)<-[lui:GIOCA_PER]-(compagno)
+              Filter                                   118        793  cache[io.minuti] > $autoint_1 AND cache[g.nazionalita] = CASE c.campionato
   WHEN $autostring_2 THEN $autostri
-                Expand(All)                            420        420  (g)-[io:GIOCA_PER]->(c)
+                Expand(All)                            420       5102  (g)-[io:GIOCA_PER]->(c)
                   CacheProperties                      408        408  cache[g.nazionalita]
-                    Filter                             408       1313  g.nascita >= RuntimeConstant(date($autostring_0))
+                    Filter                             408       1336  g.nascita >= RuntimeConstant(date($autostring_0))
                       NodeByLabelScan                 1335       1336  g:Giocatore

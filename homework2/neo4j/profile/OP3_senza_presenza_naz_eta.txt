@@ -1,4 +1,4 @@
-OP3 - senza presenza_naz_eta: 81114 db hits, 8 righe, mediana 106.3 ms su 20 esecuzioni (min 69.2, max 217.9)
+OP3 - senza presenza_naz_eta: 84725 db hits, 8 righe, mediana 20.7 ms su 20 esecuzioni (min 19.5, max 29.5)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           8          0  nazionalita, fascia, giocatori, dopo, gia_prima, incerto, carriera_assente, nessuna_evidenza
@@ -11,16 +11,16 @@ END) AS nessuna_
   WHEN minuti < $autoint_18 THEN $autostring_19
   WHEN minuti < $autoint_20 THEN $autostring_21
   WHEN mi
-        Projection                                     108        454  [v IN voci WHERE v.presenze > $autoint_12 AND v.inizio >= RuntimeConstant(date($autostring_13))] AS dopo, [v I
+        Projection                                     108        237  [v IN voci WHERE v.presenze > $autoint_14 AND cache[v.inizio] < RuntimeConstant(date($autostring_15)) AND NOT 
           EagerAggregation                             108          0  g, nazionalita, minuti, collect(v) AS voci
             Apply                                      108          0  
               EagerAggregation                         108          0  g, cache[h.nazionalita] AS nazionalita, sum(cache[h.minuti]) AS minuti
-                Filter                                1197      47501  cache[h.nazionalita] IN [$autostring_5, $autostring_7] AND (cache[h.minuti] > $autoint_4 AND cache[h.eta] < $a
-                  Expand(All)                        30428      30428  (p)<-[h:HA_GIOCATO]-(g)
-                    Filter                             760       1538  p.stagione = $autostring_1 AND cache[p.campionato] IN [$autostring_6, $autostring_8]
+                Filter                                1197      47258  cache[h.nazionalita] IN [$autostring_5, $autostring_7] AND (cache[h.minuti] > $autoint_4 AND cache[h.eta] < $a
+                  Expand(All)                        30428      32708  (p)<-[h:HA_GIOCATO]-(g)
+                    Filter                             760       1520  p.stagione = $autostring_1 AND cache[p.campionato] IN [$autostring_6, $autostring_8]
                       NodeByLabelScan                  760        761  p:Partita
               Optional                                 108          0  g, nazionalita, minuti
-                Expand(Into)                            36        144  (g)-[v:CONVOCATO]->(n)
+                Expand(Into)                            36       1953  (g)-[v:CONVOCATO]->(n)
                   NodeUniqueIndexSeek                  108        216  UNIQUE n:Nazionale(qid) WHERE qid = CASE nazionalita
   WHEN $autostring_9 THEN $autostring_10
   ELSE $autostri

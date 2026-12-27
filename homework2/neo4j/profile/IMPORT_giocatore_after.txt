@@ -1,4 +1,4 @@
-IMPORT_giocatore - con tutti i vincoli e gli indici: 3 db hits, 1 righe, mediana 7.3 ms su 20 esecuzioni (min 6.2, max 52.5)
+IMPORT_giocatore - con tutti i vincoli e gli indici: 3 db hits, 1 righe, mediana 1.0 ms su 20 esecuzioni (min 0.9, max 3.0)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           1          0  nome

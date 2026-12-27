@@ -8,11 +8,10 @@
    }
   },
   "indexFilterSet": false,
-  "queryHash": "E7CB96F4",
-  "planCacheShapeHash": "E7CB96F4",
-  "planCacheKey": "326E1C10",
+  "queryHash": "CC3E12FD",
+  "planCacheShapeHash": "CC3E12FD",
+  "planCacheKey": "1478EF79",
   "optimizationTimeMillis": 0,
-  "optimizationTimeMicros": 345,
   "maxIndexedOrSolutionsReached": false,
   "maxIndexedAndSolutionsReached": false,
   "maxScansToExplodeReached": false,
@@ -39,8 +38,7 @@
  "executionStats": {
   "executionSuccess": true,
   "nReturned": 1,
-  "executionTimeMillis": 0,
-  "executionTimeMicros": 653,
+  "executionTimeMillis": 1,
   "totalKeysExamined": 1,
   "totalDocsExamined": 1,
   "executionStages": {
@@ -65,7 +63,6 @@
     "lineups.started": 1,
     "lineups.minutes": 1
    },
-   "peakTrackedMemBytes": 0,
    "inputStage": {
     "stage": "IDHACK",
     "nReturned": 1,
@@ -100,15 +97,20 @@
   "$db": "dms_giovani"
  },
  "serverInfo": {
-  "host": "DESKTOP-PJB7R9A",
+  "host": "armann",
   "port": 27017,
-  "version": "9.0.8",
-  "gitVersion": "115a0fe2dcd8edd5bacd4557bd2e741a8e080665"
+  "version": "8.0.38",
+  "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
  },
  "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
   "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
   "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
   "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
   "internalQueryFrameworkControl": "trySbeRestricted",
   "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
  },
@@ -116,7 +118,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798374042,
+    "t": 1798384640,
     "i": 1
    }
   },
@@ -132,7 +134,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798374042,
+   "t": 1798384640,
    "i": 1
   }
  }

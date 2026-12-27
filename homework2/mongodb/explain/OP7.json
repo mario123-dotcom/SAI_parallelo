@@ -11,12 +11,10 @@
       }
      },
      "indexFilterSet": false,
-     "queryHash": "6E80E937",
-     "planCacheShapeHash": "6E80E937",
-     "planCacheKey": "E136A6B2",
+     "queryHash": "6EAFE6BD",
+     "planCacheShapeHash": "6EAFE6BD",
+     "planCacheKey": "644E7C68",
      "optimizationTimeMillis": 0,
-     "optimizationTimeMicros": 203,
-     "cursorType": "regular",
      "maxIndexedOrSolutionsReached": false,
      "maxIndexedAndSolutionsReached": false,
      "maxScansToExplodeReached": false,
@@ -24,44 +22,30 @@
      "winningPlan": {
       "isCached": false,
       "stage": "EXPRESS_IXSCAN",
-      "keyPattern": {
-       "_id": 1
-      },
-      "indexName": "_id_",
-      "projection": {
-       "_id": 1
-      },
-      "projectionCovered": false
+      "keyPattern": "{ _id: 1 }",
+      "indexName": "_id_"
      },
      "rejectedPlans": []
     },
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 1,
-     "executionTimeMillis": 504,
-     "executionTimeMicros": 504149,
+     "executionTimeMillis": 160,
      "totalKeysExamined": 1,
      "totalDocsExamined": 1,
      "executionStages": {
       "isCached": false,
       "stage": "EXPRESS_IXSCAN",
-      "keyPattern": {
-       "_id": 1
-      },
+      "keyPattern": "{ _id: 1 }",
       "indexName": "_id_",
-      "projection": {
-       "_id": 1
-      },
-      "projectionCovered": false,
-      "nReturned": 1,
-      "executionTimeMillisEstimate": 0,
       "keysExamined": 1,
-      "docsExamined": 1
+      "docsExamined": 1,
+      "nReturned": 1
      }
     }
    },
    "nReturned": 1,
-   "executionTimeMillisEstimate": 1
+   "executionTimeMillisEstimate": 0
   },
   {
    "$graphLookup": {
@@ -74,14 +58,7 @@
     "maxDepth": 14
    },
    "nReturned": 1,
-   "executionTimeMillisEstimate": 442,
-   "usedDisk": false,
-   "spills": 0,
-   "spilledDataStorageSize": 0,
-   "spilledBytes": 0,
-   "spilledRecords": 0,
-   "peakTrackedMemBytes": 5877943,
-   "expressionEvaluationPeakMemoryBytes": 0
+   "executionTimeMillisEstimate": 146
   },
   {
    "$project": {
@@ -93,22 +70,25 @@
     }
    },
    "nReturned": 1,
-   "executionTimeMillisEstimate": 500,
-   "expressionEvaluationPeakMemoryBytes": 0
+   "executionTimeMillisEstimate": 156
   }
  ],
  "queryShapeHash": "72922ECF2905769B30004588BA7877B4E46AE08001A9FB9725A7F8CF4BC415E2",
- "peakTrackedMemBytes": 5877943,
  "serverInfo": {
-  "host": "DESKTOP-PJB7R9A",
+  "host": "armann",
   "port": 27017,
-  "version": "9.0.8",
-  "gitVersion": "115a0fe2dcd8edd5bacd4557bd2e741a8e080665"
+  "version": "8.0.38",
+  "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
  },
  "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
   "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
   "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
   "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
   "internalQueryFrameworkControl": "trySbeRestricted",
   "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
  },
@@ -146,7 +126,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798374052,
+    "t": 1798384640,
     "i": 1
    }
   },
@@ -162,7 +142,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798374052,
+   "t": 1798384640,
    "i": 1
   }
  }

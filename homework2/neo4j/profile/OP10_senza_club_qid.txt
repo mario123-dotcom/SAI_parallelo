@@ -1,14 +1,14 @@
-OP10 - senza club_qid: 11342 db hits, 10 righe, mediana 17.7 ms su 20 esecuzioni (min 13.5, max 68.0)
+OP10 - senza club_qid: 11649 db hits, 10 righe, mediana 3.6 ms su 20 esecuzioni (min 2.6, max 23.7)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                          10          0  qid, club, giocatori
-  Projection                                            10         20  y.nome AS club
+  Projection                                            10         10  y.nome AS club
     Top                                                 10          0  giocatori DESC, qid ASC LIMIT 10
-      Projection                                        87        174  y.qid AS qid
+      Projection                                        87         87  y.qid AS qid
         EagerAggregation                                87          0  y, count(DISTINCT g) ASC AS giocatori
-          Filter                                       239       1095  NOT c2 = c1 AND NOT y = x AND NOT c2.giovanile AND c2.presenze > $autoint_3 AND y:Club
-            Expand(All)                                337        337  (g)-[c2:CARRIERA]->(y)
-              Filter                                    36       4772  x.qid = $autostring_0 AND NOT c1.giovanile AND c1.presenze > $autoint_2 AND x:Club
-                Expand(All)                           2273       2273  (g)-[c1:CARRIERA]->(x)
+          Filter                                       239        856  NOT c2 = c1 AND NOT y = x AND NOT c2.giovanile AND c2.presenze > $autoint_3 AND y:Club
+            Expand(All)                                337        580  (g)-[c2:CARRIERA]->(y)
+              Filter                                    36       2463  x.qid = $autostring_0 AND NOT c1.giovanile AND c1.presenze > $autoint_2 AND x:Club
+                Expand(All)                           2273       4982  (g)-[c1:CARRIERA]->(x)
                   Filter                               346       1335  g.nazionalita = $autostring_1
                     NodeByLabelScan                   1335       1336  g:Giocatore
