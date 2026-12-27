@@ -202,9 +202,15 @@ Ogni regola del validatore (`schema/validators.json`) blocca un errore preciso:
 - **`players`:** `nationality` obbligatoria, minuti stagionali ≥ 0, luogo di nascita GeoJSON con coordinate valide;
 - **`teams`, `coaches`:** periodi in panchina e carriere con date e identificativi del tipo giusto.
 
-Esempio di inserimento rifiutato: `schema/test_rifiutati.py` → tiro con `location: [130, 40]` senza xG (`maximum`, `oneOf`) → codice 121 `Document failed validation`:
+Esempi di inserimento rifiutato (`schema/test_rifiutati.py`), entrambi con codice 121 `Document failed validation`:
+
+Tiro fuori dal campo, con `location: [130, 40]` (`maximum`):
 ```
 location: items[0] maximum 120, consideredValue 130 ("comparison failed")
+```
+
+Tiro senza xG (`oneOf`):
+```
 oneOf[0] shot: missingProperties ["statsbomb_xg"]
 ```
 
