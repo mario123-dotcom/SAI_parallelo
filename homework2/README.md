@@ -100,7 +100,7 @@ misure hanno senso soltanto dopo aver verificato questa equivalenza.
 
 Rispetto alla versione consegnata dell'homework 1, OP3 esclude i giocatori con 0 minuti (da 200 a 108) e distingue chi è entrato in nazionale dopo il 2015/16 da chi c'era già o ha dati incerti.
 
-OP7 è una nuova operazione: collega Berardi e Kane, due Under 23 del 2015/16. In Q3 dell'homework 1 Kane è primo per azioni decisive e Berardi è il primo italiano. Servono 7 passaggi:
+OP7 è una nuova operazione: collega Berardi e Kane, due Under 23 del 2015/16. In Q3 dell'homework 1 Kane è primo per azioni decisive e Berardi è il primo italiano. Servono 7 passaggi. Una delle catene possibili, che in MongoDB può cambiare da un'esecuzione all'altra, è:
 
 Domenico Berardi → Antonio Floro Flores → Roberto Inglese → Alberto Paloschi → Jack Cork → Jonjo Shelvey → Andros Townsend → Harry Kane
 
@@ -109,6 +109,12 @@ Il collegamento tra i due campionati è Paloschi, passato dal Chievo allo Swanse
 In MongoDB `$graphLookup` restituisce 17.607 dei 22.049 collegamenti e il cammino si ricostruisce nell'applicazione; `shortestPath` restituisce direttamente il cammino. OP7 usa l'indice `op7_from` su `passes`, creato nell'homework 2. Se una partita viene ricaricata con OP5, vanno rigenerati `passes` e il grafo.
 
 OP8 collega gli stessi due giocatori di OP7 attraverso i club della loro carriera, non solo quelli del 2015/16. Bastano 2 club, Sassuolo e Tottenham, uniti da un giocatore passato da entrambi: Vlad Chiricheș oppure Kevin-Prince Boateng. I cammini minimi sono questi due e ogni database ne restituisce uno. Essere passati dallo stesso club non vuol dire averci giocato insieme: secondo le date di Wikidata, Boateng lascia il Tottenham nel 2009, lo stesso anno in cui comincia la voce di Kane. In MongoDB la ricerca si fa nell'applicazione, con una query per ogni livello di club, perché `$graphLookup` non può controllare club e presenze sulla stessa voce di `career`.
+
+OP10 parte dai 32 giocatori italiani del dataset passati dall'Atalanta e conta in quali altri club hanno giocato. I più frequenti sono Genoa (9), Fiorentina (8) e Milan (7). Senza il filtro sulla nazionalità i giocatori sarebbero 53 e la prima sarebbe la Fiorentina. L'operazione considera tutte le età, perché tra gli italiani di 18–22 anni impiegati in Serie A nel 2015/16 solo 2 sono passati dall'Atalanta. Il risultato non indica se il passaggio sia avvenuto prima o dopo, e il limite di 10 esclude Ascoli e Cesena, a pari merito con gli ultimi club in classifica. Nei tempi non c'è una differenza significativa tra i due database.
+
+OP11 conta i compagni di squadra che hanno giocato più di almeno un giovane del paese: 453 in Serie A (55,4% stranieri, 18,8% veterani italiani) e 468 in Premier League (68,2% stranieri, 7,3% veterani inglesi). Basta superare un solo giovane, quindi il conteggio comprende gran parte dei giocatori impiegati e le percentuali sono molto vicine a quelle generali (56,1% e 18,0% in Serie A, 68,0% e 7,1% in Premier League). Il risultato descrive la composizione delle rose: non dimostra che stranieri o veterani tolgano spazio ai giovani.
+
+Per OP11 Neo4j è circa 24 volte più veloce, ma parte avvantaggiato: i minuti per squadra sono già calcolati in `GIOCA_PER` durante l'import, mentre MongoDB li somma ogni volta da `appearances`. Vincoli e indici non cambiano il piano della query: i db hits sono 20.283 con e senza.
 
 Per OP3 e OP9 il grafo conserva la stagione in `Partita.stagione` e la
 nazionalita' in `HA_GIOCATO.nazionalita`; quest'ultima puo' differire da quella
