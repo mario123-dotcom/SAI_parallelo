@@ -27,7 +27,7 @@ QUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(QUI))
 from connessione import apri_neo4j, istruzioni, opzioni  # noqa: E402
 
-ORDINE = ["OP1", "OP3", "OP7", "OP8", "OP9", "OP10"]
+ORDINE = ["OP1", "OP3", "OP7", "OP8", "OP9", "OP10", "OP11"]
 # operazioni che motivano ogni indice. I vincoli giocatore_id e allenatore_id servono all'import, che cerca i nodi
 # per ID prima di creare le relazioni: si misurano con la stessa ricerca
 RICERCHE = {"IMPORT_giocatore": "MATCH (n:Giocatore {id: 7131}) RETURN n.nome AS nome",

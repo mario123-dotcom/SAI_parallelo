@@ -18,7 +18,7 @@ QUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(QUI / "neo4j"))
 from connessione import MongoClient, apri_neo4j, istruzioni, opzioni
 
-ORDINE = ("OP1", "OP3", "OP7", "OP8", "OP9", "OP10")
+ORDINE = ("OP1", "OP3", "OP7", "OP8", "OP9", "OP10", "OP11")
 FINE = datetime(2016, 7, 1)
 SEMPRE = datetime(9999, 12, 31)
 STAGIONE = "2015/2016"
@@ -131,16 +131,35 @@ def riferimenti(db):
                         compagni=len(compagni), numero=len(coppie),
                         coppie=[dict(ids=list(ids), nomi=[players[i]["name"] for i in ids]) for ids in sorted(coppie)]))
     op9.sort(key=lambda r: (-r["numero"], r["da_qid"], r["a_qid"]))
-    # OP10: un giocatore vale una sola volta per club.
+    # OP10: solo italiani; un giocatore vale una sola volta per club.
     conteggi = defaultdict(int)
     for p in players.values():
         clubs = {v["club_qid"] for v in p["career"] if senior(v)}
-        if ATALANTA in clubs:
+        if p["nationality"] == "Italy" and ATALANTA in clubs:
             for q in clubs - {ATALANTA}:
                 conteggi[q] += 1
     op10 = [dict(qid=q, club=nomi_club[q], giocatori=n)
             for q, n in sorted(conteggi.items(), key=lambda x: (-x[1], x[0]))[:10]]
-    return {"OP1": op1, "OP3": a3, "OP7": passaggi, "OP8": carriere, "OP9": op9[:10], "OP10": op10}
+    # OP11: ogni giovane del paese e' confrontato con ciascun compagno. Minuti in decimi, come per OP3.
+    minuti_in, campionato_di = defaultdict(int), {}
+    for h in db.appearances.find({"season": STAGIONE, "minutes": {"$gt": 0}}):
+        minuti_in[h["team_id"], h["player_id"]] += round(h["minutes"] * 10)
+        campionato_di[h["team_id"]] = h["competition"]
+    nascita = {pid: (p.get("wikidata") or {}).get("dob") for pid, p in players.items()}
+    op11 = []
+    for campionato, paese in (("Serie A", "Italy"), ("Premier League", "England")):
+        davanti = set()
+        for (tid, giovane), n in minuti_in.items():
+            if (campionato_di[tid] == campionato and players[giovane]["nationality"] == paese
+                    and nascita[giovane] and nascita[giovane] >= datetime(1993, 1, 1)):
+                davanti |= {pid for pid in membri[tid] if minuti_in[tid, pid] > n}
+        stranieri = sum(players[pid]["nationality"] != paese for pid in davanti)
+        veterani = sum(players[pid]["nationality"] == paese and nascita[pid] is not None
+                       and nascita[pid] < datetime(1987, 1, 1) for pid in davanti)
+        op11.append(dict(campionato=campionato, davanti=len(davanti),
+                         stranieri=round(100 * stranieri / len(davanti), 1),
+                         veterani_del_paese=round(100 * veterani / len(davanti), 1)))
+    return {"OP1": op1, "OP3": a3, "OP7": passaggi, "OP8": carriere, "OP9": op9[:10], "OP10": op10, "OP11": op11}
 
 
 def normalizza(op, risultato):

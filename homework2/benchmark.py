@@ -138,7 +138,7 @@ def main() -> int:
 
     client = MongoClient(args.mongo, serverSelectionTimeoutMS=5000)
     db = client.get_default_database()
-    pipeline = {op: leggi_pipeline(op, args.mongo) for op in ("OP3", "OP7", "OP9", "OP10")}
+    pipeline = {op: leggi_pipeline(op, args.mongo) for op in ("OP3", "OP7", "OP9", "OP10", "OP11")}
     aggrega = lambda op: lambda: list(
         db[pipeline[op][0]].aggregate(pipeline[op][1], allowDiskUse=True))
 
@@ -147,7 +147,7 @@ def main() -> int:
                 for d in aggrega("OP3")()]
 
     mongo = {"OP1": mongo_op1(db), "OP3": op3, "OP7": mongo_op7(db, pipeline["OP7"][1]), "OP8": mongo_op8(db),
-             "OP9": aggrega("OP9"), "OP10": aggrega("OP10")}
+             "OP9": aggrega("OP9"), "OP10": aggrega("OP10"), "OP11": aggrega("OP11")}
     driver = None if args.solo_mongo else apri_neo4j(args)
 
     def cypher(op):

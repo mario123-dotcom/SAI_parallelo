@@ -1,9 +1,10 @@
-// OP10 - "Chi e' passato da X e' passato anche da Y": raccomandazione a partire dall'Atalanta
+// OP10 - "Chi e' passato da X e' passato anche da Y": giocatori italiani, a partire dall'Atalanta
 load(__dirname + "/comune.js");
 const NOME = "OP10";
 const qid = "Q1886";  // Atalanta: stesso punto di partenza della versione Cypher
 const pipeline = [
-  { $match: { career: { $elemMatch: { club_qid: qid, apps: { $gt: 0 }, youth_team: false, national_team: false } } } },
+  { $match: { nationality: "Italy",
+              career: { $elemMatch: { club_qid: qid, apps: { $gt: 0 }, youth_team: false, national_team: false } } } },
   { $unwind: "$career" },
   { $match: { "career.apps": { $gt: 0 }, "career.youth_team": false, "career.club_qid": { $ne: qid },
               $or: [{ "career.national_team": false }, { "career.club_qid": { $in: ["Q1051147", "Q6048161"] } }] } },

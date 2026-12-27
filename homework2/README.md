@@ -61,7 +61,8 @@ Ogni script si può lanciare anche da solo. MongoDB e Neo4j devono stare **sullo
 | OP7 | Collegamento più corto tra due giovani nella rete dei passaggi | nuova operazione; `shortestPath` |
 | OP8 | Collegamento più corto tra le carriere di due giovani | nuova operazione; `shortestPath`, lunghezza variabile |
 | OP9 | Giovani italiani che ritrovano un compagno in un altro club | 4 livelli |
-| OP10 | Chi è passato da X è passato anche da Y | raccomandazione |
+| OP10 | Altri club in cui hanno giocato gli italiani passati dall'Atalanta | raccomandazione («chi è passato da X è passato anche da Y») |
+| OP11 | Chi gioca più dei giovani del paese: compagni di squadra con più minuti | nuova operazione; `WITH DISTINCT`, `CASE`, `count` |
 
 ## 4. Struttura
 
@@ -94,7 +95,8 @@ misure hanno senso soltanto dopo aver verificato questa equivalenza.
 | OP7 | Cammino minimo orientato Berardi-Kane, massimo 15 archi di passaggi riusciti. Nessun cammino se la destinazione non e' raggiunta entro il limite. |
 | OP8 | Cammino minimo Berardi-Kane alternando giocatori e club con presenze positive, massimo 6 club (12 archi); nazionali escluse, anche se sono ammessi club giovanili per questa specifica analisi di carriera. |
 | OP9 | Giovani italiani impiegati in Serie A 2015/16, compagni con minuti positivi nella loro squadra di Serie A, poi entrambi in un altro club non giovanile, con presenze positive, inizio dal 1/7/2016 e periodi sovrapposti (intervalli semiaperti). Coppie non orientate, identificate dagli ID; ogni ricongiungimento conta una sola volta, anche quando entrambi sono giovani. Il campo `compagni` conta invece gli ex compagni distinti ritrovati. Classifica per numero di coppie e, a parita', QID dei club. |
-| OP10 | Club non giovanili con almeno una presenza sia all'Atalanta sia al club raccomandato; un giocatore contato una sola volta per club. Ordinamento decrescente per conteggio e, a parita', per QID. |
+| OP10 | Giocatori di nazionalita' italiana (quella del profilo) con almeno una presenza sia all'Atalanta sia al club raccomandato, club non giovanili; un giocatore contato una sola volta per club. Ordinamento decrescente per conteggio e, a parita', per QID. |
+| OP11 | Stagione 2015/16. Giovani: nati dal 1/1/1993, con minuti positivi e nazionalita' di profilo del paese del campionato (Italia per la Serie A, Inghilterra per la Premier League). Si contano i compagni della stessa squadra con piu' minuti, in quella squadra, di almeno un giovane; ognuno una sola volta per campionato. `stranieri`: nazionalita' diversa dal paese; `veterani_del_paese`: stessa nazionalita', nati prima del 1/1/1987 (chi non ha data di nascita non e' contato come veterano). Percentuali sul totale dei compagni, a una cifra decimale. |
 
 Rispetto alla versione consegnata dell'homework 1, OP3 esclude i giocatori con 0 minuti (da 200 a 108) e distingue chi è entrato in nazionale dopo il 2015/16 da chi c'era già o ha dati incerti.
 
