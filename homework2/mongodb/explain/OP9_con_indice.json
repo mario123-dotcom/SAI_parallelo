@@ -106,7 +106,7 @@
       },
       "slotBasedPlan": {
        "slots": "$$RESULT=s12 env: { s5 = {\"competition\" : 1, \"nationality\" : 1, \"age_at_match\" : 1} }",
-       "stages": "[4] project [s12 = newObj(\"_id\", s11)] \n[4] group [s11] [] \n[4] project [s11 = (s8 ?: null)] \n[2] filter {(traverseF(s9, lambda(l3.0) { ((move(l3.0) > 0) ?: false) }, false) && traverseF(s10, lambda(l4.0) { ((move(l4.0) == \"2015/2016\") ?: false) }, false))} \n[2] nlj inner [] [s1, s2, s3, s4, s5] \n    left \n        [1] ixseek KS(3C53657269652041003C4974616C79002B240104) KS(3C53657269652041003C4974616C79002B2E0104) s4 s1 s2 s3 [] @\"e2663c5d-0995-4459-a457-e66479cb5273\" @\"op3_comp_naz_eta\" true \n    right \n        [2] limit 1ll \n        [2] seek s1 s6 s7 s2 s3 s4 s5 none none [s8 = player_id, s9 = minutes, s10 = season] @\"e2663c5d-0995-4459-a457-e66479cb5273\" true false \n"
+       "stages": "[4] project [s12 = newObj(\"_id\", s11)] \n[4] group [s11] [] \n[4] project [s11 = (s8 ?: null)] \n[2] filter {(traverseF(s9, lambda(l3.0) { ((move(l3.0) > 0) ?: false) }, false) && traverseF(s10, lambda(l4.0) { ((move(l4.0) == \"2015/2016\") ?: false) }, false))} \n[2] nlj inner [] [s1, s2, s3, s4, s5] \n    left \n        [1] ixseek KS(3C53657269652041003C4974616C79002B240104) KS(3C53657269652041003C4974616C79002B2E0104) s4 s1 s2 s3 [] @\"3716a137-87bd-4ff1-9d9b-d6216ab91e8f\" @\"op3_comp_naz_eta\" true \n    right \n        [2] limit 1ll \n        [2] seek s1 s6 s7 s2 s3 s4 s5 none none [s8 = player_id, s9 = minutes, s10 = season] @\"3716a137-87bd-4ff1-9d9b-d6216ab91e8f\" true false \n"
       }
      },
      "rejectedPlans": []
@@ -114,14 +114,14 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 51,
-     "executionTimeMillis": 93,
+     "executionTimeMillis": 66,
      "totalKeysExamined": 1447,
      "totalDocsExamined": 1447,
      "executionStages": {
       "stage": "project",
       "planNodeId": 4,
       "nReturned": 51,
-      "executionTimeMillisEstimate": 4,
+      "executionTimeMillisEstimate": 0,
       "opens": 1,
       "closes": 1,
       "saveState": 3,
@@ -134,7 +134,7 @@
        "stage": "group",
        "planNodeId": 4,
        "nReturned": 51,
-       "executionTimeMillisEstimate": 4,
+       "executionTimeMillisEstimate": 0,
        "opens": 1,
        "closes": 1,
        "saveState": 3,
@@ -152,7 +152,7 @@
         "stage": "project",
         "planNodeId": 4,
         "nReturned": 588,
-        "executionTimeMillisEstimate": 4,
+        "executionTimeMillisEstimate": 0,
         "opens": 1,
         "closes": 1,
         "saveState": 3,
@@ -165,7 +165,7 @@
          "stage": "filter",
          "planNodeId": 2,
          "nReturned": 588,
-         "executionTimeMillisEstimate": 4,
+         "executionTimeMillisEstimate": 0,
          "opens": 1,
          "closes": 1,
          "saveState": 3,
@@ -177,7 +177,7 @@
           "stage": "nlj",
           "planNodeId": 2,
           "nReturned": 1447,
-          "executionTimeMillisEstimate": 2,
+          "executionTimeMillisEstimate": 0,
           "opens": 1,
           "closes": 1,
           "saveState": 3,
@@ -229,7 +229,7 @@
            "stage": "limit",
            "planNodeId": 2,
            "nReturned": 1447,
-           "executionTimeMillisEstimate": 2,
+           "executionTimeMillisEstimate": 0,
            "opens": 1447,
            "closes": 1,
            "saveState": 3,
@@ -240,7 +240,7 @@
             "stage": "seek",
             "planNodeId": 2,
             "nReturned": 1447,
-            "executionTimeMillisEstimate": 2,
+            "executionTimeMillisEstimate": 0,
             "opens": 1447,
             "closes": 1,
             "saveState": 3,
@@ -274,7 +274,7 @@
     }
    },
    "nReturned": 51,
-   "executionTimeMillisEstimate": 5
+   "executionTimeMillisEstimate": 1
   },
   {
    "$lookup": {
@@ -370,7 +370,7 @@
     "_id_"
    ],
    "nReturned": 14,
-   "executionTimeMillisEstimate": 11
+   "executionTimeMillisEstimate": 10
   },
   {
    "$lookup": {
@@ -409,7 +409,7 @@
     "op9_player"
    ],
    "nReturned": 14,
-   "executionTimeMillisEstimate": 17
+   "executionTimeMillisEstimate": 11
   },
   {
    "$lookup": {
@@ -425,7 +425,7 @@
     "_id_"
    ],
    "nReturned": 14,
-   "executionTimeMillisEstimate": 19
+   "executionTimeMillisEstimate": 12
   },
   {
    "$set": {
@@ -436,7 +436,7 @@
     }
    },
    "nReturned": 14,
-   "executionTimeMillisEstimate": 19
+   "executionTimeMillisEstimate": 12
   },
   {
    "$lookup": {
@@ -471,7 +471,7 @@
     "op3_team_data"
    ],
    "nReturned": 407,
-   "executionTimeMillisEstimate": 35
+   "executionTimeMillisEstimate": 24
   },
   {
    "$match": {
@@ -483,7 +483,7 @@
     }
    },
    "nReturned": 393,
-   "executionTimeMillisEstimate": 35
+   "executionTimeMillisEstimate": 24
   },
   {
    "$lookup": {
@@ -579,14 +579,14 @@
     "_id_"
    ],
    "nReturned": 168,
-   "executionTimeMillisEstimate": 93
+   "executionTimeMillisEstimate": 65
   },
   {
    "$unwind": {
     "path": "$g.voci"
    },
    "nReturned": 423,
-   "executionTimeMillisEstimate": 93
+   "executionTimeMillisEstimate": 65
   },
   {
    "$match": {
@@ -598,14 +598,14 @@
     }
    },
    "nReturned": 411,
-   "executionTimeMillisEstimate": 93
+   "executionTimeMillisEstimate": 65
   },
   {
    "$unwind": {
     "path": "$c.voci"
    },
    "nReturned": 1533,
-   "executionTimeMillisEstimate": 93
+   "executionTimeMillisEstimate": 65
   },
   {
    "$match": {
@@ -651,7 +651,7 @@
     }
    },
    "nReturned": 8,
-   "executionTimeMillisEstimate": 93
+   "executionTimeMillisEstimate": 65
   },
   {
    "$group": {
@@ -714,7 +714,7 @@
    "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
    "nReturned": 5,
-   "executionTimeMillisEstimate": 93
+   "executionTimeMillisEstimate": 65
   },
   {
    "$set": {
@@ -725,7 +725,7 @@
     }
    },
    "nReturned": 5,
-   "executionTimeMillisEstimate": 93
+   "executionTimeMillisEstimate": 65
   },
   {
    "$sort": {
@@ -741,7 +741,7 @@
    "spills": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 5,
-   "executionTimeMillisEstimate": 93
+   "executionTimeMillisEstimate": 65
   },
   {
    "$lookup": {
@@ -755,7 +755,7 @@
    "collectionScans": 5,
    "indexesUsed": [],
    "nReturned": 5,
-   "executionTimeMillisEstimate": 93
+   "executionTimeMillisEstimate": 65
   },
   {
    "$project": {
@@ -782,7 +782,7 @@
     "_id": false
    },
    "nReturned": 5,
-   "executionTimeMillisEstimate": 93
+   "executionTimeMillisEstimate": 65
   }
  ],
  "queryShapeHash": "2A4EC184027A942F9C531405B67B9C865E62156CC5119ECB7347717078AA4722",
@@ -1241,7 +1241,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798384648,
+    "t": 1798398007,
     "i": 5
    }
   },
@@ -1257,7 +1257,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798384648,
+   "t": 1798398007,
    "i": 5
   }
  }

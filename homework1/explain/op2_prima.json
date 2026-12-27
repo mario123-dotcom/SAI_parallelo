@@ -17,11 +17,10 @@
       ]
     },
     "indexFilterSet": false,
-    "queryHash": "6574BC5D",
-    "planCacheShapeHash": "6574BC5D",
-    "planCacheKey": "F47BA141",
+    "queryHash": "2AF6187B",
+    "planCacheShapeHash": "2AF6187B",
+    "planCacheKey": "1C8346A7",
     "optimizationTimeMillis": 0,
-    "optimizationTimeMicros": 244,
     "maxIndexedOrSolutionsReached": false,
     "maxIndexedAndSolutionsReached": false,
     "maxScansToExplodeReached": false,
@@ -60,7 +59,6 @@
               }
             ]
           },
-          "nss": "dms_giovani.events",
           "direction": "forward"
         }
       }
@@ -70,21 +68,20 @@
   "executionStats": {
     "executionSuccess": true,
     "nReturned": 1583,
-    "executionTimeMillis": 1309,
-    "executionTimeMicros": 1309550,
+    "executionTimeMillis": 1282,
     "totalKeysExamined": 0,
     "totalDocsExamined": 2667508,
     "executionStages": {
       "isCached": false,
       "stage": "PROJECTION_DEFAULT",
       "nReturned": 1583,
-      "executionTimeMillisEstimate": 1248,
+      "executionTimeMillisEstimate": 1237,
       "works": 2669093,
       "advanced": 1583,
       "needTime": 2667509,
       "needYield": 0,
-      "saveState": 67,
-      "restoreState": 67,
+      "saveState": 65,
+      "restoreState": 65,
       "isEOF": 1,
       "transformBy": {
         "match_date": 1,
@@ -93,17 +90,16 @@
         "pass.end_location": 1,
         "pass.outcome": 1
       },
-      "peakTrackedMemBytes": 0,
       "inputStage": {
         "stage": "SORT",
         "nReturned": 1583,
-        "executionTimeMillisEstimate": 1188,
+        "executionTimeMillisEstimate": 1227,
         "works": 2669093,
         "advanced": 1583,
         "needTime": 2667509,
         "needYield": 0,
-        "saveState": 67,
-        "restoreState": 67,
+        "saveState": 65,
+        "restoreState": 65,
         "isEOF": 1,
         "sortPattern": {
           "match_date": 1,
@@ -114,10 +110,7 @@
         "totalDataSizeSorted": 1407608,
         "usedDisk": false,
         "spills": 0,
-        "spilledRecords": 0,
-        "spilledBytes": 0,
         "spilledDataStorageSize": 0,
-        "peakTrackedMemBytes": 1407608,
         "inputStage": {
           "stage": "COLLSCAN",
           "filter": {
@@ -135,24 +128,21 @@
             ]
           },
           "nReturned": 1583,
-          "executionTimeMillisEstimate": 1104,
+          "executionTimeMillisEstimate": 1207,
           "works": 2667509,
           "advanced": 1583,
           "needTime": 2665925,
           "needYield": 0,
-          "saveState": 67,
-          "restoreState": 67,
+          "saveState": 65,
+          "restoreState": 65,
           "isEOF": 1,
-          "nss": "dms_giovani.events",
           "direction": "forward",
-          "docsExamined": 2667508,
-          "seeks": 0
+          "docsExamined": 2667508
         }
       }
     }
   },
   "queryShapeHash": "AAC05962B80E4FC2087882E3C4CF078AE9B4A3F6B3A204D11B00E043A4353477",
-  "peakTrackedMemBytes": 1407608,
   "command": {
     "find": "events",
     "filter": {
@@ -173,15 +163,20 @@
     "$db": "dms_giovani"
   },
   "serverInfo": {
-    "host": "vm",
+    "host": "armann",
     "port": 27017,
-    "version": "9.0.9",
-    "gitVersion": "nogitversion"
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
   },
   "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
     "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
     "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
     "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
     "internalQueryFrameworkControl": "trySbeRestricted",
     "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
   },
@@ -189,8 +184,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798024014,
-        "i": 379
+        "t": 1798397717,
+        "i": 150
       }
     },
     "signature": {
@@ -205,8 +200,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798024014,
-      "i": 379
+      "t": 1798397717,
+      "i": 150
     }
   }
 }

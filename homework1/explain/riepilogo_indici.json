@@ -1,6 +1,6 @@
 {
   "ambiente": {
-    "mongodb": "9.0.9",
+    "mongodb": "8.0.38",
     "ripetizioni": 3
   },
   "parametri": {
@@ -109,7 +109,7 @@
           "name": "op2_player_type_date_index"
         }
       ],
-      "secondi_creazione": 8.3,
+      "secondi_creazione": 4.6,
       "prima": {
         "stages": [
           "PROJECTION_DEFAULT",
@@ -119,11 +119,11 @@
         "nReturned": 1583,
         "totalKeysExamined": 0,
         "totalDocsExamined": 2667508,
-        "executionTimeMillis_mediana": 1312,
+        "executionTimeMillis_mediana": 1213,
         "executionTimeMillis_runs": [
-          1376,
-          1312,
-          1309
+          893,
+          1213,
+          1282
         ]
       },
       "dopo": {
@@ -135,11 +135,11 @@
         "nReturned": 1583,
         "totalKeysExamined": 1583,
         "totalDocsExamined": 1583,
-        "executionTimeMillis_mediana": 4,
+        "executionTimeMillis_mediana": 2,
         "executionTimeMillis_runs": [
-          7,
           4,
-          3
+          2,
+          2
         ]
       }
     },
@@ -173,7 +173,7 @@
           "name": "op5_match_index"
         }
       ],
-      "secondi_creazione": 8.1,
+      "secondi_creazione": 2.8,
       "prima": {
         "stages": [
           "SORT",
@@ -182,11 +182,11 @@
         "nReturned": 3683,
         "totalKeysExamined": 0,
         "totalDocsExamined": 2667508,
-        "executionTimeMillis_mediana": 1076,
+        "executionTimeMillis_mediana": 1040,
         "executionTimeMillis_runs": [
-          1092,
-          1063,
-          1076
+          974,
+          1040,
+          1132
         ]
       },
       "dopo": {
@@ -197,11 +197,11 @@
         "nReturned": 3683,
         "totalKeysExamined": 3683,
         "totalDocsExamined": 3683,
-        "executionTimeMillis_mediana": 3,
+        "executionTimeMillis_mediana": 2,
         "executionTimeMillis_runs": [
-          4,
           3,
-          3
+          2,
+          2
         ]
       }
     },
@@ -254,7 +254,7 @@
           "max": 121
         }
       ],
-      "secondi_creazione": 8.2,
+      "secondi_creazione": 3.6,
       "prima": {
         "stages": [
           "PROJECTION_DEFAULT",
@@ -263,11 +263,11 @@
         "nReturned": 6357,
         "totalKeysExamined": 0,
         "totalDocsExamined": 2667508,
-        "executionTimeMillis_mediana": 1304,
+        "executionTimeMillis_mediana": 900,
         "executionTimeMillis_runs": [
-          1315,
-          1261,
-          1304
+          1053,
+          900,
+          889
         ]
       },
       "dopo": {
@@ -279,11 +279,11 @@
         "nReturned": 6357,
         "totalKeysExamined": 145768,
         "totalDocsExamined": 57107,
-        "executionTimeMillis_mediana": 338,
+        "executionTimeMillis_mediana": 210,
         "executionTimeMillis_runs": [
-          382,
-          292,
-          338
+          232,
+          210,
+          206
         ]
       },
       "scelto": false
@@ -337,7 +337,7 @@
           "max": 121
         }
       ],
-      "secondi_creazione": 6.2,
+      "secondi_creazione": 3.5,
       "prima": {
         "stages": [
           "PROJECTION_DEFAULT",
@@ -346,11 +346,11 @@
         "nReturned": 6357,
         "totalKeysExamined": 0,
         "totalDocsExamined": 2667508,
-        "executionTimeMillis_mediana": 1356,
+        "executionTimeMillis_mediana": 876,
         "executionTimeMillis_runs": [
-          2020,
-          1296,
-          1356
+          876,
+          868,
+          894
         ]
       },
       "dopo": {
@@ -362,11 +362,11 @@
         "nReturned": 6357,
         "totalKeysExamined": 145768,
         "totalDocsExamined": 23463,
-        "executionTimeMillis_mediana": 136,
+        "executionTimeMillis_mediana": 95,
         "executionTimeMillis_runs": [
-          187,
-          136,
-          131
+          127,
+          95,
+          92
         ]
       },
       "scelto": true
@@ -414,11 +414,11 @@
         "nReturned": 19693,
         "totalKeysExamined": 2650597,
         "totalDocsExamined": 5298706,
-        "executionTimeMillis_mediana": 39963,
+        "executionTimeMillis_mediana": 14666,
         "executionTimeMillis_runs": [
-          39963,
-          46328,
-          39268
+          16673,
+          14559,
+          14666
         ]
       }
     },
@@ -464,7 +464,7 @@
           }
         }
       ],
-      "secondi_creazione": 1.2,
+      "secondi_creazione": 1.0,
       "prima": {
         "stages": [
           "PROJECTION_DEFAULT",
@@ -473,11 +473,11 @@
         "nReturned": 327,
         "totalKeysExamined": 0,
         "totalDocsExamined": 2667508,
-        "executionTimeMillis_mediana": 1122,
+        "executionTimeMillis_mediana": 816,
         "executionTimeMillis_runs": [
-          1144,
-          1121,
-          1122
+          814,
+          816,
+          820
         ]
       },
       "dopo": {
@@ -492,7 +492,7 @@
         "executionTimeMillis_mediana": 1,
         "executionTimeMillis_runs": [
           2,
-          1,
+          0,
           1
         ]
       },
@@ -505,11 +505,11 @@
         "nReturned": 327,
         "totalKeysExamined": 41401,
         "totalDocsExamined": 41401,
-        "executionTimeMillis_mediana": 41,
+        "executionTimeMillis_mediana": 37,
         "executionTimeMillis_runs": [
-          42,
-          41,
-          41
+          54,
+          37,
+          34
         ]
       },
       "scelta_planner_con_entrambi": {
@@ -521,11 +521,11 @@
         "nReturned": 327,
         "totalKeysExamined": 327,
         "totalDocsExamined": 327,
-        "executionTimeMillis_mediana": 1,
+        "executionTimeMillis_mediana": 0,
         "executionTimeMillis_runs": [
           1,
-          1,
-          1
+          0,
+          0
         ]
       },
       "dimensione_parziale_byte": 274432,
@@ -558,7 +558,7 @@
           "name": "scartato_type"
         }
       ],
-      "secondi_creazione": 6.6,
+      "secondi_creazione": 2.7,
       "prima": {
         "stages": [
           "PROJECTION_SIMPLE",
@@ -567,11 +567,11 @@
         "nReturned": 742283,
         "totalKeysExamined": 0,
         "totalDocsExamined": 2667508,
-        "executionTimeMillis_mediana": 1179,
+        "executionTimeMillis_mediana": 889,
         "executionTimeMillis_runs": [
-          1187,
-          1179,
-          1165
+          894,
+          883,
+          889
         ]
       },
       "dopo": {
@@ -583,11 +583,11 @@
         "nReturned": 742283,
         "totalKeysExamined": 742283,
         "totalDocsExamined": 742283,
-        "executionTimeMillis_mediana": 902,
+        "executionTimeMillis_mediana": 807,
         "executionTimeMillis_runs": [
-          902,
-          1173,
-          884
+          845,
+          806,
+          807
         ]
       },
       "tipo_raro_dopo": {
@@ -626,11 +626,11 @@
           "nReturned": 2244576,
           "totalKeysExamined": 0,
           "totalDocsExamined": 2667508,
-          "executionTimeMillis_mediana": 1082,
+          "executionTimeMillis_mediana": 794,
           "executionTimeMillis_runs": [
-            1098,
-            1069,
-            1082
+            794,
+            793,
+            803
           ]
         },
         "dopo": {
@@ -641,11 +641,11 @@
           "nReturned": 2244576,
           "totalKeysExamined": 2244580,
           "totalDocsExamined": 2244576,
-          "executionTimeMillis_mediana": 2091,
+          "executionTimeMillis_mediana": 1919,
           "executionTimeMillis_runs": [
-            2140,
-            2088,
-            2091
+            1939,
+            1919,
+            1898
           ],
           "piani_scartati_dal_planner": 0
         }
@@ -705,7 +705,7 @@
           "name": "op3_comp_naz_eta"
         }
       ],
-      "secondi_creazione": 0.2,
+      "secondi_creazione": 0.1,
       "prima": {
         "stages": [
           "GROUP",
@@ -715,11 +715,11 @@
         "nReturned": 20,
         "totalKeysExamined": 0,
         "totalDocsExamined": 30428,
-        "executionTimeMillis_mediana": 28,
+        "executionTimeMillis_mediana": 8,
         "executionTimeMillis_runs": [
-          37,
-          28,
-          28
+          10,
+          8,
+          8
         ]
       },
       "dopo": {
@@ -732,11 +732,11 @@
         "nReturned": 20,
         "totalKeysExamined": 1555,
         "totalDocsExamined": 1555,
-        "executionTimeMillis_mediana": 16,
+        "executionTimeMillis_mediana": 4,
         "executionTimeMillis_runs": [
-          18,
-          16,
-          14
+          5,
+          3,
+          4
         ]
       }
     },
@@ -859,11 +859,11 @@
         "nReturned": 10,
         "totalKeysExamined": 0,
         "totalDocsExamined": 1335,
-        "executionTimeMillis_mediana": 0,
+        "executionTimeMillis_mediana": 1,
         "executionTimeMillis_runs": [
-          2,
-          0,
-          0
+          1,
+          1,
+          1
         ]
       },
       "scelta_planner": {
@@ -1441,11 +1441,11 @@
         "nReturned": 57,
         "totalKeysExamined": 121,
         "totalDocsExamined": 111,
-        "executionTimeMillis_mediana": 3,
+        "executionTimeMillis_mediana": 6,
         "executionTimeMillis_runs": [
-          4,
-          3,
-          2
+          8,
+          6,
+          5
         ]
       },
       "senza_2dsphere_planner": {
@@ -1458,11 +1458,11 @@
         "nReturned": 57,
         "totalKeysExamined": 346,
         "totalDocsExamined": 346,
-        "executionTimeMillis_mediana": 2,
+        "executionTimeMillis_mediana": 3,
         "executionTimeMillis_runs": [
+          4,
           3,
-          2,
-          2
+          3
         ]
       }
     },
@@ -1509,11 +1509,11 @@
         "nReturned": 422,
         "totalKeysExamined": 0,
         "totalDocsExamined": 30428,
-        "executionTimeMillis_mediana": 9,
+        "executionTimeMillis_mediana": 8,
         "executionTimeMillis_runs": [
-          9,
-          9,
-          9
+          8,
+          8,
+          7
         ]
       },
       "dopo": {
@@ -1526,7 +1526,7 @@
         "totalDocsExamined": 422,
         "executionTimeMillis_mediana": 0,
         "executionTimeMillis_runs": [
-          1,
+          0,
           0,
           0
         ]
@@ -1537,7 +1537,7 @@
           "totalKeysExamined": 0,
           "collectionScans": 46,
           "indexesUsed": [],
-          "executionTimeMillisEstimate": 702
+          "executionTimeMillisEstimate": 530
         },
         "dopo": {
           "totalDocsExamined": 12412,
@@ -1546,7 +1546,7 @@
           "indexesUsed": [
             "op3_team_data"
           ],
-          "executionTimeMillisEstimate": 27
+          "executionTimeMillisEstimate": 21
         }
       }
     },
@@ -1557,39 +1557,39 @@
       "descrizione": "delete_many + insert_many degli eventi della partita 3753972",
       "senza_indici": {
         "eventi": 3683,
-        "delete_ms_mediana": 1098.7,
-        "insert_ms_mediana": 74.1,
+        "delete_ms_mediana": 944.2,
+        "insert_ms_mediana": 91.2,
         "runs": [
           {
-            "delete_ms": 1098.7,
-            "insert_ms": 75.2
+            "delete_ms": 944.2,
+            "insert_ms": 91.3
           },
           {
-            "delete_ms": 1098.8,
-            "insert_ms": 72.1
+            "delete_ms": 948.3,
+            "insert_ms": 80.2
           },
           {
-            "delete_ms": 1094.0,
-            "insert_ms": 74.1
+            "delete_ms": 932.4,
+            "insert_ms": 91.2
           }
         ]
       },
       "con_indici": {
         "eventi": 3683,
-        "delete_ms_mediana": 78.0,
-        "insert_ms_mediana": 109.2,
+        "delete_ms_mediana": 57.2,
+        "insert_ms_mediana": 107.0,
         "runs": [
           {
-            "delete_ms": 163.6,
-            "insert_ms": 109.9
+            "delete_ms": 75.5,
+            "insert_ms": 107.0
           },
           {
-            "delete_ms": 75.1,
-            "insert_ms": 108.1
+            "delete_ms": 57.2,
+            "insert_ms": 103.0
           },
           {
-            "delete_ms": 78.0,
-            "insert_ms": 109.2
+            "delete_ms": 54.1,
+            "insert_ms": 107.9
           }
         ]
       },
@@ -1604,19 +1604,19 @@
   ],
   "dimensione_indici_finali_byte": {
     "events": {
-      "_id_": 318066688,
-      "op2_player_type_date_index": 43175936,
-      "op5_match_index": 26927104,
-      "op4_loc2d_u23": 27668480,
-      "tiri_team_date_parziale": 274432
+      "_id_": 259743744,
+      "op2_player_type_date_index": 43294720,
+      "op5_match_index": 27004928,
+      "op4_loc2d_u23": 29716480,
+      "tiri_team_date_parziale": 294912
     },
     "appearances": {
-      "_id_": 987136,
+      "_id_": 1536000,
       "op3_comp_naz_eta": 540672,
       "op3_team_data": 376832
     },
     "players": {
-      "_id_": 49152,
+      "_id_": 81920,
       "q1_esr_naz_minuti_dob": 53248,
       "q4_nascita_2dsphere": 36864
     }

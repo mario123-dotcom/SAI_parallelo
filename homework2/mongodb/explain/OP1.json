@@ -38,7 +38,7 @@
  "executionStats": {
   "executionSuccess": true,
   "nReturned": 1,
-  "executionTimeMillis": 1,
+  "executionTimeMillis": 0,
   "totalKeysExamined": 1,
   "totalDocsExamined": 1,
   "executionStages": {
@@ -118,7 +118,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798384640,
+    "t": 1798398001,
     "i": 1
    }
   },
@@ -134,7 +134,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798384640,
+   "t": 1798398001,
    "i": 1
   }
  }

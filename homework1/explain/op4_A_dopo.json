@@ -33,11 +33,10 @@
       ]
     },
     "indexFilterSet": false,
-    "queryHash": "44225AD9",
-    "planCacheShapeHash": "44225AD9",
-    "planCacheKey": "BDC08744",
+    "queryHash": "98BD7D4A",
+    "planCacheShapeHash": "98BD7D4A",
+    "planCacheKey": "30E136FB",
     "optimizationTimeMillis": 0,
-    "optimizationTimeMicros": 319,
     "maxIndexedOrSolutionsReached": false,
     "maxIndexedAndSolutionsReached": false,
     "maxScansToExplodeReached": false,
@@ -77,7 +76,6 @@
             }
           ]
         },
-        "nss": "dms_giovani.events",
         "inputStage": {
           "stage": "IXSCAN",
           "filter": {
@@ -85,7 +83,6 @@
               "$eq": "Ball Receipt*"
             }
           },
-          "nss": "dms_giovani.events",
           "keyPattern": {
             "location": "2d",
             "type": 1
@@ -128,28 +125,26 @@
   "executionStats": {
     "executionSuccess": true,
     "nReturned": 6357,
-    "executionTimeMillis": 338,
-    "executionTimeMicros": 338464,
+    "executionTimeMillis": 206,
     "totalKeysExamined": 145768,
     "totalDocsExamined": 57107,
     "executionStages": {
       "isCached": false,
       "stage": "PROJECTION_DEFAULT",
       "nReturned": 6357,
-      "executionTimeMillisEstimate": 323,
+      "executionTimeMillisEstimate": 205,
       "works": 145768,
       "advanced": 6357,
       "needTime": 139410,
       "needYield": 0,
-      "saveState": 18,
-      "restoreState": 18,
+      "saveState": 11,
+      "restoreState": 11,
       "isEOF": 1,
       "transformBy": {
         "location": 1,
         "player.name": 1,
         "team.name": 1
       },
-      "peakTrackedMemBytes": 0,
       "inputStage": {
         "stage": "FETCH",
         "filter": {
@@ -178,15 +173,14 @@
           ]
         },
         "nReturned": 6357,
-        "executionTimeMillisEstimate": 321,
+        "executionTimeMillisEstimate": 205,
         "works": 145768,
         "advanced": 6357,
         "needTime": 139410,
         "needYield": 0,
-        "saveState": 18,
-        "restoreState": 18,
+        "saveState": 11,
+        "restoreState": 11,
         "isEOF": 1,
-        "nss": "dms_giovani.events",
         "docsExamined": 57107,
         "alreadyHasObj": 0,
         "inputStage": {
@@ -197,15 +191,14 @@
             }
           },
           "nReturned": 57107,
-          "executionTimeMillisEstimate": 48,
+          "executionTimeMillisEstimate": 42,
           "works": 145768,
           "advanced": 57107,
           "needTime": 88660,
           "needYield": 0,
-          "saveState": 18,
-          "restoreState": 18,
+          "saveState": 11,
+          "restoreState": 11,
           "isEOF": 1,
-          "nss": "dms_giovani.events",
           "keyPattern": {
             "location": "2d",
             "type": 1
@@ -243,8 +236,7 @@
           "keysExamined": 145768,
           "seeks": 8,
           "dupsTested": 0,
-          "dupsDropped": 0,
-          "peakTrackedMemBytes": 0
+          "dupsDropped": 0
         }
       }
     }
@@ -278,15 +270,20 @@
     "$db": "dms_giovani"
   },
   "serverInfo": {
-    "host": "vm",
+    "host": "armann",
     "port": 27017,
-    "version": "9.0.9",
-    "gitVersion": "nogitversion"
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
   },
   "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
     "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
     "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
     "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
     "internalQueryFrameworkControl": "trySbeRestricted",
     "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
   },
@@ -294,7 +291,7 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798024050,
+        "t": 1798397737,
         "i": 3
       }
     },
@@ -310,7 +307,7 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798024050,
+      "t": 1798397737,
       "i": 3
     }
   }

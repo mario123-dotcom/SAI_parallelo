@@ -545,11 +545,10 @@
    ]
   },
   "indexFilterSet": false,
-  "queryHash": "D373F621",
-  "planCacheShapeHash": "D373F621",
-  "planCacheKey": "835D9293",
-  "optimizationTimeMillis": 5,
-  "optimizationTimeMicros": 5137,
+  "queryHash": "05A34B59",
+  "planCacheShapeHash": "05A34B59",
+  "planCacheKey": "E2C1122E",
+  "optimizationTimeMillis": 3,
   "maxIndexedOrSolutionsReached": false,
   "maxIndexedAndSolutionsReached": false,
   "maxScansToExplodeReached": false,
@@ -1115,10 +1114,8 @@
        }
       ]
      },
-     "nss": "dms_giovani.players",
      "inputStage": {
       "stage": "IXSCAN",
-      "nss": "dms_giovani.players",
       "keyPattern": {
        "wikidata.birth_location": "2dsphere"
       },
@@ -1733,10 +1730,8 @@
         }
        ]
       },
-      "nss": "dms_giovani.players",
       "inputStage": {
        "stage": "IXSCAN",
-       "nss": "dms_giovani.players",
        "keyPattern": {
         "nationality": 1,
         "season_totals.minutes": -1,
@@ -2082,10 +2077,8 @@
         }
        ]
       },
-      "nss": "dms_giovani.players",
       "inputStage": {
        "stage": "IXSCAN",
-       "nss": "dms_giovani.players",
        "keyPattern": {
         "_id": 1
        },
@@ -2351,8 +2344,7 @@
  "executionStats": {
   "executionSuccess": true,
   "nReturned": 111,
-  "executionTimeMillis": 5,
-  "executionTimeMicros": 5249,
+  "executionTimeMillis": 3,
   "totalKeysExamined": 222,
   "totalDocsExamined": 205,
   "executionStages": {
@@ -2364,8 +2356,8 @@
    "advanced": 111,
    "needTime": 222,
    "needYield": 0,
-   "saveState": 1,
-   "restoreState": 1,
+   "saveState": 0,
+   "restoreState": 0,
    "isEOF": 1,
    "sortPattern": {
     "wikidata.dob": -1
@@ -2375,10 +2367,7 @@
    "totalDataSizeSorted": 17176,
    "usedDisk": false,
    "spills": 0,
-   "spilledRecords": 0,
-   "spilledBytes": 0,
    "spilledDataStorageSize": 0,
-   "peakTrackedMemBytes": 17176,
    "inputStage": {
     "stage": "PROJECTION_DEFAULT",
     "nReturned": 111,
@@ -2387,8 +2376,8 @@
     "advanced": 111,
     "needTime": 110,
     "needYield": 0,
-    "saveState": 1,
-    "restoreState": 1,
+    "saveState": 0,
+    "restoreState": 0,
     "isEOF": 1,
     "transformBy": {
      "_id": 0,
@@ -2397,7 +2386,6 @@
      "wikidata.dob": 1,
      "season_totals.minutes": 1
     },
-    "peakTrackedMemBytes": 0,
     "inputStage": {
      "stage": "FETCH",
      "filter": {
@@ -2948,10 +2936,9 @@
      "advanced": 111,
      "needTime": 110,
      "needYield": 0,
-     "saveState": 1,
-     "restoreState": 1,
+     "saveState": 0,
+     "restoreState": 0,
      "isEOF": 1,
-     "nss": "dms_giovani.players",
      "docsExamined": 205,
      "alreadyHasObj": 0,
      "inputStage": {
@@ -2962,10 +2949,9 @@
       "advanced": 205,
       "needTime": 16,
       "needYield": 0,
-      "saveState": 1,
-      "restoreState": 1,
+      "saveState": 0,
+      "restoreState": 0,
       "isEOF": 1,
-      "nss": "dms_giovani.players",
       "keyPattern": {
        "wikidata.birth_location": "2dsphere"
       },
@@ -3022,15 +3008,13 @@
       "keysExamined": 222,
       "seeks": 17,
       "dupsTested": 0,
-      "dupsDropped": 0,
-      "peakTrackedMemBytes": 0
+      "dupsDropped": 0
      }
     }
    }
   }
  },
  "queryShapeHash": "168175E42E32102A1F1DAFA30A2ED44B2B4AE323D1BC9B2112349C8C728F536B",
- "peakTrackedMemBytes": 47794,
  "command": {
   "find": "players",
   "filter": {
@@ -3578,15 +3562,20 @@
   "$db": "dms_giovani"
  },
  "serverInfo": {
-  "host": "vm",
+  "host": "armann",
   "port": 27017,
-  "version": "9.0.9",
-  "gitVersion": "nogitversion"
+  "version": "8.0.38",
+  "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
  },
  "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
   "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
   "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
   "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
   "internalQueryFrameworkControl": "trySbeRestricted",
   "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
  },
@@ -3594,8 +3583,8 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798024312,
-    "i": 1
+    "t": 1798397815,
+    "i": 767
    }
   },
   "signature": {
@@ -3610,8 +3599,8 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798024312,
-   "i": 1
+   "t": 1798397815,
+   "i": 767
   }
  }
 }

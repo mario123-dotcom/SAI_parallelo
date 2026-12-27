@@ -1,4 +1,4 @@
-OP3 - con tutti i vincoli e gli indici: 14434 db hits, 8 righe, mediana 6.8 ms su 20 esecuzioni (min 5.4, max 14.5)
+OP3 - con tutti i vincoli e gli indici: 14434 db hits, 8 righe, mediana 5.5 ms su 20 esecuzioni (min 4.9, max 11.9)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           8          0  nazionalita, fascia, giocatori, dopo, gia_prima, incerto, carriera_assente, nessuna_evidenza

@@ -1,4 +1,4 @@
-OP9 - con tutti i vincoli e gli indici: 138420 db hits, 5 righe, mediana 16.6 ms su 20 esecuzioni (min 15.3, max 37.4)
+OP9 - con tutti i vincoli e gli indici: 138340 db hits, 5 righe, mediana 16.1 ms su 20 esecuzioni (min 15.3, max 33.0)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           5          0  da, da_qid, a, a_qid, compagni, coppie, numero
@@ -7,7 +7,7 @@ ProduceResults                                           5          0  da, da_qi
       Projection                                         5         10  size(coppie) AS numero, vecchio.qid AS da_qid, nuovo.qid AS a_qid
         EagerAggregation                                 5         48  vecchio, nuovo, count(DISTINCT compagno) AS compagni, collect_distinct(CaseExpression(None,ArraySeq((LessThan(
           Filter                                         8       1047  NOT c1 = c2 AND NOT c1.giovanile AND (c1.presenze > $autoint_9 AND cache[c1.inizio] >= RuntimeConstant(date($a
-            Expand(Into)                               280      71034  (nuovo)<-[c1:CARRIERA]-(g)
+            Expand(Into)                               280      70954  (nuovo)<-[c1:CARRIERA]-(g)
               Filter                                  7670      29891  NOT nuovo = vecchio AND NOT c2.giovanile AND c2.presenze > $autoint_10 AND nuovo:Club
                 Expand(All)                          11930      23297  (compagno)-[c2:CARRIERA]->(nuovo)
                   Filter                              1467       3329  NOT g = compagno AND NOT s2 = s1 AND s2.minuti > $autoint_8 AND compagno:Giocatore

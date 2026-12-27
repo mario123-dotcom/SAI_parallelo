@@ -230,55 +230,55 @@ Si è deciso di non imporre un vincolo: `wikidata.dob` facoltativa (22 giocatori
 
 ## 6. Indici
 
-Misure con MongoDB 9.0.9; i tempi sono mediane di tre prove.
+Misure con MongoDB 8.0.38; i tempi sono mediane di tre prove.
 
 | Indice | OP servite | Stage prima → dopo | docsExamined prima → dopo | keysExamined | nReturned | ms prima → dopo | File explain |
 |--------|------------|--------------------|---------------------------|--------------|-----------|-----------------|--------------|
-| `events {player.id:1, type:1, match_date:1, index:1}` | OP2 | SORT+COLLSCAN → FETCH+IXSCAN | 2.667.508 → 1.583 | 1.583 | 1.583 | 1.312 → 4 | `op2_*` |
-| `events {match_id:1, index:1}` | OP5 | SORT+COLLSCAN → FETCH+IXSCAN | 2.667.508 → 3.683 | 3.683 | 3.683 | 1.076 → 3 | `op5_*` |
-| `events {location:"2d", player.u23:1}`, `min:0, max:121` | OP4, Q3, A6 | COLLSCAN → FETCH+IXSCAN | 2.667.508 → 23.463 | 145.768 | 6.357 | 1.356 → 136 | `op4_B_*` |
-| `events {team.id:1, match_date:1}` parziale (`type: "Shot"`) | OP2 (tiri di una squadra in un periodo) | COLLSCAN → FETCH+IXSCAN | 2.667.508 → 327 | 327 | 327 | 1.122 → 1 | `tiri_*` |
-| `appearances {competition:1, nationality:1, age_at_match:1}` | OP3, Q2, A3 | GROUP+COLLSCAN → GROUP+FETCH+IXSCAN | 30.428 → 1.555 | 1.555 | 20 gruppi | 28 → 16 | `op3_*` |
-| `appearances {team_id:1, match_date:1}` | OP3 (per periodo in panchina; A5) | COLLSCAN → FETCH+IXSCAN | 30.428 → 422 | 422 | 422 | 9 → 0 | `a5_periodo_*`, `a5_lookup_*` |
-| `players {nationality:1, season_totals.minutes:-1, wikidata.dob:1}` | OP3 (classifica; Q1) | SORT+COLLSCAN → LIMIT+FETCH+IXSCAN | 1.335 → 10 | 214 | 10 | 0 → 0 | `q1_esr_senza_indice.json`, `q1_esr_dopo.json` |
-| `players {wikidata.birth_location:"2dsphere"}` | OP3 (area di nascita; Q4) | SORT+COLLSCAN → SORT+FETCH+IXSCAN | 1.335 → 111 | 121 | 57 | 1 → 3 | `q4_2dsphere_*` |
+| `events {player.id:1, type:1, match_date:1, index:1}` | OP2 | SORT+COLLSCAN → FETCH+IXSCAN | 2.667.508 → 1.583 | 1.583 | 1.583 | 1.213 → 2 | `op2_*` |
+| `events {match_id:1, index:1}` | OP5 | SORT+COLLSCAN → FETCH+IXSCAN | 2.667.508 → 3.683 | 3.683 | 3.683 | 1.040 → 2 | `op5_*` |
+| `events {location:"2d", player.u23:1}`, `min:0, max:121` | OP4, Q3, A6 | COLLSCAN → FETCH+IXSCAN | 2.667.508 → 23.463 | 145.768 | 6.357 | 876 → 95 | `op4_B_*` |
+| `events {team.id:1, match_date:1}` parziale (`type: "Shot"`) | OP2 (tiri di una squadra in un periodo) | COLLSCAN → FETCH+IXSCAN | 2.667.508 → 327 | 327 | 327 | 816 → 1 | `tiri_*` |
+| `appearances {competition:1, nationality:1, age_at_match:1}` | OP3, Q2, A3 | GROUP+COLLSCAN → GROUP+FETCH+IXSCAN | 30.428 → 1.555 | 1.555 | 20 gruppi | 8 → 4 | `op3_*` |
+| `appearances {team_id:1, match_date:1}` | OP3 (per periodo in panchina; A5) | COLLSCAN → FETCH+IXSCAN | 30.428 → 422 | 422 | 422 | 8 → 0 | `a5_periodo_*`, `a5_lookup_*` |
+| `players {nationality:1, season_totals.minutes:-1, wikidata.dob:1}` | OP3 (classifica; Q1) | SORT+COLLSCAN → LIMIT+FETCH+IXSCAN | 1.335 → 10 | 214 | 10 | 1 → 0 | `q1_esr_senza_indice.json`, `q1_esr_dopo.json` |
+| `players {wikidata.birth_location:"2dsphere"}` | OP3 (area di nascita; Q4) | SORT+COLLSCAN → SORT+FETCH+IXSCAN | 1.335 → 111 | 121 | 57 | 1 → 6 | `q4_2dsphere_*` |
 
 OP1 e l'upsert di OP6 usano l'indice predefinito su _id (per OP1 EXPRESS_IXSCAN, 1 chiave, 1 documento: op1_scheda_partita.json)
 
 **Indice `{player.id, type, match_date, index}` su `events` (composto)**
 - *A cosa serve:* Elenca gli eventi di un certo tipo di un giocatore, già in ordine cronologico. È la pagina profilo di OP2: "tutti i passaggi di Alessio Romagnoli nella stagione, dal primo all'ultimo".
 - *Come funziona:* l'indice è un elenco ordinato per giocatore, poi per tipo, poi per data e posizione nella partita. MongoDB salta al blocco "Romagnoli – passaggi" e lo legge dall'inizio alla fine: gli eventi escono già ordinati. Prima le uguaglianze, poi l'ordinamento (ESR).
-- *Cosa cambia:* senza indice legge tutti i 2.667.508 eventi e li ordina in memoria (1.312 ms), mentre con l'indice legge solo i 1.583 passaggi richiesti, senza ordinamento (4 ms).
+- *Cosa cambia:* senza indice legge tutti i 2.667.508 eventi e li ordina in memoria (1.213 ms), mentre con l'indice legge solo i 1.583 passaggi richiesti, senza ordinamento (2 ms).
 
 **Indice `{match_id, index}` su `events` (composto)**
 - *A cosa serve:* Trova tutti gli eventi di una partita, in ordine. Serve a OP5: per ricaricare una partita bisogna prima trovare e cancellare i suoi eventi (circa 3.500).
 - *Come funziona:* Elenco ordinato per partita e, dentro la partita, per numero progressivo dell'evento.
-- *Cosa cambia:* La lettura passa da 1.076 a 3 ms; la cancellazione da 1.099 a 78 ms, perché senza indice anche per cancellare bisogna scorrere tutta la collezione. Il prezzo: ogni inserimento aggiorna anche gli indici, e inserire i 3.683 eventi del test passa da 74 a 109 ms, accettabile per un'operazione a bassa frequenza.
+- *Cosa cambia:* La lettura passa da 1.040 a 2 ms; la cancellazione da 944 a 57 ms, perché senza indice anche per cancellare bisogna scorrere tutta la collezione. Il prezzo: ogni inserimento aggiorna anche gli indici, e inserire i 3.683 eventi del test passa da 91 a 107 ms, accettabile per un'operazione a bassa frequenza.
 
 **Indice `{location:"2d", player.u23}` su `events` (geospaziale 2d composto, `min:0, max:121`)**
 - *A cosa serve:* Trova gli eventi avvenuti in una zona del campo. È la mappa di OP4: "tutti i palloni ricevuti in area di rigore da giocatori Under 23". Lo usano anche Q3 (azioni nella trequarti) e A6 (ricezioni vicino al dischetto).
 - *Come funziona:* Le coordinate sono punti su un piano 2d (il campo, 120×80). L'indice divide il campo in celle e legge solo quelle che toccano la zona richiesta. Il secondo campo scarta subito gli eventi dei giocatori non Under 23. `max: 121` perché alcuni eventi hanno x = 120.
-- *Cosa cambia:* Da 2.667.508 a 23.463 documenti letti, da 1.356 a 136 ms. L'alternativa con `type` al posto di `player.u23` ne legge 57.107 (338 ms).
+- *Cosa cambia:* Da 2.667.508 a 23.463 documenti letti, da 876 a 95 ms. L'alternativa con `type` al posto di `player.u23` ne legge 57.107 (210 ms).
 
 **Indice `{team.id, match_date}` su `events`, parziale (solo `type: "Shot"`)**
 - *A cosa serve:* Trova i tiri di una squadra in un periodo (OP2), ad esempio "i tiri della Juventus nel girone di ritorno".
 - *Come funziona:* Un indice parziale contiene solo i documenti che rispettano un filtro: qui i tiri, circa un evento su cento. La query deve contenere `type: "Shot"`, altrimenti MongoDB non può usarlo.
-- *Cosa cambia:* Da 2.667.508 a 327 documenti letti, da 1.122 a 1 ms. Pesa 0,27 MB contro i 23,9 MB dell'indice completo sugli stessi campi, che inoltre legge 41.401 documenti (41 ms) perché non distingue i tiri dagli altri eventi.
+- *Cosa cambia:* Da 2.667.508 a 327 documenti letti, da 816 a 1 ms. Pesa 0,27 MB contro i 23,9 MB dell'indice completo sugli stessi campi, che inoltre legge 41.401 documenti (37 ms) perché non distingue i tiri dagli altri eventi.
 
 **Indice `{competition, nationality, age_at_match}` su `appearances` (composto)**
 - *A cosa serve:* Seleziona le presenze di un gruppo di giocatori per campionato, nazionalità ed età. È il cruscotto di OP3: "minuti giocati dagli italiani Under 23 in Serie A, squadra per squadra".
 - *Come funziona:* Due uguaglianze (campionato, nazionalità), poi l'intervallo sull'età (ESR). `season` è escluso: c'è una sola stagione, e un campo che vale sempre uguale non seleziona nulla.
-- *Cosa cambia:* Da 30.428 a 1.555 documenti letti. La collezione è piccola, quindi i millisecondi contano poco (28 → 16).
+- *Cosa cambia:* Da 30.428 a 1.555 documenti letti. La collezione è piccola, quindi i millisecondi contano poco (8 → 4).
 
 **Indice `{team_id, match_date}` su `appearances` (composto)**
 - *A cosa serve:* Trova le presenze di una squadra tra due date, cioè durante il periodo di un allenatore (OP3). Esempio: "le presenze della Roma con Spalletti, dal 17 gennaio al 14 maggio 2016".
 - *Come funziona:* Uguaglianza sulla squadra, poi l'intervallo di date.
-- *Cosa cambia:* Una ricerca passa da 30.428 a 422 documenti letti. L'effetto si vede nel `$lookup` di A5, che la ripete per ogni periodo in panchina: da 46 scansioni complete e 1.399.688 documenti letti (702 ms) a 12.412 chiavi (27 ms).
+- *Cosa cambia:* Una ricerca passa da 30.428 a 422 documenti letti. L'effetto si vede nel `$lookup` di A5, che la ripete per ogni periodo in panchina: da 46 scansioni complete e 1.399.688 documenti letti (530 ms) a 12.412 chiavi (21 ms).
 
 **Indice `{wikidata.birth_location:"2dsphere"}` su `players` (geospaziale 2dsphere)**
 - *A cosa serve:* Trova i giocatori nati in un'area geografica (OP3, Q4): "gli italiani nati al Sud e nelle isole che hanno giocato nel 2015/16".
 - *Come funziona:* I luoghi di nascita sono punti GeoJSON sulla Terra e le aree sono poligoni: serve il 2dsphere, che calcola sulla sfera.
-- *Cosa cambia:* Documenti letti 1.335 senza indici, 111 con il 2dsphere. Il tempo non migliora (1 → 3 ms): su 1.335 giocatori conta che la geometria sia corretta, non la velocità.
+- *Cosa cambia:* Documenti letti 1.335 senza indici, 111 con il 2dsphere. Il tempo non migliora (1 → 6 ms): su 1.335 giocatori conta che la geometria sia corretta, non la velocità.
 
 **Indici composti – ordine dei campi (ESR)**
 
@@ -299,7 +299,7 @@ Gli indici composti seguono la regola ESR: prima i campi di uguaglianza, poi que
 **Indice scartato: `{type}` su `events`**
 - *A cosa servirebbe:* Trova tutti gli eventi di un tipo, ad esempio tutti i passaggi.
 - *Perché non funziona:* `type` ha solo 33 valori nei nostri dati e pochi tipi coprono quasi tutti gli eventi, quindi l'indice seleziona poco.
-- *Cosa mostra la misura:* Sui passaggi si passa da 1.179 a 902 ms leggendo gli stessi documenti. Sui quattro tipi più comuni è dannoso: 1.082 ms con COLLSCAN, 2.091 con l'indice (e il planner lo usa comunque senza valutare piani alternativi).
+- *Cosa mostra la misura:* Sui passaggi si passa da 889 a 807 ms leggendo gli stessi documenti. Sui quattro tipi più comuni è dannoso: 794 ms con COLLSCAN, 1.919 con l'indice (e il planner lo usa comunque senza valutare piani alternativi).
 - *Costo:* rallenterebbe ogni inserimento di OP5.
 
 ## 7. Query e aggregation
@@ -338,7 +338,7 @@ db.players.find({ _id: { $in: coorte },
 
 *A cosa serve.* Collega il presente al futuro: tra i giovani che giocavano nel 2015/16, chi è poi arrivato nella nazionale maggiore del proprio paese? Consideriamo chi aveva da 18 a 22 anni e ha giocato almeno un minuto nel proprio campionato, la stessa coorte di A3. `$elemMatch` cerca nella carriera una voce che sia la nazionale, abbia almeno una presenza *e* cominci dopo la fine della stagione; `$not` esclude chi in nazionale c'era già o ha una voce senza data; `career.$` restituisce solo quella voce, con le presenze, invece dell'intera carriera.
 
-*Esecuzione.* La coorte si legge con l'indice di OP3: 2.358 chiavi, 108 giocatori, 17 ms (`Q2_coorte`). Le due ricerche usano l'indice predefinito su `_id`: 99 e 111 chiavi, 51 e 57 documenti letti, meno di 1 ms (`Q2_italia`, `Q2_inghilterra`).
+*Esecuzione.* La coorte si legge con l'indice di OP3: 2.358 chiavi, 108 giocatori, 3 ms (`Q2_coorte`). Le due ricerche usano l'indice predefinito su `_id`: 99 e 111 chiavi, 51 e 57 documenti letti, meno di 1 ms (`Q2_italia`, `Q2_inghilterra`).
 
 *Risultato.* Ci sono arrivati 8 italiani su 51 (15,7%) e 9 inglesi su 57 (15,8%): le due quote sono praticamente uguali. Tra gli italiani i più impiegati erano Belotti, Berardi e Pellegrini, tra gli inglesi Redmond, Ward-Prowse e Grealish. Il dato va però letto insieme ad A3, perché qui non compare chi in nazionale c'era già, e in Inghilterra sono molti: Kane, Dier, Barkley, Stones e Alli. Restano fuori anche Donnarumma, che non aveva ancora 18 anni, e Romagnoli, la cui data in Wikidata (1° gennaio 2016) può indicare soltanto l'anno. Il significato pratico è che, dopo quella stagione, i due paesi hanno portato in nazionale la stessa quota di giovani, ma l'Inghilterra partiva da un gruppo che ne aveva già di più.
 
@@ -357,7 +357,7 @@ db.events.find({ $and: [ { location: { $geoWithin: { $box: [[80, 0], [120, 80]] 
 
 *A cosa serve.* È la mappa del campo (OP4) usata da uno scout: quali giovani creano pericoli nell'ultimo terzo del campo? Un'azione è "decisiva" se è un tiro, un dribbling riuscito o un passaggio che porta al tiro o al gol; `$or` mette insieme i quattro casi, `$and` li limita alla zona e agli Under 23.
 
-*Esecuzione.* Indice 2d di OP4: 821.316 chiavi, 132.694 documenti letti, 6.333 risultati, 964 ms.
+*Esecuzione.* Indice 2d di OP4: 821.316 chiavi, 132.694 documenti letti, 6.333 risultati, 551 ms.
 
 *Risultato.* 6.333 azioni: 3.286 tiri, 1.718 passaggi decisivi e 1.329 dribbling riusciti. I più attivi sono Harry Kane (225), Paulo Dybala (203) e Ross Barkley (201); il primo italiano è Domenico Berardi (142), settimo. Il giovane che incide negli ultimi metri c'è anche in Serie A, ma in testa ci sono un argentino e due inglesi.
 
@@ -374,13 +374,13 @@ db.players.find({ _id: { $in: inSerieA }, nationality: "Italy",
 
 *A cosa serve.* Risponde a una domanda territoriale del cruscotto (OP3): da quali zone d'Italia vengono i calciatori italiani che giocano in Serie A? Le aree sono poligoni approssimati delle macro-aree ISTAT (`queries/aree_italia.geojson`); l'ordine per data di nascita mette in testa i più giovani. I giocatori si scelgono prima da `appearances`, così restano solo quelli con minuti in Serie A.
 
-*Esecuzione.* Indice 2dsphere: per il Sud 121 chiavi, 111 documenti letti, 57 giocatori, 3 ms.
+*Esecuzione.* Indice 2dsphere: per il Sud 121 chiavi, 111 documenti letti, 57 giocatori, 1 ms.
 
 *Risultato.* Hanno giocato 111 italiani nati al Nord, 62 al Centro e 57 al Sud e nelle isole. Il Nord dà circa metà dei giocatori, il Sud e le isole circa un quarto. Il dataset non contiene la popolazione delle aree, quindi queste quote da sole non misurano uno squilibrio. Inoltre riguardano tutti gli italiani impiegati, non solo i giovani: indicano dove approfondire, non una causa. I nomi più noti del Sud sono Donnarumma (Castellammare di Stabia) e Berardi (Cariati).
 
 ### Pipeline di aggregation
 
-**Pipeline A1 – quota di minuti U23 per squadra** (≥3 stage) · COLLSCAN su 30.428 presenze, 268 ms
+**Pipeline A1 – quota di minuti U23 per squadra** (≥3 stage) · COLLSCAN su 30.428 presenze, 15 ms
 
 | Stage | Ruolo (1 riga) |
 |-------|----------------|
@@ -408,7 +408,7 @@ db.players.find({ _id: { $in: inSerieA }, nationality: "Italy",
 | Premier League | 19ª | Stoke City | 1,6% | 0,0% |
 | Premier League | 20ª | Watford | 5,6% | 0,0% |
 
-**Pipeline A2 – minuti per campionato, gruppo e fascia d'età** · COLLSCAN su 30.428 presenze, 223 ms
+**Pipeline A2 – minuti per campionato, gruppo e fascia d'età** · COLLSCAN su 30.428 presenze, 37 ms
 
 | Stage | Ruolo (1 riga) |
 |-------|----------------|
@@ -435,7 +435,7 @@ Quota dei minuti di ogni gruppo per fascia d'età (ogni riga somma a 100%, minut
 | Premier League | inglesi | 30,0% | 17,5% | 53,2% | 21,1% | 8,2% |
 | Premier League | stranieri | 70,0% | 9,9% | 59,5% | 26,6% | 4,0% |
 
-**Pipeline A3 – minutaggio e voci di nazionale maggiore nello snapshot Wikidata** (`$lookup`) · indice OP3: 2.358 chiavi, 108 ricerche nel `$lookup`, 21 ms
+**Pipeline A3 – minutaggio e voci di nazionale maggiore nello snapshot Wikidata** (`$lookup`) · indice OP3: 2.358 chiavi, 108 ricerche nel `$lookup`, 8 ms
 
 | Stage | Ruolo (1 riga) |
 |-------|----------------|
@@ -464,7 +464,7 @@ Quota dei minuti di ogni gruppo per fascia d'età (ogni riga somma a 100%, minut
 
 I minuti idonei sono quelli giocati tra i 18 e i 22 anni: per chi compie 23 anni durante la stagione il totale è parziale. Escludendo chi era già in nazionale, ma non i casi con data incerta (3 italiani e 5 inglesi), gli ingressi successivi sono 8 su 49 (16%) per l'Italia e 9 su 48 (19%) per l'Inghilterra.
 
-**Pipeline A4 – distanza dei tiri dalla porta, per campionato** · COLLSCAN su 2.667.508 eventi, 19.693 tiri, 2.213 ms
+**Pipeline A4 – distanza dei tiri dalla porta, per campionato** · COLLSCAN su 2.667.508 eventi, 19.693 tiri, 1.575 ms
 
 | Stage | Ruolo (1 riga) |
 |-------|----------------|
@@ -493,7 +493,7 @@ Tiri esclusi i rigori, totali per gruppo:
 | Premier League | U23 stranieri | 766 | 81 | 10,6% | 79,5 | +1,5 |
 | Premier League | Over 23 / età ignota | 8.353 | 760 | 9,1% | 758,1 | +1,9 |
 
-**Pipeline A5 – periodi in panchina** (`$unwind`, `$lookup` con pipeline) · 12.550 chiavi nel `$lookup` (indice `{team_id, match_date}`), 37 ms
+**Pipeline A5 – periodi in panchina** (`$unwind`, `$lookup` con pipeline) · 12.550 chiavi nel `$lookup` (indice `{team_id, match_date}`), 22 ms
 
 | Stage | Ruolo (1 riga) |
 |-------|----------------|
@@ -528,7 +528,7 @@ Tiri esclusi i rigori, totali per gruppo:
 | Premier League | Sunderland | Advocaat (8) 0,6% → Allardyce (30) 4,2% |
 | Premier League | Swansea City | Monk (15) 0,0% → Curtis (7) 1,3% → Guidolin (6) 0,0% → Curtis / Guidolin (2) 0,0% → Guidolin (8) 0,0% |
 
-**Pipeline A6 – tentativi di ricezione per 90' vicino al dischetto** (`$geoNear`, `$unionWith`) · 42 anelli, 96.878 chiavi, 25.187 documenti; `$unionWith`: COLLSCAN su 30.428 presenze; 132 ms
+**Pipeline A6 – tentativi di ricezione per 90' vicino al dischetto** (`$geoNear`, `$unionWith`) · 42 anelli, 96.878 chiavi, 25.187 documenti; `$unionWith`: COLLSCAN su 30.428 presenze; 90 ms
 
 | Stage | Ruolo (1 riga) |
 |-------|----------------|

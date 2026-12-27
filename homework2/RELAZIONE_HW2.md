@@ -139,25 +139,25 @@ Neo4j Community impone solo l'unicità: non controlla campi obbligatori, tipi, v
 
 | Indice | OP che lo usano | Neo4j Operatore prima → dopo | db hits prima → dopo | ms prima → dopo | File PROFILE |
 |--------|-----------------|------------------------------|----------------------|-----------------|--------------|
-| `Partita(id)`, da vincolo | OP1 | NodeByLabelScan → NodeUniqueIndexSeek | 1.905 → 386 (2 righe) | 1,8 → 1,9 | `OP1_senza_partita_id`, `OP1_after` |
-| `Nazionale(qid)`, da vincolo | OP3 | DirectedRelationshipIndexSeek → DirectedRelationshipIndexSeek + NodeUniqueIndexSeek | 14.794 → 14.434 (8 righe) | 5,2 → 6,8 | `OP3_senza_nazionale_qid`, `OP3_after` |
-| `Club(qid)`, da vincolo | OP10 | NodeByLabelScan → NodeUniqueIndexSeek | 11.649 → 1.933 (10 righe) | 3,6 → 1,6 | `OP10_senza_club_qid`, `OP10_after` |
-| `Giocatore(nome)` | OP7 | NodeByLabelScan → NodeIndexSeek | 8.315 → 2.977 (1 riga) | 2,7 → 1,4 | `OP7_senza_giocatore_nome`, `OP7_after` |
-| `Giocatore(nome)` | OP8 | NodeByLabelScan → NodeIndexSeek | 5.749 → 411 (1 riga) | 1,6 → 1,8 | `OP8_senza_giocatore_nome`, `OP8_after` |
-| `HA_GIOCATO(nazionalita, eta)` | OP3 | NodeByLabelScan + NodeUniqueIndexSeek → DirectedRelationshipIndexSeek + NodeUniqueIndexSeek | 84.725 → 14.434 (8 righe) | 20,7 → 6,8 | `OP3_senza_presenza_naz_eta`, `OP3_after` |
-| `HA_GIOCATO(nazionalita, eta)` | OP9 | NodeByLabelScan → DirectedRelationshipIndexSeek | 179.051 → 138.420 (5 righe) | 23,6 → 16,6 | `OP9_senza_presenza_naz_eta`, `OP9_after` |
-| `Giocatore(id)`, da vincolo | import | NodeByLabelScan → NodeUniqueIndexSeek | 2.672 → 3 (1 riga) | 2,6 → 1,0 | `IMPORT_giocatore_*` |
-| `Allenatore(id)`, da vincolo | import | NodeByLabelScan → NodeUniqueIndexSeek | 130 → 3 (1 riga) | 1,4 → 1,0 | `IMPORT_allenatore_*` |
+| `Partita(id)`, da vincolo | OP1 | NodeByLabelScan → NodeUniqueIndexSeek | 1.905 → 386 (2 righe) | 1,6 → 1,7 | `OP1_senza_partita_id`, `OP1_after` |
+| `Nazionale(qid)`, da vincolo | OP3 | DirectedRelationshipIndexSeek → DirectedRelationshipIndexSeek + NodeUniqueIndexSeek | 14.794 → 14.434 (8 righe) | 5,7 → 5,5 | `OP3_senza_nazionale_qid`, `OP3_after` |
+| `Club(qid)`, da vincolo | OP10 | NodeByLabelScan → NodeUniqueIndexSeek | 11.649 → 1.933 (10 righe) | 2,7 → 1,6 | `OP10_senza_club_qid`, `OP10_after` |
+| `Giocatore(nome)` | OP7 | NodeByLabelScan → NodeIndexSeek | 8.504 → 3.166 (1 riga) | 1,8 → 1,2 | `OP7_senza_giocatore_nome`, `OP7_after` |
+| `Giocatore(nome)` | OP8 | NodeByLabelScan → NodeIndexSeek | 5.524 → 186 (1 riga) | 1,5 → 1,2 | `OP8_senza_giocatore_nome`, `OP8_after` |
+| `HA_GIOCATO(nazionalita, eta)` | OP3 | NodeByLabelScan + NodeUniqueIndexSeek → DirectedRelationshipIndexSeek + NodeUniqueIndexSeek | 84.723 → 14.434 (8 righe) | 19,9 → 5,5 | `OP3_senza_presenza_naz_eta`, `OP3_after` |
+| `HA_GIOCATO(nazionalita, eta)` | OP9 | NodeByLabelScan → DirectedRelationshipIndexSeek | 178.983 → 138.340 (5 righe) | 23,3 → 16,1 | `OP9_senza_presenza_naz_eta`, `OP9_after` |
+| `Giocatore(id)`, da vincolo | import | NodeByLabelScan → NodeUniqueIndexSeek | 2.672 → 3 (1 riga) | 2,3 → 0,9 | `IMPORT_giocatore_*` |
+| `Allenatore(id)`, da vincolo | import | NodeByLabelScan → NodeUniqueIndexSeek | 130 → 3 (1 riga) | 1,5 → 0,8 | `IMPORT_allenatore_*` |
 
 Le misure sono prodotte in `neo4j/02_profile.py`, che toglie e ricrea un indice alla volta, con Neo4j 2026.11.0 Community; i tempi sono mediane di 20 esecuzioni. «Prima» significa senza quel solo indice, con tutti gli altri presenti; il confronto senza alcun indice è nei file `*_before.txt`. I db hits sono la misura più affidabile: i tempi sono di pochi millisecondi e cambiano da una prova all'altra.
 
 **Indici da vincolo (`Partita(id)`, `Nazionale(qid)`, `Club(qid)`, `Giocatore(id)`, `Allenatore(id)`)**
 - *A cosa servono:* trovano il nodo di partenza di OP1 e OP10, la nazionale di OP3 e, durante l'import, i due nodi da collegare.
-- *Cosa cambia:* senza indice Neo4j legge tutti i nodi della label, tranne in OP3, dove il guadagno è minimo. Sull'import l'indice fa risparmiare al massimo 1,6 ms a ricerca, ma la ricerca si ripete per ognuna delle 68.354 relazioni.
+- *Cosa cambia:* senza indice Neo4j legge tutti i nodi della label, tranne in OP3, dove il guadagno è minimo. Sull'import l'indice fa risparmiare al massimo 1,4 ms a ricerca, ma la ricerca si ripete per ognuna delle 68.354 relazioni.
 
 **Indice `Giocatore(nome)`**
 - *A cosa serve:* trova i due giocatori agli estremi del cammino in OP7 e OP8.
-- *Cosa cambia:* i db hits di OP8 scendono da 5.749 a 411. L'indice accelera solo la partenza: il cammino si percorre poi seguendo le relazioni, senza indici.
+- *Cosa cambia:* i db hits di OP8 scendono da 5.524 a 186. L'indice accelera solo la partenza: il cammino si percorre poi seguendo le relazioni, senza indici.
 
 **Indice `HA_GIOCATO(nazionalita, eta)` (composto, su relazione)**
 - *A cosa serve:* seleziona subito le presenze dei giovani di un paese, per OP3 e OP9, senza partire da tutti i giocatori.
@@ -212,13 +212,13 @@ Mediane di 30 esecuzioni alternate (`benchmark.py`), dopo aver verificato con `t
 
 | OP | MongoDB, ms | Neo4j, ms | Più veloce |
 |----|-------------|-----------|------------|
-| OP1 | 0,9 | 3,8 | MongoDB, 4,3x |
-| OP3 | 9,8 | 13,1 | MongoDB, 1,3x |
-| OP7 | 179,5 (177,7) | 5,3 | Neo4j, 33,3x |
-| OP8 | 32,7 (29,2) | 4,5 | Neo4j, 6,5x |
-| OP9 | 291,5 (60,3) | 43,6 | Neo4j, 1,4x |
-| OP10 | 3,9 (2,8) | 4,2 | MongoDB, 1,5x |
-| OP11 | 58,6 | 13,5 | Neo4j, 4,3x |
+| OP1 | 0,6 | 2,5 | MongoDB, 4,1x |
+| OP3 | 10,1 | 14,9 | MongoDB, 1,5x |
+| OP7 | 176,2 (177,6) | 4,0 | Neo4j, 43,7x |
+| OP8 | 34,7 (30,8) | 4,2 | Neo4j, 7,4x |
+| OP9 | 275,9 (60,3) | 44,4 | Neo4j, 1,4x |
+| OP10 | 4,6 (2,6) | 4,7 | MongoDB, 1,8x |
+| OP11 | 58,1 | 13,1 | Neo4j, 4,4x |
 
 - **Scrittura:** i cammini sono molto più corti in Cypher.
 - **Esecuzione:** in OP9 l'indice dedicato riduce i documenti di un `$lookup` da 251.250 a 488. In OP11 Neo4j parte avvantaggiato: i minuti sono già sommati.
@@ -226,7 +226,7 @@ Mediane di 30 esecuzioni alternate (`benchmark.py`), dopo aver verificato con `t
 
 ### Un'idea diffusa smentita o ridimensionata dai nostri dati
 
-*«Se i dati sono collegati, il grafo è sempre più veloce.»* Nel nostro caso no. OP10 è l'esempio classico per i grafi, eppure i due database sono quasi alla pari: 3,9 ms MongoDB, 4,2 Neo4j. Il motivo è il modello scelto: la carriera è già dentro il documento del giocatore, quindi non serve un join per leggerla. Il grafo fa la differenza quando i salti sono molti: in OP7 è 33 volte più veloce.
+*«Se i dati sono collegati, il grafo è sempre più veloce.»* Nel nostro caso no. OP10 è l'esempio classico per i grafi, eppure i due database sono quasi alla pari: 4,6 ms MongoDB, 4,7 Neo4j. Il motivo è il modello scelto: la carriera è già dentro il documento del giocatore, quindi non serve un join per leggerla. Il grafo fa la differenza quando i salti sono molti: in OP7 è 44 volte più veloce.
 
 ## 7. Riflessione critica e uso dell'AI 
 
@@ -240,6 +240,6 @@ Un'operazione valida, ma scartata, riguardava gli allenatori: confrontare i minu
 
 Cosa cambieremmo nel modello MongoDB dell'homework 1:
 
-Salveremmo i minuti per squadra in `players.teams_2015_16`, che OP11 oggi somma ogni volta, e aggiungeremmo un indice su `appearances.player_id`: OP9 passa da 292 a 60 ms. 
+Salveremmo i minuti per squadra in `players.teams_2015_16`, che OP11 oggi somma ogni volta, e aggiungeremmo un indice su `appearances.player_id`: OP9 passa da 276 a 60 ms. 
 
 Dal punto di vista calcistico, i dati non danno la colpa agli stranieri: davanti ai giovani italiani sono il 55,4%, quasi quanto in tutto il campionato. Dopo il 2015/16 arrivano in nazionale 8 italiani su 51 e 9 inglesi su 57, quasi la stessa quota. Il ritardo sembra quindi nascere presto, dove i nostri dati non arrivano: Primavera, Serie B, prestiti. Con quei dati (banche dati a pagamento usate dai club), il grafo potrebbe seguire i percorsi dal vivaio alla nazionale e mostrare dove si interrompono.

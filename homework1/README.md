@@ -5,7 +5,7 @@ Guida per configurare l'ambiente ed eseguire tutti gli script, da zero e nell'or
 ## 1. Requisiti
 
 - Python 3.10 o successivo. I comandi sono per Linux; per Windows vedere la sezione 2.1.
-- MongoDB con supporto alle funzionalita' 8.0 (misure consegnate: 9.0.9) e `mongosh`.
+- MongoDB con supporto alle funzionalita' 8.0 (misure consegnate: 8.0.38) e `mongosh`.
 - Circa 6 GB liberi: 2,3 GB di dati grezzi, 1,8 GB di dati trasformati, il resto per il database.
 
 ## 2. Configurazione (una volta sola)

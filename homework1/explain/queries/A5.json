@@ -11,12 +11,10 @@
       }
      },
      "indexFilterSet": false,
-     "queryHash": "D9DE6B76",
-     "planCacheShapeHash": "D9DE6B76",
-     "planCacheKey": "27C126C1",
+     "queryHash": "DB83A361",
+     "planCacheShapeHash": "DB83A361",
+     "planCacheKey": "AAF0EFD5",
      "optimizationTimeMillis": 0,
-     "optimizationTimeMicros": 139,
-     "cursorType": "regular",
      "maxIndexedOrSolutionsReached": false,
      "maxIndexedAndSolutionsReached": false,
      "maxScansToExplodeReached": false,
@@ -37,7 +35,6 @@
          "$exists": true
         }
        },
-       "nss": "dms_giovani.teams",
        "direction": "forward"
       }
      },
@@ -46,8 +43,7 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 16,
-     "executionTimeMillis": 37,
-     "executionTimeMicros": 37394,
+     "executionTimeMillis": 22,
      "totalKeysExamined": 0,
      "totalDocsExamined": 40,
      "executionStages": {
@@ -59,7 +55,7 @@
       "advanced": 16,
       "needTime": 24,
       "needYield": 0,
-      "saveState": 2,
+      "saveState": 1,
       "restoreState": 1,
       "isEOF": 1,
       "transformBy": {
@@ -81,13 +77,11 @@
        "advanced": 16,
        "needTime": 24,
        "needYield": 0,
-       "saveState": 2,
+       "saveState": 1,
        "restoreState": 1,
        "isEOF": 1,
-       "nss": "dms_giovani.teams",
        "direction": "forward",
-       "docsExamined": 40,
-       "seeks": 0
+       "docsExamined": 40
       }
      }
     }
@@ -115,68 +109,33 @@
     "pipeline": [
      {
       "$match": {
-       "$and": [
-        {
-         "$expr": {
-          "$and": [
-           {
-            "$eq": [
-             "$team_id",
-             {
-              "$const": 2256
-             }
-            ]
-           },
-           {
-            "$gte": [
-             "$match_date",
-             {
-              "$const": {
-               "$date": "2016-04-17T00:00:00Z"
-              }
-             }
-            ]
-           },
-           {
-            "$lte": [
-             "$match_date",
-             {
-              "$const": {
-               "$date": "2016-05-15T00:00:00Z"
-              }
-             }
-            ]
-           }
+       "$expr": {
+        "$and": [
+         {
+          "$eq": [
+           "$team_id",
+           "$$t"
+          ]
+         },
+         {
+          "$gte": [
+           "$match_date",
+           "$$da"
+          ]
+         },
+         {
+          "$lte": [
+           "$match_date",
+           "$$a"
           ]
          }
-        },
-        {
-         "team_id": {
-          "$_internalExprEq": 2256
-         }
-        },
-        {
-         "match_date": {
-          "$_internalExprGte": {
-           "$date": "2016-04-17T00:00:00Z"
-          }
-         }
-        },
-        {
-         "match_date": {
-          "$_internalExprLte": {
-           "$date": "2016-05-15T00:00:00Z"
-          }
-         }
-        }
-       ]
+        ]
+       }
       }
      },
      {
       "$group": {
-       "_id": {
-        "$const": null
-       },
+       "_id": null,
        "tot": {
         "$sum": "$minutes"
        },
@@ -186,24 +145,18 @@
           {
            "$and": [
             {
-             "$isNumber": [
-              "$age_at_match"
-             ]
+             "$isNumber": "$age_at_match"
             },
             {
              "$lt": [
               "$age_at_match",
-              {
-               "$const": 23
-              }
+              23
              ]
             }
            ]
           },
           "$minutes",
-          {
-           "$const": 0
-          }
+          0
          ]
         }
        },
@@ -213,15 +166,15 @@
           {
            "$and": [
             {
-             "$isNumber": [
-              "$age_at_match"
-             ]
-            },
-            {
-             "$lt": [
-              "$age_at_match",
+             "$and": [
               {
-               "$const": 23
+               "$isNumber": "$age_at_match"
+              },
+              {
+               "$lt": [
+                "$age_at_match",
+                23
+               ]
               }
              ]
             },
@@ -233,17 +186,11 @@
                 {
                  "$eq": [
                   "$competition",
-                  {
-                   "$const": "Serie A"
-                  }
+                  "Serie A"
                  ]
                 },
-                {
-                 "$const": "Italy"
-                },
-                {
-                 "$const": "England"
-                }
+                "Italy",
+                "England"
                ]
               }
              ]
@@ -251,13 +198,10 @@
            ]
           },
           "$minutes",
-          {
-           "$const": 0
-          }
+          0
          ]
         }
-       },
-       "$willBeMerged": false
+       }
       }
      }
     ],
@@ -265,15 +209,14 @@
      "preserveNullAndEmptyArrays": false
     }
    },
-   "nReturned": 46,
-   "executionTimeMillisEstimate": 37,
    "totalDocsExamined": 12550,
    "totalKeysExamined": 12550,
    "collectionScans": 0,
    "indexesUsed": [
     "op3_team_data"
    ],
-   "expressionEvaluationPeakMemoryBytes": 0
+   "nReturned": 46,
+   "executionTimeMillisEstimate": 23
   },
   {
    "$group": {
@@ -362,23 +305,21 @@
        ]
       }
      }
-    },
-    "$willBeMerged": false
+    }
    },
-   "nReturned": 16,
-   "executionTimeMillisEstimate": 37,
    "maxAccumulatorMemoryUsageBytes": {
-    "squadra": 2381,
-    "competizione": 2570,
-    "periodi": 35655
+    "squadra": 1229,
+    "competizione": 1418,
+    "periodi": 34871
    },
-   "totalOutputDataSizeBytes": 39150,
+   "totalOutputDataSizeBytes": 39646,
    "usedDisk": false,
    "spills": 0,
    "spilledDataStorageSize": 0,
-   "spilledBytes": 0,
+   "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
-   "peakTrackedMemBytes": 40862
+   "nReturned": 16,
+   "executionTimeMillisEstimate": 23
   },
   {
    "$set": {
@@ -392,8 +333,7 @@
     }
    },
    "nReturned": 16,
-   "executionTimeMillisEstimate": 37,
-   "expressionEvaluationPeakMemoryBytes": 180
+   "executionTimeMillisEstimate": 23
   },
   {
    "$sort": {
@@ -402,29 +342,30 @@
      "squadra": 1
     }
    },
-   "totalDataSizeSortedBytesEstimate": 40773,
+   "totalDataSizeSortedBytesEstimate": 41269,
    "usedDisk": false,
    "spills": 0,
-   "spilledBytes": 0,
-   "spilledRecords": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 16,
-   "executionTimeMillisEstimate": 37,
-   "peakTrackedMemBytes": 40773
+   "executionTimeMillisEstimate": 23
   }
  ],
  "queryShapeHash": "90145513D33E6419942C45806ECC7A7EDB7165374CFE213BD45F3C679BBC24FA",
- "peakTrackedMemBytes": 81635,
  "serverInfo": {
-  "host": "vm",
+  "host": "armann",
   "port": 27017,
-  "version": "9.0.9",
-  "gitVersion": "nogitversion"
+  "version": "8.0.38",
+  "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
  },
  "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
   "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
   "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
   "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
   "internalQueryFrameworkControl": "trySbeRestricted",
   "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
  },
@@ -657,8 +598,8 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798024322,
-    "i": 1
+    "t": 1798397815,
+    "i": 767
    }
   },
   "signature": {
@@ -673,8 +614,8 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798024322,
-   "i": 1
+   "t": 1798397815,
+   "i": 767
   }
  }
 }

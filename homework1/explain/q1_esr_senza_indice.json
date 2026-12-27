@@ -50,11 +50,10 @@
       ]
     },
     "indexFilterSet": false,
-    "queryHash": "740ED6CD",
-    "planCacheShapeHash": "740ED6CD",
-    "planCacheKey": "D4771522",
+    "queryHash": "44853214",
+    "planCacheShapeHash": "44853214",
+    "planCacheKey": "8C46265C",
     "optimizationTimeMillis": 0,
-    "optimizationTimeMicros": 103,
     "maxIndexedOrSolutionsReached": false,
     "maxIndexedAndSolutionsReached": false,
     "maxScansToExplodeReached": false,
@@ -126,7 +125,6 @@
               }
             ]
           },
-          "nss": "dms_giovani.players",
           "direction": "forward"
         }
       }
@@ -136,8 +134,7 @@
   "executionStats": {
     "executionSuccess": true,
     "nReturned": 10,
-    "executionTimeMillis": 0,
-    "executionTimeMicros": 824,
+    "executionTimeMillis": 1,
     "totalKeysExamined": 0,
     "totalDocsExamined": 1335,
     "executionStages": {
@@ -159,7 +156,6 @@
         "season_totals.minutes": 1,
         "teams_2015_16.team": 1
       },
-      "peakTrackedMemBytes": 0,
       "inputStage": {
         "stage": "SORT",
         "nReturned": 10,
@@ -180,10 +176,7 @@
         "totalDataSizeSorted": 20569,
         "usedDisk": false,
         "spills": 0,
-        "spilledRecords": 0,
-        "spilledBytes": 0,
         "spilledDataStorageSize": 0,
-        "peakTrackedMemBytes": 21882,
         "inputStage": {
           "stage": "COLLSCAN",
           "filter": {
@@ -242,16 +235,13 @@
           "saveState": 0,
           "restoreState": 0,
           "isEOF": 1,
-          "nss": "dms_giovani.players",
           "direction": "forward",
-          "docsExamined": 1335,
-          "seeks": 0
+          "docsExamined": 1335
         }
       }
     }
   },
   "queryShapeHash": "646EE88AA67543CA254BE05B0C32BEF6B9D05E0A5681A55C00FB897CBED429F6",
-  "peakTrackedMemBytes": 21882,
   "command": {
     "find": "players",
     "filter": {
@@ -303,15 +293,20 @@
     "$db": "dms_giovani"
   },
   "serverInfo": {
-    "host": "vm",
+    "host": "armann",
     "port": 27017,
-    "version": "9.0.9",
-    "gitVersion": "nogitversion"
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
   },
   "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
     "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
     "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
     "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
     "internalQueryFrameworkControl": "trySbeRestricted",
     "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
   },
@@ -319,7 +314,7 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798024221,
+        "t": 1798397813,
         "i": 6
       }
     },
@@ -335,7 +330,7 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798024221,
+      "t": 1798397813,
       "i": 6
     }
   }

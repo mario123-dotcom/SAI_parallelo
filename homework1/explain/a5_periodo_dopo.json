@@ -26,11 +26,10 @@
       ]
     },
     "indexFilterSet": false,
-    "queryHash": "6C6703F1",
-    "planCacheShapeHash": "6C6703F1",
-    "planCacheKey": "D0F69DA6",
+    "queryHash": "DDB4EB79",
+    "planCacheShapeHash": "DDB4EB79",
+    "planCacheKey": "3ED8BF68",
     "optimizationTimeMillis": 0,
-    "optimizationTimeMicros": 86,
     "maxIndexedOrSolutionsReached": false,
     "maxIndexedAndSolutionsReached": false,
     "maxScansToExplodeReached": false,
@@ -38,10 +37,8 @@
     "winningPlan": {
       "isCached": false,
       "stage": "FETCH",
-      "nss": "dms_giovani.appearances",
       "inputStage": {
         "stage": "IXSCAN",
-        "nss": "dms_giovani.appearances",
         "keyPattern": {
           "team_id": 1,
           "match_date": 1
@@ -73,7 +70,6 @@
     "executionSuccess": true,
     "nReturned": 422,
     "executionTimeMillis": 0,
-    "executionTimeMicros": 455,
     "totalKeysExamined": 422,
     "totalDocsExamined": 422,
     "executionStages": {
@@ -88,7 +84,6 @@
       "saveState": 0,
       "restoreState": 0,
       "isEOF": 1,
-      "nss": "dms_giovani.appearances",
       "docsExamined": 422,
       "alreadyHasObj": 0,
       "inputStage": {
@@ -102,7 +97,6 @@
         "saveState": 0,
         "restoreState": 0,
         "isEOF": 1,
-        "nss": "dms_giovani.appearances",
         "keyPattern": {
           "team_id": 1,
           "match_date": 1
@@ -129,8 +123,7 @@
         "keysExamined": 422,
         "seeks": 1,
         "dupsTested": 0,
-        "dupsDropped": 0,
-        "peakTrackedMemBytes": 0
+        "dupsDropped": 0
       }
     }
   },
@@ -151,15 +144,20 @@
     "$db": "dms_giovani"
   },
   "serverInfo": {
-    "host": "vm",
+    "host": "armann",
     "port": 27017,
-    "version": "9.0.9",
-    "gitVersion": "nogitversion"
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
   },
   "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
     "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
     "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
     "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
     "internalQueryFrameworkControl": "trySbeRestricted",
     "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
   },
@@ -167,8 +165,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798024223,
-        "i": 5
+        "t": 1798397814,
+        "i": 14
       }
     },
     "signature": {
@@ -183,8 +181,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798024223,
-      "i": 5
+      "t": 1798397814,
+      "i": 14
     }
   }
 }

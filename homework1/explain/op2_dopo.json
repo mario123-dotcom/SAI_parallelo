@@ -17,11 +17,10 @@
       ]
     },
     "indexFilterSet": false,
-    "queryHash": "6574BC5D",
-    "planCacheShapeHash": "6574BC5D",
-    "planCacheKey": "B01E3004",
+    "queryHash": "2AF6187B",
+    "planCacheShapeHash": "2AF6187B",
+    "planCacheKey": "0E692C70",
     "optimizationTimeMillis": 0,
-    "optimizationTimeMicros": 162,
     "maxIndexedOrSolutionsReached": false,
     "maxIndexedAndSolutionsReached": false,
     "maxScansToExplodeReached": false,
@@ -38,10 +37,8 @@
       },
       "inputStage": {
         "stage": "FETCH",
-        "nss": "dms_giovani.events",
         "inputStage": {
           "stage": "IXSCAN",
-          "nss": "dms_giovani.events",
           "keyPattern": {
             "player.id": 1,
             "type": 1,
@@ -83,15 +80,14 @@
   "executionStats": {
     "executionSuccess": true,
     "nReturned": 1583,
-    "executionTimeMillis": 3,
-    "executionTimeMicros": 3516,
+    "executionTimeMillis": 2,
     "totalKeysExamined": 1583,
     "totalDocsExamined": 1583,
     "executionStages": {
       "isCached": false,
       "stage": "PROJECTION_DEFAULT",
       "nReturned": 1583,
-      "executionTimeMillisEstimate": 0,
+      "executionTimeMillisEstimate": 2,
       "works": 1584,
       "advanced": 1583,
       "needTime": 0,
@@ -106,11 +102,10 @@
         "pass.end_location": 1,
         "pass.outcome": 1
       },
-      "peakTrackedMemBytes": 0,
       "inputStage": {
         "stage": "FETCH",
         "nReturned": 1583,
-        "executionTimeMillisEstimate": 0,
+        "executionTimeMillisEstimate": 2,
         "works": 1584,
         "advanced": 1583,
         "needTime": 0,
@@ -118,13 +113,12 @@
         "saveState": 0,
         "restoreState": 0,
         "isEOF": 1,
-        "nss": "dms_giovani.events",
         "docsExamined": 1583,
         "alreadyHasObj": 0,
         "inputStage": {
           "stage": "IXSCAN",
           "nReturned": 1583,
-          "executionTimeMillisEstimate": 0,
+          "executionTimeMillisEstimate": 2,
           "works": 1584,
           "advanced": 1583,
           "needTime": 0,
@@ -132,7 +126,6 @@
           "saveState": 0,
           "restoreState": 0,
           "isEOF": 1,
-          "nss": "dms_giovani.events",
           "keyPattern": {
             "player.id": 1,
             "type": 1,
@@ -169,8 +162,7 @@
           "keysExamined": 1583,
           "seeks": 1,
           "dupsTested": 0,
-          "dupsDropped": 0,
-          "peakTrackedMemBytes": 0
+          "dupsDropped": 0
         }
       }
     }
@@ -196,15 +188,20 @@
     "$db": "dms_giovani"
   },
   "serverInfo": {
-    "host": "vm",
+    "host": "armann",
     "port": 27017,
-    "version": "9.0.9",
-    "gitVersion": "nogitversion"
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
   },
   "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
     "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
     "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
     "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
     "internalQueryFrameworkControl": "trySbeRestricted",
     "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
   },
@@ -212,7 +209,7 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798024026,
+        "t": 1798397725,
         "i": 3
       }
     },
@@ -228,7 +225,7 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798024026,
+      "t": 1798397725,
       "i": 3
     }
   }

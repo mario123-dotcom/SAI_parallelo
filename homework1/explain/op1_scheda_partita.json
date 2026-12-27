@@ -8,11 +8,10 @@
       }
     },
     "indexFilterSet": false,
-    "queryHash": "AFF3C62D",
-    "planCacheShapeHash": "AFF3C62D",
-    "planCacheKey": "2B527F6D",
+    "queryHash": "9B5DE45B",
+    "planCacheShapeHash": "9B5DE45B",
+    "planCacheKey": "B4738D99",
     "optimizationTimeMillis": 0,
-    "optimizationTimeMicros": 15,
     "maxIndexedOrSolutionsReached": false,
     "maxIndexedAndSolutionsReached": false,
     "maxScansToExplodeReached": false,
@@ -20,9 +19,7 @@
     "winningPlan": {
       "isCached": false,
       "stage": "EXPRESS_IXSCAN",
-      "keyPattern": {
-        "_id": 1
-      },
+      "keyPattern": "{ _id: 1 }",
       "indexName": "_id_"
     },
     "rejectedPlans": []
@@ -31,20 +28,16 @@
     "executionSuccess": true,
     "nReturned": 1,
     "executionTimeMillis": 0,
-    "executionTimeMicros": 50,
     "totalKeysExamined": 1,
     "totalDocsExamined": 1,
     "executionStages": {
       "isCached": false,
       "stage": "EXPRESS_IXSCAN",
-      "keyPattern": {
-        "_id": 1
-      },
+      "keyPattern": "{ _id: 1 }",
       "indexName": "_id_",
-      "nReturned": 1,
-      "executionTimeMillisEstimate": 0,
       "keysExamined": 1,
-      "docsExamined": 1
+      "docsExamined": 1,
+      "nReturned": 1
     }
   },
   "command": {
@@ -55,15 +48,20 @@
     "$db": "dms_giovani"
   },
   "serverInfo": {
-    "host": "vm",
+    "host": "armann",
     "port": 27017,
-    "version": "9.0.9",
-    "gitVersion": "nogitversion"
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
   },
   "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
     "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
     "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
     "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
     "internalQueryFrameworkControl": "trySbeRestricted",
     "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
   },
@@ -71,8 +69,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798024014,
-        "i": 379
+        "t": 1798397717,
+        "i": 150
       }
     },
     "signature": {
@@ -87,8 +85,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798024014,
-      "i": 379
+      "t": 1798397717,
+      "i": 150
     }
   }
 }

@@ -1,11 +1,11 @@
-OP11 - con tutti i vincoli e gli indici: 21218 db hits, 2 righe, mediana 4.9 ms su 20 esecuzioni (min 4.3, max 10.2)
+OP11 - con tutti i vincoli e gli indici: 21218 db hits, 2 righe, mediana 4.3 ms su 20 esecuzioni (min 4.1, max 8.4)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  campionato, davanti, stranieri, veterani_del_paese
-  Projection                                             2          0  round((anon_11 * $autodouble_7) / anon_10, $autoint_8) AS stranieri, round((anon_12 * $autodouble_12) / anon_1
+  Projection                                             2          0  round((anon_41 * $autodouble_7) / anon_40, $autoint_8) AS stranieri, round((anon_42 * $autodouble_12) / anon_4
     Sort                                                 2          0  campionato DESC
-      EagerAggregation                                   2       1273  campionato, count(*) AS davanti, sum(CASE
-  WHEN cache[compagno.nazionalita] = paese AND compagno.nascita < Ru
+      EagerAggregation                                   2       1273  campionato, count(*) AS davanti, count(*) AS anon_40, sum(CASE
+  WHEN cache[compagno.nazionalita] = paese AND 
         Distinct                                       921          0  cache[c.campionato] AS campionato, cache[g.nazionalita] AS paese, compagno
           Filter                                      2362       6430  NOT lui = io AND lui.minuti > cache[io.minuti] AND compagno:Giocatore
             Expand(All)                               4186       4540  (c)<-[lui:GIOCA_PER]-(compagno)

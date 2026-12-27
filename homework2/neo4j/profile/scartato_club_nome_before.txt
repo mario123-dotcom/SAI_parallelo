@@ -1,4 +1,4 @@
-OP10 con QID e nome - senza club_nome: 1934 db hits, 10 righe, mediana 1.6 ms su 20 esecuzioni (min 1.4, max 7.6)
+OP10 con QID e nome - senza club_nome: 1934 db hits, 10 righe, mediana 1.7 ms su 20 esecuzioni (min 1.4, max 6.2)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                          10          0  qid, club, giocatori

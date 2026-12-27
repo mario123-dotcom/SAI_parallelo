@@ -126,14 +126,14 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 32,
-     "executionTimeMillis": 6,
+     "executionTimeMillis": 2,
      "totalKeysExamined": 346,
      "totalDocsExamined": 346,
      "executionStages": {
       "isCached": false,
       "stage": "PROJECTION_SIMPLE",
       "nReturned": 32,
-      "executionTimeMillisEstimate": 1,
+      "executionTimeMillisEstimate": 0,
       "works": 347,
       "advanced": 32,
       "needTime": 314,
@@ -176,7 +176,7 @@
         }
        },
        "nReturned": 32,
-       "executionTimeMillisEstimate": 1,
+       "executionTimeMillisEstimate": 0,
        "works": 347,
        "advanced": 32,
        "needTime": 314,
@@ -235,14 +235,14 @@
     }
    },
    "nReturned": 32,
-   "executionTimeMillisEstimate": 6
+   "executionTimeMillisEstimate": 2
   },
   {
    "$unwind": {
     "path": "$career"
    },
    "nReturned": 401,
-   "executionTimeMillisEstimate": 6
+   "executionTimeMillisEstimate": 2
   },
   {
    "$match": {
@@ -284,7 +284,7 @@
     ]
    },
    "nReturned": 213,
-   "executionTimeMillisEstimate": 6
+   "executionTimeMillisEstimate": 2
   },
   {
    "$group": {
@@ -306,7 +306,7 @@
    "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
    "nReturned": 194,
-   "executionTimeMillisEstimate": 6
+   "executionTimeMillisEstimate": 2
   },
   {
    "$group": {
@@ -331,7 +331,7 @@
    "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
    "nReturned": 87,
-   "executionTimeMillisEstimate": 6
+   "executionTimeMillisEstimate": 2
   },
   {
    "$sort": {
@@ -346,7 +346,7 @@
    "spills": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 10,
-   "executionTimeMillisEstimate": 6
+   "executionTimeMillisEstimate": 2
   },
   {
    "$lookup": {
@@ -360,7 +360,7 @@
    "collectionScans": 10,
    "indexesUsed": [],
    "nReturned": 10,
-   "executionTimeMillisEstimate": 7
+   "executionTimeMillisEstimate": 2
   },
   {
    "$project": {
@@ -379,7 +379,7 @@
     "_id": false
    },
    "nReturned": 10,
-   "executionTimeMillisEstimate": 7
+   "executionTimeMillisEstimate": 2
   }
  ],
  "queryShapeHash": "A67753A4F5D8DABD074BC7409CD6A8CCB914734AC5471935820C1F94BF7461D3",
@@ -508,7 +508,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798384640,
+    "t": 1798398001,
     "i": 1
    }
   },
@@ -524,7 +524,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798384640,
+   "t": 1798398001,
    "i": 1
   }
  }
