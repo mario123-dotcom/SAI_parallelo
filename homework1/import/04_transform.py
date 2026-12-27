@@ -92,8 +92,7 @@ def qid(uri):
 
 
 def age_at(dob, when):
-    # Mantiene l'eta' decimale a due cifre, ma impedisce che il suo
-    # intero attraversi una soglia prima (o dopo) del compleanno.
+    # Eta' con due decimali. la parte intera cambia solo il giorno del compleanno.
     if dob is None or when is None:
         return None
     completed = when.year - dob.year - ((when.month, when.day) < (dob.month, dob.day))
@@ -330,8 +329,8 @@ def main() -> int:
     matches.sort(key=lambda m: (m["match_date"], m["match_id"]))
     print(f"{len(matches)} partite")
 
-    # Piccola prima passata sulle sole formazioni: stesso nome prevalente di players,
-    # prima di serializzare le copie denormalizzate nei JSONL.
+    # Prima lettura delle sole formazioni: serve a scegliere il nome piu' frequente di ogni giocatore,
+    # usato poi in tutte le copie.
     raw_names = defaultdict(Counter)
     for m in matches:
         roster = json.loads((SB_DIR / "lineups" / f"{m['match_id']}.json").read_text(encoding="utf-8"))

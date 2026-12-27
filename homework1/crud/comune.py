@@ -25,8 +25,8 @@ def connect(description=""):
 
 def age_expression():
     """Equivalente MongoDB di transform.age_at: fascia esatta al compleanno."""
-    # Confronto MMGG: un nato il 29 febbraio compie gli anni il 1 marzo
-    # negli anni non bisestili, come nel confronto delle tuple Python.
+    # Confronta mese e giorno come numero (MMGG). Chi e' nato il 29 febbraio, negli anni
+    # non bisestili, compie gli anni il 1 marzo: stessa regola di 04_transform.py.
     mmdd = lambda x: {"$add": [{"$multiply": [{"$month": x}, 100]}, {"$dayOfMonth": x}]}
     completed = {"$subtract": [{"$subtract": [{"$year": "$match_date"}, {"$year": "$$dob"}]},
                                 {"$cond": [{"$lt": [mmdd("$match_date"), mmdd("$$dob")]}, 1, 0]}]}

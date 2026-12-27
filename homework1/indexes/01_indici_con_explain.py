@@ -156,7 +156,8 @@ def main() -> int:
 
     def experiment(eid, op, coll, cmd, create, descr, why, before_cmd=None):
         """Misura cmd, crea gli indici in `create` (lista di (chiavi, opzioni)), misura di nuovo.
-        Il "dopo" non ha hint: e' la scelta spontanea del planner. before_cmd sostituisce cmd nel "prima"."""
+        "prima" e "dopo" usano lo stesso cmd; before_cmd, se indicato, lo sostituisce nel "prima".
+        Se cmd non ha un hint, il "dopo" e' la scelta spontanea del planner."""
         print(f"\n[{eid}] {descr}")
         expl, before = explain(db, before_cmd or cmd)
         save(f"{eid}_prima", expl)
