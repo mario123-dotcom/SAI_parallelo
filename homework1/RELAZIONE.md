@@ -448,13 +448,15 @@ Quota dei minuti di ogni gruppo per fascia d'età (ogni riga somma a 100%, minut
 
 *Risultato.* Hanno una voce di carriera in nazionale maggiore 13 italiani su 51 (25%) e 23 inglesi su 57 (40%). La differenza viene da chi c'era già prima della fine della stagione: 2 italiani contro 9 inglesi, a cui si aggiungono 3 e 5 casi con data incerta. Contando solo chi è entrato dopo, i due paesi sono alla pari (8 su 51 e 9 su 57, come in Q2). In pratica i giovani inglesi arrivavano in nazionale prima, non più spesso negli anni successivi. Le fasce con più minuti contano pochi giocatori, quindi le loro percentuali vanno lette con cautela.
 
-| Minuti nel 2015/16 | Italiani entrati dopo | Inglesi entrati dopo | Italiani in nazionale (tutte le voci) | Inglesi in nazionale (tutte le voci) |
+| Minuti idonei nel 2015/16 | Italiani entrati dopo | Inglesi entrati dopo | Italiani in nazionale (tutte le voci) | Inglesi in nazionale (tutte le voci) |
 |---|---|---|---|---|
 | meno di 500 | 4 su 26 (15%) | 6 su 38 (16%) | 5 su 26 (19%) | 11 su 38 (29%) |
 | da 500 a 1.500 | 2 su 17 (12%) | 1 su 10 (10%) | 4 su 17 (24%) | 3 su 10 (30%) |
 | da 1.500 a 2.500 | 1 su 6 (17%) | 1 su 2 (50%) | 2 su 6 (33%) | 2 su 2 (100%) |
 | oltre 2.500 | 1 su 2 (50%) | 1 su 7 (14%) | 2 su 2 (100%) | 7 su 7 (100%) |
 | **totale** | **8 su 51 (16%)** | **9 su 57 (16%)** | **13 su 51 (25%)** | **23 su 57 (40%)** |
+
+I minuti idonei sono quelli giocati tra i 18 e i 22 anni: per chi compie 23 anni durante la stagione il totale è parziale. Escludendo chi era già in nazionale, gli ingressi successivi sono 8 su 49 (16%) per l'Italia e 9 su 48 (19%) per l'Inghilterra.
 
 **Pipeline A4 – distanza dei tiri dalla porta, per campionato** · COLLSCAN su 2.667.508 eventi, 19.693 tiri, 2.213 ms
 

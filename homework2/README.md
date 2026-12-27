@@ -57,7 +57,7 @@ Ogni script si può lanciare anche da solo. MongoDB e Neo4j devono stare **sullo
 | OP | Operazione | Requisito |
 | --- | --- | --- |
 | OP1 | Scheda partita | operazione dell'homework 1 |
-| OP3 | Minuti dei giovani e ingresso in nazionale | pipeline A3 dell'homework 1; `WITH`, `collect`, `count` |
+| OP3 | Variante A3 del cruscotto giovani: minuti e ingresso in nazionale | pipeline A3 dell'homework 1, con coorte corretta; `WITH`, `collect`, `count` |
 | OP7 | Catena di passaggi più corta | `shortestPath` |
 | OP8 | Catena di carriera più corta | `shortestPath`, lunghezza variabile |
 | OP9 | Giovani italiani che ritrovano un compagno in un altro club | 4 livelli |
@@ -95,6 +95,8 @@ misure hanno senso soltanto dopo aver verificato questa equivalenza.
 | OP8 | Cammino minimo Berardi-Kane alternando giocatori e club con presenze positive, massimo 6 club (12 archi); nazionali escluse, anche se sono ammessi club giovanili per questa specifica analisi di carriera. |
 | OP9 | Giovani italiani impiegati in Serie A 2015/16, compagni con minuti positivi nella loro squadra di Serie A, poi entrambi in un altro club non giovanile, con presenze positive, inizio dal 1/7/2016 e periodi sovrapposti (intervalli semiaperti). Coppie non orientate, identificate dagli ID; ogni ricongiungimento conta una sola volta, anche quando entrambi sono giovani. Il campo `compagni` conta invece gli ex compagni distinti ritrovati. Classifica per numero di coppie e, a parita', QID dei club. |
 | OP10 | Club non giovanili con almeno una presenza sia all'Atalanta sia al club raccomandato; un giocatore contato una sola volta per club. Ordinamento decrescente per conteggio e, a parita', per QID. |
+
+Rispetto alla versione consegnata dell'homework 1, OP3 esclude i giocatori con 0 minuti (da 200 a 108) e distingue chi è entrato in nazionale dopo il 2015/16 da chi c'era già o ha dati incerti.
 
 Per OP3 e OP9 il grafo conserva la stagione in `Partita.stagione` e la
 nazionalita' in `HA_GIOCATO.nazionalita`; quest'ultima puo' differire da quella
