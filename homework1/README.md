@@ -153,7 +153,7 @@ Dati 1,87 GB, 0,46 GB su disco.
 | `indexes/` | creazione degli indici con le misure |
 | `explain/` | stats() completi dopo l'import e dopo gli indici, explain completi prima/dopo ogni indice, `riepilogo_indici.json` (mediane dei tempi e misure aggiuntive); explain delle query in `explain/queries/` |
 | `crud/` | operazioni CRUD |
-| `queries/` | query e pipeline, aree geografiche (`aree_italia.geojson`); risultati in `queries/risultati/`, commento e tabelle in `queries/RISULTATI.md` |
+| `queries/` | query e pipeline, aree geografiche (`aree_italia.geojson`); risultati in `queries/risultati/`, commento e tabelle in `RELAZIONE.md` |
 | `sample/` | campioni fino a 1000 documenti per collezione |
 
 ## 6. Fonti e preparazione dei dati

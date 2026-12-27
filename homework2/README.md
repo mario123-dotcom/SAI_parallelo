@@ -99,6 +99,7 @@ misure hanno senso soltanto dopo aver verificato questa equivalenza.
 Rispetto alla versione consegnata dell'homework 1, OP3 esclude i giocatori con 0 minuti (da 200 a 108) e distingue chi è entrato in nazionale dopo il 2015/16 da chi c'era già o ha dati incerti.
 
 OP7 è una nuova operazione: collega Berardi e Kane, due Under 23 del 2015/16. In Q3 dell'homework 1 Kane è primo per azioni decisive e Berardi è il primo italiano. Servono 7 passaggi:
+
 Domenico Berardi → Antonio Floro Flores → Roberto Inglese → Alberto Paloschi → Jack Cork → Jonjo Shelvey → Andros Townsend → Harry Kane
 
 Il collegamento tra i due campionati è Paloschi, passato dal Chievo allo Swansea a stagione in corso. La catena non è un'azione di gioco: unisce passaggi di partite diverse, senza ordine temporale. Per esempio Paloschi e Cork giocano insieme dal 2 febbraio 2016, mentre Cork e Shelvey solo fino al 28 dicembre 2015. Esistono più catene della stessa lunghezza: Neo4j ne restituisce una con Nicola Rigoni e Modou Barrow al posto di Inglese e Cork.
