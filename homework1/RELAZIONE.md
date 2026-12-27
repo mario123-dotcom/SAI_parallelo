@@ -327,7 +327,7 @@ db.players.find({ nationality: "Italy" /* oppure "England" */, "wikidata.dob": {
 **Q2 – Under 23 arrivati in nazionale maggiore** (operatori su array, proiezione posizionale)
 
 ```js
-// coorte: giocatori del paese da 18 a 22 anni con minuti nel proprio campionato, letti da appearances
+// coorte: giocatori del paese con meno di 23 anni con minuti nel proprio campionato, letti da appearances
 // nazionale: "Q676899" per l'Italia, "Q47762" per l'Inghilterra
 db.players.find({ _id: { $in: coorte },
                   career: { $elemMatch: { club_qid: nazionale, apps: { $gt: 0 }, start: { $gte: ISODate("2016-07-01") } },
@@ -336,11 +336,11 @@ db.players.find({ _id: { $in: coorte },
                 { name: 1, "wikidata.dob": 1, "career.$": 1 })
 ```
 
-*A cosa serve.* Collega il presente al futuro: tra i giovani che giocavano nel 2015/16, chi è poi arrivato nella nazionale maggiore del proprio paese? Consideriamo chi aveva da 18 a 22 anni e ha giocato almeno un minuto nel proprio campionato, la stessa coorte di A3. `$elemMatch` cerca nella carriera una voce che sia la nazionale, abbia almeno una presenza *e* cominci dopo la fine della stagione; `$not` esclude chi in nazionale c'era già o ha una voce senza data; `career.$` restituisce solo quella voce, con le presenze, invece dell'intera carriera.
+*A cosa serve.* Collega il presente al futuro: tra i giovani che giocavano nel 2015/16, chi è poi arrivato nella nazionale maggiore del proprio paese? Consideriamo chi aveva meno di 23 anni e ha giocato almeno un minuto nel proprio campionato, la stessa coorte di A3. `$elemMatch` cerca nella carriera una voce che sia la nazionale, abbia almeno una presenza *e* cominci dopo la fine della stagione; `$not` esclude chi in nazionale c'era già o ha una voce senza data; `career.$` restituisce solo quella voce, con le presenze, invece dell'intera carriera.
 
-*Esecuzione.* La coorte si legge con l'indice di OP3: 2.358 chiavi, 108 giocatori, 3 ms (`Q2_coorte`). Le due ricerche usano l'indice predefinito su `_id`: 99 e 111 chiavi, 51 e 57 documenti letti, meno di 1 ms (`Q2_italia`, `Q2_inghilterra`).
+*Esecuzione.* La coorte si legge con l'indice di OP3: 2.511 chiavi, 117 giocatori, 3 ms (`Q2_coorte`). Le due ricerche usano l'indice predefinito su `_id`: 107 e 117 chiavi, 55 e 62 documenti letti, meno di 1 ms (`Q2_italia`, `Q2_inghilterra`).
 
-*Risultato.* Ci sono arrivati 8 italiani su 51 (15,7%) e 9 inglesi su 57 (15,8%): le due quote sono praticamente uguali. Tra gli italiani i più impiegati erano Belotti, Berardi e Pellegrini, tra gli inglesi Redmond, Ward-Prowse e Grealish. Il dato va però letto insieme ad A3, perché qui non compare chi in nazionale c'era già, e in Inghilterra sono molti: Kane, Dier, Barkley, Stones e Alli. Restano fuori anche Donnarumma, che non aveva ancora 18 anni, e Romagnoli, la cui data in Wikidata (1° gennaio 2016) può indicare soltanto l'anno. Il significato pratico è che, dopo quella stagione, i due paesi hanno portato in nazionale la stessa quota di giovani, ma l'Inghilterra partiva da un gruppo che ne aveva già di più.
+*Risultato.* Ci sono arrivati 9 italiani su 55 (16,4%) e 9 inglesi su 62 (14,5%): le due quote sono simili. Tra gli italiani i più impiegati erano Donnarumma, Belotti e Berardi, tra gli inglesi Redmond, Ward-Prowse e Grealish. Il dato va però letto insieme ad A3, perché qui non compare chi in nazionale c'era già, e in Inghilterra sono molti: Kane, Dier, Barkley, Stones e Alli. Resta fuori anche Romagnoli, la cui data in Wikidata (1° gennaio 2016) può indicare soltanto l'anno. Il significato pratico è che, dopo quella stagione, i due paesi hanno portato in nazionale una quota simile di giovani, ma l'Inghilterra partiva da un gruppo che ne aveva già di più.
 
 
 **Q3 – Azioni decisive degli Under 23 nella trequarti** (operatori logici, geospaziale)
@@ -435,11 +435,11 @@ Quota dei minuti di ogni gruppo per fascia d'età (ogni riga somma a 100%, minut
 | Premier League | inglesi | 30,0% | 17,5% | 53,2% | 21,1% | 8,2% |
 | Premier League | stranieri | 70,0% | 9,9% | 59,5% | 26,6% | 4,0% |
 
-**Pipeline A3 – minutaggio e voci di nazionale maggiore nello snapshot Wikidata** (`$lookup`) · indice OP3: 2.358 chiavi, 108 ricerche nel `$lookup`, 8 ms
+**Pipeline A3 – minutaggio e voci di nazionale maggiore nello snapshot Wikidata** (`$lookup`) · indice OP3: 2.511 chiavi, 117 ricerche nel `$lookup`, 8 ms
 
 | Stage | Ruolo (1 riga) |
 |-------|----------------|
-| `$match` | presenze con minuti giocati ed età alla gara di almeno 18 anni e meno di 23: italiani in Serie A, inglesi in Premier (`$or`: due scansioni dell'indice di OP3) |
+| `$match` | presenze con minuti giocati ed età alla gara inferiore a 23 anni: italiani in Serie A, inglesi in Premier (`$or`: due scansioni dell'indice di OP3) |
 | `$group` | minuti 2015/16 per giocatore |
 | `$lookup` | carriera fino al 2026 da `players` |
 | `$set` | estrae la carriera, vuota se il giocatore non ha voce Wikidata |
@@ -448,21 +448,21 @@ Quota dei minuti di ogni gruppo per fascia d'età (ogni riga somma a 100%, minut
 | `$group` | per nazionalità e fascia di minuti: giocatori per ogni esito |
 | `$sort` | ordina le fasce |
 
-*Perché l'ordine conta.* `$group` sta prima di `$lookup` perché il join si paga una volta per documento: raggruppando prima, le ricerche in `players` scendono da una per presenza a una per giocatore (108).
+*Perché l'ordine conta.* `$group` sta prima di `$lookup` perché il join si paga una volta per documento: raggruppando prima, le ricerche in `players` scendono da una per presenza a una per giocatore (117).
 
-*Cosa misura.* È la coorte "dieci anni dopo", la stessa di Q2: i giovani da 18 a 22 anni che hanno giocato nel proprio campionato nel 2015/16, divisi per minuti, e quanti di loro hanno nella carriera Wikidata una voce della nazionale maggiore del proprio paese. Distinguiamo chi ci è entrato dopo la stagione da chi ha una voce qualsiasi, anche precedente o con data incerta.
+*Cosa misura.* È la coorte "dieci anni dopo", la stessa di Q2: i giovani con meno di 23 anni che hanno giocato nel proprio campionato nel 2015/16, divisi per minuti, e quanti di loro hanno nella carriera Wikidata una voce della nazionale maggiore del proprio paese. Distinguiamo chi ci è entrato dopo la stagione da chi ha una voce qualsiasi, anche precedente o con data incerta.
 
-*Risultato.* Hanno una voce di carriera in nazionale maggiore 13 italiani su 51 (25%) e 23 inglesi su 57 (40%). La differenza viene da chi c'era già prima della fine della stagione: 2 italiani contro 9 inglesi, a cui si aggiungono 3 e 5 casi con data incerta. Contando solo chi è entrato dopo, i due paesi sono alla pari (8 su 51 e 9 su 57, come in Q2). In pratica i giovani inglesi arrivavano in nazionale prima, non più spesso negli anni successivi. Le fasce con più minuti contano pochi giocatori, quindi le loro percentuali vanno lette con cautela.
+*Risultato.* Hanno una voce di carriera in nazionale maggiore 14 italiani su 55 (25%) e 23 inglesi su 62 (37%). La differenza viene da chi c'era già prima della fine della stagione: 2 italiani contro 9 inglesi, a cui si aggiungono 3 e 5 casi con data incerta. Contando solo chi è entrato dopo, i due paesi sono vicini (9 su 55 e 9 su 62, come in Q2). In pratica i giovani inglesi arrivavano in nazionale prima, non più spesso negli anni successivi. Le fasce con più minuti contano pochi giocatori, quindi le loro percentuali vanno lette con cautela.
 
 | Minuti idonei nel 2015/16 | Italiani entrati dopo | Inglesi entrati dopo | Italiani in nazionale (tutte le voci) | Inglesi in nazionale (tutte le voci) |
 |---|---|---|---|---|
-| meno di 500 | 4 su 26 (15%) | 6 su 38 (16%) | 5 su 26 (19%) | 11 su 38 (29%) |
+| meno di 500 | 4 su 29 (14%) | 6 su 43 (14%) | 5 su 29 (17%) | 11 su 43 (26%) |
 | da 500 a 1.500 | 2 su 17 (12%) | 1 su 10 (10%) | 4 su 17 (24%) | 3 su 10 (30%) |
 | da 1.500 a 2.500 | 1 su 6 (17%) | 1 su 2 (50%) | 2 su 6 (33%) | 2 su 2 (100%) |
-| oltre 2.500 | 1 su 2 (50%) | 1 su 7 (14%) | 2 su 2 (100%) | 7 su 7 (100%) |
-| **totale** | **8 su 51 (16%)** | **9 su 57 (16%)** | **13 su 51 (25%)** | **23 su 57 (40%)** |
+| oltre 2.500 | 2 su 3 (67%) | 1 su 7 (14%) | 3 su 3 (100%) | 7 su 7 (100%) |
+| **totale** | **9 su 55 (16%)** | **9 su 62 (15%)** | **14 su 55 (25%)** | **23 su 62 (37%)** |
 
-I minuti idonei sono quelli giocati tra i 18 e i 22 anni: per chi compie 23 anni durante la stagione il totale è parziale. Escludendo chi era già in nazionale, ma non i casi con data incerta (3 italiani e 5 inglesi), gli ingressi successivi sono 8 su 49 (16%) per l'Italia e 9 su 48 (19%) per l'Inghilterra.
+I minuti idonei sono quelli giocati prima dei 23 anni: per chi compie 23 anni durante la stagione il totale è parziale. Escludendo chi era già in nazionale, ma non i casi con data incerta (3 italiani e 5 inglesi), gli ingressi successivi sono 9 su 53 (17%) per entrambi i paesi.
 
 **Pipeline A4 – distanza dei tiri dalla porta, per campionato** · COLLSCAN su 2.667.508 eventi, 19.693 tiri, 1.575 ms
 

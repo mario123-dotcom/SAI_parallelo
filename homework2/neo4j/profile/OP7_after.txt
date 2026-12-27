@@ -1,4 +1,4 @@
-OP7 - con tutti i vincoli e gli indici: 3166 db hits, 1 righe, mediana 1.2 ms su 20 esecuzioni (min 1.0, max 3.9)
+OP7 - con tutti i vincoli e gli indici: 3166 db hits, 1 righe, mediana 1.0 ms su 20 esecuzioni (min 1.0, max 3.2)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           1          0  passaggi, catena, ids

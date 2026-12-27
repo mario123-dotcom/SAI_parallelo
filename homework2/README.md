@@ -106,7 +106,7 @@ Il test di equivalenza stampa `MongoDB + Neo4j: 0 errori`. Per OP7 e OP8 i due d
 | `neo4j/schema/`                         | vincoli, indici, controlli di qualità, supernodi                                                              |
 | `neo4j/queries/`                        | query Cypher, una per operazione                                                                              |
 | `neo4j/profile/`                        | output di `PROFILE` prima e dopo, senza ogni singolo indice, controlli e supernodi; tabelle in `riepilogo.md` |
-| `benchmark_risultati.md`, `.json`       | tempi a confronto; `benchmark_risultati_windows.md` è la stessa misura su un secondo computer                 |
+| `benchmark_risultati.md`, `.json`       | tempi a confronto                                                                                             |
 
 ## 6. Fonti
 

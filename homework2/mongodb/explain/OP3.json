@@ -53,18 +53,13 @@
         "minutes": {
          "$gt": 0
         }
-       },
-       {
-        "age_at_match": {
-         "$gte": 18
-        }
        }
       ]
      },
      "indexFilterSet": false,
-     "queryHash": "F2F124C0",
-     "planCacheShapeHash": "F2F124C0",
-     "planCacheKey": "3585DA33",
+     "queryHash": "B7DE8F99",
+     "planCacheShapeHash": "B7DE8F99",
+     "planCacheKey": "150F8F08",
      "optimizationTimeMillis": 0,
      "maxIndexedOrSolutionsReached": false,
      "maxIndexedAndSolutionsReached": false,
@@ -124,7 +119,7 @@
              "[\"Italy\", \"Italy\"]"
             ],
             "age_at_match": [
-             "[18, 23)"
+             "[-inf.0, 23)"
             ]
            }
           },
@@ -156,7 +151,7 @@
              "[\"England\", \"England\"]"
             ],
             "age_at_match": [
-             "[18, 23)"
+             "[-inf.0, 23)"
             ]
            }
           }
@@ -166,22 +161,22 @@
       },
       "slotBasedPlan": {
        "slots": "$$RESULT=s25 env: { s5 = {\"competition\" : 1, \"nationality\" : 1, \"age_at_match\" : 1} }",
-       "stages": "[6] project [s25 = newObj(\"_id\", s23, \"minuti\", s24)] \n[6] project [s23 = newObj(\"player\", s19, \"naz\", s18), s24 = doubleDoubleSumFinalize(s22)] \n[6] group [s19, s18] [s22 = aggDoubleDoubleSum(s17)] spillSlots[s21] mergingExprs[aggMergeDoubleDoubleSums(s21)] \n[4] filter {(traverseF(s17, lambda(l3.0) { ((move(l3.0) > 0) ?: false) }, false) && traverseF(s20, lambda(l4.0) { ((move(l4.0) == \"2015/2016\") ?: false) }, false))} \n[4] nlj inner [] [s13, s14, s10, s11, s12] \n    left \n        [3] unique [s13] \n        [3] union [s10, s11, s12, s13, s14] \n            branch0 [s3, s4, s5, s1, s2] \n                [1] ixseek KS(3C53657269652041003C4974616C79002B240104) KS(3C53657269652041003C4974616C79002B2E0104) s4 s1 s2 s3 [] @\"3716a137-87bd-4ff1-9d9b-d6216ab91e8f\" @\"op3_comp_naz_eta\" true \n            branch1 [s8, s9, s5, s6, s7] \n                [2] ixseek KS(3C5072656D696572204C6561677565003C456E676C616E64002B240104) KS(3C5072656D696572204C6561677565003C456E676C616E64002B2E0104) s9 s6 s7 s8 [] @\"3716a137-87bd-4ff1-9d9b-d6216ab91e8f\" @\"op3_comp_naz_eta\" true \n    right \n        [4] limit 1ll \n        [4] seek s13 s15 s16 s14 s10 s11 s12 none none [s17 = minutes, s18 = nationality, s19 = player_id, s20 = season] @\"3716a137-87bd-4ff1-9d9b-d6216ab91e8f\" true false \n"
+       "stages": "[6] project [s25 = newObj(\"_id\", s23, \"minuti\", s24)] \n[6] project [s23 = newObj(\"player\", s19, \"naz\", s18), s24 = doubleDoubleSumFinalize(s22)] \n[6] group [s19, s18] [s22 = aggDoubleDoubleSum(s17)] spillSlots[s21] mergingExprs[aggMergeDoubleDoubleSums(s21)] \n[4] filter {(traverseF(s17, lambda(l3.0) { ((move(l3.0) > 0) ?: false) }, false) && traverseF(s20, lambda(l4.0) { ((move(l4.0) == \"2015/2016\") ?: false) }, false))} \n[4] nlj inner [] [s13, s14, s10, s11, s12] \n    left \n        [3] unique [s13] \n        [3] union [s10, s11, s12, s13, s14] \n            branch0 [s3, s4, s5, s1, s2] \n                [1] ixseek KS(3C53657269652041003C4974616C79001F00000000000000000104) KS(3C53657269652041003C4974616C79002B2E0104) s4 s1 s2 s3 [] @\"3716a137-87bd-4ff1-9d9b-d6216ab91e8f\" @\"op3_comp_naz_eta\" true \n            branch1 [s8, s9, s5, s6, s7] \n                [2] ixseek KS(3C5072656D696572204C6561677565003C456E676C616E64001F00000000000000000104) KS(3C5072656D696572204C6561677565003C456E676C616E64002B2E0104) s9 s6 s7 s8 [] @\"3716a137-87bd-4ff1-9d9b-d6216ab91e8f\" @\"op3_comp_naz_eta\" true \n    right \n        [4] limit 1ll \n        [4] seek s13 s15 s16 s14 s10 s11 s12 none none [s17 = minutes, s18 = nationality, s19 = player_id, s20 = season] @\"3716a137-87bd-4ff1-9d9b-d6216ab91e8f\" true false \n"
       }
      },
      "rejectedPlans": []
     },
     "executionStats": {
      "executionSuccess": true,
-     "nReturned": 108,
+     "nReturned": 117,
      "executionTimeMillis": 11,
-     "totalKeysExamined": 2358,
-     "totalDocsExamined": 2358,
+     "totalKeysExamined": 2511,
+     "totalDocsExamined": 2511,
      "executionStages": {
       "stage": "project",
       "planNodeId": 6,
-      "nReturned": 108,
-      "executionTimeMillisEstimate": 3,
+      "nReturned": 117,
+      "executionTimeMillisEstimate": 5,
       "opens": 1,
       "closes": 1,
       "saveState": 3,
@@ -193,8 +188,8 @@
       "inputStage": {
        "stage": "project",
        "planNodeId": 6,
-       "nReturned": 108,
-       "executionTimeMillisEstimate": 3,
+       "nReturned": 117,
+       "executionTimeMillisEstimate": 5,
        "opens": 1,
        "closes": 1,
        "saveState": 3,
@@ -207,8 +202,8 @@
        "inputStage": {
         "stage": "group",
         "planNodeId": 6,
-        "nReturned": 108,
-        "executionTimeMillisEstimate": 3,
+        "nReturned": 117,
+        "executionTimeMillisEstimate": 5,
         "opens": 1,
         "closes": 1,
         "saveState": 3,
@@ -235,36 +230,36 @@
         "inputStage": {
          "stage": "filter",
          "planNodeId": 4,
-         "nReturned": 1197,
-         "executionTimeMillisEstimate": 3,
+         "nReturned": 1248,
+         "executionTimeMillisEstimate": 5,
          "opens": 1,
          "closes": 1,
          "saveState": 3,
          "restoreState": 3,
          "isEOF": 1,
-         "numTested": 2358,
+         "numTested": 2511,
          "filter": "(traverseF(s17, lambda(l3.0) { ((move(l3.0) > 0) ?: false) }, false) && traverseF(s20, lambda(l4.0) { ((move(l4.0) == \"2015/2016\") ?: false) }, false)) ",
          "inputStage": {
           "stage": "nlj",
           "planNodeId": 4,
-          "nReturned": 2358,
-          "executionTimeMillisEstimate": 3,
+          "nReturned": 2511,
+          "executionTimeMillisEstimate": 5,
           "opens": 1,
           "closes": 1,
           "saveState": 3,
           "restoreState": 3,
           "isEOF": 1,
-          "totalDocsExamined": 2358,
-          "totalKeysExamined": 2358,
+          "totalDocsExamined": 2511,
+          "totalKeysExamined": 2511,
           "collectionScans": 0,
-          "collectionSeeks": 2358,
+          "collectionSeeks": 2511,
           "indexScans": 0,
           "indexSeeks": 2,
           "indexesUsed": [
            "op3_comp_naz_eta",
            "op3_comp_naz_eta"
           ],
-          "innerOpens": 2358,
+          "innerOpens": 2511,
           "innerCloses": 1,
           "outerProjects": [],
           "outerCorrelated": [
@@ -277,14 +272,14 @@
           "outerStage": {
            "stage": "unique",
            "planNodeId": 3,
-           "nReturned": 2358,
-           "executionTimeMillisEstimate": 3,
+           "nReturned": 2511,
+           "executionTimeMillisEstimate": 0,
            "opens": 1,
            "closes": 1,
            "saveState": 3,
            "restoreState": 3,
            "isEOF": 1,
-           "dupsTested": 2358,
+           "dupsTested": 2511,
            "dupsDropped": 0,
            "keySlots": [
             13
@@ -292,8 +287,8 @@
            "inputStage": {
             "stage": "union",
             "planNodeId": 3,
-            "nReturned": 2358,
-            "executionTimeMillisEstimate": 3,
+            "nReturned": 2511,
+            "executionTimeMillisEstimate": 0,
             "opens": 1,
             "closes": 1,
             "saveState": 3,
@@ -322,7 +317,7 @@
              {
               "stage": "ixseek",
               "planNodeId": 1,
-              "nReturned": 1447,
+              "nReturned": 1555,
               "executionTimeMillisEstimate": 0,
               "opens": 1,
               "closes": 1,
@@ -330,39 +325,39 @@
               "restoreState": 3,
               "isEOF": 1,
               "indexName": "op3_comp_naz_eta",
-              "keysExamined": 1447,
+              "keysExamined": 1555,
               "seeks": 1,
-              "numReads": 1448,
+              "numReads": 1556,
               "indexKeySlot": 4,
               "recordIdSlot": 1,
               "snapshotIdSlot": 2,
               "indexIdentSlot": 3,
               "outputSlots": [],
               "indexKeysToInclude": "00000000000000000000000000000000",
-              "seekKeyLow": "KS(3C53657269652041003C4974616C79002B240104) ",
+              "seekKeyLow": "KS(3C53657269652041003C4974616C79001F00000000000000000104) ",
               "seekKeyHigh": "KS(3C53657269652041003C4974616C79002B2E0104) "
              },
              {
               "stage": "ixseek",
               "planNodeId": 2,
-              "nReturned": 911,
-              "executionTimeMillisEstimate": 3,
+              "nReturned": 956,
+              "executionTimeMillisEstimate": 0,
               "opens": 1,
               "closes": 1,
               "saveState": 3,
               "restoreState": 3,
               "isEOF": 1,
               "indexName": "op3_comp_naz_eta",
-              "keysExamined": 911,
+              "keysExamined": 956,
               "seeks": 1,
-              "numReads": 912,
+              "numReads": 957,
               "indexKeySlot": 9,
               "recordIdSlot": 6,
               "snapshotIdSlot": 7,
               "indexIdentSlot": 8,
               "outputSlots": [],
               "indexKeysToInclude": "00000000000000000000000000000000",
-              "seekKeyLow": "KS(3C5072656D696572204C6561677565003C456E676C616E64002B240104) ",
+              "seekKeyLow": "KS(3C5072656D696572204C6561677565003C456E676C616E64001F00000000000000000104) ",
               "seekKeyHigh": "KS(3C5072656D696572204C6561677565003C456E676C616E64002B2E0104) "
              }
             ]
@@ -371,9 +366,9 @@
           "innerStage": {
            "stage": "limit",
            "planNodeId": 4,
-           "nReturned": 2358,
-           "executionTimeMillisEstimate": 0,
-           "opens": 2358,
+           "nReturned": 2511,
+           "executionTimeMillisEstimate": 5,
+           "opens": 2511,
            "closes": 1,
            "saveState": 3,
            "restoreState": 3,
@@ -382,14 +377,14 @@
            "inputStage": {
             "stage": "seek",
             "planNodeId": 4,
-            "nReturned": 2358,
-            "executionTimeMillisEstimate": 0,
-            "opens": 2358,
+            "nReturned": 2511,
+            "executionTimeMillisEstimate": 5,
+            "opens": 2511,
             "closes": 1,
             "saveState": 3,
             "restoreState": 3,
             "isEOF": 0,
-            "numReads": 2358,
+            "numReads": 2511,
             "recordSlot": 15,
             "recordIdSlot": 16,
             "seekRecordIdSlot": 13,
@@ -418,8 +413,8 @@
      }
     }
    },
-   "nReturned": 108,
-   "executionTimeMillisEstimate": 4
+   "nReturned": 117,
+   "executionTimeMillisEstimate": 6
   },
   {
    "$lookup": {
@@ -437,13 +432,13 @@
      }
     ]
    },
-   "totalDocsExamined": 108,
-   "totalKeysExamined": 108,
+   "totalDocsExamined": 117,
+   "totalKeysExamined": 117,
    "collectionScans": 0,
    "indexesUsed": [
     "_id_"
    ],
-   "nReturned": 108,
+   "nReturned": 117,
    "executionTimeMillisEstimate": 11
   },
   {
@@ -461,7 +456,7 @@
      ]
     }
    },
-   "nReturned": 108,
+   "nReturned": 117,
    "executionTimeMillisEstimate": 11
   },
   {
@@ -496,7 +491,7 @@
      }
     }
    },
-   "nReturned": 108,
+   "nReturned": 117,
    "executionTimeMillisEstimate": 11
   },
   {
@@ -732,7 +727,7 @@
      }
     }
    },
-   "nReturned": 108,
+   "nReturned": 117,
    "executionTimeMillisEstimate": 11
   },
   {
@@ -926,7 +921,7 @@
    "executionTimeMillisEstimate": 11
   }
  ],
- "queryShapeHash": "D21F80E7CE99C98C9ECACBA7DBBFF0E1177B3651CFEDACC3C1D1D13C2C517ED6",
+ "queryShapeHash": "D442A652E55E6C479FEAFCC144134EA633C850797893DB085914FDE90EE691DB",
  "serverInfo": {
   "host": "armann",
   "port": 27017,
@@ -952,7 +947,6 @@
     "$match": {
      "season": "2015/2016",
      "age_at_match": {
-      "$gte": 18,
       "$lt": 23
      },
      "minutes": {
@@ -1344,7 +1338,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798398001,
+    "t": 1798400601,
     "i": 1
    }
   },
@@ -1360,7 +1354,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798398001,
+   "t": 1798400601,
    "i": 1
   }
  }

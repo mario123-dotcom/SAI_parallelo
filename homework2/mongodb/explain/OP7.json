@@ -30,7 +30,7 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 1,
-     "executionTimeMillis": 160,
+     "executionTimeMillis": 161,
      "totalKeysExamined": 1,
      "totalDocsExamined": 1,
      "executionStages": {
@@ -58,7 +58,7 @@
     "maxDepth": 14
    },
    "nReturned": 1,
-   "executionTimeMillisEstimate": 144
+   "executionTimeMillisEstimate": 146
   },
   {
    "$project": {
@@ -70,7 +70,7 @@
     }
    },
    "nReturned": 1,
-   "executionTimeMillisEstimate": 144
+   "executionTimeMillisEstimate": 156
   }
  ],
  "queryShapeHash": "72922ECF2905769B30004588BA7877B4E46AE08001A9FB9725A7F8CF4BC415E2",
@@ -126,7 +126,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798398001,
+    "t": 1798400601,
     "i": 1
    }
   },
@@ -142,7 +142,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798398001,
+   "t": 1798400601,
    "i": 1
   }
  }

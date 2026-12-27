@@ -11,7 +11,7 @@ const profilo = (campo, come) => ({ $lookup: { from: "players", localField: camp
   pipeline: [{ $project: { name: 1, voci: vociDopo } }, { $match: { "voci.0": { $exists: true } } }] } });
 
 const pipeline = [
-  { $match: { season: "2015/2016", competition: "Serie A", nationality: "Italy", age_at_match: { $gte: 18, $lt: 23 }, minutes: { $gt: 0 } } },
+  { $match: { season: "2015/2016", competition: "Serie A", nationality: "Italy", age_at_match: { $lt: 23 }, minutes: { $gt: 0 } } },
   { $group: { _id: "$player_id" } },
   // il profilo del giovane si legge subito, una volta sola: chi non ha voci dopo il 2016 esce qui
   profilo("_id", "g"), { $unwind: "$g" },

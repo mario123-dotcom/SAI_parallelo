@@ -14,9 +14,11 @@
      7003,
      7013,
      7032,
+     7036,
      7038,
      7107,
      7109,
+     7120,
      7131,
      7148,
      7149,
@@ -33,6 +35,7 @@
      8102,
      8274,
      8421,
+     8424,
      8653,
      8657,
      8792,
@@ -50,6 +53,7 @@
      34355,
      36465,
      40419,
+     41063,
      42271,
      352172,
      386516,
@@ -95,6 +99,33 @@
   }
  },
  "risultato": [
+  {
+   "_id": 7036,
+   "name": "Gianluigi Donnarumma",
+   "wikidata": {
+    "dob": {
+     "$date": "1999-02-25T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q676899",
+     "club": "nazionale di calcio dell'Italia",
+     "start": {
+      "$date": "2016-09-01T00:00:00Z"
+     },
+     "end": null,
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 72,
+     "goals": 0,
+     "national_team": true,
+     "youth_team": false
+    }
+   ],
+   "minuti_coorte": 2784.8
+  },
   {
    "_id": 7471,
    "name": "Andrea Belotti",

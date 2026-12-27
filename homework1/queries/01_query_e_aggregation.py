@@ -180,9 +180,9 @@ class Runner:
 # --------------------------------------------------------------------------- query
 
 def cohort_pipeline():
-    """Coorte comune Q2/A3: 18-22 anni, minuti effettivi nel proprio campionato."""
+    """Coorte comune Q2/A3: meno di 23 anni alla partita, minuti effettivi nel proprio campionato."""
     return [
-        {"$match": {"season": "2015/2016", "age_at_match": {"$gte": 18, "$lt": 23},
+        {"$match": {"season": "2015/2016", "age_at_match": {"$lt": 23},
                     "minutes": {"$gt": 0}, "$or": [{"competition": comp, "nationality": naz}
                                                     for naz, comp, _ in PAESI]}},
         {"$group": {"_id": {"player": "$player_id", "naz": "$nationality"},

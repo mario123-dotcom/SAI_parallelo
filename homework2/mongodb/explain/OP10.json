@@ -360,7 +360,7 @@
    "collectionScans": 10,
    "indexesUsed": [],
    "nReturned": 10,
-   "executionTimeMillisEstimate": 2
+   "executionTimeMillisEstimate": 3
   },
   {
    "$project": {
@@ -379,7 +379,7 @@
     "_id": false
    },
    "nReturned": 10,
-   "executionTimeMillisEstimate": 2
+   "executionTimeMillisEstimate": 3
   }
  ],
  "queryShapeHash": "A67753A4F5D8DABD074BC7409CD6A8CCB914734AC5471935820C1F94BF7461D3",
@@ -508,7 +508,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798398001,
+    "t": 1798400601,
     "i": 1
    }
   },
@@ -524,7 +524,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798398001,
+   "t": 1798400601,
    "i": 1
   }
  }

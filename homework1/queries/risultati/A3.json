@@ -6,7 +6,6 @@
     "$match": {
      "season": "2015/2016",
      "age_at_match": {
-      "$gte": 18,
       "$lt": 23
      },
      "minutes": {
@@ -402,12 +401,12 @@
     "naz": "England",
     "fascia": "1) meno di 500"
    },
-   "giocatori": 38,
+   "giocatori": 43,
    "dopo": 6,
    "gia_prima": 1,
    "incerto": 4,
    "carriera_assente": 0,
-   "nessuna_evidenza": 27
+   "nessuna_evidenza": 32
   },
   {
    "_id": {
@@ -450,12 +449,12 @@
     "naz": "Italy",
     "fascia": "1) meno di 500"
    },
-   "giocatori": 26,
+   "giocatori": 29,
    "dopo": 4,
    "gia_prima": 1,
    "incerto": 0,
    "carriera_assente": 0,
-   "nessuna_evidenza": 21
+   "nessuna_evidenza": 24
   },
   {
    "_id": {
@@ -486,8 +485,8 @@
     "naz": "Italy",
     "fascia": "4) da 2500"
    },
-   "giocatori": 2,
-   "dopo": 1,
+   "giocatori": 3,
+   "dopo": 2,
    "gia_prima": 0,
    "incerto": 1,
    "carriera_assente": 0,

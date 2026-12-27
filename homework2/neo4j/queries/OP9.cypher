@@ -1,7 +1,7 @@
 // OP9 - Ricongiungimenti: coppie non orientate, identificate dagli ID.
 // Compagni distinti: ciascun ex compagno ritrovato, anche quando entrambi sono giovani.
 MATCH (g:Giocatore)-[h:HA_GIOCATO]->(:Partita {campionato: 'Serie A', stagione: '2015/2016'})
-WHERE h.nazionalita = 'Italy' AND h.eta >= 18 AND h.eta < 23 AND h.minuti > 0
+WHERE h.nazionalita = 'Italy' AND h.eta < 23 AND h.minuti > 0
 WITH DISTINCT g
 MATCH (g)-[s1:GIOCA_PER]->(vecchio:Club {campionato: 'Serie A'})<-[s2:GIOCA_PER]-(compagno:Giocatore)
 WHERE s1.minuti > 0 AND s2.minuti > 0 AND g <> compagno

@@ -75,7 +75,7 @@ def riferimenti(db):
         if h["competition"] == "Serie A":
             squadre_a[pid].add(tid)
         eta = h["age_at_match"]
-        if eta is not None and 18 <= eta < 23 and (h["competition"], naz) in {("Serie A", "Italy"), ("Premier League", "England")}:
+        if eta is not None and eta < 23 and (h["competition"], naz) in {("Serie A", "Italy"), ("Premier League", "England")}:
             minuti[pid, naz] += round(h["minutes"] * 10)
     esiti = ("dopo", "gia_prima", "incerto", "carriera_assente", "nessuna_evidenza")
     gruppi = {}
