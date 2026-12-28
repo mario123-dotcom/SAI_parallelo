@@ -1,6 +1,6 @@
 {
   "database": "dms_giovani",
-  "eseguito_utc": "2026-12-23T11:11:16+00:00",
+  "eseguito_utc": "2026-12-28T14:53:27+00:00",
   "documenti": {
     "matches": 760,
     "events": 2667508,
@@ -285,5 +285,5 @@
     }
   },
   "note": "Audit in sola lettura; richiede assenza di scritture concorrenti. Le anomalie contano occorrenze, non documenti distinti. I QID Wikidata sono riferimenti esterni, non chiavi di teams.",
-  "secondi": 20.4
+  "secondi": 24.9
 }

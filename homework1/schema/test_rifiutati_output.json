@@ -3,7 +3,7 @@
     "collection": "events",
     "rule": "passaggio con eta' ignota",
     "document": {
-      "_id": "test-5a8bb51ce943494e8be1720ad5196694",
+      "_id": "test-ee57e313587c4d3c951b6016b1aacb6c",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -52,7 +52,7 @@
     "collection": "events",
     "rule": "destinazione del passaggio oltre il campo (solo forma e tipo)",
     "document": {
-      "_id": "test-93663eb4518e4457b9509eb4704bfe5b",
+      "_id": "test-a90e4c085ac94271b076283ea699af77",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -101,7 +101,7 @@
     "collection": "events",
     "rule": "tiro con destinazione 3D",
     "document": {
-      "_id": "test-628953b84f9746b9a99a5c5c56ad1939",
+      "_id": "test-3d74b31a077745258872c25a77bef1ca",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -148,7 +148,7 @@
     "collection": "events",
     "rule": "tiro con destinazione 2D",
     "document": {
-      "_id": "test-7b48b2cd8fa24d8db795b0713089dd9f",
+      "_id": "test-c6bf9d77701e44d2a6310aa79f31f2fc",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -194,7 +194,7 @@
     "collection": "events",
     "rule": "inizio tempo senza giocatore e location",
     "document": {
-      "_id": "test-c975e4fa8088404ab6a670474a69b06c",
+      "_id": "test-854824f8bbcd44648df5fd20f3c15127",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -223,7 +223,7 @@
     "collection": "matches",
     "rule": "partita con allenatore mancante per una squadra",
     "document": {
-      "_id": 152073565658576,
+      "_id": 51870528405215,
       "competition": "Serie A",
       "season": "2015/2016",
       "match_date": {
@@ -565,7 +565,7 @@
     "collection": "appearances",
     "rule": "riserva senza minuti e dati anagrafici ignoti",
     "document": {
-      "_id": "1-242699875019037",
+      "_id": "1-46736476500350",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -591,7 +591,7 @@
     "collection": "players",
     "rule": "carriera con date/presenze sconosciute e luogo di nascita nullo",
     "document": {
-      "_id": 52218717580680,
+      "_id": 138131403901849,
       "name": "Giocatore di prova",
       "nationality": "Italy",
       "wikidata": {
@@ -632,7 +632,7 @@
     "collection": "players",
     "rule": "punto GeoJSON valido",
     "document": {
-      "_id": 270737746236772,
+      "_id": 261755790196590,
       "name": "Giocatore di prova",
       "nationality": "Italy",
       "wikidata": {
@@ -679,7 +679,7 @@
     "collection": "players",
     "rule": "profilo senza squadre stagionali dopo una rimozione",
     "document": {
-      "_id": 20387617759310,
+      "_id": 148608509133895,
       "name": "Giocatore di prova",
       "nationality": "Italy",
       "wikidata": {
@@ -715,7 +715,7 @@
     "collection": "teams",
     "rule": "periodo senza allenatore indicato",
     "document": {
-      "_id": 167169735668565,
+      "_id": 48355042520402,
       "name": "A",
       "competition": "Serie A",
       "season": "2015/2016",
@@ -741,7 +741,7 @@
     "collection": "coaches",
     "rule": "allenatore con fine carriera aperta",
     "document": {
-      "_id": 190035342307918,
+      "_id": 26099895466312,
       "name": "Coach A",
       "dob": null,
       "dob_source": null,
@@ -775,7 +775,7 @@
     "collection": "events",
     "rule": "tiro senza xG",
     "document": {
-      "_id": "test-37034b9d29c94425a2081f11d2864ae9",
+      "_id": "test-598871478d854dc8ace676ae87721ed7",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -818,7 +818,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": "test-37034b9d29c94425a2081f11d2864ae9",
+      "failingDocumentId": "test-598871478d854dc8ace676ae87721ed7",
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -919,7 +919,7 @@
     "collection": "events",
     "rule": "coordinata x fuori dal campo",
     "document": {
-      "_id": "test-2e7797be0e18428d8c68814c672cb0b2",
+      "_id": "test-6cc3def0e1264ecb89edb14a487a465e",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -963,7 +963,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": "test-2e7797be0e18428d8c68814c672cb0b2",
+      "failingDocumentId": "test-6cc3def0e1264ecb89edb14a487a465e",
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -1004,7 +1004,7 @@
     "collection": "events",
     "rule": "tipo evento non previsto",
     "document": {
-      "_id": "test-50d0bffdb84a4ad9b8446338c4fef1b5",
+      "_id": "test-afe7db43770548439eb3865294c25dd7",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -1050,7 +1050,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": "test-50d0bffdb84a4ad9b8446338c4fef1b5",
+      "failingDocumentId": "test-afe7db43770548439eb3865294c25dd7",
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -1117,7 +1117,7 @@
     "collection": "events",
     "rule": "xG fuori da 0-1",
     "document": {
-      "_id": "test-13ee22b6fba7420999617f782e77b62a",
+      "_id": "test-dd4f2750a59d4b3cad063182cc92a73f",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -1161,7 +1161,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": "test-13ee22b6fba7420999617f782e77b62a",
+      "failingDocumentId": "test-dd4f2750a59d4b3cad063182cc92a73f",
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -1268,7 +1268,7 @@
     "collection": "events",
     "rule": "competizione mancante",
     "document": {
-      "_id": "test-d3d43e6c295a438882f64317a007f609",
+      "_id": "test-92d1235dac004eb8a2d7c855f49cd74b",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -1313,7 +1313,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": "test-d3d43e6c295a438882f64317a007f609",
+      "failingDocumentId": "test-92d1235dac004eb8a2d7c855f49cd74b",
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -1348,7 +1348,7 @@
     "collection": "events",
     "rule": "destinazione passaggio stringa",
     "document": {
-      "_id": "test-e4d95a74eac249de90171cc5a832cd91",
+      "_id": "test-882cdac5158c447b8b845b92d198dd52",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -1391,7 +1391,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": "test-e4d95a74eac249de90171cc5a832cd91",
+      "failingDocumentId": "test-882cdac5158c447b8b845b92d198dd52",
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -1499,7 +1499,7 @@
     "collection": "events",
     "rule": "destinazione passaggio con 3 coordinate",
     "document": {
-      "_id": "test-83fe0383b3614acbbf604b67123dae22",
+      "_id": "test-28caa04e30d6435c85dcf8e4e04e4fb8",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -1546,7 +1546,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": "test-83fe0383b3614acbbf604b67123dae22",
+      "failingDocumentId": "test-28caa04e30d6435c85dcf8e4e04e4fb8",
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -1658,7 +1658,7 @@
     "collection": "events",
     "rule": "destinazione passaggio non numerica",
     "document": {
-      "_id": "test-b66de98f6e3e4db5b7af8721fcaf899d",
+      "_id": "test-3956a42c6b8d47cf8ec3f2d8e17ebb42",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -1704,7 +1704,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": "test-b66de98f6e3e4db5b7af8721fcaf899d",
+      "failingDocumentId": "test-3956a42c6b8d47cf8ec3f2d8e17ebb42",
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -1819,7 +1819,7 @@
     "collection": "events",
     "rule": "destinazione tiro con 4 coordinate",
     "document": {
-      "_id": "test-fbe025be82ed40eebbc31a1d74474646",
+      "_id": "test-79dbbc7a5b44419b998b5e1c1ea6fdbe",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -1864,7 +1864,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": "test-fbe025be82ed40eebbc31a1d74474646",
+      "failingDocumentId": "test-79dbbc7a5b44419b998b5e1c1ea6fdbe",
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -1977,7 +1977,7 @@
     "collection": "events",
     "rule": "ID squadra come stringa",
     "document": {
-      "_id": "test-2bf12ace38ee402ebcde45b9841001a9",
+      "_id": "test-725a5f7dd27941e99b2547cfcc19de8e",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -2023,7 +2023,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": "test-2bf12ace38ee402ebcde45b9841001a9",
+      "failingDocumentId": "test-725a5f7dd27941e99b2547cfcc19de8e",
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -2068,7 +2068,7 @@
     "collection": "events",
     "rule": "squadra in possesso mancante",
     "document": {
-      "_id": "test-ef835c7c0ec6409389ea191144bd2c28",
+      "_id": "test-bfc7f2cf980c4b0ea541ef91ce3a7d84",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -2110,7 +2110,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": "test-ef835c7c0ec6409389ea191144bd2c28",
+      "failingDocumentId": "test-bfc7f2cf980c4b0ea541ef91ce3a7d84",
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -2145,7 +2145,7 @@
     "collection": "events",
     "rule": "giocatore presente senza campo eta'",
     "document": {
-      "_id": "test-5b27144fa5a5465d9753540607495052",
+      "_id": "test-26adacd57b3a4d619d29581214544317",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -2190,7 +2190,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": "test-5b27144fa5a5465d9753540607495052",
+      "failingDocumentId": "test-26adacd57b3a4d619d29581214544317",
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -2227,7 +2227,7 @@
     "collection": "events",
     "rule": "flag U23 stringa",
     "document": {
-      "_id": "test-5e5d0d2ff6e24a95b37c072f9e898f67",
+      "_id": "test-77065817a8634377a901433be407d4bc",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -2273,7 +2273,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": "test-5e5d0d2ff6e24a95b37c072f9e898f67",
+      "failingDocumentId": "test-77065817a8634377a901433be407d4bc",
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -2318,7 +2318,7 @@
     "collection": "events",
     "rule": "ID destinatario passaggio stringa",
     "document": {
-      "_id": "test-cbae19b2a23d4a4194668cb488ce2bb0",
+      "_id": "test-3b166499c0524b04b58f4fc65d0a7400",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -2364,7 +2364,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": "test-cbae19b2a23d4a4194668cb488ce2bb0",
+      "failingDocumentId": "test-3b166499c0524b04b58f4fc65d0a7400",
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -2485,7 +2485,7 @@
     "collection": "matches",
     "rule": "competizione non prevista",
     "document": {
-      "_id": 134571423015151,
+      "_id": 175000935270400,
       "competition": "Serie B",
       "season": "2015/2016",
       "match_date": {
@@ -2824,7 +2824,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": 134571423015151,
+      "failingDocumentId": 175000935270400,
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -2858,7 +2858,7 @@
     "collection": "matches",
     "rule": "formazione vuota",
     "document": {
-      "_id": 249169111075981,
+      "_id": 190767849520168,
       "competition": "Serie A",
       "season": "2015/2016",
       "match_date": {
@@ -2888,7 +2888,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": 249169111075981,
+      "failingDocumentId": 190767849520168,
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -2920,7 +2920,7 @@
     "collection": "matches",
     "rule": "ID squadra casa stringa",
     "document": {
-      "_id": 240548892752912,
+      "_id": 218227969965324,
       "competition": "Serie A",
       "season": "2015/2016",
       "match_date": {
@@ -3259,7 +3259,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": 240548892752912,
+      "failingDocumentId": 218227969965324,
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -3304,7 +3304,7 @@
     "collection": "matches",
     "rule": "allenatore senza ID",
     "document": {
-      "_id": 106672398815147,
+      "_id": 66002623431067,
       "competition": "Serie A",
       "season": "2015/2016",
       "match_date": {
@@ -3642,7 +3642,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": 106672398815147,
+      "failingDocumentId": 66002623431067,
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -3694,7 +3694,7 @@
     "collection": "matches",
     "rule": "ID giocatore formazione stringa",
     "document": {
-      "_id": 105326207630444,
+      "_id": 159473993564622,
       "competition": "Serie A",
       "season": "2015/2016",
       "match_date": {
@@ -4033,7 +4033,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": 105326207630444,
+      "failingDocumentId": 159473993564622,
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -4085,7 +4085,7 @@
     "collection": "matches",
     "rule": "posizione in formazione senza nome ruolo",
     "document": {
-      "_id": 176718035795744,
+      "_id": 56719443743670,
       "competition": "Serie A",
       "season": "2015/2016",
       "match_date": {
@@ -4422,7 +4422,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": 176718035795744,
+      "failingDocumentId": 56719443743670,
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -4480,7 +4480,7 @@
     "collection": "appearances",
     "rule": "minuti giocati oltre 130",
     "document": {
-      "_id": "1-80253222788828",
+      "_id": "1-185900670177155",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -4503,7 +4503,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": "1-80253222788828",
+      "failingDocumentId": "1-185900670177155",
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -4534,7 +4534,7 @@
     "collection": "appearances",
     "rule": "data partita come stringa",
     "document": {
-      "_id": "1-61341498302938",
+      "_id": "1-277948784242857",
       "match_id": 1,
       "match_date": "2016-01-17",
       "competition": "Serie A",
@@ -4555,7 +4555,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": "1-61341498302938",
+      "failingDocumentId": "1-277948784242857",
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -4587,7 +4587,7 @@
     "collection": "appearances",
     "rule": "nazionalita' assente (null invece ammesso)",
     "document": {
-      "_id": "1-181221764366812",
+      "_id": "1-89088462586683",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -4609,7 +4609,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": "1-181221764366812",
+      "failingDocumentId": "1-89088462586683",
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -4647,7 +4647,7 @@
     "collection": "appearances",
     "rule": "eta' assente (null invece ammesso)",
     "document": {
-      "_id": "1-211109141361184",
+      "_id": "1-81548703528987",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -4669,7 +4669,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": "1-211109141361184",
+      "failingDocumentId": "1-81548703528987",
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -4707,7 +4707,7 @@
     "collection": "appearances",
     "rule": "ruoli assenti",
     "document": {
-      "_id": "1-124457210283871",
+      "_id": "1-10846692861322",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -4729,7 +4729,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": "1-124457210283871",
+      "failingDocumentId": "1-10846692861322",
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -4767,7 +4767,7 @@
     "collection": "appearances",
     "rule": "ruoli non stringa",
     "document": {
-      "_id": "1-187095589822013",
+      "_id": "1-203338143610219",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -4792,7 +4792,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": "1-187095589822013",
+      "failingDocumentId": "1-203338143610219",
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -4831,7 +4831,7 @@
     "collection": "appearances",
     "rule": "ID avversario assente",
     "document": {
-      "_id": "1-147455612304356",
+      "_id": "1-223811047973442",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -4853,7 +4853,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": "1-147455612304356",
+      "failingDocumentId": "1-223811047973442",
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -4891,7 +4891,7 @@
     "collection": "appearances",
     "rule": "stagione formato errato",
     "document": {
-      "_id": "1-221071979066931",
+      "_id": "1-40855114525038",
       "match_id": 1,
       "match_date": {
         "$date": "2016-01-17T00:00:00Z"
@@ -4914,7 +4914,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": "1-221071979066931",
+      "failingDocumentId": "1-40855114525038",
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -4945,7 +4945,7 @@
     "collection": "players",
     "rule": "nazionalita' mancante",
     "document": {
-      "_id": 278480950316372,
+      "_id": 207198542867215,
       "name": "Giocatore di prova",
       "wikidata": {
         "status": "abbinato",
@@ -4982,7 +4982,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": 278480950316372,
+      "failingDocumentId": 207198542867215,
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -5012,7 +5012,7 @@
     "collection": "players",
     "rule": "minuti stagionali negativi",
     "document": {
-      "_id": 227647243310163,
+      "_id": 203942942912085,
       "name": "Giocatore di prova",
       "nationality": "Italy",
       "wikidata": {
@@ -5050,7 +5050,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": 227647243310163,
+      "failingDocumentId": 203942942912085,
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -5091,7 +5091,7 @@
     "collection": "players",
     "rule": "totali stagionali mancanti",
     "document": {
-      "_id": 208203844692220,
+      "_id": 137553378324244,
       "name": "Giocatore di prova",
       "nationality": "Italy",
       "wikidata": {
@@ -5124,7 +5124,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": 208203844692220,
+      "failingDocumentId": 137553378324244,
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -5154,7 +5154,7 @@
     "collection": "players",
     "rule": "presenze stagionali negative",
     "document": {
-      "_id": 25531131115967,
+      "_id": 33107584673306,
       "name": "Giocatore di prova",
       "nationality": "Italy",
       "wikidata": {
@@ -5192,7 +5192,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": 25531131115967,
+      "failingDocumentId": 33107584673306,
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -5233,7 +5233,7 @@
     "collection": "players",
     "rule": "partite da titolare come stringa",
     "document": {
-      "_id": 248806370111520,
+      "_id": 222338524323573,
       "name": "Giocatore di prova",
       "nationality": "Italy",
       "wikidata": {
@@ -5271,7 +5271,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": 248806370111520,
+      "failingDocumentId": 222338524323573,
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -5316,7 +5316,7 @@
     "collection": "players",
     "rule": "ID squadra non numerico",
     "document": {
-      "_id": 113801899741060,
+      "_id": 57284960600095,
       "name": "Giocatore di prova",
       "nationality": "Italy",
       "wikidata": {
@@ -5354,7 +5354,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": 113801899741060,
+      "failingDocumentId": 57284960600095,
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -5406,7 +5406,7 @@
     "collection": "players",
     "rule": "QID club non valido",
     "document": {
-      "_id": 103298677610676,
+      "_id": 35588418262862,
       "name": "Giocatore di prova",
       "nationality": "Italy",
       "wikidata": {
@@ -5444,7 +5444,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": 103298677610676,
+      "failingDocumentId": 35588418262862,
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -5492,7 +5492,7 @@
     "collection": "players",
     "rule": "data carriera stringa",
     "document": {
-      "_id": 193098900224744,
+      "_id": 261338961014243,
       "name": "Giocatore di prova",
       "nationality": "Italy",
       "wikidata": {
@@ -5530,7 +5530,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": 193098900224744,
+      "failingDocumentId": 261338961014243,
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -5582,7 +5582,7 @@
     "collection": "players",
     "rule": "presenze Wikidata mancanti (null invece ammesso)",
     "document": {
-      "_id": 147558281567647,
+      "_id": 11830936572256,
       "name": "Giocatore di prova",
       "nationality": "Italy",
       "wikidata": {
@@ -5619,7 +5619,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": 147558281567647,
+      "failingDocumentId": 11830936572256,
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -5667,7 +5667,7 @@
     "collection": "players",
     "rule": "punto GeoJSON con latitudine non valida",
     "document": {
-      "_id": 197268706331505,
+      "_id": 53624122740509,
       "name": "Giocatore di prova",
       "nationality": "Italy",
       "wikidata": {
@@ -5711,7 +5711,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": 197268706331505,
+      "failingDocumentId": 53624122740509,
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -5772,7 +5772,7 @@
     "collection": "teams",
     "rule": "nomi allenatori mancanti",
     "document": {
-      "_id": 44201057896671,
+      "_id": 280982750487013,
       "name": "A",
       "competition": "Serie A",
       "season": "2015/2016",
@@ -5794,7 +5794,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": 44201057896671,
+      "failingDocumentId": 280982750487013,
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -5839,7 +5839,7 @@
     "collection": "teams",
     "rule": "ID allenatore stringa",
     "document": {
-      "_id": 219707409285203,
+      "_id": 161630672988833,
       "name": "A",
       "competition": "Serie A",
       "season": "2015/2016",
@@ -5864,7 +5864,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": 219707409285203,
+      "failingDocumentId": 161630672988833,
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -5923,7 +5923,7 @@
     "collection": "teams",
     "rule": "periodo con zero partite",
     "document": {
-      "_id": 17785919793894,
+      "_id": 237769333215486,
       "name": "A",
       "competition": "Serie A",
       "season": "2015/2016",
@@ -5946,7 +5946,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": 17785919793894,
+      "failingDocumentId": 237769333215486,
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -5994,7 +5994,7 @@
     "collection": "coaches",
     "rule": "status Wikidata sconosciuto",
     "document": {
-      "_id": 62988135820238,
+      "_id": 153608902176685,
       "name": "Coach A",
       "dob": null,
       "dob_source": null,
@@ -6025,7 +6025,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": 62988135820238,
+      "failingDocumentId": 153608902176685,
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -6072,7 +6072,7 @@
     "collection": "coaches",
     "rule": "squadra stagionale stringa",
     "document": {
-      "_id": 227081786226808,
+      "_id": 10184718121650,
       "name": "Coach A",
       "dob": null,
       "dob_source": null,
@@ -6103,7 +6103,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": 227081786226808,
+      "failingDocumentId": 10184718121650,
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [
@@ -6145,7 +6145,7 @@
     "collection": "coaches",
     "rule": "fonte carriera allenatore non array",
     "document": {
-      "_id": 91634867560834,
+      "_id": 97037164271091,
       "name": "Coach A",
       "dob": null,
       "dob_source": null,
@@ -6174,7 +6174,7 @@
     "code": 121,
     "errmsg": "Document failed validation",
     "errInfo": {
-      "failingDocumentId": 91634867560834,
+      "failingDocumentId": 97037164271091,
       "details": {
         "operatorName": "$jsonSchema",
         "schemaRulesNotSatisfied": [

@@ -248,6 +248,64 @@
    "minuti_coorte": 457.8
   },
   {
+   "_id": 10457,
+   "name": "Patrick Bamford",
+   "wikidata": {
+    "dob": {
+     "$date": "1993-09-05T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2021-01-01T00:00:00Z"
+     },
+     "end": {
+      "$date": "2021-01-01T00:00:00Z"
+     },
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 1,
+     "goals": null,
+     "national_team": true,
+     "youth_team": false
+    }
+   ],
+   "minuti_coorte": 411.7
+  },
+  {
+   "_id": 3293,
+   "name": "Jesse Lingard",
+   "wikidata": {
+    "dob": {
+     "$date": "1992-12-15T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2016-10-01T00:00:00Z"
+     },
+     "end": {
+      "$date": "2021-01-01T00:00:00Z"
+     },
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 32,
+     "goals": 6,
+     "national_team": true,
+     "youth_team": false
+    }
+   ],
+   "minuti_coorte": 408.6
+  },
+  {
    "_id": 3468,
    "name": "Jordan Pickford",
    "wikidata": {
@@ -356,6 +414,33 @@
     }
    ],
    "minuti_coorte": 22.9
+  },
+  {
+   "_id": 3323,
+   "name": "Tyrone Mings",
+   "wikidata": {
+    "dob": {
+     "$date": "1993-03-13T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2019-01-01T00:00:00Z"
+     },
+     "end": null,
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 18,
+     "goals": null,
+     "national_team": true,
+     "youth_team": false
+    }
+   ],
+   "minuti_coorte": 11.2
   }
  ]
 }

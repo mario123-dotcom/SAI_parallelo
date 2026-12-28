@@ -294,18 +294,18 @@
  },
  "executionStats": {
   "executionSuccess": true,
-  "nReturned": 9,
+  "nReturned": 12,
   "executionTimeMillis": 0,
   "totalKeysExamined": 117,
   "totalDocsExamined": 62,
   "executionStages": {
    "isCached": false,
    "stage": "PROJECTION_DEFAULT",
-   "nReturned": 9,
+   "nReturned": 12,
    "executionTimeMillisEstimate": 0,
    "works": 117,
-   "advanced": 9,
-   "needTime": 107,
+   "advanced": 12,
+   "needTime": 104,
    "needYield": 0,
    "saveState": 0,
    "restoreState": 0,
@@ -377,11 +377,11 @@
       }
      ]
     },
-    "nReturned": 9,
+    "nReturned": 12,
     "executionTimeMillisEstimate": 0,
     "works": 117,
-    "advanced": 9,
-    "needTime": 107,
+    "advanced": 12,
+    "needTime": 104,
     "needYield": 0,
     "saveState": 0,
     "restoreState": 0,
@@ -613,8 +613,8 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798400591,
-    "i": 1
+    "t": 1798469539,
+    "i": 24
    }
   },
   "signature": {
@@ -629,8 +629,8 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798400591,
-   "i": 1
+   "t": 1798469539,
+   "i": 24
   }
  }
 }

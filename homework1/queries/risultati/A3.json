@@ -402,9 +402,9 @@
     "fascia": "1) meno di 500"
    },
    "giocatori": 43,
-   "dopo": 6,
-   "gia_prima": 1,
-   "incerto": 4,
+   "dopo": 9,
+   "gia_prima": 2,
+   "incerto": 0,
    "carriera_assente": 0,
    "nessuna_evidenza": 32
   },
@@ -439,8 +439,8 @@
    },
    "giocatori": 7,
    "dopo": 1,
-   "gia_prima": 5,
-   "incerto": 1,
+   "gia_prima": 6,
+   "incerto": 0,
    "carriera_assente": 0,
    "nessuna_evidenza": 0
   },
@@ -450,11 +450,11 @@
     "fascia": "1) meno di 500"
    },
    "giocatori": 29,
-   "dopo": 4,
+   "dopo": 6,
    "gia_prima": 1,
    "incerto": 0,
    "carriera_assente": 0,
-   "nessuna_evidenza": 24
+   "nessuna_evidenza": 22
   },
   {
    "_id": {
@@ -462,11 +462,11 @@
     "fascia": "2) 500-1500"
    },
    "giocatori": 17,
-   "dopo": 2,
-   "gia_prima": 1,
-   "incerto": 1,
+   "dopo": 4,
+   "gia_prima": 2,
+   "incerto": 0,
    "carriera_assente": 0,
-   "nessuna_evidenza": 13
+   "nessuna_evidenza": 11
   },
   {
    "_id": {
@@ -474,11 +474,11 @@
     "fascia": "3) 1500-2500"
    },
    "giocatori": 6,
-   "dopo": 1,
-   "gia_prima": 0,
-   "incerto": 1,
+   "dopo": 2,
+   "gia_prima": 1,
+   "incerto": 0,
    "carriera_assente": 0,
-   "nessuna_evidenza": 4
+   "nessuna_evidenza": 3
   },
   {
    "_id": {
@@ -486,9 +486,9 @@
     "fascia": "4) da 2500"
    },
    "giocatori": 3,
-   "dopo": 2,
+   "dopo": 3,
    "gia_prima": 0,
-   "incerto": 1,
+   "incerto": 0,
    "carriera_assente": 0,
    "nessuna_evidenza": 0
   }

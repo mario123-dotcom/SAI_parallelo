@@ -59,7 +59,7 @@
       },
       "slotBasedPlan": {
        "slots": "$$RESULT=s20 env: {  }",
-       "stages": "[3] project [s20 = newObj(\"_id\", s16, \"tot\", s17, \"u23\", s18, \"u23_locali\", s19)] \n[3] project [s16 = newObj(\"competition\", s2, \"team\", s5), s17 = doubleDoubleSumFinalize(s13), s18 = doubleDoubleSumFinalize(s14), s19 = doubleDoubleSumFinalize(s15)] \n[3] group [s2, s5] [s13 = aggDoubleDoubleSum(s3), s14 = aggDoubleDoubleSum(\n    if (\n        if exists(s1) \n        then isNumber(s1) \n        else false \n    && (((s1 <=> 23) < 0) ?: ((exists(s1) && typeMatch(s1, -65)) < true))) \n    then s3 \n    else 0 \n), s15 = aggDoubleDoubleSum(\n    if (\n        if exists(s1) \n        then isNumber(s1) \n        else false \n    && ((((s1 <=> 23) < 0) ?: ((exists(s1) && typeMatch(s1, -65)) < true)) && (((s4 <=> \n        if (((s2 <=> \"Serie A\") == 0) ?: (exists(s2) && typeMatch(s2, -65))) \n        then \"Italy\" \n        else \"England\" \n   ) == 0) ?: (exists(s4) && typeMatch(s4, -65))))) \n    then s3 \n    else 0 \n)] spillSlots[s10, s11, s12] mergingExprs[aggMergeDoubleDoubleSums(s10), aggMergeDoubleDoubleSums(s11), aggMergeDoubleDoubleSums(s12)] \n[1] filter {(traverseF(s7, lambda(l3.0) { ((move(l3.0) == \"2015/2016\") ?: false) }, false) && !(traverseF(s6, lambda(l4.0) { ((move(l4.0) == \"Goalkeeper\") ?: false) }, false)))} \n[1] scan s8 s9 none none none none none none lowPriority [s1 = age_at_match, s2 = competition, s3 = minutes, s4 = nationality, s5 = team, s6 = positions, s7 = season] @\"3716a137-87bd-4ff1-9d9b-d6216ab91e8f\" true false "
+       "stages": "[3] project [s20 = newObj(\"_id\", s16, \"tot\", s17, \"u23\", s18, \"u23_locali\", s19)] \n[3] project [s16 = newObj(\"competition\", s2, \"team\", s5), s17 = doubleDoubleSumFinalize(s13), s18 = doubleDoubleSumFinalize(s14), s19 = doubleDoubleSumFinalize(s15)] \n[3] group [s2, s5] [s13 = aggDoubleDoubleSum(s3), s14 = aggDoubleDoubleSum(\n    if (\n        if exists(s1) \n        then isNumber(s1) \n        else false \n    && (((s1 <=> 23) < 0) ?: ((exists(s1) && typeMatch(s1, -65)) < true))) \n    then s3 \n    else 0 \n), s15 = aggDoubleDoubleSum(\n    if (\n        if exists(s1) \n        then isNumber(s1) \n        else false \n    && ((((s1 <=> 23) < 0) ?: ((exists(s1) && typeMatch(s1, -65)) < true)) && (((s4 <=> \n        if (((s2 <=> \"Serie A\") == 0) ?: (exists(s2) && typeMatch(s2, -65))) \n        then \"Italy\" \n        else \"England\" \n   ) == 0) ?: (exists(s4) && typeMatch(s4, -65))))) \n    then s3 \n    else 0 \n)] spillSlots[s10, s11, s12] mergingExprs[aggMergeDoubleDoubleSums(s10), aggMergeDoubleDoubleSums(s11), aggMergeDoubleDoubleSums(s12)] \n[1] filter {(traverseF(s7, lambda(l3.0) { ((move(l3.0) == \"2015/2016\") ?: false) }, false) && !(traverseF(s6, lambda(l4.0) { ((move(l4.0) == \"Goalkeeper\") ?: false) }, false)))} \n[1] scan s8 s9 none none none none none none lowPriority [s1 = age_at_match, s2 = competition, s3 = minutes, s4 = nationality, s5 = team, s6 = positions, s7 = season] @\"6a3ced2f-5c7d-4802-9fa1-4f3b5d754729\" true false "
       }
      },
      "rejectedPlans": []
@@ -67,7 +67,7 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 40,
-     "executionTimeMillis": 15,
+     "executionTimeMillis": 18,
      "totalKeysExamined": 0,
      "totalDocsExamined": 30428,
      "executionStages": {
@@ -137,7 +137,7 @@
          "stage": "filter",
          "planNodeId": 1,
          "nReturned": 28890,
-         "executionTimeMillisEstimate": 2,
+         "executionTimeMillisEstimate": 4,
          "opens": 1,
          "closes": 1,
          "saveState": 3,
@@ -149,7 +149,7 @@
           "stage": "scan",
           "planNodeId": 1,
           "nReturned": 30428,
-          "executionTimeMillisEstimate": 2,
+          "executionTimeMillisEstimate": 0,
           "opens": 1,
           "closes": 1,
           "saveState": 3,
@@ -184,7 +184,7 @@
     }
    },
    "nReturned": 40,
-   "executionTimeMillisEstimate": 15
+   "executionTimeMillisEstimate": 18
   },
   {
    "$project": {
@@ -263,7 +263,7 @@
     "_id": false
    },
    "nReturned": 40,
-   "executionTimeMillisEstimate": 15
+   "executionTimeMillisEstimate": 18
   },
   {
    "$sort": {
@@ -278,7 +278,7 @@
    "spills": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 40,
-   "executionTimeMillisEstimate": 15
+   "executionTimeMillisEstimate": 18
   }
  ],
  "queryShapeHash": "7D3D73DBF5B543D2DB9A3F2845C8A273A4C92196307D4FF7623B53C9B96C4104",
@@ -461,8 +461,8 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798397815,
-    "i": 767
+    "t": 1798469539,
+    "i": 24
    }
   },
   "signature": {
@@ -477,8 +477,8 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798397815,
-   "i": 767
+   "t": 1798469539,
+   "i": 24
   }
  }
 }

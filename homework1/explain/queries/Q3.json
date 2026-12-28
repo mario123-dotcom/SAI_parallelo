@@ -219,20 +219,20 @@
  "executionStats": {
   "executionSuccess": true,
   "nReturned": 6333,
-  "executionTimeMillis": 551,
+  "executionTimeMillis": 557,
   "totalKeysExamined": 821316,
   "totalDocsExamined": 132694,
   "executionStages": {
    "isCached": false,
    "stage": "PROJECTION_DEFAULT",
    "nReturned": 6333,
-   "executionTimeMillisEstimate": 547,
+   "executionTimeMillisEstimate": 557,
    "works": 821317,
    "advanced": 6333,
    "needTime": 814983,
    "needYield": 0,
-   "saveState": 29,
-   "restoreState": 29,
+   "saveState": 31,
+   "restoreState": 31,
    "isEOF": 1,
    "transformBy": {
     "_id": 0,
@@ -315,13 +315,13 @@
      ]
     },
     "nReturned": 6333,
-    "executionTimeMillisEstimate": 547,
+    "executionTimeMillisEstimate": 517,
     "works": 821317,
     "advanced": 6333,
     "needTime": 814983,
     "needYield": 0,
-    "saveState": 29,
-    "restoreState": 29,
+    "saveState": 31,
+    "restoreState": 31,
     "isEOF": 1,
     "docsExamined": 132694,
     "alreadyHasObj": 0,
@@ -333,13 +333,13 @@
       }
      },
      "nReturned": 132694,
-     "executionTimeMillisEstimate": 162,
+     "executionTimeMillisEstimate": 174,
      "works": 821317,
      "advanced": 132694,
      "needTime": 688622,
      "needYield": 0,
-     "saveState": 29,
-     "restoreState": 29,
+     "saveState": 31,
+     "restoreState": 31,
      "isEOF": 1,
      "keyPattern": {
       "location": "2d",
@@ -459,8 +459,8 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798397815,
-    "i": 767
+    "t": 1798469539,
+    "i": 24
    }
   },
   "signature": {
@@ -475,8 +475,8 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798397815,
-   "i": 767
+   "t": 1798469539,
+   "i": 24
   }
  }
 }
