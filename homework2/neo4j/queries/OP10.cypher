@@ -1,8 +1,6 @@
-// OP10 - "Chi e' passato da X e' passato anche da Y": giocatori italiani, a partire dall'Atalanta
-MATCH (x:Club {qid: 'Q1886'})<-[c1:CARRIERA]-(g:Giocatore)-[c2:CARRIERA]->(y:Club)
-WHERE g.nazionalita = 'Italy'
-  AND y <> x AND NOT c1.giovanile AND NOT c2.giovanile AND c1.presenze > 0 AND c2.presenze > 0
-WITH y, count(DISTINCT g) AS giocatori
-RETURN y.qid AS qid, y.nome AS club, giocatori
-ORDER BY giocatori DESC, qid
-LIMIT 10;
+// OP10 - Dove toccano palla Kane e Berardi, e da quali zone creano pericolo
+MATCH (g:Giocatore)-[t:TOCCA]->(z:Zona)
+WHERE g.nome IN ['Domenico Berardi', 'Harry Kane']
+RETURN g.nome AS giocatore, z.nome AS zona, t.azioni AS azioni, round(t.quota, 1) AS quota,
+       round(t.xg_tiri, 2) AS xg_tiri, round(t.xg_creato, 2) AS xg_creato
+ORDER BY giocatore, t.xg_tiri + t.xg_creato DESC;

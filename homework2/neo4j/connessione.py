@@ -1,4 +1,5 @@
-"""Opzioni comuni e connessioni a MongoDB e Neo4j. La password non va mai scritta nei file."""
+"""Parti comuni agli script Python: opzioni, connessioni a MongoDB e Neo4j, distinzione tra club e nazionali.
+La password non va mai scritta nei file."""
 import getpass
 import os
 import sys
@@ -8,6 +9,18 @@ try:
     from pymongo import MongoClient
 except ImportError:
     sys.exit("Mancano le librerie: python -m pip install -r homework2/requirements.txt")
+
+
+# club che nell'homework 1 hanno national_team = true solo perche' il nome contiene "National"
+FALSE_NAZIONALI = {"Q1051147", "Q6048161"}  # Enyimba International, International Allies
+# rappresentative che nell'homework 1 hanno national_team = false: non sono club
+SELEZIONI = {"Q3632340", "Q16848688", "Q17228", "Q1322761",  # B Italia, Lega Pro, Catalogna, Galizia
+             "Q738846", "Q1125275", "Q910598", "Q739684"}    # Paesi Baschi, Andalusia, Bretagna, Martinica
+
+
+def nazionale(v):
+    """Vero se la voce di carriera e' di una nazionale o di una rappresentativa, falso se e' di un club."""
+    return v["club_qid"] in SELEZIONI or (v["national_team"] and v["club_qid"] not in FALSE_NAZIONALI)
 
 
 def opzioni(ap):

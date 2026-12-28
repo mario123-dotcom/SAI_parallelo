@@ -1,4 +1,4 @@
-// OP8 - Catena di carriera piu' corta tra Berardi e Kane, gli stessi due Under 23 di OP7: li uniscono i club
+// OP8 - Catena di carriera piu' corta tra Berardi e Kane, due Under 23 del 2015/16: li uniscono i club
 // in cui hanno giocato, su tutta la carriera e non solo nel 2015/16.
 // Contano solo le voci con almeno una presenza. Essere passati dallo stesso club non vuol dire averci giocato insieme.
 // $graphLookup non puo' controllare club e presenze sulla STESSA voce dell'array career:
@@ -6,7 +6,6 @@
 // Per questo non c'e' un unico explain: si salva quello della query di un livello e si conta il numero di query.
 load(__dirname + "/comune.js");
 const NOME = "OP8";
-const nazionale = v => v.national_team && !["Q1051147", "Q6048161"].includes(v.club_qid);
 const giocate = p => p.career.filter(v => v.apps > 0 && !nazionale(v));
 const esegui = () => {
   const campi = { name: 1, career: 1 };

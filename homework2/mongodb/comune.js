@@ -3,6 +3,13 @@
 // Con la variabile d'ambiente HW2_MODO lo usano test_equivalenza.py e benchmark.py:
 //   risultato   stampa solo il risultato in JSON, senza scrivere nulla
 //   pipeline    stampa solo collezione e pipeline, che benchmark.py esegue da Python
+
+// club che nell'homework 1 hanno national_team = true solo perche' il nome contiene "National"
+const FALSE_NAZIONALI = ["Q1051147", "Q6048161"];
+// rappresentative che nell'homework 1 hanno national_team = false: non sono club (elenco commentato in neo4j/connessione.py)
+const SELEZIONI = ["Q3632340", "Q16848688", "Q17228", "Q1322761", "Q738846", "Q1125275", "Q910598", "Q739684"];
+const nazionale = v => SELEZIONI.includes(v.club_qid) || (v.national_team && !FALSE_NAZIONALI.includes(v.club_qid));
+
 function salvaExplain(nome, explain) {
   const fs = require("fs"), path = require("path"), cartella = path.join(__dirname, "explain");
   fs.mkdirSync(cartella, { recursive: true });

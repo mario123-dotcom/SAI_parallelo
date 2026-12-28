@@ -1,10 +1,13 @@
-// OP11 - Chi gioca piu' dei giovani: compagni di squadra con piu' minuti
-MATCH (g:Giocatore)-[io:GIOCA_PER]->(c:Club)<-[lui:GIOCA_PER]-(compagno:Giocatore)
-WHERE g.nascita >= date('1993-01-01') AND io.minuti > 0 AND lui.minuti > io.minuti
-  AND g.nazionalita = CASE c.campionato WHEN 'Serie A' THEN 'Italy' ELSE 'England' END
-WITH DISTINCT c.campionato AS campionato, g.nazionalita AS paese, compagno
-RETURN campionato, count(*) AS davanti,
-       round(100.0 * sum(CASE WHEN compagno.nazionalita <> paese THEN 1 ELSE 0 END) / count(*), 1) AS stranieri,
-       round(100.0 * sum(CASE WHEN compagno.nazionalita = paese AND compagno.nascita < date('1987-01-01')
-                         THEN 1 ELSE 0 END) / count(*), 1) AS veterani_del_paese
-ORDER BY campionato DESC;
+// OP11 - Quali giovani italiani giocano nelle zone di Berardi e di Kane
+MATCH (g:Giocatore)-[h:HA_GIOCATO]->(:Partita {campionato: 'Serie A'})
+WHERE h.nazionalita = 'Italy' AND h.eta < 23 AND h.minuti > 0 AND g.minuti >= 900
+WITH DISTINCT g
+MATCH (g)-[t2:TOCCA]->(:Zona)<-[t1:TOCCA]-(x:Giocatore)
+WHERE x.nome IN ['Domenico Berardi', 'Harry Kane'] AND x <> g
+WITH x, g, sum(t2.azioni) AS azioni,
+     sum(CASE WHEN t1.quota < t2.quota THEN t1.quota ELSE t2.quota END) AS somiglianza
+WHERE azioni >= 100   // esclude i portieri: in attacco toccano pochissimi palloni
+WITH x, g, somiglianza ORDER BY somiglianza DESC, g.nome
+RETURN x.nome AS giocatore,
+       collect({nome: coalesce(g.soprannome, g.nome), somiglianza: round(somiglianza, 1)})[..5] AS simili
+ORDER BY giocatore;

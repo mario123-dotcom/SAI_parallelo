@@ -1,14 +1,21 @@
 {
   "(:Giocatore)": 1335,
   "(:Partita)": 760,
-  "(:Club)": 1483,
-  "(:Nazionale)": 337,
+  "(:Club)": 1475,
+  "(:Nazionale)": 345,
   "(:Allenatore)": 64,
+  "(:Tiro)": 19693,
+  "(:Passaggio)": 59187,
+  "(:Zona)": 5,
   "[:HA_GIOCATO]": 30428,
   "[:GIOCA_PER]": 1403,
-  "[:PASSA_A]": 22049,
-  "[:CARRIERA]": 9554,
-  "[:CONVOCATO]": 3330,
+  "[:CARRIERA]": 9514,
+  "[:CONVOCATO]": 3383,
   "[:DISPUTA]": 1520,
-  "[:HA_ALLENATO]": 70
+  "[:HA_ALLENATO]": 70,
+  "[:TIRA]": 19693,
+  "[:ESEGUE]": 59187,
+  "[:PORTA_A:Passaggio]": 44560,
+  "[:PORTA_A:Tiro]": 14801,
+  "[:TOCCA]": 4682
 }

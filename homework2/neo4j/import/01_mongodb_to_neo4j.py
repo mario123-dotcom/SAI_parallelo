@@ -2,7 +2,7 @@
 """
 Costruisce il grafo Neo4j leggendo il database MongoDB dell'homework 1.
 
-Prerequisiti: MongoDB con dms_giovani, la collezione passes (mongodb/00_passaggi.js), Neo4j acceso.
+Prerequisiti: MongoDB con dms_giovani, le collezioni tiri e tocchi_zone (mongodb/00_tiri.js e 00_tocchi_zone.js), Neo4j acceso.
 Ordine: vincoli, nodi, relazioni, confronto dei conteggi con MongoDB.
 Se il database Neo4j contiene gia' dei dati lo script si ferma: --ricrea li CANCELLA e riparte.
 
@@ -15,11 +15,9 @@ from pathlib import Path
 
 QUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(QUI.parent))
-from connessione import MongoClient, apri_neo4j, istruzioni, opzioni  # noqa: E402
+from connessione import MongoClient, apri_neo4j, istruzioni, nazionale, opzioni  # noqa: E402
 
 BLOCCO = 5000
-# club che nell'homework 1 hanno national_team = true solo perche' il nome contiene "National"
-FALSE_NAZIONALI = {"Q1051147", "Q6048161"}  # Enyimba International, International Allies
 
 NODI = {
     "Giocatore": "UNWIND $righe AS r CREATE (n:Giocatore) SET n = r",
@@ -27,15 +25,23 @@ NODI = {
     "Club": "UNWIND $righe AS r CREATE (n:Club) SET n = r",
     "Nazionale": "UNWIND $righe AS r CREATE (n:Nazionale) SET n = r",
     "Allenatore": "UNWIND $righe AS r CREATE (n:Allenatore) SET n = r",
+    "Tiro": "UNWIND $righe AS r CREATE (n:Tiro) SET n = r",
+    "Passaggio": "UNWIND $righe AS r CREATE (n:Passaggio) SET n = r",
+    "Zona": "UNWIND $righe AS r CREATE (n:Zona) SET n = r",
 }
+# PORTA_A arriva a un altro passaggio o al tiro: due righe, cosi' ogni ricerca usa l'indice della sua label
 RELAZIONI = {
     "HA_GIOCATO": "MATCH (a:Giocatore {id: r.da}) MATCH (b:Partita {id: r.a}) CREATE (a)-[x:HA_GIOCATO]->(b)",
     "GIOCA_PER": "MATCH (a:Giocatore {id: r.da}) MATCH (b:Club {qid: r.a}) CREATE (a)-[x:GIOCA_PER]->(b)",
-    "PASSA_A": "MATCH (a:Giocatore {id: r.da}) MATCH (b:Giocatore {id: r.a}) CREATE (a)-[x:PASSA_A]->(b)",
     "CARRIERA": "MATCH (a:Giocatore {id: r.da}) MATCH (b:Club {qid: r.a}) CREATE (a)-[x:CARRIERA]->(b)",
     "CONVOCATO": "MATCH (a:Giocatore {id: r.da}) MATCH (b:Nazionale {qid: r.a}) CREATE (a)-[x:CONVOCATO]->(b)",
     "DISPUTA": "MATCH (a:Club {qid: r.da}) MATCH (b:Partita {id: r.a}) CREATE (a)-[x:DISPUTA]->(b)",
     "HA_ALLENATO": "MATCH (a:Allenatore {id: r.da}) MATCH (b:Club {qid: r.a}) CREATE (a)-[x:HA_ALLENATO]->(b)",
+    "TIRA": "MATCH (a:Giocatore {id: r.da}) MATCH (b:Tiro {id: r.a}) CREATE (a)-[x:TIRA]->(b)",
+    "ESEGUE": "MATCH (a:Giocatore {id: r.da}) MATCH (b:Passaggio {id: r.a}) CREATE (a)-[x:ESEGUE]->(b)",
+    "PORTA_A:Passaggio": "MATCH (a:Passaggio {id: r.da}) MATCH (b:Passaggio {id: r.a}) CREATE (a)-[x:PORTA_A]->(b)",
+    "PORTA_A:Tiro": "MATCH (a:Passaggio {id: r.da}) MATCH (b:Tiro {id: r.a}) CREATE (a)-[x:PORTA_A]->(b)",
+    "TOCCA": "MATCH (a:Giocatore {id: r.da}) MATCH (b:Zona {nome: r.a}) CREATE (a)-[x:TOCCA]->(b)",
 }
 
 
@@ -64,32 +70,28 @@ def estrai(db):
             "id": g["_id"], "nome": g["name"], "soprannome": g.get("nickname"), "nazionalita": g["nationality"],
             "nascita": giorno(w.get("dob")), "minuti": g["season_totals"]["minutes"]}))
         for v in g["career"]:
-            qid, nazionale = v["club_qid"], v["national_team"] and v["club_qid"] not in FALSE_NAZIONALI
-            (nazionali if nazionale else club).setdefault(
+            qid, in_nazionale = v["club_qid"], nazionale(v)
+            (nazionali if in_nazionale else club).setdefault(
                 qid, {"qid": qid, "nome": v["club"], "giovanile": bool(v["youth_team"])})
-            rel["CONVOCATO" if nazionale else "CARRIERA"].append({"da": g["_id"], "a": qid, "p": pieni({
+            rel["CONVOCATO" if in_nazionale else "CARRIERA"].append({"da": g["_id"], "a": qid, "p": pieni({
                 "inizio": giorno(v["start"]), "fine": giorno(v["end"]), "prestito": bool(v["loan"]),
                 "presenze": v["apps"], "gol": v["goals"], "giovanile": bool(v["youth_team"])})})
     nodi["Club"], nodi["Nazionale"] = list(club.values()), list(nazionali.values())
 
     per_squadra = {}
-    formazioni = {}
     for m in db.matches.find():
         nodi["Partita"].append({"id": m["_id"], "data": giorno(m["match_date"]), "campionato": m["competition"],
-                                "giornata": m["match_week"], "stagione": m["season"]})
+                                "stagione": m["season"]})
         for lato in ("home", "away"):
             rel["DISPUTA"].append({"da": qid_di[m[lato]["team_id"]], "a": m["_id"],
                                    "p": {"casa": lato == "home", "gol": m[lato]["score"],
                                          "team_id": m[lato]["team_id"], "squadra": m[lato]["name"],
                                          "allenatori_id": [a["coach_id"] for a in m[lato]["managers"]],
                                          "allenatori_nomi": [a["name"] for a in m[lato]["managers"]]}})
-        for r in m["lineups"]:
-            formazioni[m["_id"], r["player_id"]] = [c["card_type"] for c in r["cards"]]
     for a in db.appearances.find():
         rel["HA_GIOCATO"].append({"da": a["player_id"], "a": a["match_id"], "p": pieni({
-            "minuti": a["minutes"], "titolare": a["started"], "eta": a["age_at_match"], "ruoli": a["positions"],
-            "cartellini": formazioni[a["match_id"], a["player_id"]], "team_id": a["team_id"],
-            "nazionalita": a["nationality"], "nome": a["player_name"]})})
+            "minuti": a["minutes"], "titolare": a["started"], "eta": a["age_at_match"],
+            "team_id": a["team_id"], "nazionalita": a["nationality"], "nome": a["player_name"]})})
         if a["season"] != "2015/2016":
             continue
         s = per_squadra.setdefault((a["player_id"], a["team_id"]), {"presenze": 0, "minuti": 0.0})
@@ -97,9 +99,26 @@ def estrai(db):
         s["presenze"] += a["minutes"] > 0
     rel["GIOCA_PER"] = [{"da": g, "a": qid_di[t], "p": s} for (g, t), s in per_squadra.items()]
 
-    for p in db.passes.find():
-        rel["PASSA_A"].append({"da": p["from"], "a": p["to"],
-                               "p": {"passaggi": int(p["count"]), "team_id": p["team_id"]}})
+    # un passaggio puo' stare nella catena di piu' tiri (per esempio dopo una respinta): nodo e archi si creano una volta
+    autori, archi = {}, {"Passaggio": set(), "Tiro": set()}
+    for t in db.tiri.find():
+        nodi["Tiro"].append({"id": t["_id"], "xg": t["xg"], "gol": t["gol"]})
+        rel["TIRA"].append({"da": t["player_id"], "a": t["_id"], "p": {}})
+        arrivo, etichetta = t["_id"], "Tiro"
+        for c in t["catena"]:
+            autori[c["id"]] = c["player_id"]
+            archi[etichetta].add((c["id"], arrivo))
+            arrivo, etichetta = c["id"], "Passaggio"
+    nodi["Passaggio"] = [{"id": i} for i in autori]
+    rel["ESEGUE"] = [{"da": g, "a": i, "p": {}} for i, g in autori.items()]
+    for etichetta, coppie in archi.items():
+        rel[f"PORTA_A:{etichetta}"] = [{"da": da, "a": a, "p": {}} for da, a in coppie]
+
+    for z in db.tocchi_zone.find():
+        rel["TOCCA"].append({"da": z["player_id"], "a": z["zona"],
+                             "p": {"azioni": z["azioni"], "quota": float(z["quota"]),
+                                   "xg_tiri": float(z["xg_tiri"]), "xg_creato": float(z["xg_creato"])}})
+    nodi["Zona"] = [{"nome": z} for z in sorted({r["a"] for r in rel["TOCCA"]})]
 
     for c in db.coaches.find():
         nodi["Allenatore"].append(pieni({"id": c["_id"], "nome": c["name"], "nascita": giorno(c.get("dob"))}))
@@ -125,88 +144,29 @@ def carica(esegui, nodi, rel):
 
 def conta(esegui):
     n = {f"(:{e})": esegui(f"MATCH (n:{e}) RETURN count(n) AS n")[0]["n"] for e in NODI}
-    return n | {f"[:{t}]": esegui(f"MATCH ()-[r:{t}]->() RETURN count(r) AS n")[0]["n"] for t in RELAZIONI}
-
-
-def aggiorna_proprieta(driver, database, nodi, rel):
-    """Aggiorna il grafo esistente senza cancellare nodi, relazioni o indici.
-
-    Controlli di cardinalita' e aggiornamenti nella stessa transazione: se la
-    proiezione esistente non corrisponde allo snapshot, nessuna modifica persiste.
-    """
-    attesi = {f"(:{e})": len(r) for e, r in nodi.items()} | {f"[:{t}]": len(r) for t, r in rel.items()}
-    lavori = [
-        (nodi["Partita"], """
-          UNWIND $righe AS r OPTIONAL MATCH (x:Partita {id:r.id})
-          WITH r, collect(x) AS xs WHERE size(xs)=1
-          FOREACH (x IN xs | SET x.stagione=r.stagione)
-          RETURN count(*) AS n"""),
-        (rel["DISPUTA"], """
-          UNWIND $righe AS r
-          OPTIONAL MATCH (:Club {qid:r.da})-[x:DISPUTA]->(:Partita {id:r.a})
-          WITH r, collect(x) AS xs WHERE size(xs)=1
-          FOREACH (x IN xs | SET x.team_id=r.p.team_id, x.squadra=r.p.squadra,
-                                x.allenatori_id=r.p.allenatori_id, x.allenatori_nomi=r.p.allenatori_nomi)
-          RETURN count(*) AS n"""),
-        (rel["HA_GIOCATO"], """
-          UNWIND $righe AS r
-          OPTIONAL MATCH (:Giocatore {id:r.da})-[x:HA_GIOCATO]->(:Partita {id:r.a})
-          WITH r, collect(x) AS xs WHERE size(xs)=1
-          FOREACH (x IN xs | SET x.nazionalita=r.p.nazionalita, x.nome=r.p.nome)
-          RETURN count(*) AS n"""),
-    ]
-    for tipo, etichetta in (("CARRIERA", "Club"), ("CONVOCATO", "Nazionale")):
-        gruppi = {}
-        for r in rel[tipo]:
-            k = r["da"], r["a"]
-            v = gruppi.setdefault(k, dict(da=k[0], a=k[1], n=0, giovanile=r["p"]["giovanile"]))
-            if v["giovanile"] != r["p"]["giovanile"]:
-                raise ValueError(f"{tipo} {k}: flag giovanile non uniforme, serve un nuovo import")
-            v["n"] += 1
-        lavori.append((list(gruppi.values()), f"""
-          UNWIND $righe AS r
-          OPTIONAL MATCH (:Giocatore {{id:r.da}})-[x:{tipo}]->(:{etichetta} {{qid:r.a}})
-          WITH r, collect(x) AS xs WHERE size(xs)=r.n
-          FOREACH (x IN xs | SET x.giovanile=r.giovanile)
-          RETURN count(*) AS n"""))
-
-    def applica(tx):
-        presenti = conta(lambda q: tx.run(q).data())
-        if presenti != attesi:
-            raise ValueError("Il grafo non ha i conteggi attesi: importare in un database vuoto.")
-        for righe, query in lavori:
-            for i in range(0, len(righe), BLOCCO):
-                blocco = righe[i:i + BLOCCO]
-                n = tx.run(query, righe=blocco).single()["n"]
-                if n != len(blocco):
-                    raise ValueError("Identita' o cardinalita' non coerenti: aggiornamento annullato.")
-    with driver.session(database=database) as session:
-        session.execute_write(applica)
-    print("Proprieta' aggiornate in una sola transazione; nessun nodo o relazione cancellato.")
-
+    for t in RELAZIONI:
+        tipo, _, arrivo = t.partition(":")
+        n[f"[:{t}]"] = esegui(f"MATCH ()-[r:{tipo}]->({':' + arrivo if arrivo else ''}) RETURN count(r) AS n")[0]["n"]
+    return n
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--mongo", default="mongodb://localhost:27017")
     ap.add_argument("--db", default="dms_giovani")
-    modo = ap.add_mutually_exclusive_group()
-    modo.add_argument("--ricrea", action="store_true", help="CANCELLA tutti i dati del database Neo4j e ricarica")
-    modo.add_argument("--allinea-proprieta", action="store_true", help="Aggiunge le proprieta' di equivalenza al grafo gia' importato, senza cancellazioni")
+    ap.add_argument("--ricrea", action="store_true", help="CANCELLA tutti i dati del database Neo4j e ricarica")
     opzioni(ap)
     args = ap.parse_args()
 
     db = MongoClient(args.mongo, serverSelectionTimeoutMS=5000)[args.db]
-    if not db.passes.estimated_document_count():
-        print("Manca la collezione passes: eseguire prima mongodb/00_passaggi.js")
-        return 2
+    for nome in ("tiri", "tocchi_zone"):
+        if not db[nome].estimated_document_count():
+            print(f"Manca la collezione {nome}: eseguire prima mongodb/00_{nome}.js")
+            return 2
     print("Lettura da MongoDB...")
     nodi, rel = estrai(db)
 
     with apri_neo4j(args) as driver:
-        if args.allinea_proprieta:
-            aggiorna_proprieta(driver, args.database, nodi, rel)
-            return 0
         def esegui(query, **parametri):
             return driver.execute_query(query, parametri, database_=args.database).records
 
