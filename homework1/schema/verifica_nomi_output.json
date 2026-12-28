@@ -1,0 +1,17 @@
+{
+ "database": "dms_giovani",
+ "utc": {
+  "$date": "2026-12-28T15:07:06.271Z"
+ },
+ "documenti_controllati": {
+  "matches": 760,
+  "appearances": 30428,
+  "events": 2667508
+ },
+ "documenti_discordanti": {},
+ "campi_discordanti": {},
+ "giocatori_coinvolti": {},
+ "riferimenti_senza_profilo": {},
+ "esempi": [],
+ "esito": "ok"
+}

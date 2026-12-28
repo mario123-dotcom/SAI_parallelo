@@ -1,2 +1,5 @@
 __pycache__/
 .venv/
+homework1/import/data/processed/
+homework1/import/data/raw/statsbomb/*
+!homework1/import/data/raw/statsbomb/manifest.json

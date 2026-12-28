@@ -290,17 +290,14 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--uri", default="mongodb://localhost:27017")
     ap.add_argument("--db", default="dms_giovani")
-    mode = ap.add_mutually_exclusive_group()
-    mode.add_argument("--solo-coorte", action="store_true", help="rigenera solo Q1, Q2, coorte e A3")
-    mode.add_argument("--solo-nomi", action="store_true", help="rigenera Q2/coorte e Q3 dopo il riallineamento dei nomi")
+    ap.add_argument("--solo-coorte", action="store_true", help="rigenera solo Q1, Q2, coorte e A3")
     args = ap.parse_args()
     db = MongoClient(args.uri, serverSelectionTimeoutMS=5000)[args.db]
     RES.mkdir(parents=True, exist_ok=True)
     EXPL.mkdir(parents=True, exist_ok=True)
     r = Runner(db)
 
-    if not args.solo_nomi:
-        run_q1(r, db)
+    run_q1(r, db)
     q2_counts = run_q2(r)
     if args.solo_coorte:
         run_a3(r, q2_counts)
@@ -321,9 +318,6 @@ def main() -> int:
     print(f"Q3  azioni decisive degli U23 nella trequarti offensiva (x >= 80): {len(docs)}; piu' attivi:")
     for k, v in sorted(by.items(), key=lambda x: -x[1])[:5]:
         print(f"    {k:30s} {v}")
-
-    if args.solo_nomi:
-        return 0
 
     # Q4 - nati in Italia con minuti effettivi in Serie A (non totale intercampionato).
     aree = json.loads(AREE.read_text(encoding="utf-8"))
