@@ -1,14 +1,14 @@
-OP10 - senza vincoli e indici: 11649 db hits, 10 righe, mediana 2.5 ms su 20 esecuzioni (min 2.4, max 5.3)
+OP10 - senza vincoli e indici: 2757 db hits, 10 righe, mediana 2.0 ms (min 1.6, max 2.6)
 
 operatore                                            righe    db hits  dettagli
-ProduceResults                                          10          0  qid, club, giocatori
-  Projection                                            10         10  y.nome AS club
-    Top                                                 10          0  giocatori DESC, qid ASC LIMIT 10
-      Projection                                        87         87  y.qid AS qid
-        EagerAggregation                                87          0  y, count(DISTINCT g) ASC AS giocatori
-          Filter                                       239        856  NOT c2 = c1 AND NOT y = x AND NOT c2.giovanile AND c2.presenze > $autoint_3 AND y:Club
-            Expand(All)                                337        580  (g)-[c2:CARRIERA]->(y)
-              Filter                                    36       2463  x.qid = $autostring_0 AND NOT c1.giovanile AND c1.presenze > $autoint_2 AND x:Club
-                Expand(All)                           2273       4982  (g)-[c1:CARRIERA]->(x)
-                  Filter                               346       1335  g.nazionalita = $autostring_1
+ProduceResults                                          10          0  giocatore, zona, azioni, quota, xg_tiri, xg_creato
+  Projection                                            10         10  round(cache[t.quota], $autoint_1) AS quota, round(cache[t.xg_tiri], $autoint_2) AS xg_tiri, round(cache[t.xg_c
+    CacheProperties                                     10         20  cache[t.quota], cache[t.azioni]
+      Sort                                              10          0  giocatore ASC, `t.xg_tiri + t.xg_creato` DESC
+        Projection                                      10          0  cache[t.xg_tiri] + cache[t.xg_creato] AS `t.xg_tiri + t.xg_creato`
+          CacheProperties                               10         20  cache[t.xg_tiri], cache[t.xg_creato]
+            Projection                                  10          0  cache[g.nome] AS giocatore
+              Filter                                    10         10  z:Zona
+                Expand(All)                             10         26  (g)-[t:TOCCA]->(z)
+                  Filter                                 2       1335  cache[g.nome] IN $autolist_0
                     NodeByLabelScan                   1335       1336  g:Giocatore

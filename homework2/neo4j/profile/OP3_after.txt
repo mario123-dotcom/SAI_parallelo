@@ -1,4 +1,4 @@
-OP3 - con tutti i vincoli e gli indici: 15374 db hits, 8 righe, mediana 7.3 ms su 20 esecuzioni (min 5.5, max 13.0)
+OP3 - con tutti i vincoli e gli indici: 15375 db hits, 8 righe, mediana 6.0 ms (min 4.5, max 9.8)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           8          0  nazionalita, fascia, giocatori, dopo, gia_prima, incerto, carriera_assente, nessuna_evidenza
@@ -7,18 +7,18 @@ ProduceResults                                           8          0  nazionali
   WHEN $autostring_45 THEN $autoint_46
   ELSE $autoint_47
 END) AS nessuna_
-      Projection                                       117         80  CASE
+      Projection                                       117         75  CASE
   WHEN minuti < $autoint_17 THEN $autostring_18
   WHEN minuti < $autoint_19 THEN $autostring_20
   WHEN mi
-        Projection                                     117        243  [v IN voci WHERE cache[v.inizio] IS NULL OR cache[v.inizio] < RuntimeConstant(date($autostring_16))] AS dubbie
+        Projection                                     117        271  [v IN voci WHERE cache[v.inizio] IS NULL OR cache[v.inizio] < RuntimeConstant(date($autostring_16))] AS dubbie
           OrderedAggregation                           117          0  nazionalita, g, minuti, collect(v) AS voci
             Apply                                      117          0  
               OrderedAggregation                       117          0  cache[h.nazionalita] AS nazionalita, g, sum(cache[h.minuti]) AS minuti
                 Filter                                1248      10125  cache[h.nazionalita] IN $autolist_0 AND p.stagione = $autostring_1 AND cache[p.campionato] IN [$autostring_5, 
                   DirectedRelationshipIndexSeek       2543       2545  RANGE INDEX (g)-[h:HA_GIOCATO(nazionalita, eta)]->(p) WHERE nazionalita IN [$autostring_4, $autostring_6] AND 
               Optional                                 117          0  g, nazionalita, minuti
-                Expand(Into)                            37       2147  (g)-[v:CONVOCATO]->(n)
+                Expand(Into)                            42       2125  (g)-[v:CONVOCATO]->(n)
                   NodeUniqueIndexSeek                  117        234  UNIQUE n:Nazionale(qid) WHERE qid = CASE nazionalita
   WHEN $autostring_8 THEN $autostring_9
   ELSE $autostrin

@@ -161,7 +161,7 @@
       },
       "slotBasedPlan": {
        "slots": "$$RESULT=s25 env: { s5 = {\"competition\" : 1, \"nationality\" : 1, \"age_at_match\" : 1} }",
-       "stages": "[6] project [s25 = newObj(\"_id\", s23, \"minuti\", s24)] \n[6] project [s23 = newObj(\"player\", s19, \"naz\", s18), s24 = doubleDoubleSumFinalize(s22)] \n[6] group [s19, s18] [s22 = aggDoubleDoubleSum(s17)] spillSlots[s21] mergingExprs[aggMergeDoubleDoubleSums(s21)] \n[4] filter {(traverseF(s17, lambda(l3.0) { ((move(l3.0) > 0) ?: false) }, false) && traverseF(s20, lambda(l4.0) { ((move(l4.0) == \"2015/2016\") ?: false) }, false))} \n[4] nlj inner [] [s13, s14, s10, s11, s12] \n    left \n        [3] unique [s13] \n        [3] union [s10, s11, s12, s13, s14] \n            branch0 [s3, s4, s5, s1, s2] \n                [1] ixseek KS(3C53657269652041003C4974616C79001F00000000000000000104) KS(3C53657269652041003C4974616C79002B2E0104) s4 s1 s2 s3 [] @\"3716a137-87bd-4ff1-9d9b-d6216ab91e8f\" @\"op3_comp_naz_eta\" true \n            branch1 [s8, s9, s5, s6, s7] \n                [2] ixseek KS(3C5072656D696572204C6561677565003C456E676C616E64001F00000000000000000104) KS(3C5072656D696572204C6561677565003C456E676C616E64002B2E0104) s9 s6 s7 s8 [] @\"3716a137-87bd-4ff1-9d9b-d6216ab91e8f\" @\"op3_comp_naz_eta\" true \n    right \n        [4] limit 1ll \n        [4] seek s13 s15 s16 s14 s10 s11 s12 none none [s17 = minutes, s18 = nationality, s19 = player_id, s20 = season] @\"3716a137-87bd-4ff1-9d9b-d6216ab91e8f\" true false \n"
+       "stages": "[6] project [s25 = newObj(\"_id\", s23, \"minuti\", s24)] \n[6] project [s23 = newObj(\"player\", s19, \"naz\", s18), s24 = doubleDoubleSumFinalize(s22)] \n[6] group [s19, s18] [s22 = aggDoubleDoubleSum(s17)] spillSlots[s21] mergingExprs[aggMergeDoubleDoubleSums(s21)] \n[4] filter {(traverseF(s17, lambda(l3.0) { ((move(l3.0) > 0) ?: false) }, false) && traverseF(s20, lambda(l4.0) { ((move(l4.0) == \"2015/2016\") ?: false) }, false))} \n[4] nlj inner [] [s13, s14, s10, s11, s12] \n    left \n        [3] unique [s13] \n        [3] union [s10, s11, s12, s13, s14] \n            branch0 [s3, s4, s5, s1, s2] \n                [1] ixseek KS(3C53657269652041003C4974616C79001F00000000000000000104) KS(3C53657269652041003C4974616C79002B2E0104) s4 s1 s2 s3 [] @\"6a3ced2f-5c7d-4802-9fa1-4f3b5d754729\" @\"op3_comp_naz_eta\" true \n            branch1 [s8, s9, s5, s6, s7] \n                [2] ixseek KS(3C5072656D696572204C6561677565003C456E676C616E64001F00000000000000000104) KS(3C5072656D696572204C6561677565003C456E676C616E64002B2E0104) s9 s6 s7 s8 [] @\"6a3ced2f-5c7d-4802-9fa1-4f3b5d754729\" @\"op3_comp_naz_eta\" true \n    right \n        [4] limit 1ll \n        [4] seek s13 s15 s16 s14 s10 s11 s12 none none [s17 = minutes, s18 = nationality, s19 = player_id, s20 = season] @\"6a3ced2f-5c7d-4802-9fa1-4f3b5d754729\" true false \n"
       }
      },
      "rejectedPlans": []
@@ -169,14 +169,14 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 117,
-     "executionTimeMillis": 11,
+     "executionTimeMillis": 9,
      "totalKeysExamined": 2511,
      "totalDocsExamined": 2511,
      "executionStages": {
       "stage": "project",
       "planNodeId": 6,
       "nReturned": 117,
-      "executionTimeMillisEstimate": 5,
+      "executionTimeMillisEstimate": 3,
       "opens": 1,
       "closes": 1,
       "saveState": 3,
@@ -189,7 +189,7 @@
        "stage": "project",
        "planNodeId": 6,
        "nReturned": 117,
-       "executionTimeMillisEstimate": 5,
+       "executionTimeMillisEstimate": 3,
        "opens": 1,
        "closes": 1,
        "saveState": 3,
@@ -203,7 +203,7 @@
         "stage": "group",
         "planNodeId": 6,
         "nReturned": 117,
-        "executionTimeMillisEstimate": 5,
+        "executionTimeMillisEstimate": 3,
         "opens": 1,
         "closes": 1,
         "saveState": 3,
@@ -231,7 +231,7 @@
          "stage": "filter",
          "planNodeId": 4,
          "nReturned": 1248,
-         "executionTimeMillisEstimate": 5,
+         "executionTimeMillisEstimate": 3,
          "opens": 1,
          "closes": 1,
          "saveState": 3,
@@ -243,7 +243,7 @@
           "stage": "nlj",
           "planNodeId": 4,
           "nReturned": 2511,
-          "executionTimeMillisEstimate": 5,
+          "executionTimeMillisEstimate": 3,
           "opens": 1,
           "closes": 1,
           "saveState": 3,
@@ -367,7 +367,7 @@
            "stage": "limit",
            "planNodeId": 4,
            "nReturned": 2511,
-           "executionTimeMillisEstimate": 5,
+           "executionTimeMillisEstimate": 3,
            "opens": 2511,
            "closes": 1,
            "saveState": 3,
@@ -378,7 +378,7 @@
             "stage": "seek",
             "planNodeId": 4,
             "nReturned": 2511,
-            "executionTimeMillisEstimate": 5,
+            "executionTimeMillisEstimate": 3,
             "opens": 2511,
             "closes": 1,
             "saveState": 3,
@@ -414,7 +414,7 @@
     }
    },
    "nReturned": 117,
-   "executionTimeMillisEstimate": 6
+   "executionTimeMillisEstimate": 4
   },
   {
    "$lookup": {
@@ -439,7 +439,7 @@
     "_id_"
    ],
    "nReturned": 117,
-   "executionTimeMillisEstimate": 11
+   "executionTimeMillisEstimate": 10
   },
   {
    "$set": {
@@ -457,7 +457,7 @@
     }
    },
    "nReturned": 117,
-   "executionTimeMillisEstimate": 11
+   "executionTimeMillisEstimate": 10
   },
   {
    "$set": {
@@ -492,7 +492,7 @@
     }
    },
    "nReturned": 117,
-   "executionTimeMillisEstimate": 11
+   "executionTimeMillisEstimate": 10
   },
   {
    "$set": {
@@ -728,7 +728,7 @@
     }
    },
    "nReturned": 117,
-   "executionTimeMillisEstimate": 11
+   "executionTimeMillisEstimate": 10
   },
   {
    "$group": {
@@ -904,7 +904,7 @@
    "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
    "nReturned": 8,
-   "executionTimeMillisEstimate": 11
+   "executionTimeMillisEstimate": 10
   },
   {
    "$sort": {
@@ -918,7 +918,7 @@
    "spills": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 8,
-   "executionTimeMillisEstimate": 11
+   "executionTimeMillisEstimate": 10
   }
  ],
  "queryShapeHash": "D442A652E55E6C479FEAFCC144134EA633C850797893DB085914FDE90EE691DB",
@@ -1338,7 +1338,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798400601,
+    "t": 1798475388,
     "i": 1
    }
   },
@@ -1354,7 +1354,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798400601,
+   "t": 1798475388,
    "i": 1
   }
  }

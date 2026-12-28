@@ -6,342 +6,133 @@
     "queryPlanner": {
      "namespace": "dms_giovani.players",
      "parsedQuery": {
-      "$and": [
-       {
-        "career": {
-         "$elemMatch": {
-          "$and": [
-           {
-            "club_qid": {
-             "$eq": "Q1886"
-            }
-           },
-           {
-            "national_team": {
-             "$eq": false
-            }
-           },
-           {
-            "youth_team": {
-             "$eq": false
-            }
-           },
-           {
-            "apps": {
-             "$gt": 0
-            }
-           }
-          ]
-         }
-        }
-       },
-       {
-        "nationality": {
-         "$eq": "Italy"
-        }
-       }
-      ]
+      "name": {
+       "$in": [
+        "Domenico Berardi",
+        "Harry Kane"
+       ]
+      }
      },
      "indexFilterSet": false,
-     "queryHash": "87FEDF05",
-     "planCacheShapeHash": "87FEDF05",
-     "planCacheKey": "E6C95DE3",
+     "queryHash": "A14D279E",
+     "planCacheShapeHash": "A14D279E",
+     "planCacheKey": "088D865E",
      "optimizationTimeMillis": 0,
      "maxIndexedOrSolutionsReached": false,
      "maxIndexedAndSolutionsReached": false,
      "maxScansToExplodeReached": false,
      "prunedSimilarIndexes": false,
      "winningPlan": {
-      "isCached": false,
+      "isCached": true,
       "stage": "PROJECTION_SIMPLE",
       "transformBy": {
        "_id": 1,
-       "career": 1
+       "name": 1
       },
       "inputStage": {
-       "stage": "FETCH",
+       "stage": "COLLSCAN",
        "filter": {
-        "career": {
-         "$elemMatch": {
-          "$and": [
-           {
-            "apps": {
-             "$gt": 0
-            }
-           },
-           {
-            "club_qid": {
-             "$eq": "Q1886"
-            }
-           },
-           {
-            "national_team": {
-             "$eq": false
-            }
-           },
-           {
-            "youth_team": {
-             "$eq": false
-            }
-           }
-          ]
-         }
-        }
-       },
-       "inputStage": {
-        "stage": "IXSCAN",
-        "keyPattern": {
-         "nationality": 1,
-         "season_totals.minutes": -1,
-         "wikidata.dob": 1
-        },
-        "indexName": "q1_esr_naz_minuti_dob",
-        "isMultiKey": false,
-        "multiKeyPaths": {
-         "nationality": [],
-         "season_totals.minutes": [],
-         "wikidata.dob": []
-        },
-        "isUnique": false,
-        "isSparse": false,
-        "isPartial": false,
-        "indexVersion": 2,
-        "direction": "forward",
-        "indexBounds": {
-         "nationality": [
-          "[\"Italy\", \"Italy\"]"
-         ],
-         "season_totals.minutes": [
-          "[MaxKey, MinKey]"
-         ],
-         "wikidata.dob": [
-          "[MinKey, MaxKey]"
+        "name": {
+         "$in": [
+          "Domenico Berardi",
+          "Harry Kane"
          ]
         }
-       }
+       },
+       "direction": "forward"
       }
      },
      "rejectedPlans": []
     },
     "executionStats": {
      "executionSuccess": true,
-     "nReturned": 32,
-     "executionTimeMillis": 2,
-     "totalKeysExamined": 346,
-     "totalDocsExamined": 346,
+     "nReturned": 2,
+     "executionTimeMillis": 1,
+     "totalKeysExamined": 0,
+     "totalDocsExamined": 1335,
      "executionStages": {
-      "isCached": false,
+      "isCached": true,
       "stage": "PROJECTION_SIMPLE",
-      "nReturned": 32,
+      "nReturned": 2,
       "executionTimeMillisEstimate": 0,
-      "works": 347,
-      "advanced": 32,
-      "needTime": 314,
+      "works": 1336,
+      "advanced": 2,
+      "needTime": 1333,
       "needYield": 0,
-      "saveState": 2,
-      "restoreState": 2,
+      "saveState": 1,
+      "restoreState": 1,
       "isEOF": 1,
       "transformBy": {
        "_id": 1,
-       "career": 1
+       "name": 1
       },
       "inputStage": {
-       "stage": "FETCH",
+       "stage": "COLLSCAN",
        "filter": {
-        "career": {
-         "$elemMatch": {
-          "$and": [
-           {
-            "apps": {
-             "$gt": 0
-            }
-           },
-           {
-            "club_qid": {
-             "$eq": "Q1886"
-            }
-           },
-           {
-            "national_team": {
-             "$eq": false
-            }
-           },
-           {
-            "youth_team": {
-             "$eq": false
-            }
-           }
-          ]
-         }
-        }
-       },
-       "nReturned": 32,
-       "executionTimeMillisEstimate": 0,
-       "works": 347,
-       "advanced": 32,
-       "needTime": 314,
-       "needYield": 0,
-       "saveState": 2,
-       "restoreState": 2,
-       "isEOF": 1,
-       "docsExamined": 346,
-       "alreadyHasObj": 0,
-       "inputStage": {
-        "stage": "IXSCAN",
-        "nReturned": 346,
-        "executionTimeMillisEstimate": 0,
-        "works": 347,
-        "advanced": 346,
-        "needTime": 0,
-        "needYield": 0,
-        "saveState": 2,
-        "restoreState": 2,
-        "isEOF": 1,
-        "keyPattern": {
-         "nationality": 1,
-         "season_totals.minutes": -1,
-         "wikidata.dob": 1
-        },
-        "indexName": "q1_esr_naz_minuti_dob",
-        "isMultiKey": false,
-        "multiKeyPaths": {
-         "nationality": [],
-         "season_totals.minutes": [],
-         "wikidata.dob": []
-        },
-        "isUnique": false,
-        "isSparse": false,
-        "isPartial": false,
-        "indexVersion": 2,
-        "direction": "forward",
-        "indexBounds": {
-         "nationality": [
-          "[\"Italy\", \"Italy\"]"
-         ],
-         "season_totals.minutes": [
-          "[MaxKey, MinKey]"
-         ],
-         "wikidata.dob": [
-          "[MinKey, MaxKey]"
-         ]
-        },
-        "keysExamined": 346,
-        "seeks": 1,
-        "dupsTested": 0,
-        "dupsDropped": 0
-       }
-      }
-     }
-    }
-   },
-   "nReturned": 32,
-   "executionTimeMillisEstimate": 2
-  },
-  {
-   "$unwind": {
-    "path": "$career"
-   },
-   "nReturned": 401,
-   "executionTimeMillisEstimate": 2
-  },
-  {
-   "$match": {
-    "$and": [
-     {
-      "career.apps": {
-       "$gt": 0
-      }
-     },
-     {
-      "career.youth_team": {
-       "$eq": false
-      }
-     },
-     {
-      "career.club_qid": {
-       "$not": {
-        "$eq": "Q1886"
-       }
-      }
-     },
-     {
-      "$or": [
-       {
-        "career.club_qid": {
+        "name": {
          "$in": [
-          "Q1051147",
-          "Q6048161"
+          "Domenico Berardi",
+          "Harry Kane"
          ]
         }
        },
-       {
-        "career.national_team": {
-         "$eq": false
-        }
-       }
-      ]
-     }
-    ]
-   },
-   "nReturned": 213,
-   "executionTimeMillisEstimate": 2
-  },
-  {
-   "$group": {
-    "_id": {
-     "club": "$career.club_qid",
-     "giocatore": "$_id"
-    },
-    "nome": {
-     "$first": "$career.club"
-    }
-   },
-   "maxAccumulatorMemoryUsageBytes": {
-    "nome": 19289
-   },
-   "totalOutputDataSizeBytes": 100381,
-   "usedDisk": false,
-   "spills": 0,
-   "spilledDataStorageSize": 0,
-   "numBytesSpilledEstimate": 0,
-   "spilledRecords": 0,
-   "nReturned": 194,
-   "executionTimeMillisEstimate": 2
-  },
-  {
-   "$group": {
-    "_id": "$_id.club",
-    "nome": {
-     "$first": "$nome"
-    },
-    "giocatori": {
-     "$sum": {
-      "$const": 1
+       "nReturned": 2,
+       "executionTimeMillisEstimate": 0,
+       "works": 1336,
+       "advanced": 2,
+       "needTime": 1333,
+       "needYield": 0,
+       "saveState": 1,
+       "restoreState": 1,
+       "isEOF": 1,
+       "direction": "forward",
+       "docsExamined": 1335
+      }
      }
     }
    },
-   "maxAccumulatorMemoryUsageBytes": {
-    "nome": 9157,
-    "giocatori": 11136
+   "nReturned": 2,
+   "executionTimeMillisEstimate": 1
+  },
+  {
+   "$lookup": {
+    "from": "tocchi_zone",
+    "as": "t",
+    "localField": "_id",
+    "foreignField": "player_id",
+    "unwinding": {
+     "preserveNullAndEmptyArrays": false
+    }
    },
-   "totalOutputDataSizeBytes": 26992,
-   "usedDisk": false,
-   "spills": 0,
-   "spilledDataStorageSize": 0,
-   "numBytesSpilledEstimate": 0,
-   "spilledRecords": 0,
-   "nReturned": 87,
+   "totalDocsExamined": 10,
+   "totalKeysExamined": 10,
+   "collectionScans": 0,
+   "indexesUsed": [
+    "tocchi_player"
+   ],
+   "nReturned": 10,
+   "executionTimeMillisEstimate": 2
+  },
+  {
+   "$set": {
+    "pericolo": {
+     "$add": [
+      "$t.xg_tiri",
+      "$t.xg_creato"
+     ]
+    }
+   },
+   "nReturned": 10,
    "executionTimeMillisEstimate": 2
   },
   {
    "$sort": {
     "sortKey": {
-     "giocatori": -1,
-     "_id": 1
-    },
-    "limit": 10
+     "name": 1,
+     "pericolo": -1
+    }
    },
-   "totalDataSizeSortedBytesEstimate": 3727,
+   "totalDataSizeSortedBytesEstimate": 7417,
    "usedDisk": false,
    "spills": 0,
    "spilledDataStorageSize": 0,
@@ -349,40 +140,41 @@
    "executionTimeMillisEstimate": 2
   },
   {
-   "$lookup": {
-    "from": "teams",
-    "as": "t",
-    "localField": "_id",
-    "foreignField": "wikidata_qid"
-   },
-   "totalDocsExamined": 400,
-   "totalKeysExamined": 0,
-   "collectionScans": 10,
-   "indexesUsed": [],
-   "nReturned": 10,
-   "executionTimeMillisEstimate": 3
-  },
-  {
    "$project": {
-    "giocatori": true,
-    "qid": "$_id",
-    "club": {
-     "$ifNull": [
+    "giocatore": "$name",
+    "zona": "$t.zona",
+    "azioni": "$t.azioni",
+    "quota": {
+     "$round": [
+      "$t.quota",
       {
-       "$first": [
-        "$t.name"
-       ]
-      },
-      "$nome"
+       "$const": 1
+      }
+     ]
+    },
+    "xg_tiri": {
+     "$round": [
+      "$t.xg_tiri",
+      {
+       "$const": 2
+      }
+     ]
+    },
+    "xg_creato": {
+     "$round": [
+      "$t.xg_creato",
+      {
+       "$const": 2
+      }
      ]
     },
     "_id": false
    },
    "nReturned": 10,
-   "executionTimeMillisEstimate": 3
+   "executionTimeMillisEstimate": 2
   }
  ],
- "queryShapeHash": "A67753A4F5D8DABD074BC7409CD6A8CCB914734AC5471935820C1F94BF7461D3",
+ "queryShapeHash": "51E388805151B9170A67958B771AFE826B02D6C9C4F389778386CCFF287EA50D",
  "serverInfo": {
   "host": "armann",
   "port": 27017,
@@ -406,98 +198,65 @@
   "pipeline": [
    {
     "$match": {
-     "nationality": "Italy",
-     "career": {
-      "$elemMatch": {
-       "club_qid": "Q1886",
-       "apps": {
-        "$gt": 0
-       },
-       "youth_team": false,
-       "national_team": false
-      }
+     "name": {
+      "$in": [
+       "Domenico Berardi",
+       "Harry Kane"
+      ]
      }
     }
    },
    {
-    "$unwind": "$career"
-   },
-   {
-    "$match": {
-     "career.apps": {
-      "$gt": 0
-     },
-     "career.youth_team": false,
-     "career.club_qid": {
-      "$ne": "Q1886"
-     },
-     "$or": [
-      {
-       "career.national_team": false
-      },
-      {
-       "career.club_qid": {
-        "$in": [
-         "Q1051147",
-         "Q6048161"
-        ]
-       }
-      }
-     ]
+    "$lookup": {
+     "from": "tocchi_zone",
+     "localField": "_id",
+     "foreignField": "player_id",
+     "as": "t"
     }
    },
    {
-    "$group": {
-     "_id": {
-      "club": "$career.club_qid",
-      "giocatore": "$_id"
-     },
-     "nome": {
-      "$first": "$career.club"
-     }
-    }
+    "$unwind": "$t"
    },
    {
-    "$group": {
-     "_id": "$_id.club",
-     "nome": {
-      "$first": "$nome"
-     },
-     "giocatori": {
-      "$sum": 1
+    "$set": {
+     "pericolo": {
+      "$add": [
+       "$t.xg_tiri",
+       "$t.xg_creato"
+      ]
      }
     }
    },
    {
     "$sort": {
-     "giocatori": -1,
-     "_id": 1
-    }
-   },
-   {
-    "$limit": 10
-   },
-   {
-    "$lookup": {
-     "from": "teams",
-     "localField": "_id",
-     "foreignField": "wikidata_qid",
-     "as": "t"
+     "name": 1,
+     "pericolo": -1
     }
    },
    {
     "$project": {
      "_id": 0,
-     "qid": "$_id",
-     "club": {
-      "$ifNull": [
-       {
-        "$first": "$t.name"
-       },
-       "$nome"
+     "giocatore": "$name",
+     "zona": "$t.zona",
+     "azioni": "$t.azioni",
+     "quota": {
+      "$round": [
+       "$t.quota",
+       1
       ]
      },
-     "giocatori": 1
+     "xg_tiri": {
+      "$round": [
+       "$t.xg_tiri",
+       2
+      ]
+     },
+     "xg_creato": {
+      "$round": [
+       "$t.xg_creato",
+       2
+      ]
+     }
     }
    }
   ],
@@ -508,7 +267,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798400601,
+    "t": 1798475378,
     "i": 1
    }
   },
@@ -524,7 +283,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798400601,
+   "t": 1798475378,
    "i": 1
   }
  }

@@ -1,17 +1,27 @@
-OP11 - con tutti i vincoli e gli indici: 21218 db hits, 2 righe, mediana 4.7 ms su 20 esecuzioni (min 4.2, max 9.6)
+OP11 - con tutti i vincoli e gli indici: 8082 db hits, 2 righe, mediana 2.3 ms (min 1.9, max 4.3)
 
 operatore                                            righe    db hits  dettagli
-ProduceResults                                           2          0  campionato, davanti, stranieri, veterani_del_paese
-  Projection                                             2          0  round((anon_56 * $autodouble_7) / anon_55, $autoint_8) AS stranieri, round((anon_57 * $autodouble_12) / davant
-    Sort                                                 2          0  campionato DESC
-      EagerAggregation                                   2       1273  campionato, count(*) AS davanti, sum(CASE
-  WHEN cache[compagno.nazionalita] = paese AND compagno.nascita < Ru
-        Distinct                                       921          0  cache[c.campionato] AS campionato, cache[g.nazionalita] AS paese, compagno
-          Filter                                      2362       6430  NOT lui = io AND lui.minuti > cache[io.minuti] AND compagno:Giocatore
-            Expand(All)                               4186       4540  (c)<-[lui:GIOCA_PER]-(compagno)
-              Filter                                   118        793  cache[io.minuti] > $autoint_1 AND cache[g.nazionalita] = CASE c.campionato
-  WHEN $autostring_2 THEN $autostri
-                Expand(All)                            420       5102  (g)-[io:GIOCA_PER]->(c)
-                  CacheProperties                      408        408  cache[g.nazionalita]
-                    Filter                             408       1336  g.nascita >= RuntimeConstant(date($autostring_0))
-                      NodeByLabelScan                 1335       1336  g:Giocatore
+ProduceResults                                           2          0  giocatore, simili
+  Projection                                             2          0  anon_50[..$autoint_8] AS simili
+    Sort                                                 2          0  giocatore ASC
+      EagerAggregation                                   2         74  cache[x.nome] AS giocatore, collect({nome: coalesce(g.soprannome, cache[g.nome]), somiglianza: round(somiglian
+        Sort                                            37          0  somiglianza DESC, `g.nome` ASC
+          Projection                                    37         37  cache[g.nome] AS `g.nome`
+            Filter                                      37          0  azioni >= $autoint_6
+              EagerAggregation                          43        591  x, g, sum(cache[t2.azioni]) AS azioni, sum(CASE
+  WHEN t1.quota < t2.quota THEN t1.quota
+  ELSE t2.quota
+END) 
+                Filter                                 197          0  NOT t1 = t2
+                  Apply                                197          0  
+                    Distinct                            23          0  g
+                      Filter                           482       4696  anon_0.campionato = $autostring_0 AND (h.minuti > $autoint_3 AND g.minuti >= $autoint_4) AND (anon_0:Partita A
+                        DirectedRelationshipIndexSeek      1555       1556  RANGE INDEX (g)-[h:HA_GIOCATO(nazionalita, eta)]->(anon_0) WHERE nazionalita = $autostring_1 AND eta < $autoin
+                    NodeHashJoin                       197          0  anon_1
+                      CacheProperties                  101        101  cache[t2.azioni]
+                        Filter                         101        101  anon_1:Zona
+                          Expand(All)                  101        279  (g)-[t2:TOCCA]->(anon_1)
+                            Argument                    23          0  g
+                      Expand(All)                      215        559  (x)-[t1:TOCCA]->(anon_1)
+                        Filter                          43          0  NOT x = g
+                          NodeIndexSeek                 44         88  RANGE INDEX x:Giocatore(nome) WHERE nome IN $autolist_5, cache[x.nome]

@@ -1,0 +1,7 @@
+IMPORT_zona - senza zona_nome: 11 db hits, 1 righe, mediana 0.5 ms (min 0.4, max 6.2)
+
+operatore                                            righe    db hits  dettagli
+ProduceResults                                           1          0  nome
+  Projection                                             1          0  cache[n.nome] AS nome
+    Filter                                               1          5  cache[n.nome] = $autostring_0
+      NodeByLabelScan                                    5          6  n:Zona

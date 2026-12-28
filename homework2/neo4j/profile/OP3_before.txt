@@ -1,4 +1,4 @@
-OP3 - senza vincoli e indici: 84346 db hits, 8 righe, mediana 21.9 ms su 20 esecuzioni (min 20.1, max 28.0)
+OP3 - senza vincoli e indici: 84365 db hits, 8 righe, mediana 17.7 ms (min 16.5, max 49.1)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           8          0  nazionalita, fascia, giocatori, dopo, gia_prima, incerto, carriera_assente, nessuna_evidenza
@@ -7,13 +7,13 @@ ProduceResults                                           8          0  nazionali
   WHEN $autostring_45 THEN $autoint_46
   ELSE $autoint_47
 END) AS nessuna_
-      Projection                                       117         80  CASE
+      Projection                                       117         75  CASE
   WHEN minuti < $autoint_17 THEN $autostring_18
   WHEN minuti < $autoint_19 THEN $autostring_20
   WHEN mi
-        Projection                                     117        243  [v IN voci WHERE cache[v.inizio] IS NULL OR cache[v.inizio] < RuntimeConstant(date($autostring_16))] AS dubbie
+        Projection                                     117        271  [v IN voci WHERE cache[v.inizio] IS NULL OR cache[v.inizio] < RuntimeConstant(date($autostring_16))] AS dubbie
           EagerAggregation                             117          0  g, nazionalita, minuti, collect(v) AS voci
-            OptionalExpand(All)                        117       2766  (g)-[v:CONVOCATO]->(n) WHERE n:Nazionale AND n.qid = CASE nazionalita
+            OptionalExpand(All)                        117       2762  (g)-[v:CONVOCATO]->(n) WHERE n:Nazionale AND n.qid = CASE nazionalita
   WHEN $autostring_8 THEN $autostring_9
 
               EagerAggregation                         117          0  g, cache[h.nazionalita] AS nazionalita, sum(cache[h.minuti]) AS minuti

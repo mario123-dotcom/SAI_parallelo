@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
 """
-Tempi di MongoDB e Neo4j misurati nello stesso modo: stesso computer, stesso client (Python),MongoDB con gli indici
-'homework 1 e Neo4j si alternano; MongoDB con indici dedicati si misura subito dopo
+Tempi di MongoDB e Neo4j misurati nello stesso modo: stesso computer, stesso client (Python). La regola di misura
+e' in connessione.py, la stessa di 02_profile.py: MongoDB con gli indici dell'homework 1 e Neo4j si alternano a giri;
+MongoDB con indici dedicati si misura subito dopo.
+Ogni operazione si misura anche con una pausa prima di ogni esecuzione: dopo un'attesa i tempi cambiano, soprattutto in Neo4j.
 
-Le pipeline MongoDB si leggono dai file mongodb/OP*.js e le query da neo4j/queries/. OP1, OP7 e OP8 hanno anche una
+Le pipeline MongoDB si leggono dai file mongodb/OP*.js e le query da neo4j/queries/. OP1 e OP8 hanno anche una
 parte svolta dall'applicazione: qui e' riscritta in Python ed e' compresa nel tempo. Prima di misurare, ogni risultato
 e' confrontato con il riferimento indipendente di test_equivalenza.py: se non coincide lo script si ferma.
-MongoDB si misura con i soli indici dell'homework 1 e, per OP7-OP10, anche con indici dedicati al nuovo workload:
-temporanei, creati e tolti qui, cosi' il database dell'homework 1 resta invariato. Neo4j ha gli indici del progetto.
+MongoDB si misura con i soli indici dell'homework 1 e, per OP8-OP11, anche con indici dedicati al nuovo workload:
+temporanei, creati e tolti qui, cosi' le collezioni dell'homework 1 restano invariate. tiri e tocchi_zone hanno
+sempre il loro indice. Neo4j ha gli indici del progetto.
 
-Scrive benchmark_risultati.md e .json. Uso: python homework2/benchmark.py [--ripetizioni 30] [--solo-mongo]
+Scrive benchmark_risultati.md e .json. Uso: python homework2/benchmark.py [--solo-mongo]
 """
 import argparse
 import json
 import os
 import platform
-import statistics
 import subprocess
 import sys
 import time
@@ -23,14 +25,19 @@ from pathlib import Path
 
 from bson import json_util
 
-from test_equivalenza import FALSE_NAZIONALI, ORDINE, QUI, controlla, riferimenti
-from connessione import MongoClient, apri_neo4j, istruzioni, opzioni
+from test_equivalenza import ORDINE, QUI, controlla, riferimenti
+from connessione import REGOLA, MongoClient, apri_neo4j, cronometra, istruzioni, nazionale, opzioni, riassumi
 
 BERARDI, KANE = "Domenico Berardi", "Harry Kane"
 # indici dedicati alle nuove operazioni
 NOME, CARRIERA = ("players", "name", "hw2_nome"), ("players", "career.club_qid", "hw2_career_club")
-DEDICATI = {"OP7": [NOME], "OP8": [NOME, CARRIERA], "OP9": [("appearances", "player_id", "op9_player")], "OP10": [CARRIERA]}
+DEDICATI = {"OP8": [NOME, CARRIERA], "OP9": [CARRIERA], "OP10": [NOME], "OP11": [NOME]}
 CON_INDICI = "MongoDB con indici dedicati"
+PAUSA_MS, DOPO_PAUSA = 20, 30
+# le due condizioni misurate: titolo della tabella e spiegazione
+CONDIZIONI = {"Query ripetute": REGOLA,
+              f"Dopo una pausa di {PAUSA_MS} ms": f"{DOPO_PAUSA} esecuzioni, ognuna preceduta da {PAUSA_MS} ms di attesa, che non si contano nel tempo"}
+RIPETUTE, IN_PAUSA = CONDIZIONI
 
 
 def leggi_pipeline(op, uri):
@@ -55,35 +62,12 @@ def mongo_op1(db):
     return esegui
 
 
-def mongo_op7(db, pipeline):
-    """$graphLookup restituisce la rete raggiunta: il cammino si ricostruisce a ritroso."""
-    def esegui():
-        a = db.players.find_one({"name": BERARDI}, {"_id": 1})["_id"]
-        b = db.players.find_one({"name": KANE}, {"_id": 1})["_id"]
-        rete = next(db.players.aggregate([{"$match": {"_id": a}}, *pipeline[1:]], allowDiskUse=True))["rete"]
-        arrivi = {}
-        for r in rete:
-            if r["to"] not in arrivi or r["passo"] < arrivi[r["to"]][1]:
-                arrivi[r["to"]] = r["from"], r["passo"]
-        ids = [b]
-        while ids[0] != a and len(ids) <= 15 and ids[0] in arrivi:
-            precedente = arrivi[ids[0]][0]
-            if precedente in ids:
-                break
-            ids.insert(0, precedente)
-        if ids[0] != a or len(ids) > 16:   # arrivo non raggiunto entro 15 passaggi
-            return {"passaggi": None, "ids": [], "catena": []}
-        nomi = {p["_id"]: p["name"] for p in db.players.find({"_id": {"$in": ids}}, {"name": 1})}
-        return {"passaggi": len(ids) - 1, "ids": ids, "catena": [nomi[i] for i in ids]}
-    return esegui
-
-
 def mongo_op8(db):
     """Ricerca in ampiezza: una query $elemMatch per ogni livello di club."""
     campi = {"name": 1, "career.club_qid": 1, "career.club": 1, "career.apps": 1, "career.national_team": 1}
 
     def giocate(p):
-        return [v for v in p["career"] if (v["apps"] or 0) > 0 and (not v["national_team"] or v["club_qid"] in FALSE_NAZIONALI)]
+        return [v for v in p["career"] if (v["apps"] or 0) > 0 and not nazionale(v)]
 
     def esegui():
         a, b = (db.players.find_one({"name": n}, campi) for n in (BERARDI, KANE))
@@ -115,24 +99,53 @@ def mongo_op8(db):
     return esegui
 
 
-def cronometra(funzioni, n):
-    """Esecuzioni alternate, cosi' un rallentamento del computer pesa su tutti allo stesso modo."""
-    for f in funzioni.values():
-        for _ in range(3):
-            f()
+def cronometra_dopo_pausa(funzioni):
+    """Come una richiesta isolata: si attende, poi si misura una sola esecuzione. Va chiamata dopo cronometra, a piani gia' pronti."""
     tempi = {k: [] for k in funzioni}
-    for _ in range(n):
-        for k, f in funzioni.items():
+    for k, f in funzioni.items():
+        for _ in range(DOPO_PAUSA):
+            time.sleep(PAUSA_MS / 1000)
             t = time.perf_counter()
             f()
             tempi[k].append((time.perf_counter() - t) * 1000)
-    return {k: {"mediana": round(statistics.median(v), 2), "min": round(min(v), 2), "max": round(max(v), 2)} for k, v in tempi.items()}
+    return {k: riassumi(v) for k, v in tempi.items()}
+
+
+def confronto(tempi):
+    """Database piu' veloce, con gli indici migliori, e di quante volte."""
+    m, n = min(tempi[k]["mediana"] for k in ("MongoDB", CON_INDICI) if k in tempi), tempi["Neo4j"]["mediana"]
+    return ("MongoDB" if m < n else "Neo4j"), max(m, n) / max(min(m, n), 0.01)
+
+
+def rapporto(ambiente, risultati):
+    """Testo di benchmark_risultati.md: una tabella per condizione, con le stesse colonne."""
+    f = lambda t: f"{t['mediana']:.1f} ({t['min']:.1f}–{t['max']:.1f})" if t else "–"
+    righe = ["# Tempi MongoDB e Neo4j", "", ", ".join(f"{k}: {v}" for k, v in ambiente.items()), "",
+             "Mediana in ms (minimo–massimo), misurata dal client Python. Le due tabelle usano gli stessi indici.", ""]
+    for titolo, spiegazione in CONDIZIONI.items():
+        righe += [f"## {titolo}", "", f"{spiegazione}.", "",
+                  "| OP | MongoDB (indici HW1) | MongoDB (indici dedicati) | Neo4j | Piu' veloce, con gli indici migliori |",
+                  "| --- | ---: | ---: | ---: | --- |"]
+        for op, t in risultati[titolo].items():
+            primo, volte = confronto(t)
+            righe.append(f"| {op} | {f(t['MongoDB'])} | {f(t.get(CON_INDICI))} | {f(t['Neo4j'])} | {primo}, {volte:.1f}x |")
+        righe.append("")
+    cambi = vincitori_diversi(risultati)
+    righe += ["## Vincitore diverso tra le due tabelle", "",
+              *([f"- {op}: {a} con le query ripetute, {b} dopo la pausa" for op, (a, b) in cambi.items()] or ["Nessuno."]), "",
+              "Indici dedicati, temporanei: " + "; ".join(f"{op} " + ", ".join(f"`{c}.{k}`" for c, k, _ in v) for op, v in DEDICATI.items()) + ".",
+              "`tiri` e `tocchi_zone`, create per l'homework 2, hanno il loro indice su `player_id` in entrambe le colonne MongoDB."]
+    return "\n".join(righe) + "\n"
+
+
+def vincitori_diversi(risultati):
+    coppie = {op: (confronto(risultati[RIPETUTE][op])[0], confronto(risultati[IN_PAUSA][op])[0]) for op in risultati[RIPETUTE]}
+    return {op: c for op, c in coppie.items() if c[0] != c[1]}
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--mongo", default="mongodb://localhost:27017/dms_giovani", help="URI completa del database MongoDB")
-    ap.add_argument("--ripetizioni", type=int, default=30)
     ap.add_argument("--solo-mongo", action="store_true", help="prova senza Neo4j: non salva i risultati")
     opzioni(ap)
     args = ap.parse_args()
@@ -147,7 +160,7 @@ def main() -> int:
         return [{"nazionalita": d["_id"]["naz"], "fascia": d["_id"]["fascia"], **{k: v for k, v in d.items() if k != "_id"}}
                 for d in aggrega("OP3")()]
 
-    mongo = {"OP1": mongo_op1(db), "OP3": op3, "OP7": mongo_op7(db, pipeline["OP7"][1]), "OP8": mongo_op8(db),
+    mongo = {"OP1": mongo_op1(db), "OP3": op3, "OP7": aggrega("OP7"), "OP8": mongo_op8(db),
              "OP9": aggrega("OP9"), "OP10": aggrega("OP10"), "OP11": aggrega("OP11")}
     driver = None if args.solo_mongo else apri_neo4j(args)
 
@@ -162,7 +175,12 @@ def main() -> int:
 
     try:
         attesi = riferimenti(db)
-        risultati = {}
+        risultati = {c: {} for c in CONDIZIONI}
+
+        def misura(op, funzioni):
+            risultati[RIPETUTE].setdefault(op, {}).update(cronometra(funzioni))
+            risultati[IN_PAUSA].setdefault(op, {}).update(cronometra_dopo_pausa(funzioni))
+
         togli_dedicati()
         for op in ORDINE:
             funzioni = {"MongoDB": mongo[op]} | ({} if driver is None else {"Neo4j": cypher(op)})
@@ -172,19 +190,18 @@ def main() -> int:
                 except AssertionError as e:
                     print(f"{op} {nome}: risultato sbagliato, benchmark interrotto. {e}", file=sys.stderr)
                     return 1
-            risultati[op] = cronometra(funzioni, args.ripetizioni)
+            misura(op, funzioni)
             if op in DEDICATI:
                 try:
                     for coll, campo, nome in DEDICATI[op]:
                         db[coll].create_index(campo, name=nome)
                     controlla(op, mongo[op](), attesi[op])
-                    risultati[op] |= cronometra({CON_INDICI: mongo[op]}, args.ripetizioni)
+                    misura(op, {CON_INDICI: mongo[op]})
                 finally:
                     togli_dedicati()
-            print(op, risultati[op], flush=True)
+            print(op, {c: r[op] for c, r in risultati.items()}, flush=True)
         ambiente = {"data": time.strftime("%Y-%m-%d %H:%M"), "sistema": platform.platform(), "processore": platform.processor(),
-                    "cpu": os.cpu_count(), "python": platform.python_version(), "mongodb": client.server_info()["version"],
-                    "ripetizioni": args.ripetizioni}
+                    "cpu": os.cpu_count(), "python": platform.python_version(), "mongodb": client.server_info()["version"]}
         if driver is None:
             print("Prova senza Neo4j: risultati non salvati")
             return 0
@@ -195,20 +212,11 @@ def main() -> int:
             driver.close()
         client.close()
 
-    (QUI / "benchmark_risultati.json").write_text(json.dumps({"ambiente": ambiente, "ms": risultati}, indent=2, ensure_ascii=False), encoding="utf-8")
-    f = lambda t: f"{t['mediana']:.1f} ({t['min']:.1f}–{t['max']:.1f})"
-    righe = ["# Tempi MongoDB e Neo4j", "", ", ".join(f"{k}: {v}" for k, v in ambiente.items()), "",
-             "Mediana in ms (minimo–massimo), misurata dal client Python con esecuzioni alternate.", "",
-             "| OP | MongoDB (indici HW1) | MongoDB (indici dedicati) | Neo4j | Piu' veloce, con gli indici migliori |",
-             "| --- | ---: | ---: | ---: | --- |"]
-    for op in ORDINE:
-        base, dedicato, n = risultati[op]["MongoDB"], risultati[op].get(CON_INDICI), risultati[op]["Neo4j"]
-        m = min((t for t in (base, dedicato) if t), key=lambda t: t["mediana"])
-        primo, x, y = ("MongoDB", n, m) if m["mediana"] < n["mediana"] else ("Neo4j", m, n)
-        righe.append(f"| {op} | {f(base)} | {f(dedicato) if dedicato else '–'} | {f(n)} | {primo}, {x['mediana'] / max(y['mediana'], 0.01):.1f}x |")
-    righe += ["", "Indici dedicati, temporanei: " + "; ".join(f"{op} " + ", ".join(f"`{c}.{k}`" for c, k, _ in v) for op, v in DEDICATI.items()) + "."]
-    (QUI / "benchmark_risultati.md").write_text("\n".join(righe) + "\n", encoding="utf-8")
-    print("\n".join(righe[6:]) + "\n\nSalvato homework2/benchmark_risultati.md")
+    dati = {"ambiente": ambiente, "condizioni": CONDIZIONI, "ms": risultati, "vincitore_diverso": vincitori_diversi(risultati)}
+    (QUI / "benchmark_risultati.json").write_text(json.dumps(dati, indent=2, ensure_ascii=False), encoding="utf-8")
+    testo = rapporto(ambiente, risultati)
+    (QUI / "benchmark_risultati.md").write_text(testo, encoding="utf-8")
+    print("\n" + testo + "\nSalvato homework2/benchmark_risultati.md")
     return 0
 
 

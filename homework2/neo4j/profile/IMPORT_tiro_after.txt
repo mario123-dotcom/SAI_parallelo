@@ -1,0 +1,6 @@
+IMPORT_tiro - con tutti i vincoli e gli indici: 3 db hits, 1 righe, mediana 0.4 ms (min 0.4, max 0.8)
+
+operatore                                            righe    db hits  dettagli
+ProduceResults                                           1          0  xg
+  Projection                                             1          1  n.xg AS xg
+    NodeUniqueIndexSeek                                  1          2  UNIQUE n:Tiro(id) WHERE id = $autostring_0
