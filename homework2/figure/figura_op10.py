@@ -2,8 +2,8 @@
 """Figura di OP10: dove toccano palla Berardi e Kane, e da quali zone creano pericolo.
 
 Legge da MongoDB la collezione tocchi_zone (mongodb/00_tocchi_zone.js) e i minuti in players. Sola lettura.
-Uso: python3 homework2/figura_op10.py [--mongo mongodb://localhost:27017/dms_giovani]
-Scrive homework2/figura_op10.png
+Uso: python3 homework2/figure/figura_op10.py [--mongo mongodb://localhost:27017/dms_giovani]
+Scrive homework2/figure/figura_op10.png
 """
 import argparse
 from pathlib import Path
@@ -11,12 +11,13 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Rectangle
 from pymongo import MongoClient
 
 QUI = Path(__file__).resolve().parent
-LOGO = QUI.parent / "homework1" / "statsbomb-logo.png"
+LOGO = QUI.parent.parent / "homework1" / "statsbomb-logo.png"
 NOMI = ["Harry Kane", "Domenico Berardi"]
 # x, y, larghezza, altezza: attacco verso l'alto, quindi in orizzontale c'e' la y di StatsBomb e in verticale la x
 ZONE = {"Area": (18, 102, 44, 18), "Trequarti centrale": (18, 80, 44, 22), "Fascia sinistra": (0, 80, 18, 40),
@@ -42,7 +43,7 @@ def leggi(db):
 
 
 def disegna(dati, file):
-    plt.rcParams["font.family"] = "DejaVu Sans"
+    plt.rcParams["font.family"] = "Inter" if "Inter" in font_manager.get_font_names() else "DejaVu Sans"
     fig, assi = plt.subplots(2, 2, figsize=(10, 9.4), facecolor=SFONDO)
     fig.subplots_adjust(left=.03, right=.97, top=.85, bottom=.11, hspace=.22, wspace=.06)
     for riga, (misura, colori) in enumerate((("azioni", AZZURRI), ("pericolo", ARANCI))):
@@ -85,7 +86,7 @@ def main():
     disegna(dati, QUI / "figura_op10.png")
     for nome, d in dati.items():
         print(nome, {z: f"{d['azioni'][z]:.1f}% / {d['pericolo'][z]:.1f}%" for z in ZONE}, f"{d['ogni90']:.2f} ogni 90 minuti")
-    print("Salvato homework2/figura_op10.png")
+    print("Salvato homework2/figure/figura_op10.png")
 
 
 if __name__ == "__main__":

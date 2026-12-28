@@ -12,7 +12,7 @@ MongoDB si misura con i soli indici dell'homework 1 e, per OP8-OP11, anche con i
 temporanei, creati e tolti qui, cosi' le collezioni dell'homework 1 restano invariate. tiri e tocchi_zone hanno
 sempre il loro indice. Neo4j ha gli indici del progetto.
 
-Scrive benchmark_risultati.md e .json. Uso: python homework2/benchmark.py [--solo-mongo]
+Scrive benchmark_risultati.md e .json. Uso: python homework2/misure/benchmark.py [--solo-mongo]
 """
 import argparse
 import json
@@ -25,7 +25,7 @@ from pathlib import Path
 
 from bson import json_util
 
-from test_equivalenza import ORDINE, QUI, controlla, riferimenti
+from test_equivalenza import HW2, ORDINE, QUI, controlla, riferimenti
 from connessione import REGOLA, MongoClient, apri_neo4j, cronometra, istruzioni, nazionale, opzioni, riassumi
 
 BERARDI, KANE = "Domenico Berardi", "Harry Kane"
@@ -42,7 +42,7 @@ RIPETUTE, IN_PAUSA = CONDIZIONI
 
 def leggi_pipeline(op, uri):
     """Collezione e pipeline del file .js, cosi' com'e'."""
-    p = subprocess.run(["mongosh", uri, "--quiet", str(QUI / "mongodb" / f"{op}.js")], env={**os.environ, "HW2_MODO": "pipeline"},
+    p = subprocess.run(["mongosh", uri, "--quiet", str(HW2 / "mongodb" / f"{op}.js")], env={**os.environ, "HW2_MODO": "pipeline"},
                        capture_output=True, encoding="utf-8", timeout=180, check=True)
     riga = next(r for r in p.stdout.splitlines() if r.startswith("HW2_RESULT:"))
     d = json_util.loads(riga.removeprefix("HW2_RESULT:"), json_options=json_util.JSONOptions(tz_aware=False))
@@ -165,7 +165,7 @@ def main() -> int:
     driver = None if args.solo_mongo else apri_neo4j(args)
 
     def cypher(op):
-        testo = istruzioni(QUI / "neo4j" / "queries" / f"{op}.cypher")[0]
+        testo = istruzioni(HW2 / "neo4j" / "queries" / f"{op}.cypher")[0]
         return lambda: [r.data() for r in driver.execute_query(testo, database_=args.database, routing_="r").records]
 
     def togli_dedicati():
@@ -216,7 +216,7 @@ def main() -> int:
     (QUI / "benchmark_risultati.json").write_text(json.dumps(dati, indent=2, ensure_ascii=False), encoding="utf-8")
     testo = rapporto(ambiente, risultati)
     (QUI / "benchmark_risultati.md").write_text(testo, encoding="utf-8")
-    print("\n" + testo + "\nSalvato homework2/benchmark_risultati.md")
+    print("\n" + testo + "\nSalvato homework2/misure/benchmark_risultati.md")
     return 0
 
 

@@ -17,7 +17,8 @@ import subprocess
 import sys
 
 QUI = Path(__file__).resolve().parent
-sys.path.insert(0, str(QUI / "neo4j"))
+HW2 = QUI.parent
+sys.path.insert(0, str(HW2 / "neo4j"))
 from connessione import MongoClient, apri_neo4j, istruzioni, nazionale, opzioni
 
 ORDINE = ("OP1", "OP3", "OP7", "OP8", "OP9", "OP10", "OP11")
@@ -230,7 +231,7 @@ def controlla(op, risultato, atteso):
 
 
 def esegui_mongo(op, uri):
-    proc = subprocess.run(["mongosh", uri, "--quiet", str(QUI / "mongodb" / f"{op}.js")],
+    proc = subprocess.run(["mongosh", uri, "--quiet", str(HW2 / "mongodb" / f"{op}.js")],
                           env={**os.environ, "HW2_MODO": "risultato"}, capture_output=True,
                           encoding="utf-8", timeout=180, check=True)
     righe = [r.removeprefix("HW2_RESULT:") for r in proc.stdout.splitlines() if r.startswith("HW2_RESULT:")]
@@ -263,7 +264,7 @@ def main():
     if not args.solo_mongo:
         with apri_neo4j(args) as driver:
             def esegui_neo(op):
-                query = istruzioni(QUI / "neo4j" / "queries" / f"{op}.cypher")[0]
+                query = istruzioni(HW2 / "neo4j" / "queries" / f"{op}.cypher")[0]
                 return driver.execute_query(query, database_=args.database, routing_="r").records
             verifica("Neo4j", lambda op: [r.data() for r in esegui_neo(op)])
     print(f"{'MongoDB' if args.solo_mongo else 'MongoDB + Neo4j'}: {errori} errori")
