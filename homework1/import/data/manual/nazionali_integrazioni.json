@@ -1,0 +1,294 @@
+{
+  "_info": "Correzioni manuali delle voci di nazionale maggiore. 'aggiunte': voci assenti in Wikidata. 'completamenti': voci presenti ma con data o presenze mancanti o approssimate; si sovrascrivono solo i campi in 'campi'. 'end' null = data dell'ultima presenza non indicata dalla fonte.",
+  "_elenchi_di_controllo": [
+    "https://en.wikipedia.org/wiki/List_of_Italy_international_footballers",
+    "https://englandstats.com/player.php?q=All"
+  ],
+  "_verificato_il": "2026-12-28",
+  "aggiunte": [
+    {
+      "player_id": 6993,
+      "qid": "Q4241246",
+      "nome": "Bryan Cristante",
+      "club_qid": "Q676899",
+      "start": "2017-10-06",
+      "end": null,
+      "apps": 48,
+      "goals": 2,
+      "esordio_contro": "Macedonia",
+      "fonte": "https://en.wikipedia.org/wiki/Bryan_Cristante",
+      "motivo": "voce assente in Wikidata"
+    },
+    {
+      "player_id": 6953,
+      "qid": "Q15830919",
+      "nome": "Daniele Rugani",
+      "club_qid": "Q676899",
+      "start": "2016-09-01",
+      "end": null,
+      "apps": 7,
+      "goals": 0,
+      "esordio_contro": "Francia",
+      "fonte": "https://en.wikipedia.org/wiki/Daniele_Rugani",
+      "motivo": "voce assente in Wikidata"
+    },
+    {
+      "player_id": 7003,
+      "qid": "Q15964494",
+      "nome": "Roberto Gagliardini",
+      "club_qid": "Q676899",
+      "start": "2017-03-28",
+      "end": null,
+      "apps": 7,
+      "goals": 0,
+      "esordio_contro": "Paesi Bassi",
+      "fonte": "https://en.wikipedia.org/wiki/Roberto_Gagliardini",
+      "motivo": "voce assente in Wikidata"
+    },
+    {
+      "player_id": 8657,
+      "qid": "Q20882856",
+      "nome": "Andrea Conti",
+      "club_qid": "Q676899",
+      "start": "2017-09-05",
+      "end": null,
+      "apps": 1,
+      "goals": 0,
+      "esordio_contro": "Israele",
+      "fonte": "https://en.wikipedia.org/wiki/Andrea_Conti_(footballer,_born_1994)",
+      "motivo": "voce assente in Wikidata"
+    },
+    {
+      "player_id": 8274,
+      "qid": "Q18156147",
+      "nome": "Pierluigi Gollini",
+      "club_qid": "Q676899",
+      "start": "2019-11-15",
+      "end": null,
+      "apps": 1,
+      "goals": 0,
+      "esordio_contro": "Bosnia ed Erzegovina",
+      "fonte": "https://en.wikipedia.org/wiki/Pierluigi_Gollini",
+      "motivo": "voce assente in Wikidata"
+    },
+    {
+      "player_id": 7158,
+      "qid": "Q824938",
+      "nome": "Cristiano Biraghi",
+      "club_qid": "Q676899",
+      "start": "2018-09-07",
+      "end": null,
+      "apps": 16,
+      "goals": 1,
+      "esordio_contro": "Polonia",
+      "fonte": "https://en.wikipedia.org/wiki/Cristiano_Biraghi",
+      "motivo": "voce assente in Wikidata"
+    },
+    {
+      "player_id": 7002,
+      "qid": "Q3928977",
+      "nome": "Rafael Tolói",
+      "club_qid": "Q676899",
+      "start": "2021-03-31",
+      "end": null,
+      "apps": 14,
+      "goals": 0,
+      "esordio_contro": "Lituania",
+      "fonte": "https://en.wikipedia.org/wiki/Rafael_Tol%C3%B3i",
+      "motivo": "voce assente in Wikidata"
+    },
+    {
+      "player_id": 7793,
+      "qid": "Q18589006",
+      "nome": "Kevin Lasagna",
+      "club_qid": "Q676899",
+      "start": "2018-10-14",
+      "end": null,
+      "apps": 7,
+      "goals": 0,
+      "esordio_contro": "Polonia",
+      "fonte": "https://en.wikipedia.org/wiki/Kevin_Lasagna",
+      "motivo": "voce assente in Wikidata"
+    },
+    {
+      "player_id": 6984,
+      "qid": "Q3702162",
+      "nome": "Danilo D'Ambrosio",
+      "club_qid": "Q676899",
+      "start": "2017-03-28",
+      "end": null,
+      "apps": 6,
+      "goals": 0,
+      "esordio_contro": "Paesi Bassi",
+      "fonte": "https://en.wikipedia.org/wiki/Danilo_D%27Ambrosio",
+      "motivo": "voce assente in Wikidata"
+    },
+    {
+      "player_id": 7170,
+      "qid": "Q4202251",
+      "nome": "Simone Verdi",
+      "club_qid": "Q676899",
+      "start": "2017-03-28",
+      "end": null,
+      "apps": 4,
+      "goals": 0,
+      "esordio_contro": "Paesi Bassi",
+      "fonte": "https://en.wikipedia.org/wiki/Simone_Verdi",
+      "motivo": "voce assente in Wikidata"
+    },
+    {
+      "player_id": 9940,
+      "qid": "Q16234654",
+      "nome": "Armando Izzo",
+      "club_qid": "Q676899",
+      "start": "2019-03-26",
+      "end": null,
+      "apps": 3,
+      "goals": 0,
+      "esordio_contro": "Liechtenstein",
+      "fonte": "https://en.wikipedia.org/wiki/Armando_Izzo",
+      "motivo": "voce assente in Wikidata"
+    },
+    {
+      "player_id": 7465,
+      "qid": "Q5219259",
+      "nome": "Daniele Baselli",
+      "club_qid": "Q676899",
+      "start": "2018-06-04",
+      "end": null,
+      "apps": 1,
+      "goals": 0,
+      "esordio_contro": "Paesi Bassi",
+      "fonte": "https://en.wikipedia.org/wiki/Daniele_Baselli",
+      "motivo": "voce assente in Wikidata"
+    },
+    {
+      "player_id": 8180,
+      "qid": "Q10555584",
+      "nome": "Leonardo Pavoletti",
+      "club_qid": "Q676899",
+      "start": "2019-03-26",
+      "end": null,
+      "apps": 1,
+      "goals": 1,
+      "esordio_contro": "Liechtenstein",
+      "fonte": "https://en.wikipedia.org/wiki/Leonardo_Pavoletti",
+      "motivo": "voce assente in Wikidata"
+    }
+  ],
+  "completamenti": [
+    {
+      "player_id": 7458,
+      "qid": "Q795017",
+      "nome": "Alessio Romagnoli",
+      "club_qid": "Q676899",
+      "campi": {
+        "start": "2016-10-06"
+      },
+      "fonte": "https://en.wikipedia.org/wiki/Alessio_Romagnoli",
+      "motivo": "Wikidata indica solo l'anno 2016: esordio dopo la stagione, contro la Spagna"
+    },
+    {
+      "player_id": 7013,
+      "qid": "Q15731856",
+      "nome": "Stefano Sturaro",
+      "club_qid": "Q676899",
+      "campi": {
+        "start": "2016-06-06",
+        "apps": 4
+      },
+      "fonte": "https://en.wikipedia.org/wiki/Stefano_Sturaro",
+      "motivo": "Wikidata indica solo l'anno 2016 e 1 presenza: esordio contro la Finlandia"
+    },
+    {
+      "player_id": 7777,
+      "qid": "Q15220993",
+      "nome": "Federico Bernardeschi",
+      "club_qid": "Q676899",
+      "campi": {
+        "start": "2016-03-24"
+      },
+      "fonte": "https://en.wikipedia.org/wiki/Federico_Bernardeschi",
+      "motivo": "Wikidata indica solo l'anno 2016: esordio durante la stagione, contro la Spagna"
+    },
+    {
+      "player_id": 3293,
+      "qid": "Q6186603",
+      "nome": "Jesse Lingard",
+      "club_qid": "Q47762",
+      "campi": {
+        "start": "2016-10-01"
+      },
+      "fonte": "https://en.wikipedia.org/wiki/Jesse_Lingard",
+      "motivo": "Wikidata indica solo l'anno 2016: esordio a ottobre contro Malta; la fonte non da' il giorno, si usa il primo del mese"
+    },
+    {
+      "player_id": 3660,
+      "qid": "Q5241591",
+      "nome": "Davide Zappacosta",
+      "club_qid": "Q676899",
+      "campi": {
+        "start": "2016-11-12"
+      },
+      "fonte": "https://en.wikipedia.org/wiki/Davide_Zappacosta",
+      "motivo": "Wikidata indica solo l'anno 2016: esordio dopo la stagione, contro il Liechtenstein"
+    },
+    {
+      "player_id": 7024,
+      "qid": "Q3810078",
+      "nome": "Jorge Luiz Frello Filho",
+      "club_qid": "Q676899",
+      "campi": {
+        "start": "2016-03-24"
+      },
+      "fonte": "https://en.wikipedia.org/wiki/Jorginho_(footballer,_born_December_1991)",
+      "motivo": "Wikidata indica solo l'anno 2016: esordio durante la stagione, contro la Spagna"
+    },
+    {
+      "player_id": 3323,
+      "qid": "Q16235643",
+      "nome": "Tyrone Mings",
+      "club_qid": "Q47762",
+      "campi": {
+        "apps": 18
+      },
+      "fonte": "https://englandstats.com/player.php?q=All",
+      "motivo": "presenze assenti in Wikidata"
+    },
+    {
+      "player_id": 10457,
+      "qid": "Q326181",
+      "nome": "Patrick Bamford",
+      "club_qid": "Q47762",
+      "campi": {
+        "start": "2021-01-01",
+        "end": "2021-01-01",
+        "apps": 1
+      },
+      "fonte": "https://englandstats.com/player.php?q=All",
+      "motivo": "date e presenze assenti in Wikidata: una presenza nel 2021, solo l'anno"
+    },
+    {
+      "player_id": 3713,
+      "qid": "Q46522",
+      "nome": "Calum Chambers",
+      "club_qid": "Q47762",
+      "campi": {
+        "apps": 3
+      },
+      "fonte": "https://englandstats.com/player.php?q=All",
+      "motivo": "presenze assenti in Wikidata"
+    },
+    {
+      "player_id": 3537,
+      "qid": "Q313089",
+      "nome": "Jack Butland",
+      "club_qid": "Q47762",
+      "campi": {
+        "apps": 9
+      },
+      "fonte": "https://englandstats.com/player.php?q=All",
+      "motivo": "presenze assenti in Wikidata"
+    }
+  ]
+}
