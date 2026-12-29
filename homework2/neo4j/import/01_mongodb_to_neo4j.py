@@ -31,7 +31,7 @@ NODI = {
 }
 # PORTA_A arriva a un altro passaggio o al tiro: due righe, cosi' ogni ricerca usa l'indice della sua label
 RELAZIONI = {
-    "HA_GIOCATO": "MATCH (a:Giocatore {id: r.da}) MATCH (b:Partita {id: r.a}) CREATE (a)-[x:HA_GIOCATO]->(b)",
+    "IN_LISTA": "MATCH (a:Giocatore {id: r.da}) MATCH (b:Partita {id: r.a}) CREATE (a)-[x:IN_LISTA]->(b)",
     "GIOCA_PER": "MATCH (a:Giocatore {id: r.da}) MATCH (b:Club {qid: r.a}) CREATE (a)-[x:GIOCA_PER]->(b)",
     "CARRIERA": "MATCH (a:Giocatore {id: r.da}) MATCH (b:Club {qid: r.a}) CREATE (a)-[x:CARRIERA]->(b)",
     "CONVOCATO": "MATCH (a:Giocatore {id: r.da}) MATCH (b:Nazionale {qid: r.a}) CREATE (a)-[x:CONVOCATO]->(b)",
@@ -90,7 +90,7 @@ def estrai(db):
                                          "allenatori_id": [a["coach_id"] for a in m[lato]["managers"]],
                                          "allenatori_nomi": [a["name"] for a in m[lato]["managers"]]}})
     for a in db.appearances.find():
-        rel["HA_GIOCATO"].append({"da": a["player_id"], "a": a["match_id"], "p": pieni({
+        rel["IN_LISTA"].append({"da": a["player_id"], "a": a["match_id"], "p": pieni({
             "minuti": a["minutes"], "titolare": a["started"], "eta": a["age_at_match"],
             "team_id": a["team_id"], "nazionalita": a["nationality"], "nome": a["player_name"]})})
         if a["season"] != "2015/2016":

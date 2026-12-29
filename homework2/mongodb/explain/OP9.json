@@ -110,7 +110,7 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 83,
-     "executionTimeMillis": 28,
+     "executionTimeMillis": 20,
      "totalKeysExamined": 346,
      "totalDocsExamined": 346,
      "executionStages": {
@@ -281,7 +281,7 @@
     ]
    },
    "nReturned": 327,
-   "executionTimeMillisEstimate": 1
+   "executionTimeMillisEstimate": 3
   },
   {
    "$group": {
@@ -300,7 +300,7 @@
    "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
    "nReturned": 112,
-   "executionTimeMillisEstimate": 1
+   "executionTimeMillisEstimate": 3
   },
   {
    "$lookup": {
@@ -325,7 +325,7 @@
    "collectionScans": 112,
    "indexesUsed": [],
    "nReturned": 19,
-   "executionTimeMillisEstimate": 8
+   "executionTimeMillisEstimate": 10
   },
   {
    "$lookup": {
@@ -335,6 +335,13 @@
     "pipeline": [
      {
       "$match": {
+       "competition": {
+        "$in": [
+         "Serie A",
+         "Premier League"
+        ]
+       },
+       "nationality": "Italy",
        "age_at_match": {
         "$lt": 23
        },
@@ -350,10 +357,12 @@
      }
     ]
    },
-   "totalDocsExamined": 30428,
-   "totalKeysExamined": 0,
-   "collectionScans": 1,
-   "indexesUsed": [],
+   "totalDocsExamined": 1555,
+   "totalKeysExamined": 1559,
+   "collectionScans": 0,
+   "indexesUsed": [
+    "op3_comp_naz_eta"
+   ],
    "nReturned": 19,
    "executionTimeMillisEstimate": 13
   },
@@ -436,15 +445,15 @@
      }
     ]
    },
-   "totalDocsExamined": 837,
-   "totalKeysExamined": 837,
+   "totalDocsExamined": 757,
+   "totalKeysExamined": 757,
    "collectionScans": 0,
    "indexesUsed": [
     "_id_",
     "minuti_team"
    ],
    "nReturned": 19,
-   "executionTimeMillisEstimate": 28
+   "executionTimeMillisEstimate": 21
   },
   {
    "$project": {
@@ -458,7 +467,7 @@
     "_id": false
    },
    "nReturned": 19,
-   "executionTimeMillisEstimate": 28
+   "executionTimeMillisEstimate": 21
   },
   {
    "$sort": {
@@ -472,10 +481,10 @@
    "spills": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 19,
-   "executionTimeMillisEstimate": 28
+   "executionTimeMillisEstimate": 21
   }
  ],
- "queryShapeHash": "7714DAB9C47374622CEDA0B10495CF120B7D49F38EBDAE67866D1D9173970573",
+ "queryShapeHash": "5D4687DE43701C6AA76871861D52F6B41DD2717B3500E3D496939DB1B47807F5",
  "serverInfo": {
   "host": "armann",
   "port": 27017,
@@ -587,6 +596,13 @@
      "pipeline": [
       {
        "$match": {
+        "competition": {
+         "$in": [
+          "Serie A",
+          "Premier League"
+         ]
+        },
+        "nationality": "Italy",
         "age_at_match": {
          "$lt": 23
         },
@@ -707,7 +723,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798562886,
+    "t": 1798582193,
     "i": 1
    }
   },
@@ -723,7 +739,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798562886,
+   "t": 1798582193,
    "i": 1
   }
  }

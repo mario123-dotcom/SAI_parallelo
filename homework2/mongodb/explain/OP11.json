@@ -101,7 +101,7 @@
       },
       "slotBasedPlan": {
        "slots": "$$RESULT=s12 env: { s5 = {\"competition\" : 1, \"nationality\" : 1, \"age_at_match\" : 1} }",
-       "stages": "[4] project [s12 = newObj(\"_id\", s11)] \n[4] group [s11] [] \n[4] project [s11 = (s8 ?: null)] \n[2] filter {(traverseF(s9, lambda(l3.0) { ((move(l3.0) > 0) ?: false) }, false) && traverseF(s10, lambda(l4.0) { ((move(l4.0) == \"2015/2016\") ?: false) }, false))} \n[2] nlj inner [] [s1, s2, s3, s4, s5] \n    left \n        [1] ixseek KS(3C53657269652041003C4974616C79001F00000000000000000104) KS(3C53657269652041003C4974616C79002B2E0104) s4 s1 s2 s3 [] @\"6a3ced2f-5c7d-4802-9fa1-4f3b5d754729\" @\"op3_comp_naz_eta\" true \n    right \n        [2] limit 1ll \n        [2] seek s1 s6 s7 s2 s3 s4 s5 none none [s8 = player_id, s9 = minutes, s10 = season] @\"6a3ced2f-5c7d-4802-9fa1-4f3b5d754729\" true false \n"
+       "stages": "[4] project [s12 = newObj(\"_id\", s11)] \n[4] group [s11] [] \n[4] project [s11 = (s8 ?: null)] \n[2] filter {(traverseF(s9, lambda(l3.0) { ((move(l3.0) > 0) ?: false) }, false) && traverseF(s10, lambda(l4.0) { ((move(l4.0) == \"2015/2016\") ?: false) }, false))} \n[2] nlj inner [] [s1, s2, s3, s4, s5] \n    left \n        [1] ixseek KS(3C53657269652041003C4974616C79001F00000000000000000104) KS(3C53657269652041003C4974616C79002B2E0104) s4 s1 s2 s3 [] @\"612056ab-b40a-45c9-9bf7-297c8c7749b6\" @\"op3_comp_naz_eta\" true \n    right \n        [2] limit 1ll \n        [2] seek s1 s6 s7 s2 s3 s4 s5 none none [s8 = player_id, s9 = minutes, s10 = season] @\"612056ab-b40a-45c9-9bf7-297c8c7749b6\" true false \n"
       }
      },
      "rejectedPlans": []
@@ -109,18 +109,18 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 55,
-     "executionTimeMillis": 10,
+     "executionTimeMillis": 15,
      "totalKeysExamined": 1555,
      "totalDocsExamined": 1555,
      "executionStages": {
       "stage": "project",
       "planNodeId": 4,
       "nReturned": 55,
-      "executionTimeMillisEstimate": 0,
+      "executionTimeMillisEstimate": 1,
       "opens": 1,
       "closes": 1,
-      "saveState": 2,
-      "restoreState": 2,
+      "saveState": 3,
+      "restoreState": 3,
       "isEOF": 1,
       "projections": {
        "12": "newObj(\"_id\", s11) "
@@ -129,11 +129,11 @@
        "stage": "group",
        "planNodeId": 4,
        "nReturned": 55,
-       "executionTimeMillisEstimate": 0,
+       "executionTimeMillisEstimate": 1,
        "opens": 1,
        "closes": 1,
-       "saveState": 2,
-       "restoreState": 2,
+       "saveState": 3,
+       "restoreState": 3,
        "isEOF": 1,
        "groupBySlots": [
         11
@@ -147,11 +147,11 @@
         "stage": "project",
         "planNodeId": 4,
         "nReturned": 622,
-        "executionTimeMillisEstimate": 0,
+        "executionTimeMillisEstimate": 1,
         "opens": 1,
         "closes": 1,
-        "saveState": 2,
-        "restoreState": 2,
+        "saveState": 3,
+        "restoreState": 3,
         "isEOF": 1,
         "projections": {
          "11": "(s8 ?: null) "
@@ -160,11 +160,11 @@
          "stage": "filter",
          "planNodeId": 2,
          "nReturned": 622,
-         "executionTimeMillisEstimate": 0,
+         "executionTimeMillisEstimate": 1,
          "opens": 1,
          "closes": 1,
-         "saveState": 2,
-         "restoreState": 2,
+         "saveState": 3,
+         "restoreState": 3,
          "isEOF": 1,
          "numTested": 1555,
          "filter": "(traverseF(s9, lambda(l3.0) { ((move(l3.0) > 0) ?: false) }, false) && traverseF(s10, lambda(l4.0) { ((move(l4.0) == \"2015/2016\") ?: false) }, false)) ",
@@ -172,11 +172,11 @@
           "stage": "nlj",
           "planNodeId": 2,
           "nReturned": 1555,
-          "executionTimeMillisEstimate": 0,
+          "executionTimeMillisEstimate": 1,
           "opens": 1,
           "closes": 1,
-          "saveState": 2,
-          "restoreState": 2,
+          "saveState": 3,
+          "restoreState": 3,
           "isEOF": 1,
           "totalDocsExamined": 1555,
           "totalKeysExamined": 1555,
@@ -204,8 +204,8 @@
            "executionTimeMillisEstimate": 0,
            "opens": 1,
            "closes": 1,
-           "saveState": 2,
-           "restoreState": 2,
+           "saveState": 3,
+           "restoreState": 3,
            "isEOF": 1,
            "indexName": "op3_comp_naz_eta",
            "keysExamined": 1555,
@@ -224,22 +224,22 @@
            "stage": "limit",
            "planNodeId": 2,
            "nReturned": 1555,
-           "executionTimeMillisEstimate": 0,
+           "executionTimeMillisEstimate": 1,
            "opens": 1555,
            "closes": 1,
-           "saveState": 2,
-           "restoreState": 2,
+           "saveState": 3,
+           "restoreState": 3,
            "isEOF": 1,
            "limit": 1,
            "inputStage": {
             "stage": "seek",
             "planNodeId": 2,
             "nReturned": 1555,
-            "executionTimeMillisEstimate": 0,
+            "executionTimeMillisEstimate": 1,
             "opens": 1555,
             "closes": 1,
-            "saveState": 2,
-            "restoreState": 2,
+            "saveState": 3,
+            "restoreState": 3,
             "isEOF": 0,
             "numReads": 1555,
             "recordSlot": 6,
@@ -269,7 +269,7 @@
     }
    },
    "nReturned": 55,
-   "executionTimeMillisEstimate": 1
+   "executionTimeMillisEstimate": 3
   },
   {
    "$lookup": {
@@ -304,7 +304,7 @@
     "_id_"
    ],
    "nReturned": 23,
-   "executionTimeMillisEstimate": 9
+   "executionTimeMillisEstimate": 12
   },
   {
    "$lookup": {
@@ -316,14 +316,14 @@
      "preserveNullAndEmptyArrays": false
     }
    },
-   "totalDocsExamined": 106,
-   "totalKeysExamined": 106,
+   "totalDocsExamined": 105,
+   "totalKeysExamined": 105,
    "collectionScans": 0,
    "indexesUsed": [
     "tocchi_player"
    ],
    "nReturned": 101,
-   "executionTimeMillisEstimate": 9
+   "executionTimeMillisEstimate": 15
   },
   {
    "$lookup": {
@@ -371,7 +371,7 @@
     "tocchi_player"
    ],
    "nReturned": 1010,
-   "executionTimeMillisEstimate": 10
+   "executionTimeMillisEstimate": 16
   },
   {
    "$match": {
@@ -393,7 +393,7 @@
     }
    },
    "nReturned": 197,
-   "executionTimeMillisEstimate": 10
+   "executionTimeMillisEstimate": 16
   },
   {
    "$group": {
@@ -428,7 +428,7 @@
    "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
    "nReturned": 43,
-   "executionTimeMillisEstimate": 10
+   "executionTimeMillisEstimate": 16
   },
   {
    "$match": {
@@ -437,7 +437,7 @@
     }
    },
    "nReturned": 37,
-   "executionTimeMillisEstimate": 10
+   "executionTimeMillisEstimate": 16
   },
   {
    "$group": {
@@ -471,7 +471,7 @@
     }
    },
    "maxAccumulatorMemoryUsageBytes": {
-    "simili": 5592
+    "simili": 5606
    },
    "totalOutputDataSizeBytes": 3615,
    "usedDisk": false,
@@ -480,7 +480,7 @@
    "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
    "nReturned": 2,
-   "executionTimeMillisEstimate": 10
+   "executionTimeMillisEstimate": 16
   },
   {
    "$sort": {
@@ -493,7 +493,7 @@
    "spills": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 2,
-   "executionTimeMillisEstimate": 10
+   "executionTimeMillisEstimate": 16
   },
   {
    "$project": {
@@ -502,7 +502,7 @@
     "_id": false
    },
    "nReturned": 2,
-   "executionTimeMillisEstimate": 10
+   "executionTimeMillisEstimate": 16
   }
  ],
  "queryShapeHash": "5447C24F8D75FC17848A9FE564085D9A5713F612457E2B73B313EBD147A0F606",
@@ -718,7 +718,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798562886,
+    "t": 1798582193,
     "i": 1
    }
   },
@@ -734,7 +734,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798562886,
+   "t": 1798582193,
    "i": 1
   }
  }

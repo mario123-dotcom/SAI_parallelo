@@ -14,9 +14,11 @@ const pipeline = [
   { $group: { _id: "$career.club_qid", arrivati: { $addToSet: "$_id" } } },
   { $lookup: { from: "teams", localField: "_id", foreignField: "wikidata_qid", as: "t", pipeline: [{ $match: { competition: "Serie A" } }] } },
   { $unwind: "$t" },
-  // chi ha giocato con meno di 23 anni: sotto-pipeline uguale per tutti i club, eseguita una volta sola
+  // italiani che hanno giocato con meno di 23 anni: sotto-pipeline uguale per tutti i club, eseguita una volta sola.
+  // Campionato e nazionalita' fanno usare l'indice {competition, nationality, age_at_match} dell'homework 1
   { $lookup: { from: "appearances", as: "under23",
-               pipeline: [{ $match: { age_at_match: { $lt: 23 }, minutes: { $gt: 0 } } }, { $group: { _id: "$player_id" } }] } },
+               pipeline: [{ $match: { competition: { $in: ["Serie A", "Premier League"] }, nationality: "Italy",
+                                      age_at_match: { $lt: 23 }, minutes: { $gt: 0 } } }, { $group: { _id: "$player_id" } }] } },
   // giovani italiani del club non ancora convocati, con i minuti giocati li': gia' sommati in minuti_squadra
   { $lookup: { from: "minuti_squadra", localField: "t._id", foreignField: "team_id", as: "giovani", let: { under23: "$under23._id" },
       pipeline: [

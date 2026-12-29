@@ -1,5 +1,5 @@
 // OP7 - Dai e vai: il giovane avvia l'azione e va a concluderla
-MATCH (g:Giocatore)-[h:HA_GIOCATO]->(p:Partita)
+MATCH (g:Giocatore)-[h:IN_LISTA]->(p:Partita)
 WHERE h.eta < 23 AND h.minuti > 0
   AND ((p.campionato = 'Serie A' AND h.nazionalita = 'Italy')
     OR (p.campionato = 'Premier League' AND h.nazionalita = 'England'))

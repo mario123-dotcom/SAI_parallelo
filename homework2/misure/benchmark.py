@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Lavoro fatto e tempi di MongoDB e Neo4j, misurati nello stesso modo: stesso computer, stesso client (Python), stessa
-regola (e' in connessione.py, la stessa di 02_profile.py).
+regola (e' in connessione.py, la stessa di profile/misura_indici.py).
 
 Le pipeline MongoDB si leggono dai file mongodb/OP*.js e le query da neo4j/queries/. OP1 e OP8 hanno anche una
 parte svolta dall'applicazione: qui e' riscritta in Python ed e' compresa nel tempo. Prima di misurare, ogni risultato
@@ -158,14 +158,21 @@ def rapporto(ambiente, risultati):
              "| OP | Documenti letti, indici HW1 | ms MongoDB, indici HW1 | Documenti letti, indici dedicati | ms MongoDB, indici dedicati "
              "| db hits Neo4j | ms Neo4j | Piu' veloce, con gli indici migliori |",
              "| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |"]
-    righe += [f"| {op} | {celle(m['MongoDB'])} | {celle(m.get(CON_INDICI))} | {celle(m['Neo4j'])} | {confronto(m)} |"
-              for op, m in risultati.items() if op != GRAPH_LOOKUP]
-    g = risultati[GRAPH_LOOKUP]["MongoDB"]
+    # OP8 ha due righe: una sola query, come le altre operazioni, e la ricerca scritta nell'applicazione
+    voci = []
+    for op, m in risultati.items():
+        if op == "OP8":
+            voci += [("OP8, una query (`$graphLookup`)", {**risultati[GRAPH_LOOKUP], "Neo4j": m["Neo4j"]}),
+                     ("OP8, ricerca nell'applicazione", m)]
+        elif op != GRAPH_LOOKUP:
+            voci.append((op, m))
+    righe += [f"| {nome} | {celle(m['MongoDB'])} | {celle(m.get(CON_INDICI))} | {celle(m['Neo4j'])} | {confronto(m)} |"
+              for nome, m in voci]
     return "\n".join(righe + [
         "", "Documenti letti e db hits sono unita' diverse e non si confrontano tra loro: dicono quanto lavora ogni database, non chi lavora meno.",
         "I documenti letti comprendono quelli dei `$lookup` e, se un'operazione usa piu' query, sono la somma di tutte.", "",
-        f"Alternativa per OP8 in MongoDB, con `$graphLookup` al posto della ricerca per livelli: {ms(g['ms'])} ms. "
-        f"Documenti letti: {numero(g['lavoro'])}{' da explain' if g['lavoro'] is None else ''}.", "",
+        "explain non riporta i documenti letti da `$graphLookup`.",
+        f"Risultati verificati prima delle misure, nei due database: {len(ORDINE)} operazioni su {len(ORDINE)}.", "",
         "Indici dedicati, temporanei: " + "; ".join(f"{op} " + ", ".join(f"`{c}.{k}`" for c, k, _ in v) for op, v in DEDICATI.items()) + ".",
         "Le collezioni create per l'homework 2 (`tiri`, `tocchi_zone`, `allenatori_giocatore`, `minuti_squadra`) hanno sempre i loro indici."]) + "\n"
 

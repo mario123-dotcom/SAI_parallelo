@@ -7,7 +7,7 @@ WHERE c.inizio < esordio AND c.presenze > 0 AND NOT c.giovanile
 WITH n, club, count(DISTINCT p) AS arrivati
 OPTIONAL MATCH (club)<-[io:GIOCA_PER]-(g:Giocatore {nazionalita: 'Italy'})
 WHERE io.minuti > 0
-  AND EXISTS { (g)-[h:HA_GIOCATO]->(:Partita) WHERE h.eta < 23 AND h.minuti > 0 }
+  AND EXISTS { (g)-[h:IN_LISTA]->(:Partita) WHERE h.eta < 23 AND h.minuti > 0 }
   AND NOT EXISTS { (g)-[x:CONVOCATO]->(n) WHERE x.inizio < date('2016-07-01') }
 WITH club, arrivati, g, io
 ORDER BY io.minuti DESC, g.nome

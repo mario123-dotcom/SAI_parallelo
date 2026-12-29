@@ -1,6 +1,6 @@
 // OP1 - Scheda partita: allenatori effettivi della gara, non inferiti dai periodi.
 MATCH (p:Partita {id: 3754078})<-[d:DISPUTA]-(c:Club)
-MATCH (g:Giocatore)-[r:HA_GIOCATO {team_id: d.team_id}]->(p)
+MATCH (g:Giocatore)-[r:IN_LISTA {team_id: d.team_id}]->(p)
 WITH p, d, g, r ORDER BY g.id
 RETURN toString(p.data) AS data, d.squadra AS squadra, d.team_id AS team_id,
        d.casa AS casa, d.gol AS gol,

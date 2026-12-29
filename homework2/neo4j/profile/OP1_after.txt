@@ -1,4 +1,4 @@
-OP1 - con tutti i vincoli e gli indici: 386 db hits, 2 righe, mediana 1.3 ms (min 1.0, max 3.1)
+OP1 - con tutti i vincoli e gli indici: 386 db hits, 2 righe, mediana 2.2 ms (min 1.6, max 4.8)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  data, squadra, team_id, casa, gol, allenatori, formazione
@@ -8,7 +8,7 @@ ProduceResults                                           2          0  data, squ
         Sort                                            36          0  `g.id` ASC
           Projection                                    36         36  cache[g.id] AS `g.id`
             Filter                                      36        108  r.team_id = cache[d.team_id] AND g:Giocatore
-              Expand(All)                               72         78  (p)<-[r:HA_GIOCATO]-(g)
+              Expand(All)                               72         78  (p)<-[r:IN_LISTA]-(g)
                 CacheProperties                          2         12  cache[d.team_id], cache[d.allenatori_nomi], cache[d.allenatori_id], cache[d.squadra], cache[d.gol], cache[d.ca
                   Filter                                 2          2  c:Club
                     Expand(All)                          2         39  (p)<-[d:DISPUTA]-(c)

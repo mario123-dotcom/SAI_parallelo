@@ -1,8 +1,8 @@
-OP11 - senza vincoli e indici: 237674 db hits, 2 righe, mediana 48.6 ms (min 45.9, max 69.2)
+OP11 - senza vincoli e indici: 237651 db hits, 2 righe, mediana 55.3 ms (min 52.5, max 77.1)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  giocatore, simili
-  Projection                                             2          0  anon_66[..$autoint_8] AS simili
+  Projection                                             2          0  anon_6[..$autoint_8] AS simili
     Sort                                                 2          0  giocatore ASC
       EagerAggregation                                   2         74  cache[x.nome] AS giocatore, collect({nome: coalesce(g.soprannome, cache[g.nome]), somiglianza: round(somiglian
         Sort                                            37          0  somiglianza DESC, `g.nome` ASC
@@ -16,9 +16,9 @@ END)
                   Expand(All)                        94806      95008  (anon_1)<-[t1:TOCCA]-(x)
                     CacheProperties                    101        101  cache[t2.azioni]
                       Filter                           101        101  anon_1:Zona
-                        Expand(All)                    101        302  (g)-[t2:TOCCA]->(anon_1)
+                        Expand(All)                    101        279  (g)-[t2:TOCCA]->(anon_1)
                           Distinct                      23          0  g
                             Filter                     482      27147  h.nazionalita = $autostring_1 AND (h.eta < $autoint_2 AND h.minuti > $autoint_3 AND g.minuti >= $autoint_4) AN
-                              Expand(All)            16750      17890  (anon_0)<-[h:HA_GIOCATO]-(g)
+                              Expand(All)            16750      17890  (anon_0)<-[h:IN_LISTA]-(g)
                                 Filter                 380        760  anon_0.campionato = $autostring_0
                                   NodeByLabelScan       760        761  anon_0:Partita

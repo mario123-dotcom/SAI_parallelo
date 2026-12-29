@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-PROFILE delle query di queries/, con e senza vincoli e indici.
+PROFILE delle query di neo4j/queries/, con e senza vincoli e indici.
 
   profile/<OP>_before.txt          nessun vincolo o indice sulle proprieta'; restano gli indici LOOKUP predefiniti di Neo4j
   profile/<OP>_after.txt           tutti i vincoli e gli indici
@@ -14,7 +14,7 @@ I tempi sono misurati senza PROFILE, con la regola di connessione.py: la stessa 
 Vengono tolti e ricreati solo i vincoli e gli indici del progetto. Se il database ne contiene altri lo script si
 ferma senza toccare nulla. Alla fine quelli del progetto vengono sempre ricreati, anche dopo un errore.
 
-Uso: python homework2/neo4j/02_profile.py [--solo-risultati]
+Uso: python homework2/neo4j/profile/misura_indici.py [--solo-risultati]
 """
 import argparse
 import re
@@ -22,7 +22,8 @@ import sys
 from pathlib import Path
 
 QUI = Path(__file__).resolve().parent
-sys.path.insert(0, str(QUI))
+NEO4J = QUI.parent
+sys.path.insert(0, str(NEO4J))
 from connessione import REGOLA, apri_neo4j, cronometra, istruzioni, opzioni  # noqa: E402
 
 ORDINE = ["OP1", "OP3", "OP7", "OP8", "OP9", "OP10", "OP11"]
@@ -40,7 +41,7 @@ INDICI = {"partita_id": ["OP1"], "nazionale_qid": ["OP3", "OP9"],
           "tiro_id": ["IMPORT_tiro"], "passaggio_id": ["IMPORT_passaggio"], "zona_nome": ["IMPORT_zona"]}
 SCARTATO = "giocatore_nazionalita"  # provato su OP9, non fa parte dello schema
 CREA_SCARTATO = f"CREATE INDEX {SCARTATO} IF NOT EXISTS FOR (n:Giocatore) ON (n.nazionalita)"
-PROFILE = QUI / "profile"
+PROFILE = QUI
 
 
 def albero(piano, livello=0):
@@ -54,12 +55,12 @@ def albero(piano, livello=0):
 
 def leggi_schema():
     """{nome: istruzione} di vincoli e indici."""
-    testi = [s for f in ("01_vincoli", "02_indici") for s in istruzioni(QUI / "schema" / f"{f}.cypher")]
+    testi = [s for f in ("01_vincoli", "02_indici") for s in istruzioni(NEO4J / "schema" / f"{f}.cypher")]
     return {re.match(r"CREATE (?:CONSTRAINT|INDEX) (\w+)", s).group(1): s for s in testi}
 
 
 def bersaglio(istruzione):
-    """Come compare l'indice nei piani, per esempio Partita(id) o HA_GIOCATO(nazionalita, eta)."""
+    """Come compare l'indice nei piani, per esempio Partita(id) o IN_LISTA(nazionalita, eta)."""
     etichetta = re.search(r"FOR .*?:(\w+)", istruzione).group(1)
     campi = re.findall(r"\w+\.(\w+)", istruzione)
     return f"{etichetta}({', '.join(campi)})"
@@ -70,7 +71,7 @@ def main() -> int:
     ap.add_argument("--solo-risultati", action="store_true", help="mostra solo i risultati, senza misure")
     opzioni(ap)
     args = ap.parse_args()
-    query = {op: istruzioni(QUI / "queries" / f"{op}.cypher")[0] for op in ORDINE}
+    query = {op: istruzioni(NEO4J / "queries" / f"{op}.cypher")[0] for op in ORDINE}
     schema = leggi_schema()
 
     with apri_neo4j(args) as driver:
@@ -114,7 +115,7 @@ def main() -> int:
 
         print("Controlli di qualita' (devono essere tutti 0)")
         violazioni, controlli = 0, []
-        for r in esegui(istruzioni(QUI / "schema" / "03_controlli.cypher")[0]).records:
+        for r in esegui(istruzioni(NEO4J / "schema" / "03_controlli.cypher")[0]).records:
             violazioni += r["violazioni"]
             controlli.append(f"{r['violazioni']:>3}  {r['controllo']}")
             print("  " + controlli[-1])
@@ -130,7 +131,6 @@ def main() -> int:
             print(f"\nIl database contiene vincoli o indici estranei al progetto: {', '.join(altri)}.\n"
                   "Usare un database dedicato. Nulla e' stato modificato.", file=sys.stderr)
             return 2
-        PROFILE.mkdir(exist_ok=True)
         (PROFILE / "controlli.txt").write_text("violazioni  controllo\n" + "\n".join(controlli) + "\n", encoding="utf-8")
         query |= RICERCHE
         senza = {}
@@ -157,7 +157,7 @@ def main() -> int:
             togli_schema()
             crea(schema)
 
-        gradi, allenatori = ([dict(r) for r in esegui(q).records] for q in istruzioni(QUI / "schema" / "04_supernodi.cypher"))
+        gradi, allenatori = ([dict(r) for r in esegui(q).records] for q in istruzioni(NEO4J / "schema" / "04_supernodi.cypher"))
 
     freccia = lambda a, b: f"{a[0]} → {b[0]} | {a[1]} → {b[1]} | {b[3]} | {a[2]:.1f} → {b[2]:.1f} |"
     usato = lambda istruzione, m: "si'" if bersaglio(istruzione) in m[4] else "no"

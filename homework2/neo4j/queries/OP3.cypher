@@ -1,5 +1,5 @@
 // OP3 - Pipeline A3 dell'homework 1: minuti dei giovani (meno di 23 anni) e ingresso in nazionale dopo il 2015/16
-MATCH (g:Giocatore)-[h:HA_GIOCATO]->(p:Partita)
+MATCH (g:Giocatore)-[h:IN_LISTA]->(p:Partita)
 WHERE h.nazionalita IN ['Italy', 'England'] AND p.stagione = "2015/2016" AND h.eta < 23 AND h.minuti > 0
   AND ((h.nazionalita = 'Italy' AND p.campionato = 'Serie A')
     OR (h.nazionalita = 'England' AND p.campionato = 'Premier League'))

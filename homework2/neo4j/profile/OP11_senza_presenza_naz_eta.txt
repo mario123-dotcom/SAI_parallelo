@@ -1,8 +1,8 @@
-OP11 - senza presenza_naz_eta: 48454 db hits, 2 righe, mediana 11.8 ms (min 9.0, max 15.1)
+OP11 - senza presenza_naz_eta: 48388 db hits, 2 righe, mediana 10.3 ms (min 9.7, max 15.0)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  giocatore, simili
-  Projection                                             2          0  anon_78[..$autoint_8] AS simili
+  Projection                                             2          0  anon_18[..$autoint_8] AS simili
     Sort                                                 2          0  giocatore ASC
       EagerAggregation                                   2         74  cache[x.nome] AS giocatore, collect({nome: coalesce(g.soprannome, cache[g.nome]), somiglianza: round(somiglian
         Sort                                            37          0  somiglianza DESC, `g.nome` ASC
@@ -16,14 +16,14 @@ END)
                   Apply                                197          0  
                     Distinct                            23          0  g
                       Filter                           482      27147  h.nazionalita = $autostring_1 AND (h.eta < $autoint_2 AND h.minuti > $autoint_3 AND g.minuti >= $autoint_4) AN
-                        Expand(All)                  16750      17890  (anon_0)<-[h:HA_GIOCATO]-(g)
+                        Expand(All)                  16750      17890  (anon_0)<-[h:IN_LISTA]-(g)
                           Filter                       380        760  anon_0.campionato = $autostring_0
                             NodeByLabelScan            760        761  anon_0:Partita
                     NodeHashJoin                       197          0  anon_1
                       CacheProperties                  101        101  cache[t2.azioni]
                         Filter                         101        101  anon_1:Zona
-                          Expand(All)                  101        302  (g)-[t2:TOCCA]->(anon_1)
+                          Expand(All)                  101        279  (g)-[t2:TOCCA]->(anon_1)
                             Argument                    23          0  g
-                      Expand(All)                      215        602  (x)-[t1:TOCCA]->(anon_1)
+                      Expand(All)                      215        559  (x)-[t1:TOCCA]->(anon_1)
                         Filter                          43          0  NOT x = g
                           NodeIndexSeek                 44         88  RANGE INDEX x:Giocatore(nome) WHERE nome IN $autolist_5, cache[x.nome]

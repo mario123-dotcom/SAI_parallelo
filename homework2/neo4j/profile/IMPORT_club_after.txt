@@ -1,4 +1,4 @@
-IMPORT_club - con tutti i vincoli e gli indici: 3 db hits, 1 righe, mediana 0.5 ms (min 0.4, max 6.4)
+IMPORT_club - con tutti i vincoli e gli indici: 3 db hits, 1 righe, mediana 0.7 ms (min 0.6, max 7.7)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           1          0  nome

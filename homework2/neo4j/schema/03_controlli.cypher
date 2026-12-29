@@ -14,17 +14,17 @@ UNION ALL
 MATCH (a:Allenatore) WHERE NOT coalesce(a.id > 0 AND a.nome <> '', false)
 WITH count(*) AS violazioni RETURN 'Allenatore: id e nome' AS controllo, violazioni
 UNION ALL
-MATCH ()-[r:HA_GIOCATO]->() WHERE NOT coalesce(r.minuti >= 0 AND r.minuti <= 130 AND r.titolare IN [true, false]
+MATCH ()-[r:IN_LISTA]->() WHERE NOT coalesce(r.minuti >= 0 AND r.minuti <= 130 AND r.titolare IN [true, false]
   AND r.team_id > 0 AND r.nazionalita <> '', false)
-WITH count(*) AS violazioni RETURN 'HA_GIOCATO: minuti 0-130, titolare booleano, squadra, nazionalita' AS controllo, violazioni
+WITH count(*) AS violazioni RETURN 'IN_LISTA: minuti 0-130, titolare booleano, squadra, nazionalita' AS controllo, violazioni
 UNION ALL
-MATCH ()-[r:HA_GIOCATO]->() WHERE r.eta IS NOT NULL AND NOT coalesce(r.eta >= 14 AND r.eta <= 50, false)
-WITH count(*) AS violazioni RETURN 'HA_GIOCATO: eta tra 14 e 50, se conosciuta' AS controllo, violazioni
+MATCH ()-[r:IN_LISTA]->() WHERE r.eta IS NOT NULL AND NOT coalesce(r.eta >= 14 AND r.eta <= 50, false)
+WITH count(*) AS violazioni RETURN 'IN_LISTA: eta tra 14 e 50, se conosciuta' AS controllo, violazioni
 UNION ALL
-MATCH (g:Giocatore)-[r:HA_GIOCATO]->(p:Partita) WITH g, p, count(r) AS n WHERE n > 1
-WITH count(*) AS violazioni RETURN 'HA_GIOCATO: una sola presenza per giocatore e partita' AS controllo, violazioni
+MATCH (g:Giocatore)-[r:IN_LISTA]->(p:Partita) WITH g, p, count(r) AS n WHERE n > 1
+WITH count(*) AS violazioni RETURN 'IN_LISTA: una sola presenza per giocatore e partita' AS controllo, violazioni
 UNION ALL
-MATCH (p:Partita) WITH COUNT { (p)<-[:HA_GIOCATO]-() } AS n WHERE n < 22 OR n > 60
+MATCH (p:Partita) WITH COUNT { (p)<-[:IN_LISTA]-() } AS n WHERE n < 22 OR n > 60
 WITH count(*) AS violazioni RETURN 'Partita: formazione da 22 a 60 giocatori' AS controllo, violazioni
 UNION ALL
 MATCH (p:Partita) WHERE COUNT { (p)<-[:DISPUTA {casa: true}]-() } <> 1 OR COUNT { (p)<-[:DISPUTA {casa: false}]-() } <> 1

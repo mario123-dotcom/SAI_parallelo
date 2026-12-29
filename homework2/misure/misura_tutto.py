@@ -33,7 +33,7 @@ def main() -> int:
     neo = ["--neo4j", args.neo4j, "--utente", args.utente, "--database", args.database]
     passi = [(f"explain MongoDB {f.stem}", ["mongosh", "dms_giovani", "--quiet", str(f)]) for f in sorted((HW2 / "mongodb").glob("OP*.js"))]
     passi += [("test di equivalenza", [sys.executable, str(QUI / "test_equivalenza.py"), *neo]),
-              ("PROFILE Neo4j", [sys.executable, str(HW2 / "neo4j" / "02_profile.py"), *neo]),
+              ("PROFILE Neo4j", [sys.executable, str(HW2 / "neo4j" / "profile" / "misura_indici.py"), *neo]),
               ("confronto dei tempi", [sys.executable, str(QUI / "benchmark.py"), *neo])]
     for i, (nome, comando) in enumerate(passi, 1):
         print(f"\n===== {i}/{len(passi)} {nome} =====", flush=True)

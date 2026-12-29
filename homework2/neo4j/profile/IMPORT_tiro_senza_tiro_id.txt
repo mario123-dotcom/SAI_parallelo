@@ -1,4 +1,4 @@
-IMPORT_tiro - senza tiro_id: 39388 db hits, 1 righe, mediana 8.2 ms (min 7.4, max 23.1)
+IMPORT_tiro - senza tiro_id: 39388 db hits, 1 righe, mediana 8.5 ms (min 8.3, max 12.2)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           1          0  xg

@@ -47,7 +47,7 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 2,
-     "executionTimeMillis": 2,
+     "executionTimeMillis": 1,
      "totalKeysExamined": 0,
      "totalDocsExamined": 1335,
      "executionStages": {
@@ -92,7 +92,7 @@
     }
    },
    "nReturned": 2,
-   "executionTimeMillisEstimate": 1
+   "executionTimeMillisEstimate": 0
   },
   {
    "$lookup": {
@@ -111,7 +111,7 @@
     "tocchi_player"
    ],
    "nReturned": 10,
-   "executionTimeMillisEstimate": 2
+   "executionTimeMillisEstimate": 1
   },
   {
    "$set": {
@@ -123,7 +123,7 @@
     }
    },
    "nReturned": 10,
-   "executionTimeMillisEstimate": 2
+   "executionTimeMillisEstimate": 1
   },
   {
    "$sort": {
@@ -137,7 +137,7 @@
    "spills": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 10,
-   "executionTimeMillisEstimate": 2
+   "executionTimeMillisEstimate": 1
   },
   {
    "$project": {
@@ -171,7 +171,7 @@
     "_id": false
    },
    "nReturned": 10,
-   "executionTimeMillisEstimate": 2
+   "executionTimeMillisEstimate": 1
   }
  ],
  "queryShapeHash": "51E388805151B9170A67958B771AFE826B02D6C9C4F389778386CCFF287EA50D",
@@ -267,7 +267,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798562886,
+    "t": 1798582183,
     "i": 1
    }
   },
@@ -283,7 +283,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798562886,
+   "t": 1798582183,
    "i": 1
   }
  }

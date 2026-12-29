@@ -3,9 +3,9 @@ violazioni  controllo
   0  Partita: id, data nella stagione, campionato ammesso
   0  Club e Nazionale: qid e nome
   0  Allenatore: id e nome
-  0  HA_GIOCATO: minuti 0-130, titolare booleano, squadra, nazionalita
-  0  HA_GIOCATO: eta tra 14 e 50, se conosciuta
-  0  HA_GIOCATO: una sola presenza per giocatore e partita
+  0  IN_LISTA: minuti 0-130, titolare booleano, squadra, nazionalita
+  0  IN_LISTA: eta tra 14 e 50, se conosciuta
+  0  IN_LISTA: una sola presenza per giocatore e partita
   0  Partita: formazione da 22 a 60 giocatori
   0  Partita: una squadra in casa e una in trasferta
   0  DISPUTA: gol, squadra, allenatori

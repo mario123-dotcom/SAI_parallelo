@@ -73,11 +73,11 @@ Oppure un passo alla volta:
 ```bash
 mongosh dms_giovani --quiet homework2/mongodb/OP3.js    # risultato ed explain; uguale per ogni file OP*.js
 python3 homework2/misure/test_equivalenza.py            # stessi risultati nei due database (sola lettura)
-python3 homework2/neo4j/02_profile.py                   # controlli di qualità, PROFILE prima/dopo ogni indice
+python3 homework2/neo4j/profile/misura_indici.py        # controlli di qualità, PROFILE prima/dopo ogni indice
 python3 homework2/misure/benchmark.py                   # tempi a confronto
 ```
 
-`02_profile.py` elimina e ricrea vincoli e indici del progetto; se ne trova altri si ferma senza modificare nulla. `benchmark.py` crea alcuni indici temporanei in MongoDB e li toglie alla fine. Per ogni operazione riporta il lavoro fatto (documenti letti in MongoDB, db hits in Neo4j) e la mediana di 100 esecuzioni consecutive, dopo 100 a vuoto. Per tempi confrontabili i due database devono stare sullo stesso computer, senza altri programmi pesanti aperti.
+`misura_indici.py` elimina e ricrea vincoli e indici del progetto; se ne trova altri si ferma senza modificare nulla. `benchmark.py` crea alcuni indici temporanei in MongoDB e li toglie alla fine. Per ogni operazione riporta il lavoro fatto (documenti letti in MongoDB, db hits in Neo4j) e la mediana di 100 esecuzioni consecutive, dopo 100 a vuoto. Per tempi confrontabili i due database devono stare sullo stesso computer, senza altri programmi pesanti aperti.
 
 `test_equivalenza.py` esegue gli stessi file `.js` e `.cypher` e li confronta con un riferimento calcolato a parte in Python; per OP8 (quanti allenatori separano Berardi e Kane) controlla distanza, estremi e ogni passo della catena, e che le catene più corte siano 8. Termina con codice 0 se i risultati coincidono, 1 se ci sono differenze o errori in un'operazione, 2 se la prova non può iniziare o si interrompe; con `--solo-mongo` controlla solo MongoDB.
 
@@ -98,7 +98,7 @@ Dopo l'import il grafo contiene:
 
 | Nodo         | Numero | Relazione     | Numero |
 | ------------ | -----: | ------------- | -----: |
-| `Giocatore`  |  1.335 | `HA_GIOCATO`  | 30.428 |
+| `Giocatore`  |  1.335 | `IN_LISTA`    | 30.428 |
 | `Partita`    |    760 | `GIOCA_PER`   |  1.403 |
 | `Club`       |  1.475 | `CARRIERA`    |  9.514 |
 | `Nazionale`  |    345 | `CONVOCATO`   |  3.383 |

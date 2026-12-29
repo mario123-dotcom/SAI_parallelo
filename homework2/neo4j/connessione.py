@@ -25,7 +25,7 @@ def nazionale(v):
     return v["club_qid"] in SELEZIONI or (v["national_team"] and v["club_qid"] not in FALSE_NAZIONALI)
 
 
-# regola dei tempi, uguale per i due database e per benchmark.py e 02_profile.py
+# regola dei tempi, uguale per i due database e per benchmark.py e misura_indici.py
 ESECUZIONI = 100
 REGOLA = f"Mediana di {ESECUZIONI} esecuzioni consecutive, dopo {ESECUZIONI} a vuoto"
 
