@@ -1,0 +1,152 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "dms_giovani.appearances",
+    "parsedQuery": {
+      "match_id": {
+        "$eq": 3753972
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "18F01999",
+    "planCacheShapeHash": "18F01999",
+    "planCacheKey": "E34ACC34",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "FETCH",
+      "inputStage": {
+        "stage": "IXSCAN",
+        "keyPattern": {
+          "match_id": 1
+        },
+        "indexName": "op5_presenze_match",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "match_id": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "match_id": [
+            "[3753972, 3753972]"
+          ]
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 36,
+    "executionTimeMillis": 0,
+    "totalKeysExamined": 36,
+    "totalDocsExamined": 36,
+    "executionStages": {
+      "isCached": false,
+      "stage": "FETCH",
+      "nReturned": 36,
+      "executionTimeMillisEstimate": 0,
+      "works": 37,
+      "advanced": 36,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "docsExamined": 36,
+      "alreadyHasObj": 0,
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 36,
+        "executionTimeMillisEstimate": 0,
+        "works": 37,
+        "advanced": 36,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "keyPattern": {
+          "match_id": 1
+        },
+        "indexName": "op5_presenze_match",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "match_id": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "match_id": [
+            "[3753972, 3753972]"
+          ]
+        },
+        "keysExamined": 36,
+        "seeks": 1,
+        "dupsTested": 0,
+        "dupsDropped": 0
+      }
+    }
+  },
+  "queryShapeHash": "85884FC5AEFB73DA5E74893A81BB10A8128EE9E1BA9EAB74F5BF17D445C72FF8",
+  "command": {
+    "find": "appearances",
+    "filter": {
+      "match_id": 3753972
+    },
+    "$db": "dms_giovani"
+  },
+  "serverInfo": {
+    "host": "armann",
+    "port": 27017,
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1798579915,
+        "i": 6
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1798579915,
+      "i": 6
+    }
+  }
+}

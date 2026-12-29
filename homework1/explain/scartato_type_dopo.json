@@ -10,7 +10,7 @@
     "indexFilterSet": false,
     "queryHash": "23839F6E",
     "planCacheShapeHash": "23839F6E",
-    "planCacheKey": "1D8B001F",
+    "planCacheKey": "7EC3A3C1",
     "optimizationTimeMillis": 0,
     "maxIndexedOrSolutionsReached": false,
     "maxIndexedAndSolutionsReached": false,
@@ -53,20 +53,20 @@
   "executionStats": {
     "executionSuccess": true,
     "nReturned": 742283,
-    "executionTimeMillis": 748,
+    "executionTimeMillis": 743,
     "totalKeysExamined": 742283,
     "totalDocsExamined": 742283,
     "executionStages": {
       "isCached": false,
       "stage": "PROJECTION_SIMPLE",
       "nReturned": 742283,
-      "executionTimeMillisEstimate": 737,
+      "executionTimeMillisEstimate": 707,
       "works": 742284,
       "advanced": 742283,
       "needTime": 0,
       "needYield": 0,
-      "saveState": 40,
-      "restoreState": 40,
+      "saveState": 41,
+      "restoreState": 41,
       "isEOF": 1,
       "transformBy": {
         "_id": 1,
@@ -75,26 +75,26 @@
       "inputStage": {
         "stage": "FETCH",
         "nReturned": 742283,
-        "executionTimeMillisEstimate": 533,
+        "executionTimeMillisEstimate": 496,
         "works": 742284,
         "advanced": 742283,
         "needTime": 0,
         "needYield": 0,
-        "saveState": 40,
-        "restoreState": 40,
+        "saveState": 41,
+        "restoreState": 41,
         "isEOF": 1,
         "docsExamined": 742283,
         "alreadyHasObj": 0,
         "inputStage": {
           "stage": "IXSCAN",
           "nReturned": 742283,
-          "executionTimeMillisEstimate": 175,
+          "executionTimeMillisEstimate": 170,
           "works": 742284,
           "advanced": 742283,
           "needTime": 0,
           "needYield": 0,
-          "saveState": 40,
-          "restoreState": 40,
+          "saveState": 41,
+          "restoreState": 41,
           "isEOF": 1,
           "keyPattern": {
             "type": 1
@@ -156,7 +156,7 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798469494,
+        "t": 1798579908,
         "i": 3
       }
     },
@@ -172,7 +172,7 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798469494,
+      "t": 1798579908,
       "i": 3
     }
   }

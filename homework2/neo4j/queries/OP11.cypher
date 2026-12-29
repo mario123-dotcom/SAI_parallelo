@@ -1,4 +1,5 @@
 // OP11 - Quali giovani italiani giocano nelle zone di Berardi e di Kane
+// Ricerca per nome: nel dataset non ci sono omonimi; se ce ne fossero, servirebbe l'id.
 MATCH (g:Giocatore)-[h:HA_GIOCATO]->(:Partita {campionato: 'Serie A'})
 WHERE h.nazionalita = 'Italy' AND h.eta < 23 AND h.minuti > 0 AND g.minuti >= 900
 WITH DISTINCT g

@@ -10,7 +10,7 @@
     "indexFilterSet": false,
     "queryHash": "037D683F",
     "planCacheShapeHash": "037D683F",
-    "planCacheKey": "17421B51",
+    "planCacheKey": "55F0A9B4",
     "optimizationTimeMillis": 0,
     "maxIndexedOrSolutionsReached": false,
     "maxIndexedAndSolutionsReached": false,
@@ -129,7 +129,7 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798469494,
+        "t": 1798579908,
         "i": 3
       }
     },
@@ -145,7 +145,7 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798469494,
+      "t": 1798579908,
       "i": 3
     }
   }

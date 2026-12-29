@@ -43,7 +43,7 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 16,
-     "executionTimeMillis": 23,
+     "executionTimeMillis": 22,
      "totalKeysExamined": 0,
      "totalDocsExamined": 40,
      "executionStages": {
@@ -216,7 +216,7 @@
     "op3_team_data"
    ],
    "nReturned": 46,
-   "executionTimeMillisEstimate": 23
+   "executionTimeMillisEstimate": 22
   },
   {
    "$group": {
@@ -319,7 +319,7 @@
    "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
    "nReturned": 16,
-   "executionTimeMillisEstimate": 23
+   "executionTimeMillisEstimate": 22
   },
   {
    "$set": {
@@ -333,7 +333,7 @@
     }
    },
    "nReturned": 16,
-   "executionTimeMillisEstimate": 23
+   "executionTimeMillisEstimate": 22
   },
   {
    "$sort": {
@@ -347,7 +347,7 @@
    "spills": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 16,
-   "executionTimeMillisEstimate": 23
+   "executionTimeMillisEstimate": 22
   }
  ],
  "queryShapeHash": "90145513D33E6419942C45806ECC7A7EDB7165374CFE213BD45F3C679BBC24FA",
@@ -598,7 +598,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798469539,
+    "t": 1798579933,
     "i": 24
    }
   },
@@ -614,7 +614,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798469539,
+   "t": 1798579933,
    "i": 24
   }
  }

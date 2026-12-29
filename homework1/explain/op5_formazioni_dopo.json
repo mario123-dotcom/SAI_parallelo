@@ -1,0 +1,302 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "dms_giovani.matches",
+    "parsedQuery": {
+      "lineups.player_id": {
+        "$in": [
+          3049,
+          3057,
+          3085,
+          3262,
+          3290,
+          3304,
+          3340,
+          3341,
+          3343,
+          3344,
+          3345,
+          3346,
+          3347,
+          3449,
+          3462,
+          3463,
+          3605,
+          3608,
+          3644,
+          3807,
+          3944,
+          3973,
+          4631,
+          4726,
+          4822,
+          6409,
+          7063,
+          9627,
+          13248,
+          13573,
+          15996,
+          20521,
+          24888,
+          29382,
+          40218,
+          49142
+        ]
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "C05B3D15",
+    "planCacheShapeHash": "C05B3D15",
+    "planCacheKey": "21EA45F9",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "FETCH",
+      "inputStage": {
+        "stage": "IXSCAN",
+        "keyPattern": {
+          "lineups.player_id": 1
+        },
+        "indexName": "prova_formazioni",
+        "isMultiKey": true,
+        "multiKeyPaths": {
+          "lineups.player_id": [
+            "lineups"
+          ]
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "lineups.player_id": [
+            "[3049, 3049]",
+            "[3057, 3057]",
+            "[3085, 3085]",
+            "[3262, 3262]",
+            "[3290, 3290]",
+            "[3304, 3304]",
+            "[3340, 3340]",
+            "[3341, 3341]",
+            "[3343, 3343]",
+            "[3344, 3344]",
+            "[3345, 3345]",
+            "[3346, 3346]",
+            "[3347, 3347]",
+            "[3449, 3449]",
+            "[3462, 3462]",
+            "[3463, 3463]",
+            "[3605, 3605]",
+            "[3608, 3608]",
+            "[3644, 3644]",
+            "[3807, 3807]",
+            "[3944, 3944]",
+            "[3973, 3973]",
+            "[4631, 4631]",
+            "[4726, 4726]",
+            "[4822, 4822]",
+            "[6409, 6409]",
+            "[7063, 7063]",
+            "[9627, 9627]",
+            "[13248, 13248]",
+            "[13573, 13573]",
+            "[15996, 15996]",
+            "[20521, 20521]",
+            "[24888, 24888]",
+            "[29382, 29382]",
+            "[40218, 40218]",
+            "[49142, 49142]"
+          ]
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 92,
+    "executionTimeMillis": 0,
+    "totalKeysExamined": 1085,
+    "totalDocsExamined": 92,
+    "executionStages": {
+      "isCached": false,
+      "stage": "FETCH",
+      "nReturned": 92,
+      "executionTimeMillisEstimate": 0,
+      "works": 1085,
+      "advanced": 92,
+      "needTime": 992,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "docsExamined": 92,
+      "alreadyHasObj": 0,
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 92,
+        "executionTimeMillisEstimate": 0,
+        "works": 1085,
+        "advanced": 92,
+        "needTime": 992,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "keyPattern": {
+          "lineups.player_id": 1
+        },
+        "indexName": "prova_formazioni",
+        "isMultiKey": true,
+        "multiKeyPaths": {
+          "lineups.player_id": [
+            "lineups"
+          ]
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "lineups.player_id": [
+            "[3049, 3049]",
+            "[3057, 3057]",
+            "[3085, 3085]",
+            "[3262, 3262]",
+            "[3290, 3290]",
+            "[3304, 3304]",
+            "[3340, 3340]",
+            "[3341, 3341]",
+            "[3343, 3343]",
+            "[3344, 3344]",
+            "[3345, 3345]",
+            "[3346, 3346]",
+            "[3347, 3347]",
+            "[3449, 3449]",
+            "[3462, 3462]",
+            "[3463, 3463]",
+            "[3605, 3605]",
+            "[3608, 3608]",
+            "[3644, 3644]",
+            "[3807, 3807]",
+            "[3944, 3944]",
+            "[3973, 3973]",
+            "[4631, 4631]",
+            "[4726, 4726]",
+            "[4822, 4822]",
+            "[6409, 6409]",
+            "[7063, 7063]",
+            "[9627, 9627]",
+            "[13248, 13248]",
+            "[13573, 13573]",
+            "[15996, 15996]",
+            "[20521, 20521]",
+            "[24888, 24888]",
+            "[29382, 29382]",
+            "[40218, 40218]",
+            "[49142, 49142]"
+          ]
+        },
+        "keysExamined": 1085,
+        "seeks": 29,
+        "dupsTested": 1056,
+        "dupsDropped": 964
+      }
+    }
+  },
+  "queryShapeHash": "FCE848BE66F64E7C0F5CAEE966E068B4C13EED90541B112361D84E7A1DA28A39",
+  "command": {
+    "find": "matches",
+    "filter": {
+      "lineups.player_id": {
+        "$in": [
+          3049,
+          3057,
+          3085,
+          3262,
+          3290,
+          3304,
+          3340,
+          3341,
+          3343,
+          3344,
+          3345,
+          3346,
+          3347,
+          3449,
+          3462,
+          3463,
+          3605,
+          3608,
+          3644,
+          3807,
+          3944,
+          3973,
+          4631,
+          4726,
+          4822,
+          6409,
+          7063,
+          9627,
+          13248,
+          13573,
+          15996,
+          20521,
+          24888,
+          29382,
+          40218,
+          49142
+        ]
+      }
+    },
+    "$db": "dms_giovani"
+  },
+  "serverInfo": {
+    "host": "armann",
+    "port": 27017,
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1798579915,
+        "i": 11
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1798579915,
+      "i": 11
+    }
+  }
+}

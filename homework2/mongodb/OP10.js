@@ -1,4 +1,5 @@
 // OP10 - Dove toccano palla Kane e Berardi, e da quali zone creano pericolo
+// Ricerca per nome: nel dataset non ci sono omonimi; se ce ne fossero, servirebbe l'id.
 load(__dirname + "/comune.js");
 const NOME = "OP10";
 const pipeline = [

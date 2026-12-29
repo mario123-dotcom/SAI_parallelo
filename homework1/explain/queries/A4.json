@@ -24,7 +24,7 @@
      "indexFilterSet": false,
      "queryHash": "261E3B34",
      "planCacheShapeHash": "261E3B34",
-     "planCacheKey": "5B04950B",
+     "planCacheKey": "A85C06E4",
      "optimizationTimeMillis": 0,
      "maxIndexedOrSolutionsReached": false,
      "maxIndexedAndSolutionsReached": false,
@@ -43,24 +43,45 @@
        "_id": 0
       },
       "inputStage": {
-       "stage": "COLLSCAN",
+       "stage": "FETCH",
        "filter": {
-        "$and": [
-         {
-          "type": {
-           "$eq": "Shot"
-          }
-         },
-         {
-          "shot.type": {
-           "$not": {
-            "$eq": "Penalty"
-           }
-          }
+        "shot.type": {
+         "$not": {
+          "$eq": "Penalty"
          }
-        ]
+        }
        },
-       "direction": "forward"
+       "inputStage": {
+        "stage": "IXSCAN",
+        "keyPattern": {
+         "type": 1,
+         "team.id": 1,
+         "match_date": 1
+        },
+        "indexName": "tiri_type_team_date_parziale",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+         "type": [],
+         "team.id": [],
+         "match_date": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": true,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+         "type": [
+          "[\"Shot\", \"Shot\"]"
+         ],
+         "team.id": [
+          "[MinKey, MaxKey]"
+         ],
+         "match_date": [
+          "[MinKey, MaxKey]"
+         ]
+        }
+       }
       }
      },
      "rejectedPlans": []
@@ -68,20 +89,20 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 19693,
-     "executionTimeMillis": 1569,
-     "totalKeysExamined": 0,
-     "totalDocsExamined": 2667508,
+     "executionTimeMillis": 852,
+     "totalKeysExamined": 19905,
+     "totalDocsExamined": 19905,
      "executionStages": {
       "isCached": false,
       "stage": "PROJECTION_DEFAULT",
       "nReturned": 19693,
-      "executionTimeMillisEstimate": 736,
-      "works": 2667509,
+      "executionTimeMillisEstimate": 38,
+      "works": 19906,
       "advanced": 19693,
-      "needTime": 2647815,
+      "needTime": 212,
       "needYield": 0,
-      "saveState": 56,
-      "restoreState": 56,
+      "saveState": 18,
+      "restoreState": 18,
       "isEOF": 1,
       "transformBy": {
        "competition": 1,
@@ -93,40 +114,75 @@
        "_id": 0
       },
       "inputStage": {
-       "stage": "COLLSCAN",
+       "stage": "FETCH",
        "filter": {
-        "$and": [
-         {
-          "type": {
-           "$eq": "Shot"
-          }
-         },
-         {
-          "shot.type": {
-           "$not": {
-            "$eq": "Penalty"
-           }
-          }
+        "shot.type": {
+         "$not": {
+          "$eq": "Penalty"
          }
-        ]
+        }
        },
        "nReturned": 19693,
-       "executionTimeMillisEstimate": 718,
-       "works": 2667509,
+       "executionTimeMillisEstimate": 38,
+       "works": 19906,
        "advanced": 19693,
-       "needTime": 2647815,
+       "needTime": 212,
        "needYield": 0,
-       "saveState": 56,
-       "restoreState": 56,
+       "saveState": 18,
+       "restoreState": 18,
        "isEOF": 1,
-       "direction": "forward",
-       "docsExamined": 2667508
+       "docsExamined": 19905,
+       "alreadyHasObj": 0,
+       "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 19905,
+        "executionTimeMillisEstimate": 2,
+        "works": 19906,
+        "advanced": 19905,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 18,
+        "restoreState": 18,
+        "isEOF": 1,
+        "keyPattern": {
+         "type": 1,
+         "team.id": 1,
+         "match_date": 1
+        },
+        "indexName": "tiri_type_team_date_parziale",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+         "type": [],
+         "team.id": [],
+         "match_date": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": true,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+         "type": [
+          "[\"Shot\", \"Shot\"]"
+         ],
+         "team.id": [
+          "[MinKey, MaxKey]"
+         ],
+         "match_date": [
+          "[MinKey, MaxKey]"
+         ]
+        },
+        "keysExamined": 19905,
+        "seeks": 1,
+        "dupsTested": 0,
+        "dupsDropped": 0
+       }
       }
      }
     }
    },
    "nReturned": 19693,
-   "executionTimeMillisEstimate": 747
+   "executionTimeMillisEstimate": 38
   },
   {
    "$set": {
@@ -184,7 +240,7 @@
     }
    },
    "nReturned": 19693,
-   "executionTimeMillisEstimate": 747
+   "executionTimeMillisEstimate": 38
   },
   {
    "$lookup": {
@@ -209,7 +265,7 @@
     "_id_"
    ],
    "nReturned": 19693,
-   "executionTimeMillisEstimate": 1570
+   "executionTimeMillisEstimate": 852
   },
   {
    "$set": {
@@ -281,7 +337,7 @@
     }
    },
    "nReturned": 19693,
-   "executionTimeMillisEstimate": 1570
+   "executionTimeMillisEstimate": 852
   },
   {
    "$set": {
@@ -337,7 +393,7 @@
     }
    },
    "nReturned": 19693,
-   "executionTimeMillisEstimate": 1570
+   "executionTimeMillisEstimate": 852
   },
   {
    "$group": {
@@ -395,7 +451,7 @@
    "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
    "nReturned": 30,
-   "executionTimeMillisEstimate": 1570
+   "executionTimeMillisEstimate": 852
   },
   {
    "$sort": {
@@ -410,7 +466,7 @@
    "spills": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 30,
-   "executionTimeMillisEstimate": 1570
+   "executionTimeMillisEstimate": 852
   }
  ],
  "queryShapeHash": "401F1BC289A381D100DD5D7C466DB3FF7A0318AF299B03E8D452D9A0CF02BC94",
@@ -641,7 +697,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798469539,
+    "t": 1798579933,
     "i": 24
    }
   },
@@ -657,7 +713,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798469539,
+   "t": 1798579933,
    "i": 24
   }
  }

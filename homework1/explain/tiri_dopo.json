@@ -26,7 +26,7 @@
     "indexFilterSet": false,
     "queryHash": "E189C4F9",
     "planCacheShapeHash": "E189C4F9",
-    "planCacheKey": "7C8CC589",
+    "planCacheKey": "468707A2",
     "optimizationTimeMillis": 0,
     "maxIndexedOrSolutionsReached": false,
     "maxIndexedAndSolutionsReached": false,
@@ -46,12 +46,14 @@
         "inputStage": {
           "stage": "IXSCAN",
           "keyPattern": {
+            "type": 1,
             "team.id": 1,
             "match_date": 1
           },
-          "indexName": "tiri_team_date_parziale",
+          "indexName": "tiri_type_team_date_parziale",
           "isMultiKey": false,
           "multiKeyPaths": {
+            "type": [],
             "team.id": [],
             "match_date": []
           },
@@ -61,6 +63,9 @@
           "indexVersion": 2,
           "direction": "forward",
           "indexBounds": {
+            "type": [
+              "[\"Shot\", \"Shot\"]"
+            ],
             "team.id": [
               "[224, 224]"
             ],
@@ -76,7 +81,7 @@
   "executionStats": {
     "executionSuccess": true,
     "nReturned": 327,
-    "executionTimeMillis": 1,
+    "executionTimeMillis": 0,
     "totalKeysExamined": 327,
     "totalDocsExamined": 327,
     "executionStages": {
@@ -122,12 +127,14 @@
           "restoreState": 0,
           "isEOF": 1,
           "keyPattern": {
+            "type": 1,
             "team.id": 1,
             "match_date": 1
           },
-          "indexName": "tiri_team_date_parziale",
+          "indexName": "tiri_type_team_date_parziale",
           "isMultiKey": false,
           "multiKeyPaths": {
+            "type": [],
             "team.id": [],
             "match_date": []
           },
@@ -137,6 +144,9 @@
           "indexVersion": 2,
           "direction": "forward",
           "indexBounds": {
+            "type": [
+              "[\"Shot\", \"Shot\"]"
+            ],
             "team.id": [
               "[224, 224]"
             ],
@@ -194,7 +204,7 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798469484,
+        "t": 1798579897,
         "i": 3
       }
     },
@@ -210,7 +220,7 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798469484,
+      "t": 1798579897,
       "i": 3
     }
   }

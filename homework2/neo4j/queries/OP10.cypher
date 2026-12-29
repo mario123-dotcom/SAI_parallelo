@@ -1,4 +1,5 @@
 // OP10 - Dove toccano palla Kane e Berardi, e da quali zone creano pericolo
+// Ricerca per nome: nel dataset non ci sono omonimi; se ce ne fossero, servirebbe l'id.
 MATCH (g:Giocatore)-[t:TOCCA]->(z:Zona)
 WHERE g.nome IN ['Domenico Berardi', 'Harry Kane']
 RETURN g.nome AS giocatore, z.nome AS zona, t.azioni AS azioni, round(t.quota, 1) AS quota,

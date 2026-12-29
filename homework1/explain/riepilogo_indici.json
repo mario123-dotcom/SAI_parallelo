@@ -42,7 +42,7 @@
         "totalDocsExamined": 1,
         "executionTimeMillis_mediana": 0,
         "executionTimeMillis_runs": [
-          0,
+          1,
           0,
           0
         ]
@@ -56,7 +56,7 @@
         "totalDocsExamined": 1,
         "executionTimeMillis_mediana": 0,
         "executionTimeMillis_runs": [
-          0,
+          1,
           0,
           0
         ]
@@ -119,11 +119,11 @@
         "nReturned": 1583,
         "totalKeysExamined": 0,
         "totalDocsExamined": 2667508,
-        "executionTimeMillis_mediana": 866,
+        "executionTimeMillis_mediana": 811,
         "executionTimeMillis_runs": [
-          895,
-          866,
-          845
+          808,
+          817,
+          811
         ]
       },
       "dopo": {
@@ -135,11 +135,11 @@
         "nReturned": 1583,
         "totalKeysExamined": 1583,
         "totalDocsExamined": 1583,
-        "executionTimeMillis_mediana": 3,
+        "executionTimeMillis_mediana": 6,
         "executionTimeMillis_runs": [
-          7,
-          3,
-          2
+          8,
+          6,
+          5
         ]
       }
     },
@@ -173,7 +173,7 @@
           "name": "op5_match_index"
         }
       ],
-      "secondi_creazione": 2.6,
+      "secondi_creazione": 2.5,
       "prima": {
         "stages": [
           "SORT",
@@ -182,11 +182,11 @@
         "nReturned": 3683,
         "totalKeysExamined": 0,
         "totalDocsExamined": 2667508,
-        "executionTimeMillis_mediana": 946,
+        "executionTimeMillis_mediana": 918,
         "executionTimeMillis_runs": [
-          950,
-          946,
-          931
+          921,
+          912,
+          918
         ]
       },
       "dopo": {
@@ -197,11 +197,11 @@
         "nReturned": 3683,
         "totalKeysExamined": 3683,
         "totalDocsExamined": 3683,
-        "executionTimeMillis_mediana": 2,
+        "executionTimeMillis_mediana": 4,
         "executionTimeMillis_runs": [
-          3,
+          4,
           2,
-          2
+          4
         ]
       }
     },
@@ -254,7 +254,7 @@
           "max": 121
         }
       ],
-      "secondi_creazione": 3.7,
+      "secondi_creazione": 3.6,
       "prima": {
         "stages": [
           "PROJECTION_DEFAULT",
@@ -263,11 +263,11 @@
         "nReturned": 6357,
         "totalKeysExamined": 0,
         "totalDocsExamined": 2667508,
-        "executionTimeMillis_mediana": 877,
+        "executionTimeMillis_mediana": 840,
         "executionTimeMillis_runs": [
-          877,
           871,
-          878
+          839,
+          840
         ]
       },
       "dopo": {
@@ -279,11 +279,11 @@
         "nReturned": 6357,
         "totalKeysExamined": 145768,
         "totalDocsExamined": 57107,
-        "executionTimeMillis_mediana": 210,
+        "executionTimeMillis_mediana": 194,
         "executionTimeMillis_runs": [
-          223,
-          210,
-          208
+          228,
+          194,
+          190
         ]
       },
       "scelto": false
@@ -337,7 +337,7 @@
           "max": 121
         }
       ],
-      "secondi_creazione": 3.5,
+      "secondi_creazione": 3.4,
       "prima": {
         "stages": [
           "PROJECTION_DEFAULT",
@@ -346,11 +346,11 @@
         "nReturned": 6357,
         "totalKeysExamined": 0,
         "totalDocsExamined": 2667508,
-        "executionTimeMillis_mediana": 876,
+        "executionTimeMillis_mediana": 847,
         "executionTimeMillis_runs": [
-          876,
-          874,
-          894
+          847,
+          847,
+          838
         ]
       },
       "dopo": {
@@ -362,11 +362,11 @@
         "nReturned": 6357,
         "totalKeysExamined": 145768,
         "totalDocsExamined": 23463,
-        "executionTimeMillis_mediana": 96,
+        "executionTimeMillis_mediana": 97,
         "executionTimeMillis_runs": [
-          117,
-          96,
-          93
+          92,
+          97,
+          98
         ]
       },
       "scelto": true
@@ -414,11 +414,11 @@
         "nReturned": 19693,
         "totalKeysExamined": 2650597,
         "totalDocsExamined": 5298706,
-        "executionTimeMillis_mediana": 15272,
+        "executionTimeMillis_mediana": 14705,
         "executionTimeMillis_runs": [
-          16182,
-          15238,
-          15272
+          14859,
+          14705,
+          14646
         ]
       }
     },
@@ -450,6 +450,10 @@
         {
           "keys": [
             [
+              "type",
+              1
+            ],
+            [
               "team.id",
               1
             ],
@@ -458,7 +462,7 @@
               1
             ]
           ],
-          "name": "tiri_team_date_parziale",
+          "name": "tiri_type_team_date_parziale",
           "partialFilterExpression": {
             "type": "Shot"
           }
@@ -473,27 +477,27 @@
         "nReturned": 327,
         "totalKeysExamined": 0,
         "totalDocsExamined": 2667508,
-        "executionTimeMillis_mediana": 809,
+        "executionTimeMillis_mediana": 781,
         "executionTimeMillis_runs": [
-          808,
-          809,
-          823
+          785,
+          780,
+          781
         ]
       },
       "dopo": {
         "stages": [
           "PROJECTION_DEFAULT",
           "FETCH",
-          "IXSCAN(tiri_team_date_parziale)"
+          "IXSCAN(tiri_type_team_date_parziale)"
         ],
         "nReturned": 327,
         "totalKeysExamined": 327,
         "totalDocsExamined": 327,
-        "executionTimeMillis_mediana": 1,
+        "executionTimeMillis_mediana": 0,
         "executionTimeMillis_runs": [
-          2,
           1,
-          1
+          0,
+          0
         ]
       },
       "indice_completo": {
@@ -505,18 +509,18 @@
         "nReturned": 327,
         "totalKeysExamined": 41401,
         "totalDocsExamined": 41401,
-        "executionTimeMillis_mediana": 38,
+        "executionTimeMillis_mediana": 32,
         "executionTimeMillis_runs": [
-          61,
-          38,
-          34
+          49,
+          32,
+          32
         ]
       },
       "scelta_planner_con_entrambi": {
         "stages": [
           "PROJECTION_DEFAULT",
           "FETCH",
-          "IXSCAN(tiri_team_date_parziale)"
+          "IXSCAN(tiri_type_team_date_parziale)"
         ],
         "nReturned": 327,
         "totalKeysExamined": 327,
@@ -530,6 +534,52 @@
       },
       "dimensione_parziale_byte": 274432,
       "dimensione_completo_byte": 23891968
+    },
+    {
+      "id": "a4_tiri",
+      "op": "OP4 (distanza dei tiri) / A4",
+      "collection": "events",
+      "descrizione": "tutti i tiri esclusi i rigori - stesso indice parziale di OP2",
+      "motivazione": "A4 non filtra per squadra: usa il primo campo dell'indice, type",
+      "comando": {
+        "find": "events",
+        "filter": {
+          "type": "Shot",
+          "shot.type": {
+            "$ne": "Penalty"
+          }
+        }
+      },
+      "indici": [],
+      "prima": {
+        "stages": [
+          "COLLSCAN"
+        ],
+        "nReturned": 19693,
+        "totalKeysExamined": 0,
+        "totalDocsExamined": 2667508,
+        "executionTimeMillis_mediana": 750,
+        "executionTimeMillis_runs": [
+          753,
+          749,
+          750
+        ]
+      },
+      "dopo": {
+        "stages": [
+          "FETCH",
+          "IXSCAN(tiri_type_team_date_parziale)"
+        ],
+        "nReturned": 19693,
+        "totalKeysExamined": 19905,
+        "totalDocsExamined": 19905,
+        "executionTimeMillis_mediana": 45,
+        "executionTimeMillis_runs": [
+          47,
+          45,
+          43
+        ]
+      }
     },
     {
       "id": "scartato_type",
@@ -567,11 +617,11 @@
         "nReturned": 742283,
         "totalKeysExamined": 0,
         "totalDocsExamined": 2667508,
-        "executionTimeMillis_mediana": 872,
+        "executionTimeMillis_mediana": 846,
         "executionTimeMillis_runs": [
-          872,
-          890,
-          870
+          849,
+          846,
+          830
         ]
       },
       "dopo": {
@@ -583,11 +633,11 @@
         "nReturned": 742283,
         "totalKeysExamined": 742283,
         "totalDocsExamined": 742283,
-        "executionTimeMillis_mediana": 748,
+        "executionTimeMillis_mediana": 745,
         "executionTimeMillis_runs": [
-          763,
-          746,
-          748
+          754,
+          745,
+          743
         ]
       },
       "tipo_raro_dopo": {
@@ -626,11 +676,11 @@
           "nReturned": 2244576,
           "totalKeysExamined": 0,
           "totalDocsExamined": 2667508,
-          "executionTimeMillis_mediana": 788,
+          "executionTimeMillis_mediana": 768,
           "executionTimeMillis_runs": [
-            788,
-            780,
-            835
+            759,
+            768,
+            770
           ]
         },
         "dopo": {
@@ -641,14 +691,162 @@
           "nReturned": 2244576,
           "totalKeysExamined": 2244580,
           "totalDocsExamined": 2244576,
-          "executionTimeMillis_mediana": 1693,
+          "executionTimeMillis_mediana": 1653,
           "executionTimeMillis_runs": [
-            1726,
-            1693,
-            1685
+            1663,
+            1648,
+            1653
           ],
           "piani_scartati_dal_planner": 0
         }
+      },
+      "scelto": false
+    },
+    {
+      "id": "op5_presenze",
+      "op": "OP5",
+      "collection": "appearances",
+      "descrizione": "presenze di una partita (cancellazione e rilettura durante la ricarica)",
+      "motivazione": "riferimento alla partita nella collezione di giunzione; OP5 lo cerca due volte",
+      "comando": {
+        "find": "appearances",
+        "filter": {
+          "match_id": 3753972
+        }
+      },
+      "indici": [
+        {
+          "keys": [
+            [
+              "match_id",
+              1
+            ]
+          ],
+          "name": "op5_presenze_match"
+        }
+      ],
+      "secondi_creazione": 0.1,
+      "prima": {
+        "stages": [
+          "COLLSCAN"
+        ],
+        "nReturned": 36,
+        "totalKeysExamined": 0,
+        "totalDocsExamined": 30428,
+        "executionTimeMillis_mediana": 8,
+        "executionTimeMillis_runs": [
+          9,
+          8,
+          7
+        ]
+      },
+      "dopo": {
+        "stages": [
+          "FETCH",
+          "IXSCAN(op5_presenze_match)"
+        ],
+        "nReturned": 36,
+        "totalKeysExamined": 36,
+        "totalDocsExamined": 36,
+        "executionTimeMillis_mediana": 0,
+        "executionTimeMillis_runs": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "op5_formazioni",
+      "op": "OP5, OP6",
+      "collection": "matches",
+      "descrizione": "partite dei giocatori di una formazione",
+      "motivazione": "indice multikey su un array: una voce per giocatore e partita",
+      "comando": {
+        "find": "matches",
+        "filter": {
+          "lineups.player_id": {
+            "$in": [
+              3049,
+              3057,
+              3085,
+              3262,
+              3290,
+              3304,
+              3340,
+              3341,
+              3343,
+              3344,
+              3345,
+              3346,
+              3347,
+              3449,
+              3462,
+              3463,
+              3605,
+              3608,
+              3644,
+              3807,
+              3944,
+              3973,
+              4631,
+              4726,
+              4822,
+              6409,
+              7063,
+              9627,
+              13248,
+              13573,
+              15996,
+              20521,
+              24888,
+              29382,
+              40218,
+              49142
+            ]
+          }
+        }
+      },
+      "indici": [
+        {
+          "keys": [
+            [
+              "lineups.player_id",
+              1
+            ]
+          ],
+          "name": "prova_formazioni"
+        }
+      ],
+      "secondi_creazione": 0.1,
+      "prima": {
+        "stages": [
+          "COLLSCAN"
+        ],
+        "nReturned": 92,
+        "totalKeysExamined": 0,
+        "totalDocsExamined": 760,
+        "executionTimeMillis_mediana": 8,
+        "executionTimeMillis_runs": [
+          10,
+          8,
+          8
+        ]
+      },
+      "dopo": {
+        "stages": [
+          "FETCH",
+          "IXSCAN(prova_formazioni)"
+        ],
+        "nReturned": 92,
+        "totalKeysExamined": 1085,
+        "totalDocsExamined": 92,
+        "executionTimeMillis_mediana": 0,
+        "executionTimeMillis_runs": [
+          2,
+          0,
+          0
+        ]
       },
       "scelto": false
     },
@@ -715,11 +913,11 @@
         "nReturned": 20,
         "totalKeysExamined": 0,
         "totalDocsExamined": 30428,
-        "executionTimeMillis_mediana": 8,
+        "executionTimeMillis_mediana": 22,
         "executionTimeMillis_runs": [
-          10,
-          8,
-          8
+          26,
+          22,
+          15
         ]
       },
       "dopo": {
@@ -732,11 +930,11 @@
         "nReturned": 20,
         "totalKeysExamined": 1555,
         "totalDocsExamined": 1555,
-        "executionTimeMillis_mediana": 2,
+        "executionTimeMillis_mediana": 4,
         "executionTimeMillis_runs": [
-          3,
-          2,
-          1
+          7,
+          4,
+          4
         ]
       }
     },
@@ -861,7 +1059,7 @@
         "totalDocsExamined": 1335,
         "executionTimeMillis_mediana": 1,
         "executionTimeMillis_runs": [
-          4,
+          3,
           1,
           1
         ]
@@ -943,11 +1141,11 @@
           "nReturned": 10,
           "totalKeysExamined": 248,
           "totalDocsExamined": 174,
-          "executionTimeMillis_mediana": 1,
+          "executionTimeMillis_mediana": 0,
           "executionTimeMillis_runs": [
-            1,
-            1,
-            1
+            0,
+            0,
+            0
           ]
         },
         "E-S-R": {
@@ -991,7 +1189,7 @@
       "op": "OP3 (per area di nascita) / Q4",
       "collection": "players",
       "descrizione": "italiani nati al Sud e nelle isole con minuti effettivi in Serie A nel 2015/16",
-      "motivazione": "punti GeoJSON [lon, lat] sulla Terra: serve il 2dsphere (il 2d e' per il piano del campo)",
+      "motivazione": "$geoWithin funziona anche senza indice: il 2dsphere riduce i documenti letti",
       "comando": {
         "find": "players",
         "filter": {
@@ -1426,7 +1624,7 @@
         "totalDocsExamined": 1335,
         "executionTimeMillis_mediana": 1,
         "executionTimeMillis_runs": [
-          1,
+          2,
           1,
           1
         ]
@@ -1458,11 +1656,11 @@
         "nReturned": 57,
         "totalKeysExamined": 346,
         "totalDocsExamined": 346,
-        "executionTimeMillis_mediana": 1,
+        "executionTimeMillis_mediana": 3,
         "executionTimeMillis_runs": [
+          4,
           3,
-          1,
-          1
+          3
         ]
       }
     },
@@ -1509,11 +1707,11 @@
         "nReturned": 422,
         "totalKeysExamined": 0,
         "totalDocsExamined": 30428,
-        "executionTimeMillis_mediana": 7,
+        "executionTimeMillis_mediana": 6,
         "executionTimeMillis_runs": [
-          7,
-          7,
-          7
+          6,
+          6,
+          6
         ]
       },
       "dopo": {
@@ -1526,7 +1724,7 @@
         "totalDocsExamined": 422,
         "executionTimeMillis_mediana": 0,
         "executionTimeMillis_runs": [
-          0,
+          1,
           0,
           0
         ]
@@ -1537,7 +1735,7 @@
           "totalKeysExamined": 0,
           "collectionScans": 46,
           "indexesUsed": [],
-          "executionTimeMillisEstimate": 524
+          "executionTimeMillisEstimate": 496
         },
         "dopo": {
           "totalDocsExamined": 12412,
@@ -1546,7 +1744,7 @@
           "indexesUsed": [
             "op3_team_data"
           ],
-          "executionTimeMillisEstimate": 33
+          "executionTimeMillisEstimate": 41
         }
       }
     },
@@ -1557,39 +1755,39 @@
       "descrizione": "delete_many + insert_many degli eventi della partita 3753972",
       "senza_indici": {
         "eventi": 3683,
-        "delete_ms_mediana": 976.4,
-        "insert_ms_mediana": 80.8,
+        "delete_ms_mediana": 936.2,
+        "insert_ms_mediana": 93.7,
         "runs": [
           {
-            "delete_ms": 985.4,
-            "insert_ms": 80.8
+            "delete_ms": 932.1,
+            "insert_ms": 93.7
           },
           {
-            "delete_ms": 976.4,
-            "insert_ms": 90.5
+            "delete_ms": 939.6,
+            "insert_ms": 94.3
           },
           {
-            "delete_ms": 967.9,
-            "insert_ms": 75.8
+            "delete_ms": 936.2,
+            "insert_ms": 88.0
           }
         ]
       },
       "con_indici": {
         "eventi": 3683,
-        "delete_ms_mediana": 61.1,
-        "insert_ms_mediana": 105.9,
+        "delete_ms_mediana": 57.5,
+        "insert_ms_mediana": 99.9,
         "runs": [
           {
-            "delete_ms": 72.5,
-            "insert_ms": 105.9
+            "delete_ms": 63.3,
+            "insert_ms": 113.6
           },
           {
-            "delete_ms": 51.4,
-            "insert_ms": 113.7
+            "delete_ms": 56.0,
+            "insert_ms": 95.8
           },
           {
-            "delete_ms": 61.1,
-            "insert_ms": 105.6
+            "delete_ms": 57.5,
+            "insert_ms": 99.9
           }
         ]
       },
@@ -1598,25 +1796,26 @@
         "op2_player_type_date_index",
         "op5_match_index",
         "op4_loc2d_u23",
-        "tiri_team_date_parziale"
+        "tiri_type_team_date_parziale"
       ]
     }
   ],
   "dimensione_indici_finali_byte": {
     "events": {
-      "_id_": 247492608,
+      "_id_": 281526272,
       "op2_player_type_date_index": 43175936,
       "op5_match_index": 26927104,
-      "op4_loc2d_u23": 27766784,
-      "tiri_team_date_parziale": 274432
+      "op4_loc2d_u23": 28372992,
+      "tiri_type_team_date_parziale": 290816
     },
     "appearances": {
-      "_id_": 1019904,
+      "_id_": 983040,
+      "op5_presenze_match": 143360,
       "op3_comp_naz_eta": 540672,
       "op3_team_data": 376832
     },
     "players": {
-      "_id_": 53248,
+      "_id_": 49152,
       "q1_esr_naz_minuti_dob": 53248,
       "q4_nascita_2dsphere": 36864
     }

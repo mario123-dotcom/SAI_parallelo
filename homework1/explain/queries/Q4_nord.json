@@ -548,7 +548,7 @@
   "queryHash": "05A34B59",
   "planCacheShapeHash": "05A34B59",
   "planCacheKey": "E2C1122E",
-  "optimizationTimeMillis": 3,
+  "optimizationTimeMillis": 2,
   "maxIndexedOrSolutionsReached": false,
   "maxIndexedAndSolutionsReached": false,
   "maxScansToExplodeReached": false,
@@ -2344,7 +2344,7 @@
  "executionStats": {
   "executionSuccess": true,
   "nReturned": 111,
-  "executionTimeMillis": 3,
+  "executionTimeMillis": 2,
   "totalKeysExamined": 222,
   "totalDocsExamined": 205,
   "executionStages": {
@@ -3583,7 +3583,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798469539,
+    "t": 1798579933,
     "i": 24
    }
   },
@@ -3599,7 +3599,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798469539,
+   "t": 1798579933,
    "i": 24
   }
  }

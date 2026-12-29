@@ -81,7 +81,7 @@
   "indexFilterSet": false,
   "queryHash": "84E56010",
   "planCacheShapeHash": "84E56010",
-  "planCacheKey": "16F33828",
+  "planCacheKey": "27E928C6",
   "optimizationTimeMillis": 0,
   "maxIndexedOrSolutionsReached": false,
   "maxIndexedAndSolutionsReached": false,
@@ -219,20 +219,20 @@
  "executionStats": {
   "executionSuccess": true,
   "nReturned": 6333,
-  "executionTimeMillis": 557,
+  "executionTimeMillis": 540,
   "totalKeysExamined": 821316,
   "totalDocsExamined": 132694,
   "executionStages": {
    "isCached": false,
    "stage": "PROJECTION_DEFAULT",
    "nReturned": 6333,
-   "executionTimeMillisEstimate": 557,
+   "executionTimeMillisEstimate": 538,
    "works": 821317,
    "advanced": 6333,
    "needTime": 814983,
    "needYield": 0,
-   "saveState": 31,
-   "restoreState": 31,
+   "saveState": 27,
+   "restoreState": 27,
    "isEOF": 1,
    "transformBy": {
     "_id": 0,
@@ -315,13 +315,13 @@
      ]
     },
     "nReturned": 6333,
-    "executionTimeMillisEstimate": 517,
+    "executionTimeMillisEstimate": 518,
     "works": 821317,
     "advanced": 6333,
     "needTime": 814983,
     "needYield": 0,
-    "saveState": 31,
-    "restoreState": 31,
+    "saveState": 27,
+    "restoreState": 27,
     "isEOF": 1,
     "docsExamined": 132694,
     "alreadyHasObj": 0,
@@ -333,13 +333,13 @@
       }
      },
      "nReturned": 132694,
-     "executionTimeMillisEstimate": 174,
+     "executionTimeMillisEstimate": 165,
      "works": 821317,
      "advanced": 132694,
      "needTime": 688622,
      "needYield": 0,
-     "saveState": 31,
-     "restoreState": 31,
+     "saveState": 27,
+     "restoreState": 27,
      "isEOF": 1,
      "keyPattern": {
       "location": "2d",
@@ -459,7 +459,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798469539,
+    "t": 1798579933,
     "i": 24
    }
   },
@@ -475,7 +475,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798469539,
+   "t": 1798579933,
    "i": 24
   }
  }

@@ -67,20 +67,20 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 28890,
-     "executionTimeMillis": 38,
+     "executionTimeMillis": 37,
      "totalKeysExamined": 0,
      "totalDocsExamined": 30428,
      "executionStages": {
       "isCached": false,
       "stage": "PROJECTION_SIMPLE",
       "nReturned": 28890,
-      "executionTimeMillisEstimate": 8,
+      "executionTimeMillisEstimate": 1,
       "works": 30429,
       "advanced": 28890,
       "needTime": 1538,
       "needYield": 0,
-      "saveState": 11,
-      "restoreState": 11,
+      "saveState": 10,
+      "restoreState": 10,
       "isEOF": 1,
       "transformBy": {
        "age_at_match": 1,
@@ -109,13 +109,13 @@
         ]
        },
        "nReturned": 28890,
-       "executionTimeMillisEstimate": 0,
+       "executionTimeMillisEstimate": 1,
        "works": 30429,
        "advanced": 28890,
        "needTime": 1538,
        "needYield": 0,
-       "saveState": 11,
-       "restoreState": 11,
+       "saveState": 10,
+       "restoreState": 10,
        "isEOF": 1,
        "direction": "forward",
        "docsExamined": 30428
@@ -124,7 +124,7 @@
     }
    },
    "nReturned": 28890,
-   "executionTimeMillisEstimate": 21
+   "executionTimeMillisEstimate": 7
   },
   {
    "$set": {
@@ -225,7 +225,7 @@
     }
    },
    "nReturned": 28890,
-   "executionTimeMillisEstimate": 31
+   "executionTimeMillisEstimate": 30
   },
   {
    "$group": {
@@ -249,7 +249,7 @@
    "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
    "nReturned": 302,
-   "executionTimeMillisEstimate": 37
+   "executionTimeMillisEstimate": 30
   },
   {
    "$sort": {
@@ -262,7 +262,7 @@
    "spills": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 302,
-   "executionTimeMillisEstimate": 37
+   "executionTimeMillisEstimate": 30
   },
   {
    "$_internalSetWindowFields": {
@@ -285,7 +285,7 @@
    "maxTotalMemoryUsageBytes": 89442,
    "usedDisk": false,
    "nReturned": 302,
-   "executionTimeMillisEstimate": 37
+   "executionTimeMillisEstimate": 30
   },
   {
    "$group": {
@@ -337,7 +337,7 @@
    "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
    "nReturned": 20,
-   "executionTimeMillisEstimate": 37
+   "executionTimeMillisEstimate": 30
   },
   {
    "$sort": {
@@ -350,7 +350,7 @@
    "spills": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 20,
-   "executionTimeMillisEstimate": 37
+   "executionTimeMillisEstimate": 30
   },
   {
    "$_internalSetWindowFields": {
@@ -373,7 +373,7 @@
    "maxTotalMemoryUsageBytes": 7024,
    "usedDisk": false,
    "nReturned": 20,
-   "executionTimeMillisEstimate": 37
+   "executionTimeMillisEstimate": 30
   },
   {
    "$addFields": {
@@ -385,7 +385,7 @@
     }
    },
    "nReturned": 20,
-   "executionTimeMillisEstimate": 37
+   "executionTimeMillisEstimate": 30
   },
   {
    "$sort": {
@@ -398,7 +398,7 @@
    "spills": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 20,
-   "executionTimeMillisEstimate": 37
+   "executionTimeMillisEstimate": 30
   },
   {
    "$_internalSetWindowFields": {
@@ -421,7 +421,7 @@
    "maxTotalMemoryUsageBytes": 8088,
    "usedDisk": false,
    "nReturned": 20,
-   "executionTimeMillisEstimate": 37
+   "executionTimeMillisEstimate": 30
   },
   {
    "$project": {
@@ -429,7 +429,7 @@
     "_id": true
    },
    "nReturned": 20,
-   "executionTimeMillisEstimate": 37
+   "executionTimeMillisEstimate": 30
   },
   {
    "$project": {
@@ -553,7 +553,7 @@
     "_id": false
    },
    "nReturned": 20,
-   "executionTimeMillisEstimate": 37
+   "executionTimeMillisEstimate": 30
   },
   {
    "$sort": {
@@ -568,7 +568,7 @@
    "spills": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 20,
-   "executionTimeMillisEstimate": 37
+   "executionTimeMillisEstimate": 30
   }
  ],
  "queryShapeHash": "209661592E514009B124F629F9D0AEC81A91DE73967AF4D9F05C6BCE51BAF79D",
@@ -862,7 +862,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798469539,
+    "t": 1798579933,
     "i": 24
    }
   },
@@ -878,7 +878,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798469539,
+   "t": 1798579933,
    "i": 24
   }
  }

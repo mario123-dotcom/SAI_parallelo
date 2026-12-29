@@ -1,0 +1,258 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "dms_giovani.matches",
+    "parsedQuery": {
+      "lineups.player_id": {
+        "$in": [
+          3049,
+          3057,
+          3085,
+          3262,
+          3290,
+          3304,
+          3340,
+          3341,
+          3343,
+          3344,
+          3345,
+          3346,
+          3347,
+          3449,
+          3462,
+          3463,
+          3605,
+          3608,
+          3644,
+          3807,
+          3944,
+          3973,
+          4631,
+          4726,
+          4822,
+          6409,
+          7063,
+          9627,
+          13248,
+          13573,
+          15996,
+          20521,
+          24888,
+          29382,
+          40218,
+          49142
+        ]
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "C05B3D15",
+    "planCacheShapeHash": "C05B3D15",
+    "planCacheKey": "94AAA0F1",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "lineups.player_id": {
+          "$in": [
+            3049,
+            3057,
+            3085,
+            3262,
+            3290,
+            3304,
+            3340,
+            3341,
+            3343,
+            3344,
+            3345,
+            3346,
+            3347,
+            3449,
+            3462,
+            3463,
+            3605,
+            3608,
+            3644,
+            3807,
+            3944,
+            3973,
+            4631,
+            4726,
+            4822,
+            6409,
+            7063,
+            9627,
+            13248,
+            13573,
+            15996,
+            20521,
+            24888,
+            29382,
+            40218,
+            49142
+          ]
+        }
+      },
+      "direction": "forward"
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 92,
+    "executionTimeMillis": 8,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 760,
+    "executionStages": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "lineups.player_id": {
+          "$in": [
+            3049,
+            3057,
+            3085,
+            3262,
+            3290,
+            3304,
+            3340,
+            3341,
+            3343,
+            3344,
+            3345,
+            3346,
+            3347,
+            3449,
+            3462,
+            3463,
+            3605,
+            3608,
+            3644,
+            3807,
+            3944,
+            3973,
+            4631,
+            4726,
+            4822,
+            6409,
+            7063,
+            9627,
+            13248,
+            13573,
+            15996,
+            20521,
+            24888,
+            29382,
+            40218,
+            49142
+          ]
+        }
+      },
+      "nReturned": 92,
+      "executionTimeMillisEstimate": 6,
+      "works": 761,
+      "advanced": 92,
+      "needTime": 668,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "direction": "forward",
+      "docsExamined": 760
+    }
+  },
+  "queryShapeHash": "FCE848BE66F64E7C0F5CAEE966E068B4C13EED90541B112361D84E7A1DA28A39",
+  "command": {
+    "find": "matches",
+    "filter": {
+      "lineups.player_id": {
+        "$in": [
+          3049,
+          3057,
+          3085,
+          3262,
+          3290,
+          3304,
+          3340,
+          3341,
+          3343,
+          3344,
+          3345,
+          3346,
+          3347,
+          3449,
+          3462,
+          3463,
+          3605,
+          3608,
+          3644,
+          3807,
+          3944,
+          3973,
+          4631,
+          4726,
+          4822,
+          6409,
+          7063,
+          9627,
+          13248,
+          13573,
+          15996,
+          20521,
+          24888,
+          29382,
+          40218,
+          49142
+        ]
+      }
+    },
+    "$db": "dms_giovani"
+  },
+  "serverInfo": {
+    "host": "armann",
+    "port": 27017,
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1798579915,
+        "i": 6
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1798579915,
+      "i": 6
+    }
+  }
+}

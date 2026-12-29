@@ -10,7 +10,10 @@ Ogni explain e' ripetuto 3 volte: si salva l'ultimo, la mediana dei tempi va nel
   op2           eventi di un giocatore e di un tipo in ordine     {player.id, type, match_date, index}
   op5           eventi di una partita in ordine                   {match_id, index}
   op4           palloni ricevuti in area dagli U23: {location 2d, type} contro {location 2d, player.u23}
-  tiri          tiri di una squadra in un periodo                 {team.id, match_date}, parziale
+  op5_presenze  presenze di una partita                           {match_id} su appearances
+  op5_formazioni  partite dei giocatori di una formazione         {lineups.player_id}, misurato ed eliminato
+  tiri          tiri di una squadra in un periodo                 {type, team.id, match_date}, parziale
+  a4_tiri       tutti i tiri (filtro di A4), con lo stesso indice parziale
   scartato      {type}, misurato ed eliminato
   op3           minuti degli U23 italiani per squadra             {competition, nationality, age_at_match}
   q1_esr        classifica U21: E-S-R contro E-R-S                {nationality, season_totals.minutes, wikidata.dob}
@@ -282,15 +285,28 @@ def main() -> int:
                     "motivazione": "documenta perche' l'indice 2d non serve A4: il filtro sui tiri non e' nell'indice",
                     "comando": a4_geo, "indici": [], "misura": a4_s})
 
-    # --- tiri: indice parziale contro indice completo sugli stessi campi
+    # --- tiri: indice parziale contro indice completo su {team.id, match_date}. type e' costante nell'indice
+    #     parziale, ma sta in testa perche' A4 filtra i tiri senza la squadra: un indice composto si usa dal primo campo
+    a4_flt = {"find": "events", "filter": {"type": "Shot", "shot.type": {"$ne": "Penalty"}}}
+    print("\n[a4_tiri] tutti i tiri esclusi i rigori, senza l'indice parziale")
+    expl, a4_before = explain(db, a4_flt)
+    save("a4_tiri_prima", expl)
+    print(fmt_row("prima", a4_before))
     qs = {"find": "events", "filter": {"type": "Shot", "team.id": juve,
                                        "match_date": {"$gte": datetime(2016, 1, 1, tzinfo=timezone.utc)}},
           "projection": {"player.name": 1, "location": 1, "shot.statsbomb_xg": 1, "shot.outcome": 1}}
     res = experiment("tiri", "OP2 (tiri di una squadra in un periodo)", "events", qs,
-                     [([("team.id", ASCENDING), ("match_date", ASCENDING)],
-                       {"name": "tiri_team_date_parziale", "partialFilterExpression": {"type": "Shot"}})],
+                     [([("type", ASCENDING), ("team.id", ASCENDING), ("match_date", ASCENDING)],
+                       {"name": "tiri_type_team_date_parziale", "partialFilterExpression": {"type": "Shot"}})],
                      "tiri della Juventus nel girone di ritorno - indice parziale",
                      "solo ~1 evento su 100 e' un tiro: l'indice parziale contiene solo quelli")
+    expl, a4_after = explain(db, a4_flt)
+    save("a4_tiri_dopo", expl)
+    print(fmt_row("A4", a4_after))
+    results.append({"id": "a4_tiri", "op": "OP4 (distanza dei tiri) / A4", "collection": "events",
+                    "descrizione": "tutti i tiri esclusi i rigori - stesso indice parziale di OP2",
+                    "motivazione": "A4 non filtra per squadra: usa il primo campo dell'indice, type",
+                    "comando": a4_flt, "indici": [], "prima": a4_before, "dopo": a4_after})
     db.events.create_index([("team.id", ASCENDING), ("match_date", ASCENDING)], name="tmp_team_date_completo")
     sizes = index_sizes(db, "events")
     # stessa query con l'indice completo: legge tutti gli eventi della squadra nel periodo, non solo i tiri
@@ -301,7 +317,7 @@ def main() -> int:
     expl, both = explain(db, qs)
     res["scelta_planner_con_entrambi"] = both
     print(fmt_row("plann.", both))
-    res["dimensione_parziale_byte"] = sizes["tiri_team_date_parziale"]
+    res["dimensione_parziale_byte"] = sizes["tiri_type_team_date_parziale"]
     res["dimensione_completo_byte"] = sizes["tmp_team_date_completo"]
     db.events.drop_index("tmp_team_date_completo")
     print(f"    dimensione: parziale {res['dimensione_parziale_byte'] / 1e6:.2f} MB, "
@@ -331,6 +347,25 @@ def main() -> int:
     res["tipi_comuni"] = {"comando": q_common, "prima": common_before, "dopo": common_after}
     print(fmt_row("dopo", common_after) + f"  (piani alternativi: {common_after['piani_scartati_dal_planner']})")
     db.events.drop_index("scartato_type")
+    res["scelto"] = False
+
+    # --- OP5: le presenze della partita, cancellate e poi rilette durante la ricarica
+    experiment(
+        "op5_presenze", "OP5", "appearances",
+        {"find": "appearances", "filter": {"match_id": match_id}},
+        [([("match_id", ASCENDING)], {"name": "op5_presenze_match"})],
+        "presenze di una partita (cancellazione e rilettura durante la ricarica)",
+        "riferimento alla partita nella collezione di giunzione; OP5 lo cerca due volte")
+
+    # --- OP5/OP6: partite in cui compaiono i giocatori della formazione, per ricalcolare i totali stagionali
+    pids = db.matches.distinct("lineups.player_id", {"_id": match_id})
+    res = experiment(
+        "op5_formazioni", "OP5, OP6", "matches",
+        {"find": "matches", "filter": {"lineups.player_id": {"$in": pids}}},
+        [([("lineups.player_id", ASCENDING)], {"name": "prova_formazioni"})],
+        "partite dei giocatori di una formazione",
+        "indice multikey su un array: una voce per giocatore e partita")
+    db.matches.drop_index("prova_formazioni")
     res["scelto"] = False
 
     # --- OP3: aggregation del cruscotto
@@ -406,7 +441,7 @@ def main() -> int:
             "q4_2dsphere", "OP3 (per area di nascita) / Q4", "players", q4,
             [([("wikidata.birth_location", "2dsphere")], {"name": "q4_nascita_2dsphere"})],
             "italiani nati al Sud e nelle isole con minuti effettivi in Serie A nel 2015/16",
-            "punti GeoJSON [lon, lat] sulla Terra: serve il 2dsphere (il 2d e' per il piano del campo)",
+            "$geoWithin funziona anche senza indice: il 2dsphere riduce i documenti letti",
             before_cmd=dict(q4, hint={"$natural": 1}))
         res_q4["senza_2dsphere_planner"] = q4_other
     else:

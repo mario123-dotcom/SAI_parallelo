@@ -15,7 +15,7 @@
     "indexFilterSet": false,
     "queryHash": "C1DA9CCA",
     "planCacheShapeHash": "C1DA9CCA",
-    "planCacheKey": "E8F99396",
+    "planCacheKey": "1A7CC3DD",
     "optimizationTimeMillis": 0,
     "maxIndexedOrSolutionsReached": false,
     "maxIndexedAndSolutionsReached": false,
@@ -54,33 +54,33 @@
   "executionStats": {
     "executionSuccess": true,
     "nReturned": 2244576,
-    "executionTimeMillis": 1685,
+    "executionTimeMillis": 1653,
     "totalKeysExamined": 2244580,
     "totalDocsExamined": 2244576,
     "executionStages": {
       "isCached": false,
       "stage": "FETCH",
       "nReturned": 2244576,
-      "executionTimeMillisEstimate": 1601,
+      "executionTimeMillisEstimate": 1645,
       "works": 2244580,
       "advanced": 2244576,
       "needTime": 3,
       "needYield": 0,
-      "saveState": 90,
-      "restoreState": 90,
+      "saveState": 91,
+      "restoreState": 91,
       "isEOF": 1,
       "docsExamined": 2244576,
       "alreadyHasObj": 0,
       "inputStage": {
         "stage": "IXSCAN",
         "nReturned": 2244576,
-        "executionTimeMillisEstimate": 502,
+        "executionTimeMillisEstimate": 521,
         "works": 2244580,
         "advanced": 2244576,
         "needTime": 3,
         "needYield": 0,
-        "saveState": 90,
-        "restoreState": 90,
+        "saveState": 91,
+        "restoreState": 91,
         "isEOF": 1,
         "keyPattern": {
           "type": 1
@@ -147,7 +147,7 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798469494,
+        "t": 1798579908,
         "i": 3
       }
     },
@@ -163,7 +163,7 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798469494,
+      "t": 1798579908,
       "i": 3
     }
   }

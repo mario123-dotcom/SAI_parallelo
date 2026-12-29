@@ -862,7 +862,7 @@
       "isCached": false,
       "stage": "SORT",
       "nReturned": 57,
-      "executionTimeMillisEstimate": 2,
+      "executionTimeMillisEstimate": 0,
       "works": 1394,
       "advanced": 57,
       "needTime": 1336,
@@ -882,7 +882,7 @@
       "inputStage": {
         "stage": "PROJECTION_DEFAULT",
         "nReturned": 57,
-        "executionTimeMillisEstimate": 2,
+        "executionTimeMillisEstimate": 0,
         "works": 1336,
         "advanced": 57,
         "needTime": 1278,
@@ -1308,7 +1308,7 @@
             ]
           },
           "nReturned": 57,
-          "executionTimeMillisEstimate": 2,
+          "executionTimeMillisEstimate": 0,
           "works": 1336,
           "advanced": 57,
           "needTime": 1278,
@@ -1760,8 +1760,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798469502,
-        "i": 17
+        "t": 1798579915,
+        "i": 28
       }
     },
     "signature": {
@@ -1776,8 +1776,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798469502,
-      "i": 17
+      "t": 1798579915,
+      "i": 28
     }
   }
 }

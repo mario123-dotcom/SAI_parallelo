@@ -1,0 +1,200 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "dms_giovani.events",
+    "parsedQuery": {
+      "$and": [
+        {
+          "type": {
+            "$eq": "Shot"
+          }
+        },
+        {
+          "shot.type": {
+            "$not": {
+              "$eq": "Penalty"
+            }
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "1CD7E536",
+    "planCacheShapeHash": "1CD7E536",
+    "planCacheKey": "15250A90",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "FETCH",
+      "filter": {
+        "shot.type": {
+          "$not": {
+            "$eq": "Penalty"
+          }
+        }
+      },
+      "inputStage": {
+        "stage": "IXSCAN",
+        "keyPattern": {
+          "type": 1,
+          "team.id": 1,
+          "match_date": 1
+        },
+        "indexName": "tiri_type_team_date_parziale",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "type": [],
+          "team.id": [],
+          "match_date": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": true,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "type": [
+            "[\"Shot\", \"Shot\"]"
+          ],
+          "team.id": [
+            "[MinKey, MaxKey]"
+          ],
+          "match_date": [
+            "[MinKey, MaxKey]"
+          ]
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 19693,
+    "executionTimeMillis": 43,
+    "totalKeysExamined": 19905,
+    "totalDocsExamined": 19905,
+    "executionStages": {
+      "isCached": false,
+      "stage": "FETCH",
+      "filter": {
+        "shot.type": {
+          "$not": {
+            "$eq": "Penalty"
+          }
+        }
+      },
+      "nReturned": 19693,
+      "executionTimeMillisEstimate": 39,
+      "works": 19906,
+      "advanced": 19693,
+      "needTime": 212,
+      "needYield": 0,
+      "saveState": 2,
+      "restoreState": 2,
+      "isEOF": 1,
+      "docsExamined": 19905,
+      "alreadyHasObj": 0,
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 19905,
+        "executionTimeMillisEstimate": 0,
+        "works": 19906,
+        "advanced": 19905,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 2,
+        "restoreState": 2,
+        "isEOF": 1,
+        "keyPattern": {
+          "type": 1,
+          "team.id": 1,
+          "match_date": 1
+        },
+        "indexName": "tiri_type_team_date_parziale",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "type": [],
+          "team.id": [],
+          "match_date": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": true,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "type": [
+            "[\"Shot\", \"Shot\"]"
+          ],
+          "team.id": [
+            "[MinKey, MaxKey]"
+          ],
+          "match_date": [
+            "[MinKey, MaxKey]"
+          ]
+        },
+        "keysExamined": 19905,
+        "seeks": 1,
+        "dupsTested": 0,
+        "dupsDropped": 0
+      }
+    }
+  },
+  "queryShapeHash": "42F63F8F2FF929919FE80D7EA45B40E730F92EF52EE3B5667DD64BE871CD0DE9",
+  "command": {
+    "find": "events",
+    "filter": {
+      "type": "Shot",
+      "shot.type": {
+        "$ne": "Penalty"
+      }
+    },
+    "$db": "dms_giovani"
+  },
+  "serverInfo": {
+    "host": "armann",
+    "port": 27017,
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1798579897,
+        "i": 3
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1798579897,
+      "i": 3
+    }
+  }
+}
