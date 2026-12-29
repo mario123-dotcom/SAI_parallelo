@@ -68,7 +68,7 @@ Il criterio seguito è: diventa **nodo** ciò da cui parte o passa un attraversa
 **Elemento del dominio 6: Club – Partita**
 
 - **Scelta (nodo / relazione / proprietà / label):** relazione `(:Club)-[:DISPUTA]->(:Partita)`, due per partita, con casa o trasferta, gol, nome della squadra e allenatori di quella gara.
-- **Alternativa scartata:** due tipi di relazione, `CASA` e `TRASFERTA`. OP1 vuole sempre entrambe le squadre e dovrebbe nominarli tutti e due. Scartata anche una relazione tra allenatore e partita: OP1 mostra solo i nomi. Non basta nemmeno `HA_ALLENATO`, perché alcune partite hanno due allenatori o nessuno.
+- **Alternativa scartata:** due tipi di relazione, `CASA` e `TRASFERTA`. OP1 vuole sempre entrambe le squadre e dovrebbe nominarli tutti e due. Scartata anche una relazione tra allenatore e partita: a OP1 bastano id e nome. Non basta nemmeno `HA_ALLENATO`, perché alcune partite hanno due allenatori o nessuno.
 - **Operazioni che motivano la scelta:** OP1.
 - **Rischio al crescere dei dati (supernodi):** un club aggiunge 38 relazioni a stagione, una crescita lenta. I nomi degli allenatori sono copie da tenere allineate.
 
@@ -78,7 +78,7 @@ Il criterio seguito è: diventa **nodo** ciò da cui parte o passa un attraversa
 
 - **Scelta (nodo / relazione / proprietà / label):** nodo `:Allenatore` e relazione `(:Allenatore)-[:HA_ALLENATO]->(:Club)` con date e numero di partite. Un allenatore richiamato ha due relazioni con lo stesso club.
 - **Alternativa scartata:** l'allenatore come proprietà del club, come in `manager_spells`. Non si potrebbe passare da un club all'altro attraverso chi li ha guidati.
-- **Operazioni che motivano la scelta:** OP8
+- **Operazioni che motivano la scelta:** nessuna delle sette. L'elemento è nel grafo per rappresentare lo stesso dominio dell'homework 1 e per domande future, ad esempio i minuti dei giovani per allenatore (pipeline A5).
 - **Rischio al crescere dei dati (supernodi):** nullo per `HA_ALLENATO`, al massimo 3 relazioni per allenatore.
 
 ---
@@ -275,7 +275,7 @@ _«Se i dati sono collegati, il grafo è sempre più veloce.»_ Nel nostro caso 
 
 Parti in cui è stata usata l'AI:
 
-Per le parti più tecniche come script di import, test di equivalenza, misure automatiche e figura di OP10 è stato utile l'utilizzo di strumenti di AI. Ci hanno aiutato nelle query MongoDB dell'homework 2 e nel cercare le voci di nazionale mancanti in Wikidata.
+Per le parti più tecniche come script di import, test di equivalenza, misure automatiche e figura di OP10 è stato utile l'utilizzo di strumenti di AI. Ci hanno aiutato anche nelle query dell'homework 2 e nel cercare le voci di nazionale mancanti in Wikidata.
 
 Un suggerimento rifiutato e perché:
 

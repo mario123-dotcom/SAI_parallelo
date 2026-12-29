@@ -44,7 +44,7 @@ Il criterio seguito è: si **incorpora** (embedding) ciò che si legge sempre in
 **Relazione 2: Partita – Giocatore (formazioni)**
 - **Cardinalità:** N:M con attributi propri: minuti, ruoli con orari, cartellini.
 - **Scelta:** ibrida. In `matches` la formazione è incorporata: l'operazione OP1 la legge insieme alla gara. La collezione `appearances` ha invece una riga per ogni coppia partita–giocatore, con età e nazionalità già calcolate, su cui lavora OP3.
-- **Alternativa scartata:** tenere la formazione solo dentro matches. A ogni richiesta OP3 dovrebbe srotolare le formazioni di tutte le partite ($unwind) e cercare in players la data di nascita di ogni giocatore ($lookup) per calcolarne l'età: un join ripetuto in OP3.
+- **Alternativa scartata:** tenere la formazione solo dentro matches. A ogni richiesta OP3 dovrebbe srotolare le formazioni di tutte le partite ($unwind) e cercare in players la data di nascita di ogni giocatore ($lookup) per calcolarne l'età.
 - **Operazioni che motivano la scelta:** OP1, OP3, OP5.
 - **Rischio al crescere dei dati:** l'array delle formazioni ha un limite naturale (al massimo 47 giocatori). Il prezzo è la duplicazione: `appearances` ripete `matches.lineups`. Non la correggiamo a mano: la rigeneriamo dalla formazione ogni volta che una partita cambia (OP5).
 - **Esempio:** `matches`, `appearances`.
@@ -384,7 +384,7 @@ db.players.find({ _id: { $in: inSerieA }, nationality: "Italy",
 
 | Stage | Ruolo |
 |-------|----------------|
-| `$match` | seleziona la stagione ed esclude le presenze da portiere (positions: {$ne: "Goalkeeper"}): ne gioca uno solo per squadra, e un portiere giovane come Donnarumma falserebbe la quota |
+| `$match` | seleziona la stagione ed esclude le presenze da portiere (`positions: {$ne: "Goalkeeper"}`): ne gioca uno solo per squadra, e un portiere giovane come Donnarumma falserebbe la quota |
 | `$group` | per squadra: minuti totali, minuti U23, minuti U23 di casa (`$cond`) |
 | `$project` | calcola le quote percentuali |
 | `$sort` | ordina per campionato e quota |
