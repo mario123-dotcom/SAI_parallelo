@@ -1,4 +1,4 @@
-OP1 - senza partita_id: 1905 db hits, 2 righe, mediana 1.4 ms (min 1.0, max 5.3)
+OP1 - senza partita_id: 1905 db hits, 2 righe, mediana 1.4 ms (min 1.0, max 6.0)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  data, squadra, team_id, casa, gol, allenatori, formazione

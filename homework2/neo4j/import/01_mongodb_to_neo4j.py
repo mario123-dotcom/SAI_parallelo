@@ -2,7 +2,7 @@
 """
 Costruisce il grafo Neo4j leggendo il database MongoDB dell'homework 1.
 
-Prerequisiti: MongoDB con dms_giovani, le collezioni tiri e tocchi_zone (mongodb/00_tiri.js e 00_tocchi_zone.js), Neo4j acceso.
+Prerequisiti: MongoDB con dms_giovani, le collezioni tiri, tocchi_zone e allenatori_giocatore (mongodb/00_*.js), Neo4j acceso.
 Ordine: vincoli, nodi, relazioni, confronto dei conteggi con MongoDB.
 Se il database Neo4j contiene gia' dei dati lo script si ferma: --ricrea li CANCELLA e riparte.
 
@@ -37,6 +37,7 @@ RELAZIONI = {
     "CONVOCATO": "MATCH (a:Giocatore {id: r.da}) MATCH (b:Nazionale {qid: r.a}) CREATE (a)-[x:CONVOCATO]->(b)",
     "DISPUTA": "MATCH (a:Club {qid: r.da}) MATCH (b:Partita {id: r.a}) CREATE (a)-[x:DISPUTA]->(b)",
     "HA_ALLENATO": "MATCH (a:Allenatore {id: r.da}) MATCH (b:Club {qid: r.a}) CREATE (a)-[x:HA_ALLENATO]->(b)",
+    "ALLENATO_DA": "MATCH (a:Giocatore {id: r.da}) MATCH (b:Allenatore {id: r.a}) CREATE (a)-[x:ALLENATO_DA]->(b)",
     "TIRA": "MATCH (a:Giocatore {id: r.da}) MATCH (b:Tiro {id: r.a}) CREATE (a)-[x:TIRA]->(b)",
     "ESEGUE": "MATCH (a:Giocatore {id: r.da}) MATCH (b:Passaggio {id: r.a}) CREATE (a)-[x:ESEGUE]->(b)",
     "PORTA_A:Passaggio": "MATCH (a:Passaggio {id: r.da}) MATCH (b:Passaggio {id: r.a}) CREATE (a)-[x:PORTA_A]->(b)",
@@ -127,6 +128,7 @@ def estrai(db):
             for c in s["coach_ids"]:
                 rel["HA_ALLENATO"].append({"da": c, "a": t["wikidata_qid"], "p": {
                     "dal": giorno(s["from"]), "al": giorno(s["to"]), "partite": s["matches"]}})
+    rel["ALLENATO_DA"] = [{"da": g["_id"], "a": c, "p": {}} for g in db.allenatori_giocatore.find() for c in g["allenatori"]]
     return nodi, rel
 
 
@@ -159,9 +161,9 @@ def main() -> int:
     args = ap.parse_args()
 
     db = MongoClient(args.mongo, serverSelectionTimeoutMS=5000)[args.db]
-    for nome in ("tiri", "tocchi_zone"):
+    for nome, script in (("tiri", "00_tiri"), ("tocchi_zone", "00_tocchi_zone"), ("allenatori_giocatore", "00_allenatori")):
         if not db[nome].estimated_document_count():
-            print(f"Manca la collezione {nome}: eseguire prima mongodb/00_{nome}.js")
+            print(f"Manca la collezione {nome}: eseguire prima mongodb/{script}.js")
             return 2
     print("Lettura da MongoDB...")
     nodi, rel = estrai(db)

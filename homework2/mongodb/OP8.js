@@ -1,42 +1,79 @@
-// OP8 - Catena di carriera piu' corta tra Berardi e Kane, due Under 23 del 2015/16: li uniscono i club
-// in cui hanno giocato, su tutta la carriera e non solo nel 2015/16.
-// Contano solo le voci con almeno una presenza. Essere passati dallo stesso club non vuol dire averci giocato insieme.
-// $graphLookup non puo' controllare club e presenze sulla STESSA voce dell'array career:
-// la ricerca si fa nell'applicazione, con una query $elemMatch per ogni livello.
-// Per questo non c'e' un unico explain: si salva quello della query di un livello e si conta il numero di query.
+// OP8 - Quanti allenatori separano Berardi e Kane, due Under 23 del 2015/16.
+// Due giocatori sono vicini se lo stesso allenatore li ha guidati entrambi: nel 2015/16 in campo, negli altri anni in rosa.
+// Le coppie sono in allenatori_giocatore, creata da 00_allenatori.js.
 load(__dirname + "/comune.js");
-const NOME = "OP8";
-const giocate = p => p.career.filter(v => v.apps > 0 && !nazionale(v));
+const NOME = "OP8", COLLEZIONE = "allenatori_giocatore";
+const DA = "Domenico Berardi", A = "Harry Kane";
+const MASSIMO = 5;   // allenatori al massimo, come ALLENATO_DA*..10
+
+// Ricerca per livelli nell'applicazione: parte dai due giocatori e si ferma appena i due lati hanno un allenatore in comune.
+// Ogni livello e' una query, e si allarga sempre il lato con meno allenatori da seguire.
+let query = [];
+const cerca = (collezione, filtro, campi = {}) => { query.push([collezione, filtro]); return db[collezione].find(filtro, campi).toArray(); };
 const esegui = () => {
-  const campi = { name: 1, career: 1 };
-  const a = db.players.findOne({ name: "Domenico Berardi" }, campi), b = db.players.findOne({ name: "Harry Kane" }, campi);
-  const visti = new Map([[a._id, null]]), clubVisti = new Set();
-  let livello = [a], query = 2, club = 0;
-  while (livello.length && club < 6 && !visti.has(b._id)) {
-    const nuovi = new Map();
-    for (const p of livello) for (const v of giocate(p)) if (!clubVisti.has(v.club_qid)) { clubVisti.add(v.club_qid); nuovi.set(v.club_qid, [p, v.club, v.club_qid]); }
-    if (!nuovi.size) break;
-    club++; query++;
-    const trovati = db.players.find({ career: { $elemMatch: { club_qid: { $in: [...nuovi.keys()] }, apps: { $gt: 0 } } } }, campi).toArray();
-    livello = trovati.filter(p => !visti.has(p._id));
-    for (const p of livello) { const v = giocate(p).find(x => nuovi.has(x.club_qid)); if (v) visti.set(p._id, { nome: p.name, da: nuovi.get(v.club_qid) }); }
-    livello = livello.filter(p => visti.has(p._id));
+  query = [];
+  const estremi = cerca(COLLEZIONE, { nome: { $in: [DA, A] } });
+  // giocatori: da quale allenatore ci si arriva; allenatori: da quale giocatore; fronte: allenatori dell'ultimo livello
+  const lati = [DA, A].map(nome => {
+    const g = estremi.find(x => x.nome === nome);
+    return { giocatori: new Map([[g._id, { nome, da: null }]]), allenatori: new Map(g.allenatori.map(c => [c, g._id])), fronte: g.allenatori };
+  });
+  let allenatori = 1, comune;
+  while ((comune = lati[0].fronte.find(c => lati[1].fronte.includes(c))) === undefined) {
+    const lato = lati[0].fronte.length <= lati[1].fronte.length ? lati[0] : lati[1];
+    if (!lato.fronte.length || ++allenatori > MASSIMO) return null;
+    const nuovi = [];
+    for (const g of cerca(COLLEZIONE, { allenatori: { $in: lato.fronte } })) {
+      if (lato.giocatori.has(g._id)) continue;
+      lato.giocatori.set(g._id, { nome: g.nome, da: g.allenatori.find(c => lato.fronte.includes(c)) });
+      for (const c of g.allenatori) if (!lato.allenatori.has(c)) { lato.allenatori.set(c, g._id); nuovi.push(c); }
+    }
+    lato.fronte = nuovi;
   }
-  if (!visti.has(b._id)) return null;
-  const catena = [b.name], ids = [b._id];
-  for (let x = visti.get(b._id); x; x = visti.get(x.da[0]._id)) {
-    catena.unshift(x.da[0].name, x.da[1]);
-    ids.unshift(x.da[0]._id, x.da[2]);
-  }
-  return { club_intermedi: club, query, catena, ids };
+  // dall'allenatore in comune si torna indietro verso i due giocatori
+  const [inizio, fine] = lati.map(lato => {
+    const passi = [];
+    for (let c = comune; c !== null;) {
+      const id = lato.allenatori.get(c), g = lato.giocatori.get(id);
+      passi.push([id, g.nome]);
+      if ((c = g.da) !== null) passi.push([c]);
+    }
+    return passi;
+  });
+  const passi = [...inizio.reverse(), [comune], ...fine], ids = passi.map(p => p[0]);
+  const nomi = new Map(cerca("coaches", { _id: { $in: ids.filter((_, i) => i % 2) } }, { name: 1 }).map(c => [c._id, c.name]));
+  return { allenatori, catena: passi.map(([id, nome]) => nome ?? nomi.get(id)), ids };
 };
 
-// explain della query del primo livello: le altre hanno la stessa forma, con piu' club nella lista $in
-const spiega = () => {
-  const club = giocate(db.players.findOne({ name: "Domenico Berardi" })).map(v => v.club_qid);
-  return db.players.find({ career: { $elemMatch: { club_qid: { $in: club }, apps: { $gt: 0 } } } }, { name: 1, career: 1 }).explain("executionStats");
-};
-avvia({ nome: NOME, collezione: "players", esegui, spiega, mostra: r => {
-  print(r ? `${r.club_intermedi} club intermedi: ${r.catena.join(" -> ")}` : "nessun cammino entro 6 club");
-  if (r) print(`query eseguite: ${r.query}`);
+// Alternativa in una sola query: $graphLookup parte da un lato solo e non si ferma all'arrivo, quindi visita tutta la rete
+const pipeline = [
+  { $match: { nome: DA } },
+  { $graphLookup: { from: COLLEZIONE, startWith: "$allenatori", connectFromField: "allenatori", connectToField: "allenatori",
+                    as: "rete", maxDepth: MASSIMO - 1, depthField: "passo" } },
+  { $set: { arrivo: { $first: { $filter: { input: "$rete", cond: { $eq: ["$$this.nome", A] } } } } } },
+  { $match: { arrivo: { $exists: true } } },
+  // dall'arrivo si torna indietro: a ogni passo un giocatore piu' vicino alla partenza, con un allenatore in comune
+  { $project: { giocatori: { $concatArrays: [[{ _id: "$_id", nome: "$nome", allenatori: "$allenatori" }],
+      { $reduce: { input: { $reverseArray: { $range: [0, "$arrivo.passo"] } }, initialValue: ["$arrivo"],
+        in: { $concatArrays: [[{ $first: { $filter: { input: "$rete", as: "g", cond: { $and: [{ $eq: ["$$g.passo", "$$this"] },
+          { $ne: [{ $setIntersection: ["$$g.allenatori", { $first: "$$value.allenatori" }] }, []] }] } } } }], "$$value"] } } }] } } },
+  { $set: { guide: { $map: { input: { $range: [1, { $size: "$giocatori" }] }, as: "i", in: { $min: { $setIntersection: [
+      { $getField: { field: "allenatori", input: { $arrayElemAt: ["$giocatori", { $subtract: ["$$i", 1] }] } } },
+      { $getField: { field: "allenatori", input: { $arrayElemAt: ["$giocatori", "$$i"] } } }] } } } } } },
+  { $lookup: { from: "coaches", localField: "guide", foreignField: "_id", as: "nomi", pipeline: [{ $project: { name: 1 } }] } },
+  // giocatori e allenatori alternati, come nel cammino di Neo4j
+  { $set: { passi: { $reduce: { input: { $range: [0, { $size: "$guide" }] }, initialValue: [{ $first: "$giocatori" }],
+      in: { $concatArrays: ["$$value", { $map: { input: { $filter: { input: "$nomi", as: "c", cond: { $eq: ["$$c._id", { $arrayElemAt: ["$guide", "$$this"] }] } } },
+                                                in: { _id: "$$this._id", nome: "$$this.name" } } },
+                            [{ $arrayElemAt: ["$giocatori", { $add: ["$$this", 1] }] }]] } } } } },
+  { $project: { _id: 0, allenatori: { $size: "$guide" }, catena: "$passi.nome", ids: "$passi._id" } }
+];
+
+// explain di tutte le query della ricerca per livelli e di $graphLookup
+const spiega = () => ({ livelli: query.map(([collezione, filtro]) => db[collezione].find(filtro).explain("executionStats")),
+                        graphLookup: db[COLLEZIONE].explain("executionStats").aggregate(pipeline) });
+const riga = r => r ? `${r.allenatori} allenatori: ${r.catena.join(" -> ")}` : `nessun cammino entro ${MASSIMO} allenatori`;
+avvia({ nome: NOME, collezione: COLLEZIONE, pipeline, esegui, spiega, mostra: r => {
+  print(`per livelli, ${query.length} query: ${riga(r)}`);
+  print(`$graphLookup: ${riga(db[COLLEZIONE].aggregate(pipeline).toArray()[0])}`);
 } });

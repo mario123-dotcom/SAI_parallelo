@@ -1,8 +1,8 @@
-OP11 - senza giocatore_nome: 197345 db hits, 2 righe, mediana 37.5 ms (min 36.4, max 40.1)
+OP11 - senza giocatore_nome: 197368 db hits, 2 righe, mediana 40.6 ms (min 38.5, max 56.9)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  giocatore, simili
-  Projection                                             2          0  anon_54[..$autoint_8] AS simili
+  Projection                                             2          0  anon_74[..$autoint_8] AS simili
     Sort                                                 2          0  giocatore ASC
       EagerAggregation                                   2         74  cache[x.nome] AS giocatore, collect({nome: coalesce(g.soprannome, cache[g.nome]), somiglianza: round(somiglian
         Sort                                            37          0  somiglianza DESC, `g.nome` ASC
@@ -16,7 +16,7 @@ END)
                   Expand(All)                        94806      95008  (anon_1)<-[t1:TOCCA]-(x)
                     CacheProperties                    101        101  cache[t2.azioni]
                       Filter                           101        101  anon_1:Zona
-                        Expand(All)                    101        279  (g)-[t2:TOCCA]->(anon_1)
+                        Expand(All)                    101        302  (g)-[t2:TOCCA]->(anon_1)
                           Distinct                      23          0  g
                             Filter                     482       4696  anon_0.campionato = $autostring_0 AND (h.minuti > $autoint_3 AND g.minuti >= $autoint_4) AND (anon_0:Partita A
                               DirectedRelationshipIndexSeek      1555       1556  RANGE INDEX (g)-[h:HA_GIOCATO(nazionalita, eta)]->(anon_0) WHERE nazionalita = $autostring_1 AND eta < $autoin

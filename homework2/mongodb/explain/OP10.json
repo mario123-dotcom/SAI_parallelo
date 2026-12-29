@@ -23,7 +23,7 @@
      "maxScansToExplodeReached": false,
      "prunedSimilarIndexes": false,
      "winningPlan": {
-      "isCached": true,
+      "isCached": false,
       "stage": "PROJECTION_SIMPLE",
       "transformBy": {
        "_id": 1,
@@ -47,11 +47,11 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 2,
-     "executionTimeMillis": 1,
+     "executionTimeMillis": 2,
      "totalKeysExamined": 0,
      "totalDocsExamined": 1335,
      "executionStages": {
-      "isCached": true,
+      "isCached": false,
       "stage": "PROJECTION_SIMPLE",
       "nReturned": 2,
       "executionTimeMillisEstimate": 0,
@@ -267,7 +267,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798475378,
+    "t": 1798562886,
     "i": 1
    }
   },
@@ -283,7 +283,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798475378,
+   "t": 1798562886,
    "i": 1
   }
  }

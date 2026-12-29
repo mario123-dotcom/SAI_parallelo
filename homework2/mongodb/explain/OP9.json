@@ -110,7 +110,7 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 83,
-     "executionTimeMillis": 60,
+     "executionTimeMillis": 28,
      "totalKeysExamined": 346,
      "totalDocsExamined": 346,
      "executionStages": {
@@ -325,7 +325,7 @@
    "collectionScans": 112,
    "indexesUsed": [],
    "nReturned": 19,
-   "executionTimeMillisEstimate": 5
+   "executionTimeMillisEstimate": 8
   },
   {
    "$lookup": {
@@ -355,11 +355,11 @@
    "collectionScans": 1,
    "indexesUsed": [],
    "nReturned": 19,
-   "executionTimeMillisEstimate": 10
+   "executionTimeMillisEstimate": 13
   },
   {
    "$lookup": {
-    "from": "appearances",
+    "from": "minuti_squadra",
     "as": "giovani",
     "localField": "t._id",
     "foreignField": "team_id",
@@ -369,25 +369,12 @@
     "pipeline": [
      {
       "$match": {
-       "season": "2015/2016",
-       "minutes": {
-        "$gt": 0
-       }
-      }
-     },
-     {
-      "$group": {
-       "_id": "$player_id",
        "minuti": {
-        "$sum": "$minutes"
-       }
-      }
-     },
-     {
-      "$match": {
+        "$gt": 0
+       },
        "$expr": {
         "$in": [
-         "$_id",
+         "$player_id",
          "$$under23"
         ]
        }
@@ -396,7 +383,7 @@
      {
       "$lookup": {
        "from": "players",
-       "localField": "_id",
+       "localField": "player_id",
        "foreignField": "_id",
        "as": "g",
        "pipeline": [
@@ -416,22 +403,18 @@
            }
           }
          }
+        },
+        {
+         "$project": {
+          "name": 1,
+          "nickname": 1
+         }
         }
        ]
       }
      },
      {
       "$unwind": "$g"
-     },
-     {
-      "$set": {
-       "minuti": {
-        "$round": [
-         "$minuti",
-         1
-        ]
-       }
-      }
      },
      {
       "$sort": {
@@ -453,15 +436,15 @@
      }
     ]
    },
-   "totalDocsExamined": 16076,
-   "totalKeysExamined": 16076,
+   "totalDocsExamined": 837,
+   "totalKeysExamined": 837,
    "collectionScans": 0,
    "indexesUsed": [
     "_id_",
-    "op3_team_data"
+    "minuti_team"
    ],
    "nReturned": 19,
-   "executionTimeMillisEstimate": 60
+   "executionTimeMillisEstimate": 28
   },
   {
    "$project": {
@@ -475,7 +458,7 @@
     "_id": false
    },
    "nReturned": 19,
-   "executionTimeMillisEstimate": 60
+   "executionTimeMillisEstimate": 28
   },
   {
    "$sort": {
@@ -489,10 +472,10 @@
    "spills": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 19,
-   "executionTimeMillisEstimate": 60
+   "executionTimeMillisEstimate": 28
   }
  ],
- "queryShapeHash": "A9660EC7EB93EE196FAD8BE6514983BFF4065A360B88522263FBBF0C08B0F4C2",
+ "queryShapeHash": "7714DAB9C47374622CEDA0B10495CF120B7D49F38EBDAE67866D1D9173970573",
  "serverInfo": {
   "host": "armann",
   "port": 27017,
@@ -622,7 +605,7 @@
    },
    {
     "$lookup": {
-     "from": "appearances",
+     "from": "minuti_squadra",
      "localField": "t._id",
      "foreignField": "team_id",
      "as": "giovani",
@@ -632,25 +615,12 @@
      "pipeline": [
       {
        "$match": {
-        "season": "2015/2016",
-        "minutes": {
-         "$gt": 0
-        }
-       }
-      },
-      {
-       "$group": {
-        "_id": "$player_id",
         "minuti": {
-         "$sum": "$minutes"
-        }
-       }
-      },
-      {
-       "$match": {
+         "$gt": 0
+        },
         "$expr": {
          "$in": [
-          "$_id",
+          "$player_id",
           "$$under23"
          ]
         }
@@ -659,7 +629,7 @@
       {
        "$lookup": {
         "from": "players",
-        "localField": "_id",
+        "localField": "player_id",
         "foreignField": "_id",
         "as": "g",
         "pipeline": [
@@ -679,22 +649,18 @@
             }
            }
           }
+         },
+         {
+          "$project": {
+           "name": 1,
+           "nickname": 1
+          }
          }
         ]
        }
       },
       {
        "$unwind": "$g"
-      },
-      {
-       "$set": {
-        "minuti": {
-         "$round": [
-          "$minuti",
-          1
-         ]
-        }
-       }
       },
       {
        "$sort": {
@@ -741,7 +707,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798475388,
+    "t": 1798562886,
     "i": 1
    }
   },
@@ -757,7 +723,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798475388,
+   "t": 1798562886,
    "i": 1
   }
  }

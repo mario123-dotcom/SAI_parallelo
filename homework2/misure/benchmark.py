@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
 """
-Tempi di MongoDB e Neo4j misurati nello stesso modo: stesso computer, stesso client (Python). La regola di misura
-e' in connessione.py, la stessa di 02_profile.py: MongoDB con gli indici dell'homework 1 e Neo4j si alternano a giri;
-MongoDB con indici dedicati si misura subito dopo.
-Ogni operazione si misura anche con una pausa prima di ogni esecuzione: dopo un'attesa i tempi cambiano, soprattutto in Neo4j.
+Lavoro fatto e tempi di MongoDB e Neo4j, misurati nello stesso modo: stesso computer, stesso client (Python), stessa
+regola (e' in connessione.py, la stessa di 02_profile.py).
 
 Le pipeline MongoDB si leggono dai file mongodb/OP*.js e le query da neo4j/queries/. OP1 e OP8 hanno anche una
 parte svolta dall'applicazione: qui e' riscritta in Python ed e' compresa nel tempo. Prima di misurare, ogni risultato
 e' confrontato con il riferimento indipendente di test_equivalenza.py: se non coincide lo script si ferma.
-MongoDB si misura con i soli indici dell'homework 1 e, per OP8-OP11, anche con indici dedicati al nuovo workload:
-temporanei, creati e tolti qui, cosi' le collezioni dell'homework 1 restano invariate. tiri e tocchi_zone hanno
-sempre il loro indice. Neo4j ha gli indici del progetto.
+MongoDB si misura con i soli indici dell'homework 1 e, per OP9-OP11, anche con indici dedicati al nuovo workload:
+temporanei, creati e tolti qui, cosi' le collezioni dell'homework 1 restano invariate. Le collezioni create per
+l'homework 2 hanno sempre i loro indici. Neo4j ha gli indici del progetto.
+Il lavoro si legge da explain in MongoDB (documenti letti) e da PROFILE in Neo4j (db hits).
 
 Scrive benchmark_risultati.md e .json. Uso: python homework2/misure/benchmark.py [--solo-mongo]
 """
@@ -24,20 +23,17 @@ import time
 from pathlib import Path
 
 from bson import json_util
+from pymongo.monitoring import CommandListener
 
 from test_equivalenza import HW2, ORDINE, QUI, controlla, riferimenti
-from connessione import REGOLA, MongoClient, apri_neo4j, cronometra, istruzioni, nazionale, opzioni, riassumi
+from connessione import REGOLA, MongoClient, apri_neo4j, cronometra, istruzioni, opzioni
 
 BERARDI, KANE = "Domenico Berardi", "Harry Kane"
 # indici dedicati alle nuove operazioni
-NOME, CARRIERA = ("players", "name", "hw2_nome"), ("players", "career.club_qid", "hw2_career_club")
-DEDICATI = {"OP8": [NOME, CARRIERA], "OP9": [CARRIERA], "OP10": [NOME], "OP11": [NOME]}
+NOME, SQUADRA = ("players", "name", "hw2_nome"), ("teams", "wikidata_qid", "hw2_squadra_qid")
+DEDICATI = {"OP9": [SQUADRA], "OP10": [NOME], "OP11": [NOME]}
 CON_INDICI = "MongoDB con indici dedicati"
-PAUSA_MS, DOPO_PAUSA = 20, 30
-# le due condizioni misurate: titolo della tabella e spiegazione
-CONDIZIONI = {"Query ripetute": REGOLA,
-              f"Dopo una pausa di {PAUSA_MS} ms": f"{DOPO_PAUSA} esecuzioni, ognuna preceduta da {PAUSA_MS} ms di attesa, che non si contano nel tempo"}
-RIPETUTE, IN_PAUSA = CONDIZIONI
+GRAPH_LOOKUP = "OP8 con $graphLookup"
 
 
 def leggi_pipeline(op, uri):
@@ -63,84 +59,115 @@ def mongo_op1(db):
 
 
 def mongo_op8(db):
-    """Ricerca in ampiezza: una query $elemMatch per ogni livello di club."""
-    campi = {"name": 1, "career.club_qid": 1, "career.club": 1, "career.apps": 1, "career.national_team": 1}
-
-    def giocate(p):
-        return [v for v in p["career"] if (v["apps"] or 0) > 0 and not nazionale(v)]
-
+    """La ricerca per livelli di OP8.js: dai due giocatori, finche' i due lati non hanno un allenatore in comune."""
     def esegui():
-        a, b = (db.players.find_one({"name": n}, campi) for n in (BERARDI, KANE))
-        visti, club_visti, livello, club = {a["_id"]: None}, set(), [a], 0
-        while livello and club < 6 and b["_id"] not in visti:
-            nuovi = {}
-            for p in livello:
-                for v in giocate(p):
-                    if v["club_qid"] not in club_visti:
-                        club_visti.add(v["club_qid"])
-                        nuovi[v["club_qid"]] = p["_id"], p["name"], v["club"], v["club_qid"]
-            if not nuovi:
-                break
-            club += 1
-            trovati = list(db.players.find({"career": {"$elemMatch": {"club_qid": {"$in": list(nuovi)}, "apps": {"$gt": 0}}}}, campi))
-            livello = []
-            for p in trovati:
-                v = next((x for x in giocate(p) if x["club_qid"] in nuovi), None)
-                if p["_id"] not in visti and v:
-                    visti[p["_id"]] = nuovi[v["club_qid"]]
-                    livello.append(p)
-        if b["_id"] not in visti:
-            return None
-        ids, catena, x = [b["_id"]], [b["name"]], visti[b["_id"]]
-        while x:
-            ids[:0], catena[:0] = [x[0], x[3]], [x[1], x[2]]
-            x = visti[x[0]]
-        return {"club_intermedi": club, "ids": ids, "catena": catena}
+        estremi = {g["nome"]: g for g in db.allenatori_giocatore.find({"nome": {"$in": [BERARDI, KANE]}})}
+        lati = [{"giocatori": {g["_id"]: (g["nome"], None)}, "allenatori": dict.fromkeys(g["allenatori"], g["_id"]),
+                 "fronte": g["allenatori"]} for g in (estremi[BERARDI], estremi[KANE])]
+        allenatori = 1
+        while (comune := next((c for c in lati[0]["fronte"] if c in lati[1]["fronte"]), None)) is None:
+            lato, allenatori = min(lati, key=lambda x: len(x["fronte"])), allenatori + 1
+            if not lato["fronte"] or allenatori > 5:
+                return None
+            nuovi = []
+            for g in db.allenatori_giocatore.find({"allenatori": {"$in": lato["fronte"]}}):
+                if g["_id"] in lato["giocatori"]:
+                    continue
+                lato["giocatori"][g["_id"]] = g["nome"], next(c for c in g["allenatori"] if c in lato["fronte"])
+                for c in g["allenatori"]:
+                    if c not in lato["allenatori"]:
+                        lato["allenatori"][c] = g["_id"]
+                        nuovi.append(c)
+            lato["fronte"] = nuovi
+        meta = []
+        for lato in lati:
+            passi, c = [], comune
+            while c is not None:
+                pid = lato["allenatori"][c]
+                nome, c = lato["giocatori"][pid]
+                passi += [(pid, nome)] + ([(c, None)] if c is not None else [])
+            meta.append(passi)
+        passi = [*reversed(meta[0]), (comune, None), *meta[1]]
+        ids = [i for i, _ in passi]
+        nomi = {c["_id"]: c["name"] for c in db.coaches.find({"_id": {"$in": ids[1::2]}}, {"name": 1})}
+        return {"allenatori": allenatori, "catena": [nome or nomi[i] for i, nome in passi], "ids": ids}
     return esegui
 
 
-def cronometra_dopo_pausa(funzioni):
-    """Come una richiesta isolata: si attende, poi si misura una sola esecuzione. Va chiamata dopo cronometra, a piani gia' pronti."""
-    tempi = {k: [] for k in funzioni}
-    for k, f in funzioni.items():
-        for _ in range(DOPO_PAUSA):
-            time.sleep(PAUSA_MS / 1000)
-            t = time.perf_counter()
-            f()
-            tempi[k].append((time.perf_counter() - t) * 1000)
-    return {k: riassumi(v) for k, v in tempi.items()}
+def operazioni_mongo(db, pipeline):
+    aggrega = lambda op: lambda: list(db[pipeline[op][0]].aggregate(pipeline[op][1], allowDiskUse=True))
+
+    def op3():
+        return [{"nazionalita": d["_id"]["naz"], "fascia": d["_id"]["fascia"], **{k: v for k, v in d.items() if k != "_id"}}
+                for d in aggrega("OP3")()]
+
+    return {"OP1": mongo_op1(db), "OP3": op3, "OP7": aggrega("OP7"), "OP8": mongo_op8(db), "OP9": aggrega("OP9"),
+            "OP10": aggrega("OP10"), "OP11": aggrega("OP11"), GRAPH_LOOKUP: aggrega("OP8")}
 
 
-def confronto(tempi):
+class Registro(CommandListener):
+    """Annota le query inviate a MongoDB, per poterle ripetere con explain."""
+    def __init__(self):
+        self.query = []
+
+    def started(self, event):
+        if event.command_name in ("find", "aggregate"):
+            self.query.append({k: v for k, v in event.command.items() if k != "lsid" and not k.startswith("$")})
+
+    def succeeded(self, event):
+        pass
+
+    def failed(self, event):
+        pass
+
+
+def documenti_letti(db, registro, f):
+    """Somma, da explain, dei documenti letti da tutte le query di f, compresi i $lookup. None se explain non li riporta."""
+    registro.query.clear()
+    f()
+    totale = 0
+    for q in list(registro.query):
+        e = db.command("explain", q, verbosity="executionStats")
+        # una pipeline divisa in stadi ha il piano iniziale in $cursor e i totali di ogni $lookup nel suo stadio
+        stadi = e.get("stages", [])
+        totale += (stadi[0]["$cursor"] if stadi else e)["executionStats"]["totalDocsExamined"]
+        for s in stadi[1:]:
+            if "$graphLookup" in s:
+                return None
+            totale += s.get("totalDocsExamined", 0)
+    return totale
+
+
+def db_hits(piano):
+    return piano.get("dbHits", 0) + sum(db_hits(p) for p in piano.get("children", []))
+
+
+def confronto(m):
     """Database piu' veloce, con gli indici migliori, e di quante volte."""
-    m, n = min(tempi[k]["mediana"] for k in ("MongoDB", CON_INDICI) if k in tempi), tempi["Neo4j"]["mediana"]
-    return ("MongoDB" if m < n else "Neo4j"), max(m, n) / max(min(m, n), 0.01)
+    a, b = min(m[k]["ms"]["mediana"] for k in ("MongoDB", CON_INDICI) if k in m), m["Neo4j"]["ms"]["mediana"]
+    return f"{'MongoDB' if a < b else 'Neo4j'}, {max(a, b) / min(a, b):.1f}x"
 
 
 def rapporto(ambiente, risultati):
-    """Testo di benchmark_risultati.md: una tabella per condizione, con le stesse colonne."""
-    f = lambda t: f"{t['mediana']:.1f} ({t['min']:.1f}–{t['max']:.1f})" if t else "–"
-    righe = ["# Tempi MongoDB e Neo4j", "", ", ".join(f"{k}: {v}" for k, v in ambiente.items()), "",
-             "Mediana in ms (minimo–massimo), misurata dal client Python. Le due tabelle usano gli stessi indici.", ""]
-    for titolo, spiegazione in CONDIZIONI.items():
-        righe += [f"## {titolo}", "", f"{spiegazione}.", "",
-                  "| OP | MongoDB (indici HW1) | MongoDB (indici dedicati) | Neo4j | Piu' veloce, con gli indici migliori |",
-                  "| --- | ---: | ---: | ---: | --- |"]
-        for op, t in risultati[titolo].items():
-            primo, volte = confronto(t)
-            righe.append(f"| {op} | {f(t['MongoDB'])} | {f(t.get(CON_INDICI))} | {f(t['Neo4j'])} | {primo}, {volte:.1f}x |")
-        righe.append("")
-    cambi = vincitori_diversi(risultati)
-    righe += ["## Vincitore diverso tra le due tabelle", "",
-              *([f"- {op}: {a} con le query ripetute, {b} dopo la pausa" for op, (a, b) in cambi.items()] or ["Nessuno."]), "",
-              "Indici dedicati, temporanei: " + "; ".join(f"{op} " + ", ".join(f"`{c}.{k}`" for c, k, _ in v) for op, v in DEDICATI.items()) + ".",
-              "`tiri` e `tocchi_zone`, create per l'homework 2, hanno il loro indice su `player_id` in entrambe le colonne MongoDB."]
-    return "\n".join(righe) + "\n"
-
-
-def vincitori_diversi(risultati):
-    coppie = {op: (confronto(risultati[RIPETUTE][op])[0], confronto(risultati[IN_PAUSA][op])[0]) for op in risultati[RIPETUTE]}
-    return {op: c for op, c in coppie.items() if c[0] != c[1]}
+    """Testo di benchmark_risultati.md."""
+    numero = lambda n: "non riportati" if n is None else f"{n:,}".replace(",", ".")
+    ms = lambda t: f"{t['mediana']:.2f} ({t['min']:.2f}–{t['max']:.2f})"
+    celle = lambda m: f"{numero(m['lavoro'])} | {ms(m['ms'])}" if m else "– | –"
+    righe = ["# Lavoro e tempi di MongoDB e Neo4j", "", ", ".join(f"{k}: {v}" for k, v in ambiente.items()), "",
+             f"{REGOLA}, misurata dal client Python. Tempi in ms, tra parentesi minimo e massimo.", "",
+             "| OP | Documenti letti, indici HW1 | ms MongoDB, indici HW1 | Documenti letti, indici dedicati | ms MongoDB, indici dedicati "
+             "| db hits Neo4j | ms Neo4j | Piu' veloce, con gli indici migliori |",
+             "| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |"]
+    righe += [f"| {op} | {celle(m['MongoDB'])} | {celle(m.get(CON_INDICI))} | {celle(m['Neo4j'])} | {confronto(m)} |"
+              for op, m in risultati.items() if op != GRAPH_LOOKUP]
+    g = risultati[GRAPH_LOOKUP]["MongoDB"]
+    return "\n".join(righe + [
+        "", "Documenti letti e db hits sono unita' diverse e non si confrontano tra loro: dicono quanto lavora ogni database, non chi lavora meno.",
+        "I documenti letti comprendono quelli dei `$lookup` e, se un'operazione usa piu' query, sono la somma di tutte.", "",
+        f"Alternativa per OP8 in MongoDB, con `$graphLookup` al posto della ricerca per livelli: {ms(g['ms'])} ms. "
+        f"Documenti letti: {numero(g['lavoro'])}{' da explain' if g['lavoro'] is None else ''}.", "",
+        "Indici dedicati, temporanei: " + "; ".join(f"{op} " + ", ".join(f"`{c}.{k}`" for c, k, _ in v) for op, v in DEDICATI.items()) + ".",
+        "Le collezioni create per l'homework 2 (`tiri`, `tocchi_zone`, `allenatori_giocatore`, `minuti_squadra`) hanno sempre i loro indici."]) + "\n"
 
 
 def main() -> int:
@@ -152,21 +179,27 @@ def main() -> int:
 
     client = MongoClient(args.mongo, serverSelectionTimeoutMS=5000)
     db = client.get_default_database()
-    pipeline = {op: leggi_pipeline(op, args.mongo) for op in ("OP3", "OP7", "OP9", "OP10", "OP11")}
-    aggrega = lambda op: lambda: list(
-        db[pipeline[op][0]].aggregate(pipeline[op][1], allowDiskUse=True))
-
-    def op3():
-        return [{"nazionalita": d["_id"]["naz"], "fascia": d["_id"]["fascia"], **{k: v for k, v in d.items() if k != "_id"}}
-                for d in aggrega("OP3")()]
-
-    mongo = {"OP1": mongo_op1(db), "OP3": op3, "OP7": aggrega("OP7"), "OP8": mongo_op8(db),
-             "OP9": aggrega("OP9"), "OP10": aggrega("OP10"), "OP11": aggrega("OP11")}
+    pipeline = {op: leggi_pipeline(op, args.mongo) for op in ("OP3", "OP7", "OP8", "OP9", "OP10", "OP11")}
+    mongo = operazioni_mongo(db, pipeline)
+    # il registro sta su una connessione a parte, per non pesare sui tempi
+    registro = Registro()
+    osservato = MongoClient(args.mongo, event_listeners=[registro])
+    da_contare = operazioni_mongo(osservato.get_default_database(), pipeline)
     driver = None if args.solo_mongo else apri_neo4j(args)
 
+    def misura_mongo(op):
+        return {"lavoro": documenti_letti(db, registro, da_contare[op]), "ms": cronometra(mongo[op])}
+
+    def testo(op):
+        return istruzioni(HW2 / "neo4j" / "queries" / f"{op}.cypher")[0]
+
     def cypher(op):
-        testo = istruzioni(HW2 / "neo4j" / "queries" / f"{op}.cypher")[0]
-        return lambda: [r.data() for r in driver.execute_query(testo, database_=args.database, routing_="r").records]
+        query = testo(op)
+        return lambda: [r.data() for r in driver.execute_query(query, database_=args.database, routing_="r").records]
+
+    def misura_neo4j(op, f):
+        piano = driver.execute_query("PROFILE " + testo(op), database_=args.database).summary.profile
+        return {"lavoro": db_hits(piano), "ms": cronometra(f)}
 
     def togli_dedicati():
         for coll, _, nome in {i for v in DEDICATI.values() for i in v}:
@@ -175,31 +208,29 @@ def main() -> int:
 
     try:
         attesi = riferimenti(db)
-        risultati = {c: {} for c in CONDIZIONI}
-
-        def misura(op, funzioni):
-            risultati[RIPETUTE].setdefault(op, {}).update(cronometra(funzioni))
-            risultati[IN_PAUSA].setdefault(op, {}).update(cronometra_dopo_pausa(funzioni))
-
+        attesi[GRAPH_LOOKUP] = attesi["OP8"]
+        risultati = {}
         togli_dedicati()
-        for op in ORDINE:
-            funzioni = {"MongoDB": mongo[op]} | ({} if driver is None else {"Neo4j": cypher(op)})
+        for op in (*ORDINE, GRAPH_LOOKUP):
+            funzioni = {"MongoDB": mongo[op]} | ({"Neo4j": cypher(op)} if driver and op in ORDINE else {})
             for nome, f in funzioni.items():
                 try:
-                    controlla(op, f(), attesi[op])
+                    controlla(op.split()[0], f(), attesi[op])
                 except AssertionError as e:
                     print(f"{op} {nome}: risultato sbagliato, benchmark interrotto. {e}", file=sys.stderr)
                     return 1
-            misura(op, funzioni)
+            m = risultati[op] = {"MongoDB": misura_mongo(op)}
             if op in DEDICATI:
                 try:
                     for coll, campo, nome in DEDICATI[op]:
                         db[coll].create_index(campo, name=nome)
                     controlla(op, mongo[op](), attesi[op])
-                    misura(op, {CON_INDICI: mongo[op]})
+                    m[CON_INDICI] = misura_mongo(op)
                 finally:
                     togli_dedicati()
-            print(op, {c: r[op] for c, r in risultati.items()}, flush=True)
+            if "Neo4j" in funzioni:
+                m["Neo4j"] = misura_neo4j(op, funzioni["Neo4j"])
+            print(op, m, flush=True)
         ambiente = {"data": time.strftime("%Y-%m-%d %H:%M"), "sistema": platform.platform(), "processore": platform.processor(),
                     "cpu": os.cpu_count(), "python": platform.python_version(), "mongodb": client.server_info()["version"]}
         if driver is None:
@@ -211,8 +242,9 @@ def main() -> int:
         if driver is not None:
             driver.close()
         client.close()
+        osservato.close()
 
-    dati = {"ambiente": ambiente, "condizioni": CONDIZIONI, "ms": risultati, "vincitore_diverso": vincitori_diversi(risultati)}
+    dati = {"ambiente": ambiente, "regola": REGOLA, "misure": risultati}
     (QUI / "benchmark_risultati.json").write_text(json.dumps(dati, indent=2, ensure_ascii=False), encoding="utf-8")
     testo = rapporto(ambiente, risultati)
     (QUI / "benchmark_risultati.md").write_text(testo, encoding="utf-8")

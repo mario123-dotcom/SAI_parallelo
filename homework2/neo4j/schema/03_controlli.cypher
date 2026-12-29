@@ -37,6 +37,9 @@ UNION ALL
 MATCH ()-[r:GIOCA_PER]->() WHERE NOT coalesce(r.minuti >= 0 AND r.presenze >= 0, false)
 WITH count(*) AS violazioni RETURN 'GIOCA_PER: minuti e presenze non negativi' AS controllo, violazioni
 UNION ALL
+MATCH (g:Giocatore)-[r:ALLENATO_DA]->(a:Allenatore) WITH g, a, count(r) AS n WHERE n > 1
+WITH count(*) AS violazioni RETURN 'ALLENATO_DA: una sola per giocatore e allenatore' AS controllo, violazioni
+UNION ALL
 MATCH (t:Tiro) WHERE NOT coalesce(t.id <> '' AND t.xg >= 0 AND t.xg <= 1 AND t.gol IN [true, false], false)
 WITH count(*) AS violazioni RETURN 'Tiro: id, xG tra 0 e 1, gol booleano' AS controllo, violazioni
 UNION ALL

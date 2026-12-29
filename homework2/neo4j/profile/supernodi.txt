@@ -1,10 +1,20 @@
 | Label | Nodi | Grado medio | Grado massimo | Nodo |
 | --- | --- | --- | --- | --- |
 | Zona | 5 | 936.4 | 1002 | Costruzione |
-| Giocatore | 1335 | 96.1 | 566 | Marek Hamšík |
+| Giocatore | 1335 | 98.3 | 570 | Marek Hamšík |
 | Club | 1475 | 8.5 | 228 | Genoa |
 | Nazionale | 345 | 9.8 | 164 | Nazionale Under-21 di calcio dell'Italia |
+| Allenatore | 64 | 47.0 | 108 | José Mario Felix dos Santos Mourinho |
 | Partita | 760 | 42.0 | 49 | 3879537 |
 | Passaggio | 59187 | 2.8 | 5 | 23d5f015-80fc-47d9-9a5d-f94705ba8eb0 |
-| Allenatore | 64 | 1.1 | 3 | Francesco Guidolin |
 | Tiro | 19693 | 1.8 | 2 | 00019fe2-3293-4936-9af6-ee6809f64abf |
+
+Allenatori con piu' giocatori (`ALLENATO_DA`):
+
+| Allenatore | Giocatori |
+| --- | --- |
+| José Mario Felix dos Santos Mourinho | 107 |
+| Claudio Ranieri | 103 |
+| Rafael Benítez Maudes | 97 |
+| Stefano Pioli | 97 |
+| Maurizio Sarri | 96 |

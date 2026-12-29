@@ -169,7 +169,7 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 117,
-     "executionTimeMillis": 18,
+     "executionTimeMillis": 21,
      "totalKeysExamined": 2511,
      "totalDocsExamined": 2511,
      "executionStages": {
@@ -489,7 +489,7 @@
     "_id_"
    ],
    "nReturned": 74,
-   "executionTimeMillisEstimate": 18
+   "executionTimeMillisEstimate": 22
   },
   {
    "$set": {
@@ -511,7 +511,7 @@
     }
    },
    "nReturned": 74,
-   "executionTimeMillisEstimate": 18
+   "executionTimeMillisEstimate": 22
   },
   {
    "$group": {
@@ -541,7 +541,7 @@
    "maxAccumulatorMemoryUsageBytes": {
     "tiri": 256,
     "dai_e_vai": 256,
-    "primi": 3641
+    "primi": 3764
    },
    "totalOutputDataSizeBytes": 2463,
    "usedDisk": false,
@@ -550,7 +550,7 @@
    "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
    "nReturned": 2,
-   "executionTimeMillisEstimate": 18
+   "executionTimeMillisEstimate": 22
   },
   {
    "$sort": {
@@ -563,7 +563,7 @@
    "spills": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 2,
-   "executionTimeMillisEstimate": 18
+   "executionTimeMillisEstimate": 22
   },
   {
    "$project": {
@@ -594,7 +594,7 @@
     "_id": false
    },
    "nReturned": 2,
-   "executionTimeMillisEstimate": 18
+   "executionTimeMillisEstimate": 22
   }
  ],
  "queryShapeHash": "74E432BB2F21A04F7050AF795EEB768018DF14B465B0389DE53FCD8BC023E36B",
@@ -790,7 +790,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798475388,
+    "t": 1798562886,
     "i": 1
    }
   },
@@ -806,7 +806,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798475388,
+   "t": 1798562886,
    "i": 1
   }
  }

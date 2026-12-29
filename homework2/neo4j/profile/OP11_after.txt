@@ -1,8 +1,8 @@
-OP11 - con tutti i vincoli e gli indici: 8082 db hits, 2 righe, mediana 2.3 ms (min 1.9, max 4.3)
+OP11 - con tutti i vincoli e gli indici: 8148 db hits, 2 righe, mediana 2.7 ms (min 2.4, max 6.8)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  giocatore, simili
-  Projection                                             2          0  anon_50[..$autoint_8] AS simili
+  Projection                                             2          0  anon_70[..$autoint_8] AS simili
     Sort                                                 2          0  giocatore ASC
       EagerAggregation                                   2         74  cache[x.nome] AS giocatore, collect({nome: coalesce(g.soprannome, cache[g.nome]), somiglianza: round(somiglian
         Sort                                            37          0  somiglianza DESC, `g.nome` ASC
@@ -20,8 +20,8 @@ END)
                     NodeHashJoin                       197          0  anon_1
                       CacheProperties                  101        101  cache[t2.azioni]
                         Filter                         101        101  anon_1:Zona
-                          Expand(All)                  101        279  (g)-[t2:TOCCA]->(anon_1)
+                          Expand(All)                  101        302  (g)-[t2:TOCCA]->(anon_1)
                             Argument                    23          0  g
-                      Expand(All)                      215        559  (x)-[t1:TOCCA]->(anon_1)
+                      Expand(All)                      215        602  (x)-[t1:TOCCA]->(anon_1)
                         Filter                          43          0  NOT x = g
                           NodeIndexSeek                 44         88  RANGE INDEX x:Giocatore(nome) WHERE nome IN $autolist_5, cache[x.nome]

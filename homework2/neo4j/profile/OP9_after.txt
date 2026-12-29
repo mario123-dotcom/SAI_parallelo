@@ -1,4 +1,4 @@
-OP9 - con tutti i vincoli e gli indici: 24961 db hits, 19 righe, mediana 7.1 ms (min 5.2, max 9.3)
+OP9 - con tutti i vincoli e gli indici: 24966 db hits, 19 righe, mediana 8.3 ms (min 6.7, max 17.0)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                          19          0  club, arrivati, giovani
@@ -11,7 +11,7 @@ ProduceResults                                          19          0  club, arr
           Apply                                         52          0  
             EagerAggregation                            19          0  n, club, count(DISTINCT p) AS arrivati
               Filter                                   125       2944  club.campionato = $autostring_3 AND NOT c.giovanile AND (c.inizio < esordio AND c.presenze > $autoint_4) AND c
-                Expand(All)                            761       1303  (p)-[c:CARRIERA]->(club)
+                Expand(All)                            761       1239  (p)-[c:CARRIERA]->(club)
                   Filter                                83          1  esordio < RuntimeConstant(date($autostring_2))
                     EagerAggregation                   109        109  n, p, min(v.inizio) AS esordio
                       Filter                           109        219  p.nazionalita = $autostring_1 AND p:Giocatore
@@ -24,9 +24,9 @@ ProduceResults                                          19          0  club, arr
                     Filter                             237       1277  g.nazionalita = $autostring_5 AND cache[io.minuti] > $autoint_6 AND g:Giocatore
                       Expand(All)                      703        760  (club)<-[io:GIOCA_PER]-(g)
                         Argument                        19          0  club, n, arrivati
-                    Filter                               0       9869  (h.minuti > $autoint_8 AND h.eta < $autoint_7) AND anon_0:Partita
-                      Expand(All)                     5933       7157  (g)-[h:HA_GIOCATO]->(anon_0)
+                    Filter                               0       9868  (h.minuti > $autoint_8 AND h.eta < $autoint_7) AND anon_0:Partita
+                      Expand(All)                     5932       7185  (g)-[h:HA_GIOCATO]->(anon_0)
                         Argument                       237          0  g, n, club, arrivati
                   Filter                                 0         20  x.inizio < RuntimeConstant(date($autostring_9))
-                    Expand(Into)                        19        937  (g)-[x:CONVOCATO]->(n)
+                    Expand(Into)                        19        979  (g)-[x:CONVOCATO]->(n)
                       Argument                          54          0  g, n, club, arrivati

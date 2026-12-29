@@ -1,4 +1,4 @@
-OP3 - senza presenza_naz_eta: 83962 db hits, 8 righe, mediana 18.0 ms (min 16.8, max 23.8)
+OP3 - senza presenza_naz_eta: 84019 db hits, 8 righe, mediana 22.6 ms (min 17.6, max 30.9)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           8          0  nazionalita, fascia, giocatori, dopo, gia_prima, incerto, carriera_assente, nessuna_evidenza
@@ -11,7 +11,7 @@ END) AS nessuna_
   WHEN minuti < $autoint_17 THEN $autostring_18
   WHEN minuti < $autoint_19 THEN $autostring_20
   WHEN mi
-        Projection                                     117        271  [v IN voci WHERE cache[v.inizio] IS NULL OR cache[v.inizio] < RuntimeConstant(date($autostring_16))] AS dubbie
+        Projection                                     117        271  [v IN voci WHERE v.presenze > $autoint_11 AND v.inizio >= RuntimeConstant(date($autostring_12))] AS dopo, [v I
           EagerAggregation                             117          0  g, nazionalita, minuti, collect(v) AS voci
             Apply                                      117          0  
               EagerAggregation                         117          0  g, cache[h.nazionalita] AS nazionalita, sum(cache[h.minuti]) AS minuti
@@ -20,7 +20,7 @@ END) AS nessuna_
                     Filter                             760       1520  p.stagione = $autostring_1 AND cache[p.campionato] IN [$autostring_5, $autostring_7]
                       NodeByLabelScan                  760        761  p:Partita
               Optional                                 117          0  g, nazionalita, minuti
-                Expand(Into)                            42       2125  (g)-[v:CONVOCATO]->(n)
+                Expand(Into)                            42       2182  (g)-[v:CONVOCATO]->(n)
                   NodeUniqueIndexSeek                  117        234  UNIQUE n:Nazionale(qid) WHERE qid = CASE nazionalita
   WHEN $autostring_8 THEN $autostring_9
   ELSE $autostrin

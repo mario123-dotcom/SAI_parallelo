@@ -109,7 +109,7 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 55,
-     "executionTimeMillis": 9,
+     "executionTimeMillis": 10,
      "totalKeysExamined": 1555,
      "totalDocsExamined": 1555,
      "executionStages": {
@@ -304,7 +304,7 @@
     "_id_"
    ],
    "nReturned": 23,
-   "executionTimeMillisEstimate": 8
+   "executionTimeMillisEstimate": 9
   },
   {
    "$lookup": {
@@ -471,7 +471,7 @@
     }
    },
    "maxAccumulatorMemoryUsageBytes": {
-    "simili": 5602
+    "simili": 5592
    },
    "totalOutputDataSizeBytes": 3615,
    "usedDisk": false,
@@ -718,7 +718,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798475388,
+    "t": 1798562886,
     "i": 1
    }
   },
@@ -734,7 +734,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798475388,
+   "t": 1798562886,
    "i": 1
   }
  }

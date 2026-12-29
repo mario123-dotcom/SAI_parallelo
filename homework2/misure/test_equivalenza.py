@@ -2,13 +2,13 @@
 """Confronto di tutte le query HW2 con risultati di riferimento Python indipendenti.
 
 Non modifica i database, gli indici o i file explain/profile. I riferimenti si calcolano da events, players,
-appearances e matches, non dalle collezioni derivate tiri e tocchi_zone.
+appearances, matches e coaches, non dalle collezioni derivate create da mongodb/00_*.js.
 Esegue i file mongodb/OP*.js e neo4j/queries/OP*.cypher. Exit code 1 se un'operazione da' un
 risultato diverso o va in errore, 2 se il test non puo' iniziare o si interrompe
 (per esempio per la connessione) --solo-mongo limita il test a MongoDB.
 """
 import argparse
-from collections import defaultdict, deque
+from collections import defaultdict
 from datetime import datetime
 import json
 import os
@@ -26,25 +26,40 @@ FINE = datetime(2016, 7, 1)
 STAGIONE = "2015/2016"
 DA, A = 7131, 10955   # Berardi e Kane
 ITALIA = "Q676899"
+ANNO_FINALE = 2026   # fine degli incarichi ancora in corso, come in mongodb/00_allenatori.js
+CATENE_OP8 = 8
 PIAZZATI = {"Corner", "Throw-in", "Free Kick", "Goal Kick", "Kick Off", "Penalty"}
 AZIONI = ["Pass", "Ball Receipt*", "Carry", "Shot", "Dribble"]
 # i risultati sono arrotondati, i riferimenti no: scarto massimo ammesso per ogni campo
 SCARTI = {"quota": 0.0501, "somiglianza": 0.0501, "minuti": 0.0501, "xg_tiri": 0.00501, "xg_creato": 0.00501}
 
 
-def distanza(grafo, limite):
-    """Ricerca in ampiezza indipendente, per controllare i cammini minimi."""
-    coda = deque([(DA, 0)])
-    visitati = {DA}
-    while coda:
-        nodo, d = coda.popleft()
-        if nodo == A:
-            return d
-        if d < limite:
-            for n in grafo[nodo] - visitati:
-                visitati.add(n)
-                coda.append((n, d + 1))
-    return None
+def coppie_allenatori(db, players):
+    """Coppie (giocatore, allenatore): in campo nel 2015/16, in rosa negli stessi anni per il resto della carriera."""
+    squadre = {(m["_id"], s["team_id"]): [a["coach_id"] for a in s["managers"]] for m in db.matches.find() for s in (m["home"], m["away"])}
+    coppie = {(h["player_id"], c) for h in db.appearances.find({"minutes": {"$gt": 0}}) for c in squadre[h["match_id"], h["team_id"]]}
+
+    def periodo(v):
+        return v["start"].year, v["end"].year if v["end"] else ANNO_FINALE
+
+    incarichi = [(c["_id"], v["club_qid"], *periodo(v)) for c in db.coaches.find() for v in c["coaching_career"] if v["start"]]
+    for pid, p in players.items():
+        voci = [(v["club_qid"], *periodo(v)) for v in p["career"] if (v["apps"] or 0) > 0 and v["start"] and not nazionale(v)]
+        coppie |= {(pid, c) for c, club, dal, al in incarichi for q, inizio, fine in voci if q == club and inizio < al and dal < fine}
+    return coppie
+
+
+def catene_minime(coppie):
+    """Tutte le catene piu' corte da Berardi a Kane: ID di giocatori e allenatori alternati."""
+    guide, allievi = defaultdict(set), defaultdict(set)
+    for g, a in coppie:
+        guide[g].add(a)
+        allievi[a].add(g)
+    catene, visti = [(DA,)], {DA}
+    while catene and not any(c[-1] == A for c in catene):
+        catene = [(*c, a, g) for c in catene for a in guide[c[-1]] for g in allievi[a] - visti]
+        visti |= {c[-1] for c in catene}
+    return {c for c in catene if c[-1] == A}
 
 
 def zona(x, y):
@@ -143,13 +158,6 @@ def riferimenti(db):
         row["giocatori"] += 1
         row[esito] += 1
     a3 = [gruppi[k] for k in sorted(gruppi)]
-    carriere = defaultdict(set)
-    for pid, p in players.items():
-        for v in p["career"]:
-            if not nazionale(v) and (v["apps"] or 0) > 0:
-                q = v["club_qid"]
-                carriere[pid].add(q)
-                carriere[q].add(pid)
     tiri, zone = leggi_eventi(db)
     # OP7: tiri dei giovani del paese e quanti nascono da un dai e vai
     op7 = []
@@ -189,7 +197,7 @@ def riferimenti(db):
                   for pid in candidati if pid != x]
         simili.sort(key=lambda s: (-s[0], players[s[1]]["name"]))
         op11.append(dict(giocatore=players[x]["name"], simili=[dict(nome=mostrato[pid], somiglianza=n) for n, pid in simili[:5]]))
-    return {"OP1": op1, "OP3": a3, "OP7": op7, "OP8": carriere, "OP9": op9, "OP10": op10, "OP11": op11}
+    return {"OP1": op1, "OP3": a3, "OP7": op7, "OP8": catene_minime(coppie_allenatori(db, players)), "OP9": op9, "OP10": op10, "OP11": op11}
 
 
 def normalizza(op, risultato):
@@ -211,20 +219,16 @@ def uguali(a, b, campo=None):
 
 def controlla(op, risultato, atteso):
     if op == "OP8":
-        d = distanza(atteso, 12)
-        # Neo4j restituisce una lista (zero o una riga); Mongo restituisce un oggetto oppure null.
-        if isinstance(risultato, list):
-            assert len(risultato) <= 1, "Cammino non univoco come risultato"
-            risultato = risultato[0] if risultato else None
-        if d is None:
-            assert risultato is None or risultato.get("club_intermedi") is None, "Cammino inesperato"
-            return "nessun cammino entro il limite"
-        assert risultato is not None and risultato.get("club_intermedi") == d // 2, "Lunghezza minima diversa dal riferimento"
-        ids = risultato["ids"]
-        assert len(ids) == d + 1 and ids[0] == DA and ids[-1] == A, "Estremi/lunghezza del cammino errati"
-        assert len(set(ids)) == len(ids), "Il cammino contiene un ciclo"
-        assert all(b in atteso[a] for a, b in zip(ids, ids[1:])), "Arco assente nei dati sorgente"
-        return f"{d // 2} club intermedi (cammino minimo valido)"
+        # atteso contiene tutte le catene piu' corte: se quella trovata e' tra queste, distanza, estremi e ogni passo sono giusti
+        assert len(atteso) == CATENE_OP8, f"Catene piu' corte nel riferimento: {len(atteso)}"
+        # Neo4j e $graphLookup restituiscono una lista, la ricerca per livelli un oggetto
+        righe = risultato if isinstance(risultato, list) else [risultato]
+        assert len(righe) == 1 and righe[0], "Attesa una sola catena"
+        ids, lunghezza = tuple(righe[0]["ids"]), len(next(iter(atteso)))
+        assert len(ids) == lunghezza and righe[0]["allenatori"] == lunghezza // 2, "Distanza diversa dal riferimento"
+        assert (ids[0], ids[-1]) == (DA, A), "Estremi errati"
+        assert ids in atteso, "Un passo della catena non e' nei dati sorgente"
+        return f"{lunghezza // 2} allenatori (catena piu' corta valida)"
     a, b = normalizza(op, risultato), normalizza(op, atteso)
     assert uguali(a, b), f"Risultati diversi:\n  ottenuto: {a!r}\n  atteso:   {b!r}"
     return f"{len(a)} righe"
@@ -263,10 +267,15 @@ def main():
     verifica("MongoDB", lambda op: esegui_mongo(op, args.mongo))
     if not args.solo_mongo:
         with apri_neo4j(args) as driver:
-            def esegui_neo(op):
-                query = istruzioni(HW2 / "neo4j" / "queries" / f"{op}.cypher")[0]
+            def esegui_neo(op, istruzione=0):
+                query = istruzioni(HW2 / "neo4j" / "queries" / f"{op}.cypher")[istruzione]
                 return driver.execute_query(query, database_=args.database, routing_="r").records
             verifica("Neo4j", lambda op: [r.data() for r in esegui_neo(op)])
+            # la seconda istruzione di OP8 elenca tutte le catene piu' corte
+            catene = [tuple(r["ids"]) for r in esegui_neo("OP8", 1)]
+            giuste = len(catene) == CATENE_OP8 and set(catene) == attesi["OP8"]
+            errori += not giuste
+            print(f"{'OK' if giuste else 'ERRORE'} Neo4j   OP8 : {len(catene)} catene piu' corte, attese {CATENE_OP8}", flush=True)
     print(f"{'MongoDB' if args.solo_mongo else 'MongoDB + Neo4j'}: {errori} errori")
     return int(errori != 0)
 

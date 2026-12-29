@@ -41,14 +41,16 @@ Avviare l'istanza da Neo4j Desktop. Nei passi successivi scrivere `python -X utf
 
 ## 3. Esecuzione
 
-### 3.1 Tiri e tocchi per zona
+### 3.1 Dati preparati in MongoDB
 
 ```bash
 mongosh dms_giovani --quiet homework2/mongodb/00_tiri.js           # collezione tiri: 19.693 tiri con i passaggi che li precedono
 mongosh dms_giovani --quiet homework2/mongodb/00_tocchi_zone.js    # collezione tocchi_zone: 4.682 coppie giocatore-zona
+mongosh dms_giovani --quiet homework2/mongodb/00_allenatori.js     # collezione allenatori_giocatore: 1.335 giocatori, 2.936 coppie giocatore-allenatore
+mongosh dms_giovani --quiet homework2/mongodb/00_minuti_squadra.js # collezione minuti_squadra: 1.403 coppie giocatore-squadra
 ```
 
-I due script leggono solo `events` e creano due collezioni nuove, ognuna con un indice su `player_id`. Le sei collezioni dell'homework 1 non vengono modificate. Se una partita viene ricaricata, vanno ripetuti questo passo e l'import.
+I quattro script leggono le collezioni dell'homework 1 e creano quattro collezioni nuove, ognuna con i propri indici. Le sei collezioni dell'homework 1 non vengono modificate. Se una partita viene ricaricata, vanno ripetuti questo passo e l'import.
 
 ### 3.2 Import in Neo4j
 
@@ -75,9 +77,9 @@ python3 homework2/neo4j/02_profile.py                   # controlli di qualità,
 python3 homework2/misure/benchmark.py                   # tempi a confronto
 ```
 
-`02_profile.py` elimina e ricrea vincoli e indici del progetto; se ne trova altri si ferma senza modificare nulla. `benchmark.py` crea alcuni indici temporanei in MongoDB e li toglie alla fine. Ogni operazione si misura in due condizioni: ripetuta di seguito e dopo una pausa di 20 ms. Per tempi confrontabili i due database devono stare sullo stesso computer, senza altri programmi pesanti aperti.
+`02_profile.py` elimina e ricrea vincoli e indici del progetto; se ne trova altri si ferma senza modificare nulla. `benchmark.py` crea alcuni indici temporanei in MongoDB e li toglie alla fine. Per ogni operazione riporta il lavoro fatto (documenti letti in MongoDB, db hits in Neo4j) e la mediana di 100 esecuzioni consecutive, dopo 100 a vuoto. Per tempi confrontabili i due database devono stare sullo stesso computer, senza altri programmi pesanti aperti.
 
-`test_equivalenza.py` esegue gli stessi file `.js` e `.cypher` e li confronta con un riferimento calcolato a parte in Python; per OP8 controlla lunghezza, estremi e ogni collegamento del cammino. Termina con codice 0 se i risultati coincidono, 1 se ci sono differenze o errori in un'operazione, 2 se la prova non può iniziare o si interrompe; con `--solo-mongo` controlla solo MongoDB.
+`test_equivalenza.py` esegue gli stessi file `.js` e `.cypher` e li confronta con un riferimento calcolato a parte in Python; per OP8 (quanti allenatori separano Berardi e Kane) controlla distanza, estremi e ogni passo della catena, e che le catene più corte siano 8. Termina con codice 0 se i risultati coincidono, 1 se ci sono differenze o errori in un'operazione, 2 se la prova non può iniziare o si interrompe; con `--solo-mongo` controlla solo MongoDB.
 
 ### 3.4 Figura di OP10 e verifica dell'xG medio
 
@@ -106,8 +108,9 @@ Dopo l'import il grafo contiene:
 | `Zona`       |      5 | `ESEGUE`      | 59.187 |
 |              |        | `PORTA_A`     | 59.361 |
 |              |        | `TOCCA`       |  4.682 |
+|              |        | `ALLENATO_DA` |  2.936 |
 
-Il test di equivalenza stampa `MongoDB + Neo4j: 0 errori`. Per OP8 i due database possono mostrare cammini diversi, ma della stessa lunghezza.
+Il test di equivalenza stampa `MongoDB + Neo4j: 0 errori`. Per OP8 la distanza è di 2 allenatori; le catene più corte sono 8 e i due database possono mostrarne una diversa. Per elencarle tutte c'è la seconda istruzione di `neo4j/queries/OP8.cypher`.
 
 ## 5. Dove sono i risultati
 
@@ -115,12 +118,12 @@ Il test di equivalenza stampa `MongoDB + Neo4j: 0 errori`. Per OP8 i due databas
 | --- | --- |
 | `RELAZIONE_HW2.md` | relazione |
 | `figure/` | diagramma del modello e figura di OP10, con lo script che la disegna |
-| `mongodb/` | preparazione di `tiri` e `tocchi_zone`, versione MongoDB delle operazioni (`OP*.js`), verifica dell'xG medio; explain completi in `mongodb/explain/` |
+| `mongodb/` | preparazione delle quattro collezioni nuove (`00_*.js`), versione MongoDB delle operazioni (`OP*.js`), verifica dell'xG medio; explain completi in `mongodb/explain/` |
 | `neo4j/import/` | script di import e `conteggi.json` |
 | `neo4j/schema/` | vincoli, indici, controlli di qualità, supernodi |
 | `neo4j/queries/` | query Cypher, una per operazione |
 | `neo4j/profile/` | output di `PROFILE` prima e dopo, senza ogni singolo indice, controlli e supernodi; tabelle in `riepilogo.md` |
-| `misure/` | test di equivalenza, confronto dei tempi e script che ripete tutte le misure; tempi nelle due condizioni in `benchmark_risultati.md` e `.json` |
+| `misure/` | test di equivalenza, confronto dei tempi e script che ripete tutte le misure; lavoro e tempi in `benchmark_risultati.md` e `.json` |
 
 ## 6. Fonti
 

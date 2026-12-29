@@ -17,16 +17,13 @@ const pipeline = [
   // chi ha giocato con meno di 23 anni: sotto-pipeline uguale per tutti i club, eseguita una volta sola
   { $lookup: { from: "appearances", as: "under23",
                pipeline: [{ $match: { age_at_match: { $lt: 23 }, minutes: { $gt: 0 } } }, { $group: { _id: "$player_id" } }] } },
-  // giovani italiani del club non ancora convocati, con i minuti giocati li'
-  { $lookup: { from: "appearances", localField: "t._id", foreignField: "team_id", as: "giovani", let: { under23: "$under23._id" },
+  // giovani italiani del club non ancora convocati, con i minuti giocati li': gia' sommati in minuti_squadra
+  { $lookup: { from: "minuti_squadra", localField: "t._id", foreignField: "team_id", as: "giovani", let: { under23: "$under23._id" },
       pipeline: [
-        { $match: { season: "2015/2016", minutes: { $gt: 0 } } },
-        { $group: { _id: "$player_id", minuti: { $sum: "$minutes" } } },
-        { $match: { $expr: { $in: ["$_id", "$$under23"] } } },
-        { $lookup: { from: "players", localField: "_id", foreignField: "_id", as: "g",
-                     pipeline: [{ $match: { nationality: "Italy", career: { $not: giaConvocato } } }] } },
+        { $match: { minuti: { $gt: 0 }, $expr: { $in: ["$player_id", "$$under23"] } } },
+        { $lookup: { from: "players", localField: "player_id", foreignField: "_id", as: "g",
+                     pipeline: [{ $match: { nationality: "Italy", career: { $not: giaConvocato } } }, { $project: { name: 1, nickname: 1 } }] } },
         { $unwind: "$g" },
-        { $set: { minuti: { $round: ["$minuti", 1] } } },
         { $sort: { minuti: -1, "g.name": 1 } },
         { $project: { _id: 0, nome: { $ifNull: ["$g.nickname", "$g.name"] }, minuti: 1 } }] } },
   { $project: { _id: 0, club: "$t.name", arrivati: { $size: "$arrivati" }, giovani: 1 } },

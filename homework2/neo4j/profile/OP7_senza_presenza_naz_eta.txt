@@ -1,10 +1,10 @@
-OP7 - senza presenza_naz_eta: 109056 db hits, 2 righe, mediana 22.8 ms (min 21.4, max 26.4)
+OP7 - senza presenza_naz_eta: 109138 db hits, 2 righe, mediana 27.0 ms (min 23.4, max 36.5)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  campionato, tiri, dai_e_vai, quota, primi
-  Projection                                             2          0  round((anon_129 * $autodouble_8) / anon_131, $autoint_9) AS quota, anon_130[..$autoint_10] AS primi
+  Projection                                             2          0  round((anon_173 * $autodouble_8) / anon_175, $autoint_9) AS quota, anon_174[..$autoint_10] AS primi
     Sort                                                 2          0  campionato DESC
-      EagerAggregation                                   2         74  campionato, collect({nome: coalesce(g.soprannome, cache[g.nome]), volte: volte}) AS anon_130, sum(tiri) AS tir
+      EagerAggregation                                   2         74  campionato, collect({nome: coalesce(g.soprannome, cache[g.nome]), volte: volte}) AS anon_174, sum(volte) AS da
         Sort                                            74          0  volte DESC, `g.nome` ASC
           Projection                                    74         74  cache[g.nome] AS `g.nome`
             EagerAggregation                            74          0  campionato, g, count(t) AS tiri, sum(CASE
@@ -13,13 +13,13 @@ ProduceResults                                           2          0  campionat
 END) AS volte
               LetSemiApply                            1278          0  dai_e_vai
                 Filter                                1278       1278  t:Tiro
-                  Expand(All)                         1278       3053  (g)-[:TIRA]->(t)
+                  Expand(All)                         1278       3112  (g)-[:TIRA]->(t)
                     Distinct                           117          0  g, cache[p.campionato] AS campionato
-                      Filter                          1248      47310  cache[h.nazionalita] IN [$autostring_3, $autostring_5] AND (h.minuti > $autoint_1 AND h.eta < $autoint_0) AND 
+                      Filter                          1248      47314  cache[h.nazionalita] IN [$autostring_3, $autostring_5] AND (h.minuti > $autoint_1 AND h.eta < $autoint_0) AND 
                         Expand(All)                  30428      32708  (p)<-[h:HA_GIOCATO]-(g)
                           Filter                       760        760  cache[p.campionato] IN [$autostring_2, $autostring_4]
                             NodeByLabelScan            760        761  p:Partita
-                Expand(Into)                             0      12482  (g)-[:ESEGUE]->(anon_2)
+                Expand(Into)                             0      12501  (g)-[:ESEGUE]->(anon_2)
                   Filter                              2404       2404  anon_2:Passaggio
                     VarLengthExpand(All)              2404       8152  (t)<-[:PORTA_A*2..]-(anon_2)
                       Argument                        1278          0  t, g

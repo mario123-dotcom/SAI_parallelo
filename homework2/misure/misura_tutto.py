@@ -3,7 +3,7 @@
 Ripete tutte le misure dell'homework 2, in ordine e con una sola richiesta di password:
 explain MongoDB, test di equivalenza, PROFILE Neo4j, confronto dei tempi. Si ferma al primo errore.
 
-Prerequisiti: MongoDB con dms_giovani, tiri e tocchi_zone, Neo4j con il grafo gia' importato, mongosh nel PATH.
+Prerequisiti: MongoDB con dms_giovani e le collezioni create da mongodb/00_*.js, Neo4j con il grafo gia' importato, mongosh nel PATH.
 Uso: python homework2/misure/misura_tutto.py [--neo4j ...] [--utente ...] [--database ...]
 """
 import argparse

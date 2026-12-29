@@ -1,9 +1,9 @@
-OP8 - con tutti i vincoli e gli indici: 335 db hits, 1 righe, mediana 0.5 ms (min 0.4, max 3.4)
+OP8 - con tutti i vincoli e gli indici: 172 db hits, 1 righe, mediana 0.6 ms (min 0.5, max 11.7)
 
 operatore                                            righe    db hits  dettagli
-ProduceResults                                           1          0  club_intermedi, catena, ids
-  Projection                                             1         15  length(cammino) / $autoint_3 AS club_intermedi, [n IN nodes(cammino) | n.nome] AS catena, [n IN nodes(cammino)
-    ShortestPath                                         1        316  cammino = (a)-[anon_0:CARRIERA*..12]-(b) WHERE all(r IN relationships(cammino) WHERE r.presenze > $autoint_2)
+ProduceResults                                           1          0  allenatori, catena, ids
+  Projection                                             1         10  length(cammino) / $autoint_2 AS allenatori, [n IN nodes(cammino) | n.nome] AS catena, [n IN nodes(cammino) | n
+    ShortestPath                                         1        158  cammino = (a)-[anon_0:ALLENATO_DA*..10]-(b)
       CartesianProduct                                   1          0  
         NodeIndexSeek                                    1          2  RANGE INDEX a:Giocatore(nome) WHERE nome = $autostring_0
         NodeIndexSeek                                    1          2  RANGE INDEX b:Giocatore(nome) WHERE nome = $autostring_1

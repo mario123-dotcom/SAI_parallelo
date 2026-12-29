@@ -98,7 +98,7 @@ def main() -> int:
                 togli(nome)
 
         def misura(titolo, testo, file):
-            t = cronometra({"": lambda: [r.data() for r in driver.execute_query(testo, database_=args.database, routing_="r").records]})[""]
+            t = cronometra(lambda: [r.data() for r in driver.execute_query(testo, database_=args.database, routing_="r").records])
             nodi = list(albero(esegui("PROFILE " + testo).summary.profile))
             hits, ms = sum(n["db_hits"] for n in nodi), t["mediana"]
             righe = [f"{titolo}: {hits} db hits, {nodi[0]['righe']} righe, mediana {ms:.1f} ms "
@@ -157,11 +157,11 @@ def main() -> int:
             togli_schema()
             crea(schema)
 
-        gradi = [dict(r) for r in esegui(istruzioni(QUI / "schema" / "04_supernodi.cypher")[0]).records]
+        gradi, allenatori = ([dict(r) for r in esegui(q).records] for q in istruzioni(QUI / "schema" / "04_supernodi.cypher"))
 
     freccia = lambda a, b: f"{a[0]} → {b[0]} | {a[1]} → {b[1]} | {b[3]} | {a[2]:.1f} → {b[2]:.1f} |"
     usato = lambda istruzione, m: "si'" if bersaglio(istruzione) in m[4] else "no"
-    tab = [f"Tempi: mediane. {REGOLA}.", "", "## Effetto del singolo indice (tutti gli altri presenti)", "",
+    tab = [f"Tempi in ms. {REGOLA}.", "", "## Effetto del singolo indice (tutti gli altri presenti)", "",
            "| Indice | OP | Usato | Operatore prima → dopo | db hits prima → dopo | righe | ms prima → dopo |",
            "| --- | --- | --- | --- | --- | --- | --- |"]
     tab += [f"| `{nome}` | {op} | {usato(schema[nome], dopo[op])} | {freccia(v, dopo[op])}" for (nome, op), v in senza.items()]
@@ -172,6 +172,8 @@ def main() -> int:
             "| Operatore | db hits | righe | ms |", "| --- | --- | --- | --- |", f"| {freccia(*scartato)}"]
     sup = ["| Label | Nodi | Grado medio | Grado massimo | Nodo |", "| --- | --- | --- | --- | --- |"]
     sup += [f"| {g['label']} | {g['nodi']} | {g['grado_medio']} | {g['grado_massimo']} | {g['nodo_massimo']} |" for g in gradi]
+    sup += ["", "Allenatori con piu' giocatori (`ALLENATO_DA`):", "", "| Allenatore | Giocatori |", "| --- | --- |"]
+    sup += [f"| {a['allenatore']} | {a['giocatori']} |" for a in allenatori]
     (PROFILE / "supernodi.txt").write_text("\n".join(sup) + "\n", encoding="utf-8")
     (PROFILE / "riepilogo.md").write_text("\n".join(tab + ["", "## Supernodi", ""] + sup) + "\n", encoding="utf-8")
     print("\n" + "\n".join(sup) + "\n\nSalvato profile/riepilogo.md")

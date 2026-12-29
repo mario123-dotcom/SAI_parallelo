@@ -1,4 +1,4 @@
-IMPORT_tiro - con tutti i vincoli e gli indici: 3 db hits, 1 righe, mediana 0.4 ms (min 0.4, max 0.8)
+IMPORT_tiro - con tutti i vincoli e gli indici: 3 db hits, 1 righe, mediana 0.5 ms (min 0.5, max 1.0)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           1          0  xg

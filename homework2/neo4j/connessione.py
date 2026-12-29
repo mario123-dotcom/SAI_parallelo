@@ -26,34 +26,20 @@ def nazionale(v):
 
 
 # regola dei tempi, uguale per i due database e per benchmark.py e 02_profile.py
-A_VUOTO, GIRI, RIPRESA, MISURE = 100, 5, 10, 20
-REGOLA = (f"{A_VUOTO} esecuzioni a vuoto, poi {GIRI} giri: in ogni giro {RIPRESA} esecuzioni a vuoto e {MISURE} misurate, "
-          f"consecutive ({GIRI * MISURE} misure in tutto)")
+ESECUZIONI = 100
+REGOLA = f"Mediana di {ESECUZIONI} esecuzioni consecutive, dopo {ESECUZIONI} a vuoto"
 
 
-def riassumi(tempi):
+def cronometra(f):
+    """Mediana, minimo e massimo in ms. Le esecuzioni a vuoto portano a regime piani e cache."""
+    for _ in range(ESECUZIONI):
+        f()
+    tempi = []
+    for _ in range(ESECUZIONI):
+        t = time.perf_counter()
+        f()
+        tempi.append((time.perf_counter() - t) * 1000)
     return {"mediana": round(statistics.median(tempi), 2), "min": round(min(tempi), 2), "max": round(max(tempi), 2)}
-
-
-def cronometra(funzioni):
-    """Mediana, minimo e massimo in ms di ogni funzione, con la stessa regola per tutte.
-
-    Le esecuzioni a vuoto iniziali portano a regime piano e cache. Dentro un giro ogni funzione si ripete di seguito: dopo una
-    pausa la prima query e' piu' lenta, e RIPRESA la assorbe. I giri distribuiscono su tutte i rallentamenti del computer.
-    """
-    for f in funzioni.values():
-        for _ in range(A_VUOTO):
-            f()
-    tempi = {k: [] for k in funzioni}
-    for _ in range(GIRI):
-        for k, f in funzioni.items():
-            for _ in range(RIPRESA):
-                f()
-            for _ in range(MISURE):
-                t = time.perf_counter()
-                f()
-                tempi[k].append((time.perf_counter() - t) * 1000)
-    return {k: riassumi(v) for k, v in tempi.items()}
 
 
 def opzioni(ap):
