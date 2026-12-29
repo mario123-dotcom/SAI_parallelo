@@ -333,8 +333,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798579915,
-        "i": 27
+        "t": 1798583840,
+        "i": 3
       }
     },
     "signature": {
@@ -349,8 +349,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798579915,
-      "i": 27
+      "t": 1798583840,
+      "i": 3
     }
   }
 }

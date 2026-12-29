@@ -34,7 +34,7 @@
         "executionStats": {
           "executionSuccess": true,
           "nReturned": 16,
-          "executionTimeMillis": 496,
+          "executionTimeMillis": 515,
           "totalKeysExamined": 0,
           "totalDocsExamined": 40,
           "executionStages": {
@@ -60,14 +60,14 @@
         }
       },
       "nReturned": 16,
-      "executionTimeMillisEstimate": 2
+      "executionTimeMillisEstimate": 0
     },
     {
       "$unwind": {
         "path": "$manager_spells"
       },
       "nReturned": 46,
-      "executionTimeMillisEstimate": 2
+      "executionTimeMillisEstimate": 0
     },
     {
       "$lookup": {
@@ -120,7 +120,7 @@
       "collectionScans": 46,
       "indexesUsed": [],
       "nReturned": 46,
-      "executionTimeMillisEstimate": 496
+      "executionTimeMillisEstimate": 515
     }
   ],
   "queryShapeHash": "435B5CA75394C9F5B1C5BBF3E059ACDCD76150D4CD737588735AC3B245E2F194",
@@ -210,8 +210,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798579916,
-        "i": 3
+        "t": 1798583840,
+        "i": 9
       }
     },
     "signature": {
@@ -226,8 +226,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798579916,
-      "i": 3
+      "t": 1798583840,
+      "i": 9
     }
   }
 }

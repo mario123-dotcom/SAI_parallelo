@@ -288,7 +288,7 @@
    "isCached": false,
    "stage": "PROJECTION_DEFAULT",
    "nReturned": 15,
-   "executionTimeMillisEstimate": 0,
+   "executionTimeMillisEstimate": 1,
    "works": 107,
    "advanced": 15,
    "needTime": 91,
@@ -585,8 +585,8 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798579933,
-    "i": 24
+    "t": 1798583857,
+    "i": 12
    }
   },
   "signature": {
@@ -601,8 +601,8 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798579933,
-   "i": 24
+   "t": 1798583857,
+   "i": 12
   }
  }
 }

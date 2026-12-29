@@ -65,7 +65,7 @@
             },
             "slotBasedPlan": {
               "slots": "$$RESULT=s12 env: {  }",
-              "stages": "[3] project [s12 = newObj(\"_id\", s9, \"minuti_u23_italiani\", s11)] \n[3] project [s11 = doubleDoubleSumFinalize(s10)] \n[3] group [s9] [s10 = aggDoubleDoubleSum(s1)] spillSlots[s8] mergingExprs[aggMergeDoubleDoubleSums(s8)] \n[3] project [s9 = (s2 ?: null)] \n[1] filter {(traverseF(s4, lambda(l4.0) { ((move(l4.0) == \"Serie A\") ?: false) }, false) && (traverseF(s5, lambda(l5.0) { ((move(l5.0) == \"Italy\") ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) < 23) ?: false) }, false)))} \n[1] scan s6 s7 none none none none none none lowPriority [s1 = minutes, s2 = team, s3 = age_at_match, s4 = competition, s5 = nationality] @\"612056ab-b40a-45c9-9bf7-297c8c7749b6\" true false "
+              "stages": "[3] project [s12 = newObj(\"_id\", s9, \"minuti_u23_italiani\", s11)] \n[3] project [s11 = doubleDoubleSumFinalize(s10)] \n[3] group [s9] [s10 = aggDoubleDoubleSum(s1)] spillSlots[s8] mergingExprs[aggMergeDoubleDoubleSums(s8)] \n[3] project [s9 = (s2 ?: null)] \n[1] filter {(traverseF(s4, lambda(l4.0) { ((move(l4.0) == \"Serie A\") ?: false) }, false) && (traverseF(s5, lambda(l5.0) { ((move(l5.0) == \"Italy\") ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) < 23) ?: false) }, false)))} \n[1] scan s6 s7 none none none none none none lowPriority [s1 = minutes, s2 = team, s3 = age_at_match, s4 = competition, s5 = nationality] @\"b6fad26b-a847-46e0-a62f-0fb57d0c5844\" true false "
             }
           },
           "rejectedPlans": []
@@ -73,18 +73,18 @@
         "executionStats": {
           "executionSuccess": true,
           "nReturned": 20,
-          "executionTimeMillis": 15,
+          "executionTimeMillis": 8,
           "totalKeysExamined": 0,
           "totalDocsExamined": 30428,
           "executionStages": {
             "stage": "project",
             "planNodeId": 3,
             "nReturned": 20,
-            "executionTimeMillisEstimate": 14,
+            "executionTimeMillisEstimate": 6,
             "opens": 1,
             "closes": 1,
-            "saveState": 2,
-            "restoreState": 2,
+            "saveState": 1,
+            "restoreState": 1,
             "isEOF": 1,
             "projections": {
               "12": "newObj(\"_id\", s9, \"minuti_u23_italiani\", s11) "
@@ -93,11 +93,11 @@
               "stage": "project",
               "planNodeId": 3,
               "nReturned": 20,
-              "executionTimeMillisEstimate": 14,
+              "executionTimeMillisEstimate": 6,
               "opens": 1,
               "closes": 1,
-              "saveState": 2,
-              "restoreState": 2,
+              "saveState": 1,
+              "restoreState": 1,
               "isEOF": 1,
               "projections": {
                 "11": "doubleDoubleSumFinalize(s10) "
@@ -106,11 +106,11 @@
                 "stage": "group",
                 "planNodeId": 3,
                 "nReturned": 20,
-                "executionTimeMillisEstimate": 14,
+                "executionTimeMillisEstimate": 6,
                 "opens": 1,
                 "closes": 1,
-                "saveState": 2,
-                "restoreState": 2,
+                "saveState": 1,
+                "restoreState": 1,
                 "isEOF": 1,
                 "groupBySlots": [
                   9
@@ -133,11 +133,11 @@
                   "stage": "project",
                   "planNodeId": 3,
                   "nReturned": 1555,
-                  "executionTimeMillisEstimate": 14,
+                  "executionTimeMillisEstimate": 6,
                   "opens": 1,
                   "closes": 1,
-                  "saveState": 2,
-                  "restoreState": 2,
+                  "saveState": 1,
+                  "restoreState": 1,
                   "isEOF": 1,
                   "projections": {
                     "9": "(s2 ?: null) "
@@ -146,11 +146,11 @@
                     "stage": "filter",
                     "planNodeId": 1,
                     "nReturned": 1555,
-                    "executionTimeMillisEstimate": 14,
+                    "executionTimeMillisEstimate": 6,
                     "opens": 1,
                     "closes": 1,
-                    "saveState": 2,
-                    "restoreState": 2,
+                    "saveState": 1,
+                    "restoreState": 1,
                     "isEOF": 1,
                     "numTested": 30428,
                     "filter": "(traverseF(s4, lambda(l4.0) { ((move(l4.0) == \"Serie A\") ?: false) }, false) && (traverseF(s5, lambda(l5.0) { ((move(l5.0) == \"Italy\") ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) < 23) ?: false) }, false))) ",
@@ -158,11 +158,11 @@
                       "stage": "scan",
                       "planNodeId": 1,
                       "nReturned": 30428,
-                      "executionTimeMillisEstimate": 14,
+                      "executionTimeMillisEstimate": 6,
                       "opens": 1,
                       "closes": 1,
-                      "saveState": 2,
-                      "restoreState": 2,
+                      "saveState": 1,
+                      "restoreState": 1,
                       "isEOF": 1,
                       "numReads": 30428,
                       "recordSlot": 6,
@@ -190,7 +190,7 @@
         }
       },
       "nReturned": 20,
-      "executionTimeMillisEstimate": 15
+      "executionTimeMillisEstimate": 7
     },
     {
       "$sort": {
@@ -203,7 +203,7 @@
       "spills": 0,
       "spilledDataStorageSize": 0,
       "nReturned": 20,
-      "executionTimeMillisEstimate": 15
+      "executionTimeMillisEstimate": 7
     }
   ],
   "queryShapeHash": "A905E64C196DB02F24DD0AB15DF2A3B25F35CB0D6E66777659E2F9C8A458C702",
@@ -258,7 +258,7 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798579915,
+        "t": 1798583839,
         "i": 12
       }
     },
@@ -274,7 +274,7 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798579915,
+      "t": 1798583839,
       "i": 12
     }
   }

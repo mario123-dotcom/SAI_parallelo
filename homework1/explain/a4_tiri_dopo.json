@@ -74,7 +74,7 @@
   "executionStats": {
     "executionSuccess": true,
     "nReturned": 19693,
-    "executionTimeMillis": 43,
+    "executionTimeMillis": 42,
     "totalKeysExamined": 19905,
     "totalDocsExamined": 19905,
     "executionStages": {
@@ -88,7 +88,7 @@
         }
       },
       "nReturned": 19693,
-      "executionTimeMillisEstimate": 39,
+      "executionTimeMillisEstimate": 34,
       "works": 19906,
       "advanced": 19693,
       "needTime": 212,
@@ -177,7 +177,7 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798579897,
+        "t": 1798583821,
         "i": 3
       }
     },
@@ -193,7 +193,7 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798579897,
+      "t": 1798583821,
       "i": 3
     }
   }

@@ -68,20 +68,20 @@
   "executionStats": {
     "executionSuccess": true,
     "nReturned": 1583,
-    "executionTimeMillis": 811,
+    "executionTimeMillis": 831,
     "totalKeysExamined": 0,
     "totalDocsExamined": 2667508,
     "executionStages": {
       "isCached": false,
       "stage": "PROJECTION_DEFAULT",
       "nReturned": 1583,
-      "executionTimeMillisEstimate": 800,
+      "executionTimeMillisEstimate": 811,
       "works": 2669093,
       "advanced": 1583,
       "needTime": 2667509,
       "needYield": 0,
-      "saveState": 42,
-      "restoreState": 42,
+      "saveState": 41,
+      "restoreState": 41,
       "isEOF": 1,
       "transformBy": {
         "match_date": 1,
@@ -93,13 +93,13 @@
       "inputStage": {
         "stage": "SORT",
         "nReturned": 1583,
-        "executionTimeMillisEstimate": 767,
+        "executionTimeMillisEstimate": 791,
         "works": 2669093,
         "advanced": 1583,
         "needTime": 2667509,
         "needYield": 0,
-        "saveState": 42,
-        "restoreState": 42,
+        "saveState": 41,
+        "restoreState": 41,
         "isEOF": 1,
         "sortPattern": {
           "match_date": 1,
@@ -128,13 +128,13 @@
             ]
           },
           "nReturned": 1583,
-          "executionTimeMillisEstimate": 752,
+          "executionTimeMillisEstimate": 766,
           "works": 2667509,
           "advanced": 1583,
           "needTime": 2665925,
           "needYield": 0,
-          "saveState": 42,
-          "restoreState": 42,
+          "saveState": 41,
+          "restoreState": 41,
           "isEOF": 1,
           "direction": "forward",
           "docsExamined": 2667508
@@ -184,7 +184,7 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798579822,
+        "t": 1798583748,
         "i": 379
       }
     },
@@ -200,7 +200,7 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798579822,
+      "t": 1798583748,
       "i": 379
     }
   }

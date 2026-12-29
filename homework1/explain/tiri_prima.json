@@ -72,20 +72,20 @@
   "executionStats": {
     "executionSuccess": true,
     "nReturned": 327,
-    "executionTimeMillis": 781,
+    "executionTimeMillis": 783,
     "totalKeysExamined": 0,
     "totalDocsExamined": 2667508,
     "executionStages": {
       "isCached": false,
       "stage": "PROJECTION_DEFAULT",
       "nReturned": 327,
-      "executionTimeMillisEstimate": 741,
+      "executionTimeMillisEstimate": 770,
       "works": 2667509,
       "advanced": 327,
       "needTime": 2667181,
       "needYield": 0,
-      "saveState": 39,
-      "restoreState": 39,
+      "saveState": 43,
+      "restoreState": 43,
       "isEOF": 1,
       "transformBy": {
         "player.name": 1,
@@ -117,13 +117,13 @@
           ]
         },
         "nReturned": 327,
-        "executionTimeMillisEstimate": 741,
+        "executionTimeMillisEstimate": 760,
         "works": 2667509,
         "advanced": 327,
         "needTime": 2667181,
         "needYield": 0,
-        "saveState": 39,
-        "restoreState": 39,
+        "saveState": 43,
+        "restoreState": 43,
         "isEOF": 1,
         "direction": "forward",
         "docsExamined": 2667508
@@ -172,7 +172,7 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798579887,
+        "t": 1798583813,
         "i": 1
       }
     },
@@ -188,7 +188,7 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798579887,
+      "t": 1798583813,
       "i": 1
     }
   }

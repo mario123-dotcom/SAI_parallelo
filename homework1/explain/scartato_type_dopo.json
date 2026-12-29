@@ -53,20 +53,20 @@
   "executionStats": {
     "executionSuccess": true,
     "nReturned": 742283,
-    "executionTimeMillis": 743,
+    "executionTimeMillis": 746,
     "totalKeysExamined": 742283,
     "totalDocsExamined": 742283,
     "executionStages": {
       "isCached": false,
       "stage": "PROJECTION_SIMPLE",
       "nReturned": 742283,
-      "executionTimeMillisEstimate": 707,
+      "executionTimeMillisEstimate": 686,
       "works": 742284,
       "advanced": 742283,
       "needTime": 0,
       "needYield": 0,
-      "saveState": 41,
-      "restoreState": 41,
+      "saveState": 38,
+      "restoreState": 38,
       "isEOF": 1,
       "transformBy": {
         "_id": 1,
@@ -75,26 +75,26 @@
       "inputStage": {
         "stage": "FETCH",
         "nReturned": 742283,
-        "executionTimeMillisEstimate": 496,
+        "executionTimeMillisEstimate": 522,
         "works": 742284,
         "advanced": 742283,
         "needTime": 0,
         "needYield": 0,
-        "saveState": 41,
-        "restoreState": 41,
+        "saveState": 38,
+        "restoreState": 38,
         "isEOF": 1,
         "docsExamined": 742283,
         "alreadyHasObj": 0,
         "inputStage": {
           "stage": "IXSCAN",
           "nReturned": 742283,
-          "executionTimeMillisEstimate": 170,
+          "executionTimeMillisEstimate": 148,
           "works": 742284,
           "advanced": 742283,
           "needTime": 0,
           "needYield": 0,
-          "saveState": 41,
-          "restoreState": 41,
+          "saveState": 38,
+          "restoreState": 38,
           "isEOF": 1,
           "keyPattern": {
             "type": 1
@@ -156,7 +156,7 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798579908,
+        "t": 1798583832,
         "i": 3
       }
     },
@@ -172,7 +172,7 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798579908,
+      "t": 1798583832,
       "i": 3
     }
   }

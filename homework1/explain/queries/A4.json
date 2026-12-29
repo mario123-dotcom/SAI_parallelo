@@ -89,14 +89,14 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 19693,
-     "executionTimeMillis": 852,
+     "executionTimeMillis": 863,
      "totalKeysExamined": 19905,
      "totalDocsExamined": 19905,
      "executionStages": {
       "isCached": false,
       "stage": "PROJECTION_DEFAULT",
       "nReturned": 19693,
-      "executionTimeMillisEstimate": 38,
+      "executionTimeMillisEstimate": 39,
       "works": 19906,
       "advanced": 19693,
       "needTime": 212,
@@ -123,7 +123,7 @@
         }
        },
        "nReturned": 19693,
-       "executionTimeMillisEstimate": 38,
+       "executionTimeMillisEstimate": 39,
        "works": 19906,
        "advanced": 19693,
        "needTime": 212,
@@ -136,7 +136,7 @@
        "inputStage": {
         "stage": "IXSCAN",
         "nReturned": 19905,
-        "executionTimeMillisEstimate": 2,
+        "executionTimeMillisEstimate": 9,
         "works": 19906,
         "advanced": 19905,
         "needTime": 0,
@@ -182,7 +182,7 @@
     }
    },
    "nReturned": 19693,
-   "executionTimeMillisEstimate": 38
+   "executionTimeMillisEstimate": 39
   },
   {
    "$set": {
@@ -240,7 +240,7 @@
     }
    },
    "nReturned": 19693,
-   "executionTimeMillisEstimate": 38
+   "executionTimeMillisEstimate": 39
   },
   {
    "$lookup": {
@@ -265,7 +265,7 @@
     "_id_"
    ],
    "nReturned": 19693,
-   "executionTimeMillisEstimate": 852
+   "executionTimeMillisEstimate": 863
   },
   {
    "$set": {
@@ -337,7 +337,7 @@
     }
    },
    "nReturned": 19693,
-   "executionTimeMillisEstimate": 852
+   "executionTimeMillisEstimate": 863
   },
   {
    "$set": {
@@ -393,7 +393,7 @@
     }
    },
    "nReturned": 19693,
-   "executionTimeMillisEstimate": 852
+   "executionTimeMillisEstimate": 863
   },
   {
    "$group": {
@@ -451,7 +451,7 @@
    "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
    "nReturned": 30,
-   "executionTimeMillisEstimate": 852
+   "executionTimeMillisEstimate": 863
   },
   {
    "$sort": {
@@ -466,7 +466,7 @@
    "spills": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 30,
-   "executionTimeMillisEstimate": 852
+   "executionTimeMillisEstimate": 863
   }
  ],
  "queryShapeHash": "401F1BC289A381D100DD5D7C466DB3FF7A0318AF299B03E8D452D9A0CF02BC94",
@@ -697,8 +697,8 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798579933,
-    "i": 24
+    "t": 1798583857,
+    "i": 12
    }
   },
   "signature": {
@@ -713,8 +713,8 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798579933,
-   "i": 24
+   "t": 1798583857,
+   "i": 12
   }
  }
 }

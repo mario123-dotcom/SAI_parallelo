@@ -41,7 +41,7 @@
   "executionStats": {
     "executionSuccess": true,
     "nReturned": 2244576,
-    "executionTimeMillis": 770,
+    "executionTimeMillis": 846,
     "totalKeysExamined": 0,
     "totalDocsExamined": 2667508,
     "executionStages": {
@@ -58,13 +58,13 @@
         }
       },
       "nReturned": 2244576,
-      "executionTimeMillisEstimate": 713,
+      "executionTimeMillisEstimate": 791,
       "works": 2667509,
       "advanced": 2244576,
       "needTime": 422932,
       "needYield": 0,
-      "saveState": 38,
-      "restoreState": 38,
+      "saveState": 46,
+      "restoreState": 46,
       "isEOF": 1,
       "direction": "forward",
       "docsExamined": 2667508
@@ -107,7 +107,7 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798579900,
+        "t": 1798583824,
         "i": 4
       }
     },
@@ -123,7 +123,7 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798579900,
+      "t": 1798583824,
       "i": 4
     }
   }

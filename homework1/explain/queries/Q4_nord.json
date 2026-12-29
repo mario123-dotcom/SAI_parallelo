@@ -2344,7 +2344,7 @@
  "executionStats": {
   "executionSuccess": true,
   "nReturned": 111,
-  "executionTimeMillis": 2,
+  "executionTimeMillis": 3,
   "totalKeysExamined": 222,
   "totalDocsExamined": 205,
   "executionStages": {
@@ -3583,8 +3583,8 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798579933,
-    "i": 24
+    "t": 1798583857,
+    "i": 12
    }
   },
   "signature": {
@@ -3599,8 +3599,8 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798579933,
-   "i": 24
+   "t": 1798583857,
+   "i": 12
   }
  }
 }

@@ -97,7 +97,7 @@
         ]
       },
       "nReturned": 422,
-      "executionTimeMillisEstimate": 2,
+      "executionTimeMillisEstimate": 0,
       "works": 30429,
       "advanced": 422,
       "needTime": 30006,
@@ -147,8 +147,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798579916,
-        "i": 3
+        "t": 1798583840,
+        "i": 9
       }
     },
     "signature": {
@@ -163,8 +163,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798579916,
-      "i": 3
+      "t": 1798583840,
+      "i": 9
     }
   }
 }

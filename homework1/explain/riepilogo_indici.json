@@ -42,7 +42,7 @@
         "totalDocsExamined": 1,
         "executionTimeMillis_mediana": 0,
         "executionTimeMillis_runs": [
-          1,
+          0,
           0,
           0
         ]
@@ -56,7 +56,7 @@
         "totalDocsExamined": 1,
         "executionTimeMillis_mediana": 0,
         "executionTimeMillis_runs": [
-          1,
+          0,
           0,
           0
         ]
@@ -109,7 +109,7 @@
           "name": "op2_player_type_date_index"
         }
       ],
-      "secondi_creazione": 4.0,
+      "secondi_creazione": 3.9,
       "prima": {
         "stages": [
           "PROJECTION_DEFAULT",
@@ -119,11 +119,11 @@
         "nReturned": 1583,
         "totalKeysExamined": 0,
         "totalDocsExamined": 2667508,
-        "executionTimeMillis_mediana": 811,
+        "executionTimeMillis_mediana": 826,
         "executionTimeMillis_runs": [
-          808,
-          817,
-          811
+          822,
+          826,
+          831
         ]
       },
       "dopo": {
@@ -135,11 +135,11 @@
         "nReturned": 1583,
         "totalKeysExamined": 1583,
         "totalDocsExamined": 1583,
-        "executionTimeMillis_mediana": 6,
+        "executionTimeMillis_mediana": 2,
         "executionTimeMillis_runs": [
-          8,
-          6,
-          5
+          5,
+          2,
+          2
         ]
       }
     },
@@ -173,7 +173,7 @@
           "name": "op5_match_index"
         }
       ],
-      "secondi_creazione": 2.5,
+      "secondi_creazione": 2.7,
       "prima": {
         "stages": [
           "SORT",
@@ -182,11 +182,11 @@
         "nReturned": 3683,
         "totalKeysExamined": 0,
         "totalDocsExamined": 2667508,
-        "executionTimeMillis_mediana": 918,
+        "executionTimeMillis_mediana": 913,
         "executionTimeMillis_runs": [
-          921,
-          912,
-          918
+          908,
+          913,
+          917
         ]
       },
       "dopo": {
@@ -197,11 +197,11 @@
         "nReturned": 3683,
         "totalKeysExamined": 3683,
         "totalDocsExamined": 3683,
-        "executionTimeMillis_mediana": 4,
+        "executionTimeMillis_mediana": 1,
         "executionTimeMillis_runs": [
-          4,
-          2,
-          4
+          3,
+          1,
+          1
         ]
       }
     },
@@ -254,7 +254,7 @@
           "max": 121
         }
       ],
-      "secondi_creazione": 3.6,
+      "secondi_creazione": 3.4,
       "prima": {
         "stages": [
           "PROJECTION_DEFAULT",
@@ -263,11 +263,11 @@
         "nReturned": 6357,
         "totalKeysExamined": 0,
         "totalDocsExamined": 2667508,
-        "executionTimeMillis_mediana": 840,
+        "executionTimeMillis_mediana": 843,
         "executionTimeMillis_runs": [
-          871,
-          839,
-          840
+          860,
+          843,
+          837
         ]
       },
       "dopo": {
@@ -279,11 +279,11 @@
         "nReturned": 6357,
         "totalKeysExamined": 145768,
         "totalDocsExamined": 57107,
-        "executionTimeMillis_mediana": 194,
+        "executionTimeMillis_mediana": 206,
         "executionTimeMillis_runs": [
-          228,
-          194,
-          190
+          208,
+          206,
+          194
         ]
       },
       "scelto": false
@@ -337,7 +337,7 @@
           "max": 121
         }
       ],
-      "secondi_creazione": 3.4,
+      "secondi_creazione": 3.3,
       "prima": {
         "stages": [
           "PROJECTION_DEFAULT",
@@ -346,10 +346,10 @@
         "nReturned": 6357,
         "totalKeysExamined": 0,
         "totalDocsExamined": 2667508,
-        "executionTimeMillis_mediana": 847,
+        "executionTimeMillis_mediana": 846,
         "executionTimeMillis_runs": [
-          847,
-          847,
+          853,
+          846,
           838
         ]
       },
@@ -362,11 +362,11 @@
         "nReturned": 6357,
         "totalKeysExamined": 145768,
         "totalDocsExamined": 23463,
-        "executionTimeMillis_mediana": 97,
+        "executionTimeMillis_mediana": 90,
         "executionTimeMillis_runs": [
+          90,
           92,
-          97,
-          98
+          88
         ]
       },
       "scelto": true
@@ -414,11 +414,11 @@
         "nReturned": 19693,
         "totalKeysExamined": 2650597,
         "totalDocsExamined": 5298706,
-        "executionTimeMillis_mediana": 14705,
+        "executionTimeMillis_mediana": 14089,
         "executionTimeMillis_runs": [
-          14859,
-          14705,
-          14646
+          14165,
+          14089,
+          14048
         ]
       }
     },
@@ -477,11 +477,11 @@
         "nReturned": 327,
         "totalKeysExamined": 0,
         "totalDocsExamined": 2667508,
-        "executionTimeMillis_mediana": 781,
+        "executionTimeMillis_mediana": 778,
         "executionTimeMillis_runs": [
-          785,
-          780,
-          781
+          776,
+          778,
+          783
         ]
       },
       "dopo": {
@@ -509,11 +509,11 @@
         "nReturned": 327,
         "totalKeysExamined": 41401,
         "totalDocsExamined": 41401,
-        "executionTimeMillis_mediana": 32,
+        "executionTimeMillis_mediana": 34,
         "executionTimeMillis_runs": [
-          49,
-          32,
-          32
+          33,
+          36,
+          34
         ]
       },
       "scelta_planner_con_entrambi": {
@@ -527,7 +527,7 @@
         "totalDocsExamined": 327,
         "executionTimeMillis_mediana": 0,
         "executionTimeMillis_runs": [
-          5,
+          1,
           0,
           0
         ]
@@ -558,11 +558,11 @@
         "nReturned": 19693,
         "totalKeysExamined": 0,
         "totalDocsExamined": 2667508,
-        "executionTimeMillis_mediana": 750,
+        "executionTimeMillis_mediana": 739,
         "executionTimeMillis_runs": [
-          753,
-          749,
-          750
+          742,
+          739,
+          737
         ]
       },
       "dopo": {
@@ -573,11 +573,11 @@
         "nReturned": 19693,
         "totalKeysExamined": 19905,
         "totalDocsExamined": 19905,
-        "executionTimeMillis_mediana": 45,
+        "executionTimeMillis_mediana": 44,
         "executionTimeMillis_runs": [
-          47,
+          44,
           45,
-          43
+          42
         ]
       }
     },
@@ -617,11 +617,11 @@
         "nReturned": 742283,
         "totalKeysExamined": 0,
         "totalDocsExamined": 2667508,
-        "executionTimeMillis_mediana": 846,
+        "executionTimeMillis_mediana": 851,
         "executionTimeMillis_runs": [
+          855,
           849,
-          846,
-          830
+          851
         ]
       },
       "dopo": {
@@ -633,11 +633,11 @@
         "nReturned": 742283,
         "totalKeysExamined": 742283,
         "totalDocsExamined": 742283,
-        "executionTimeMillis_mediana": 745,
+        "executionTimeMillis_mediana": 746,
         "executionTimeMillis_runs": [
-          754,
-          745,
-          743
+          746,
+          740,
+          746
         ]
       },
       "tipo_raro_dopo": {
@@ -676,11 +676,11 @@
           "nReturned": 2244576,
           "totalKeysExamined": 0,
           "totalDocsExamined": 2667508,
-          "executionTimeMillis_mediana": 768,
+          "executionTimeMillis_mediana": 846,
           "executionTimeMillis_runs": [
-            759,
-            768,
-            770
+            850,
+            841,
+            846
           ]
         },
         "dopo": {
@@ -691,11 +691,11 @@
           "nReturned": 2244576,
           "totalKeysExamined": 2244580,
           "totalDocsExamined": 2244576,
-          "executionTimeMillis_mediana": 1653,
+          "executionTimeMillis_mediana": 1676,
           "executionTimeMillis_runs": [
-            1663,
-            1648,
-            1653
+            1685,
+            1676,
+            1662
           ],
           "piani_scartati_dal_planner": 0
         }
@@ -733,11 +733,11 @@
         "nReturned": 36,
         "totalKeysExamined": 0,
         "totalDocsExamined": 30428,
-        "executionTimeMillis_mediana": 8,
+        "executionTimeMillis_mediana": 6,
         "executionTimeMillis_runs": [
-          9,
           8,
-          7
+          6,
+          6
         ]
       },
       "dopo": {
@@ -826,11 +826,11 @@
         "nReturned": 92,
         "totalKeysExamined": 0,
         "totalDocsExamined": 760,
-        "executionTimeMillis_mediana": 8,
+        "executionTimeMillis_mediana": 4,
         "executionTimeMillis_runs": [
-          10,
-          8,
-          8
+          5,
+          4,
+          3
         ]
       },
       "dopo": {
@@ -843,7 +843,7 @@
         "totalDocsExamined": 92,
         "executionTimeMillis_mediana": 0,
         "executionTimeMillis_runs": [
-          2,
+          0,
           0,
           0
         ]
@@ -913,11 +913,11 @@
         "nReturned": 20,
         "totalKeysExamined": 0,
         "totalDocsExamined": 30428,
-        "executionTimeMillis_mediana": 22,
+        "executionTimeMillis_mediana": 8,
         "executionTimeMillis_runs": [
-          26,
-          22,
-          15
+          8,
+          8,
+          8
         ]
       },
       "dopo": {
@@ -930,11 +930,11 @@
         "nReturned": 20,
         "totalKeysExamined": 1555,
         "totalDocsExamined": 1555,
-        "executionTimeMillis_mediana": 4,
+        "executionTimeMillis_mediana": 1,
         "executionTimeMillis_runs": [
-          7,
-          4,
-          4
+          3,
+          1,
+          1
         ]
       }
     },
@@ -1026,7 +1026,7 @@
         "totalDocsExamined": 30,
         "executionTimeMillis_mediana": 0,
         "executionTimeMillis_runs": [
-          1,
+          0,
           0,
           0
         ]
@@ -1043,7 +1043,7 @@
         "totalDocsExamined": 10,
         "executionTimeMillis_mediana": 0,
         "executionTimeMillis_runs": [
-          1,
+          0,
           0,
           0
         ]
@@ -1057,11 +1057,11 @@
         "nReturned": 10,
         "totalKeysExamined": 0,
         "totalDocsExamined": 1335,
-        "executionTimeMillis_mediana": 1,
+        "executionTimeMillis_mediana": 0,
         "executionTimeMillis_runs": [
-          3,
           1,
-          1
+          0,
+          0
         ]
       },
       "scelta_planner": {
@@ -1624,9 +1624,9 @@
         "totalDocsExamined": 1335,
         "executionTimeMillis_mediana": 1,
         "executionTimeMillis_runs": [
-          2,
           1,
-          1
+          1,
+          0
         ]
       },
       "dopo": {
@@ -1639,11 +1639,11 @@
         "nReturned": 57,
         "totalKeysExamined": 121,
         "totalDocsExamined": 111,
-        "executionTimeMillis_mediana": 4,
+        "executionTimeMillis_mediana": 1,
         "executionTimeMillis_runs": [
-          5,
-          4,
-          4
+          3,
+          1,
+          1
         ]
       },
       "senza_2dsphere_planner": {
@@ -1656,11 +1656,11 @@
         "nReturned": 57,
         "totalKeysExamined": 346,
         "totalDocsExamined": 346,
-        "executionTimeMillis_mediana": 3,
+        "executionTimeMillis_mediana": 1,
         "executionTimeMillis_runs": [
-          4,
-          3,
-          3
+          2,
+          1,
+          1
         ]
       }
     },
@@ -1735,7 +1735,7 @@
           "totalKeysExamined": 0,
           "collectionScans": 46,
           "indexesUsed": [],
-          "executionTimeMillisEstimate": 496
+          "executionTimeMillisEstimate": 515
         },
         "dopo": {
           "totalDocsExamined": 12412,
@@ -1744,7 +1744,7 @@
           "indexesUsed": [
             "op3_team_data"
           ],
-          "executionTimeMillisEstimate": 41
+          "executionTimeMillisEstimate": 21
         }
       }
     },
@@ -1755,39 +1755,39 @@
       "descrizione": "delete_many + insert_many degli eventi della partita 3753972",
       "senza_indici": {
         "eventi": 3683,
-        "delete_ms_mediana": 936.2,
-        "insert_ms_mediana": 93.7,
+        "delete_ms_mediana": 943.7,
+        "insert_ms_mediana": 60.1,
         "runs": [
           {
-            "delete_ms": 932.1,
-            "insert_ms": 93.7
+            "delete_ms": 947.4,
+            "insert_ms": 61.1
           },
           {
-            "delete_ms": 939.6,
-            "insert_ms": 94.3
+            "delete_ms": 939.0,
+            "insert_ms": 60.1
           },
           {
-            "delete_ms": 936.2,
-            "insert_ms": 88.0
+            "delete_ms": 943.7,
+            "insert_ms": 59.4
           }
         ]
       },
       "con_indici": {
         "eventi": 3683,
-        "delete_ms_mediana": 57.5,
-        "insert_ms_mediana": 99.9,
+        "delete_ms_mediana": 51.9,
+        "insert_ms_mediana": 83.1,
         "runs": [
           {
-            "delete_ms": 63.3,
-            "insert_ms": 113.6
+            "delete_ms": 63.6,
+            "insert_ms": 82.8
           },
           {
-            "delete_ms": 56.0,
-            "insert_ms": 95.8
+            "delete_ms": 51.9,
+            "insert_ms": 83.2
           },
           {
-            "delete_ms": 57.5,
-            "insert_ms": 99.9
+            "delete_ms": 51.7,
+            "insert_ms": 83.1
           }
         ]
       },
@@ -1802,20 +1802,20 @@
   ],
   "dimensione_indici_finali_byte": {
     "events": {
-      "_id_": 281526272,
+      "_id_": 276185088,
       "op2_player_type_date_index": 43175936,
       "op5_match_index": 26927104,
-      "op4_loc2d_u23": 28372992,
-      "tiri_type_team_date_parziale": 290816
+      "op4_loc2d_u23": 27668480,
+      "tiri_type_team_date_parziale": 274432
     },
     "appearances": {
-      "_id_": 983040,
+      "_id_": 1052672,
       "op5_presenze_match": 143360,
       "op3_comp_naz_eta": 540672,
       "op3_team_data": 376832
     },
     "players": {
-      "_id_": 49152,
+      "_id_": 53248,
       "q1_esr_naz_minuti_dob": 53248,
       "q4_nascita_2dsphere": 36864
     }

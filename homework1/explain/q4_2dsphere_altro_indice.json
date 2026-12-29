@@ -414,7 +414,7 @@
     "queryHash": "AE85FA2D",
     "planCacheShapeHash": "AE85FA2D",
     "planCacheKey": "DC4F45F2",
-    "optimizationTimeMillis": 3,
+    "optimizationTimeMillis": 1,
     "maxIndexedOrSolutionsReached": false,
     "maxIndexedAndSolutionsReached": false,
     "maxScansToExplodeReached": false,
@@ -1322,14 +1322,14 @@
   "executionStats": {
     "executionSuccess": true,
     "nReturned": 57,
-    "executionTimeMillis": 3,
+    "executionTimeMillis": 1,
     "totalKeysExamined": 346,
     "totalDocsExamined": 346,
     "executionStages": {
       "isCached": false,
       "stage": "SORT",
       "nReturned": 57,
-      "executionTimeMillisEstimate": 2,
+      "executionTimeMillisEstimate": 0,
       "works": 406,
       "advanced": 57,
       "needTime": 347,
@@ -1349,7 +1349,7 @@
       "inputStage": {
         "stage": "PROJECTION_DEFAULT",
         "nReturned": 57,
-        "executionTimeMillisEstimate": 2,
+        "executionTimeMillisEstimate": 0,
         "works": 347,
         "advanced": 57,
         "needTime": 289,
@@ -1770,7 +1770,7 @@
             ]
           },
           "nReturned": 57,
-          "executionTimeMillisEstimate": 2,
+          "executionTimeMillisEstimate": 0,
           "works": 347,
           "advanced": 57,
           "needTime": 289,
@@ -2263,8 +2263,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798579915,
-        "i": 28
+        "t": 1798583840,
+        "i": 4
       }
     },
     "signature": {
@@ -2279,8 +2279,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798579915,
-      "i": 28
+      "t": 1798583840,
+      "i": 4
     }
   }
 }

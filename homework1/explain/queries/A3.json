@@ -161,7 +161,7 @@
       },
       "slotBasedPlan": {
        "slots": "$$RESULT=s28 env: { s5 = {\"competition\" : 1, \"nationality\" : 1, \"age_at_match\" : 1} }",
-       "stages": "[6] project [s28 = newObj(\"_id\", s26, \"nome\", s24, \"minuti\", s27)] \n[6] project [s26 = newObj(\"player\", s19, \"naz\", s18), s27 = doubleDoubleSumFinalize(s25)] \n[6] group [s19, s18] [s24 = first((s20 ?: null)), s25 = aggDoubleDoubleSum(s17)] spillSlots[s22, s23] mergingExprs[first((s22 ?: null)), aggMergeDoubleDoubleSums(s23)] \n[4] filter {(traverseF(s17, lambda(l3.0) { ((move(l3.0) > 0) ?: false) }, false) && traverseF(s21, lambda(l4.0) { ((move(l4.0) == \"2015/2016\") ?: false) }, false))} \n[4] nlj inner [] [s13, s14, s10, s11, s12] \n    left \n        [3] unique [s13] \n        [3] union [s10, s11, s12, s13, s14] \n            branch0 [s3, s4, s5, s1, s2] \n                [1] ixseek KS(3C53657269652041003C4974616C79001F00000000000000000104) KS(3C53657269652041003C4974616C79002B2E0104) s4 s1 s2 s3 [] @\"612056ab-b40a-45c9-9bf7-297c8c7749b6\" @\"op3_comp_naz_eta\" true \n            branch1 [s8, s9, s5, s6, s7] \n                [2] ixseek KS(3C5072656D696572204C6561677565003C456E676C616E64001F00000000000000000104) KS(3C5072656D696572204C6561677565003C456E676C616E64002B2E0104) s9 s6 s7 s8 [] @\"612056ab-b40a-45c9-9bf7-297c8c7749b6\" @\"op3_comp_naz_eta\" true \n    right \n        [4] limit 1ll \n        [4] seek s13 s15 s16 s14 s10 s11 s12 none none [s17 = minutes, s18 = nationality, s19 = player_id, s20 = player_name, s21 = season] @\"612056ab-b40a-45c9-9bf7-297c8c7749b6\" true false \n"
+       "stages": "[6] project [s28 = newObj(\"_id\", s26, \"nome\", s24, \"minuti\", s27)] \n[6] project [s26 = newObj(\"player\", s19, \"naz\", s18), s27 = doubleDoubleSumFinalize(s25)] \n[6] group [s19, s18] [s24 = first((s20 ?: null)), s25 = aggDoubleDoubleSum(s17)] spillSlots[s22, s23] mergingExprs[first((s22 ?: null)), aggMergeDoubleDoubleSums(s23)] \n[4] filter {(traverseF(s17, lambda(l3.0) { ((move(l3.0) > 0) ?: false) }, false) && traverseF(s21, lambda(l4.0) { ((move(l4.0) == \"2015/2016\") ?: false) }, false))} \n[4] nlj inner [] [s13, s14, s10, s11, s12] \n    left \n        [3] unique [s13] \n        [3] union [s10, s11, s12, s13, s14] \n            branch0 [s3, s4, s5, s1, s2] \n                [1] ixseek KS(3C53657269652041003C4974616C79001F00000000000000000104) KS(3C53657269652041003C4974616C79002B2E0104) s4 s1 s2 s3 [] @\"b6fad26b-a847-46e0-a62f-0fb57d0c5844\" @\"op3_comp_naz_eta\" true \n            branch1 [s8, s9, s5, s6, s7] \n                [2] ixseek KS(3C5072656D696572204C6561677565003C456E676C616E64001F00000000000000000104) KS(3C5072656D696572204C6561677565003C456E676C616E64002B2E0104) s9 s6 s7 s8 [] @\"b6fad26b-a847-46e0-a62f-0fb57d0c5844\" @\"op3_comp_naz_eta\" true \n    right \n        [4] limit 1ll \n        [4] seek s13 s15 s16 s14 s10 s11 s12 none none [s17 = minutes, s18 = nationality, s19 = player_id, s20 = player_name, s21 = season] @\"b6fad26b-a847-46e0-a62f-0fb57d0c5844\" true false \n"
       }
      },
      "rejectedPlans": []
@@ -169,7 +169,7 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 117,
-     "executionTimeMillis": 8,
+     "executionTimeMillis": 9,
      "totalKeysExamined": 2511,
      "totalDocsExamined": 2511,
      "executionStages": {
@@ -419,7 +419,7 @@
     }
    },
    "nReturned": 117,
-   "executionTimeMillisEstimate": 0
+   "executionTimeMillisEstimate": 1
   },
   {
    "$lookup": {
@@ -444,7 +444,7 @@
     "_id_"
    ],
    "nReturned": 117,
-   "executionTimeMillisEstimate": 9
+   "executionTimeMillisEstimate": 10
   },
   {
    "$set": {
@@ -462,7 +462,7 @@
     }
    },
    "nReturned": 117,
-   "executionTimeMillisEstimate": 9
+   "executionTimeMillisEstimate": 10
   },
   {
    "$set": {
@@ -497,7 +497,7 @@
     }
    },
    "nReturned": 117,
-   "executionTimeMillisEstimate": 9
+   "executionTimeMillisEstimate": 10
   },
   {
    "$set": {
@@ -733,7 +733,7 @@
     }
    },
    "nReturned": 117,
-   "executionTimeMillisEstimate": 9
+   "executionTimeMillisEstimate": 10
   },
   {
    "$group": {
@@ -909,7 +909,7 @@
    "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
    "nReturned": 8,
-   "executionTimeMillisEstimate": 9
+   "executionTimeMillisEstimate": 10
   },
   {
    "$sort": {
@@ -923,7 +923,7 @@
    "spills": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 8,
-   "executionTimeMillisEstimate": 9
+   "executionTimeMillisEstimate": 10
   }
  ],
  "queryShapeHash": "58FEA711C96F2AF7913049D9B69F0342C2CCC092D91177BA80B78AE1EC5C6C99",
@@ -1346,8 +1346,8 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798579933,
-    "i": 24
+    "t": 1798583857,
+    "i": 12
    }
   },
   "signature": {
@@ -1362,8 +1362,8 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798579933,
-   "i": 24
+   "t": 1798583857,
+   "i": 12
   }
  }
 }
