@@ -5,7 +5,7 @@ Non modifica i database, gli indici o i file explain/profile. I riferimenti si c
 appearances, matches e coaches, non dalle collezioni derivate create da mongodb/00_*.js.
 Esegue i file mongodb/OP*.js e neo4j/queries/OP*.cypher. Exit code 1 se un'operazione da' un
 risultato diverso o va in errore, 2 se il test non puo' iniziare o si interrompe
-(per esempio per la connessione) --solo-mongo limita il test a MongoDB.
+(per esempio per la connessione). --solo-mongo limita il test a MongoDB.
 """
 import argparse
 from collections import defaultdict
@@ -35,7 +35,7 @@ SCARTI = {"quota": 0.0501, "somiglianza": 0.0501, "minuti": 0.0501, "xg_tiri": 0
 
 
 def coppie_allenatori(db, players):
-    """Coppie (giocatore, allenatore): in campo nel 2015/16, in rosa negli stessi anni per il resto della carriera."""
+    """Coppie (giocatore, allenatore): in campo nel 2015/16, oppure nello stesso club negli stessi anni."""
     squadre = {(m["_id"], s["team_id"]): [a["coach_id"] for a in s["managers"]] for m in db.matches.find() for s in (m["home"], m["away"])}
     coppie = {(h["player_id"], c) for h in db.appearances.find({"minutes": {"$gt": 0}}) for c in squadre[h["match_id"], h["team_id"]]}
 

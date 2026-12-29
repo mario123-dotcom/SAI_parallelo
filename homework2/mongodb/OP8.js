@@ -1,5 +1,5 @@
 // OP8 - Quanti allenatori separano Berardi e Kane, due Under 23 del 2015/16.
-// Due giocatori sono vicini se lo stesso allenatore li ha guidati entrambi: nel 2015/16 in campo, negli altri anni in rosa.
+// Due giocatori sono vicini se lo stesso allenatore li ha guidati entrambi: in una partita del 2015/16 o nello stesso club nello stesso periodo.
 // Le coppie sono in allenatori_giocatore, creata da 00_allenatori.js.
 load(__dirname + "/comune.js");
 const NOME = "OP8", COLLEZIONE = "allenatori_giocatore";

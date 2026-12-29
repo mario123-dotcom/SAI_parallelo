@@ -102,7 +102,7 @@ def qid(uri):
 
 
 def age_at(dob, when):
-    # Eta' con due decimali. la parte intera cambia solo il giorno del compleanno.
+    # Eta' con due decimali: la parte intera cambia solo il giorno del compleanno.
     if dob is None or when is None:
         return None
     completed = when.year - dob.year - ((when.month, when.day) < (dob.month, dob.day))

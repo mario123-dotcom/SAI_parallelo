@@ -1,6 +1,6 @@
 // Crea la collezione allenatori_giocatore: un documento per giocatore, con gli allenatori che lo hanno guidato.
-//   2015/16      il giocatore e' sceso in campo in una partita in cui l'allenatore guidava la sua squadra
-//   altri anni   erano nello stesso club negli stessi anni: il giocatore era in rosa, non per forza in campo
+//   partite      nel 2015/16 il giocatore e' sceso in campo in una partita in cui l'allenatore guidava la sua squadra
+//   carriere     in qualsiasi anno erano nello stesso club nello stesso periodo: il giocatore era in rosa, non per forza in campo
 // Serve a OP8 e all'import in Neo4j. Legge matches, appearances, players e coaches; si puo' rilanciare.
 // Uso: mongosh dms_giovani --quiet homework2/mongodb/00_allenatori.js
 load(__dirname + "/comune.js");

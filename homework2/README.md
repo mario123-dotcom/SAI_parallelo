@@ -20,7 +20,7 @@ source .venv/bin/activate
 pip install -r homework2/requirements.txt
 ```
 
-**Neo4j.** Avviare il server. Gli script chiedono la password; per non riscriverla ogni volta si può impostare nella sessione:
+**Neo4j.** Avviare il server. Al primo avvio impostare la password da http://localhost:7474 (utente e password iniziali: `neo4j`). Gli script chiedono la password; per non riscriverla ogni volta si può impostare nella sessione:
 
 ```bash
 sudo systemctl start neo4j
