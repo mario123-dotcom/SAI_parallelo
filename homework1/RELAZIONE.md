@@ -384,7 +384,7 @@ db.players.find({ _id: { $in: inSerieA }, nationality: "Italy",
 
 | Stage | Ruolo |
 |-------|----------------|
-| `$match` | seleziona la stagione ed esclude le presenze da portiere (`positions: {$ne: "Goalkeeper"}`) |
+| `$match` | seleziona la stagione ed esclude le presenze da portiere (positions: {$ne: "Goalkeeper"}): ne gioca uno solo per squadra, e un portiere giovane come Donnarumma falserebbe la quota |
 | `$group` | per squadra: minuti totali, minuti U23, minuti U23 di casa (`$cond`) |
 | `$project` | calcola le quote percentuali |
 | `$sort` | ordina per campionato e quota |
@@ -493,7 +493,7 @@ Tiri esclusi i rigori, totali per gruppo:
 | Premier League | U23 stranieri | 766 | 81 | 10,6% | 79,5 | +1,5 |
 | Premier League | Over 23 / età ignota | 8.353 | 760 | 9,1% | 758,1 | +1,9 |
 
-**Pipeline A5 – periodi in panchina** (`$unwind`, `$lookup` con pipeline) · 12.550 chiavi nel `$lookup` (indice `{team_id, match_date}`), 23 ms
+**Pipeline A5 – periodi in panchina** (`$unwind`, `$lookup` con pipeline) · 46 ricerche nel `$lookup` (indice `{team_id, match_date}`), 23 ms
 
 | Stage | Ruolo |
 |-------|----------------|
