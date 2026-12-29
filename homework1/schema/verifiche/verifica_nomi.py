@@ -2,9 +2,9 @@
 """Verifica delle copie dei nomi rispetto a players.name, in sola lettura e senza dati grezzi.
 
 Gli eventi sono letti in streaming. Eseguire senza scritture concorrenti.
-Salva l'esito in schema/verifica_nomi_output.json. Exit code: 0 senza differenze, 1 se ce ne sono.
+Salva l'esito in schema/verifiche/verifica_nomi_output.json. Exit code: 0 senza differenze, 1 se ce ne sono.
 
-Uso: python3 schema/verifica_nomi.py [--uri ...] [--db dms_giovani]
+Uso: python3 schema/verifiche/verifica_nomi.py [--uri ...] [--db dms_giovani]
 """
 import argparse
 import sys
@@ -13,8 +13,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from bson import json_util
 from pymongo import MongoClient
-ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "schema" / "verifica_nomi_output.json"
+ROOT = Path(__file__).resolve().parents[2]
+OUTPUT = ROOT / "schema" / "verifiche" / "verifica_nomi_output.json"
 MAX_ESEMPI = 20  # i conteggi sono completi
 sys.path.insert(0, str(ROOT / "crud"))
 from nomi import canonical_names, changes, references

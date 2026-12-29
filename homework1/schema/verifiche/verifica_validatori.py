@@ -5,7 +5,7 @@ La query $nor/$jsonSchema restituisce i documenti che sarebbero rifiutati.
 Il report e' separato dal log degli scarti all'import; il database non viene modificato.
 Eseguire senza scritture concorrenti.
 
-Uso: python3 schema/verifica_validatori.py [--uri ...] [--db dms_giovani]
+Uso: python3 schema/verifiche/verifica_validatori.py [--uri ...] [--db dms_giovani]
 """
 
 import argparse
@@ -18,7 +18,7 @@ from bson import json_util
 from pymongo import MongoClient
 
 ROOT = Path(__file__).resolve().parent
-VALIDATORS = ROOT / "validators.json"
+VALIDATORS = ROOT.parent / "validators.json"
 OUTPUT = ROOT / "verifica_validatori_output.json"
 
 

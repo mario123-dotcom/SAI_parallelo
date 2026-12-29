@@ -5,7 +5,7 @@ Guida per configurare l'ambiente ed eseguire tutti gli script, da zero e nell'or
 ## 1. Requisiti
 
 - Python 3.10 o successivo. I comandi sono per Linux; per Windows vedere la sezione 2.1.
-- MongoDB e `mongosh` (nel PATH), con il database `dms_giovani` dell'homework 1 già costruito, **compresi gli indici**: seguire `homework1/README.md`, sezioni 2 e 3. Quei comandi si lanciano dentro `homework1/`; alla fine tornare nella cartella principale.
+- MongoDB e `mongosh` (nel PATH), con il database `dms_giovani` dell'homework 1 già costruito, **compresi gli indici** e il replica set, che serve alla transazione di OP5: seguire `homework1/README.md`, sezioni 2 e 3. Quei comandi si lanciano dentro `homework1/`; alla fine tornare nella cartella principale.
 - Neo4j 5.13 o successivo, Community o Enterprise, con un database **vuoto** e dedicato al progetto.
 
 Le misure consegnate sono state prodotte con MongoDB 8.0.38 e Neo4j 2026.11.0 Community su Linux.
@@ -77,7 +77,7 @@ python3 homework2/neo4j/profile/misura_indici.py        # controlli di qualità,
 python3 homework2/misure/benchmark.py                   # tempi a confronto
 ```
 
-`misura_indici.py` elimina e ricrea vincoli e indici del progetto; se ne trova altri si ferma senza modificare nulla. `benchmark.py` crea alcuni indici temporanei in MongoDB e li toglie alla fine. Per ogni operazione riporta il lavoro fatto (documenti letti in MongoDB, db hits in Neo4j) e la mediana di 100 esecuzioni consecutive, dopo 100 a vuoto. Per tempi confrontabili i due database devono stare sullo stesso computer, senza altri programmi pesanti aperti.
+`misura_indici.py` elimina e ricrea vincoli e indici del progetto; se ne trova altri si ferma senza modificare nulla. `benchmark.py` crea alcuni indici temporanei in MongoDB e li toglie alla fine. Per ogni operazione riporta il lavoro fatto (documenti letti in MongoDB, db hits in Neo4j) e la mediana di 100 esecuzioni consecutive, dopo 100 a vuoto. Per tempi confrontabili i due database devono stare sullo stesso computer, senza altri programmi pesanti aperti e, su un portatile, con l'alimentatore collegato.
 
 OP5 è una scrittura: il test e le misure correggono i minuti di una presenza e alla fine rimettono il valore originale. Se uno script viene interrotto a metà, basta rilanciarlo.
 
@@ -124,7 +124,7 @@ Il test di equivalenza stampa `MongoDB + Neo4j: 0 errori`. Per OP8 la distanza �
 | `neo4j/import/` | script di import e `conteggi.json` |
 | `neo4j/schema/` | vincoli, indici, controlli di qualità, supernodi |
 | `neo4j/queries/` | query Cypher, una per operazione |
-| `neo4j/profile/` | output di `PROFILE` prima e dopo, senza ogni singolo indice, controlli e supernodi; tabelle in `riepilogo.md` |
+| `neo4j/profile/` | output di `PROFILE` prima e dopo, senza ogni singolo indice, controlli e supernodi; tabelle in `riepilogo.md`; script che li produce (`misura_indici.py`) |
 | `misure/` | test di equivalenza, confronto dei tempi e script che ripete tutte le misure; lavoro e tempi in `benchmark_risultati.md` e `.json` |
 
 ## 6. Fonti

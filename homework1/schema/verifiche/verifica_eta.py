@@ -5,9 +5,9 @@
   - events.player.age ed events.player.u23 coincidono con la presenza corrispondente.
 
 Gli eventi sono letti in streaming. Eseguire senza scritture concorrenti.
-Salva l'esito in schema/verifica_eta_output.json. Exit code: 0 senza differenze, 1 se ce ne sono.
+Salva l'esito in schema/verifiche/verifica_eta_output.json. Exit code: 0 senza differenze, 1 se ce ne sono.
 
-Uso: python3 schema/verifica_eta.py [--uri ...] [--db dms_giovani]
+Uso: python3 schema/verifiche/verifica_eta.py [--uri ...] [--db dms_giovani]
 """
 import argparse
 import importlib.util
@@ -17,8 +17,8 @@ from datetime import datetime, timezone
 from bson import json_util
 from pymongo import MongoClient
 
-ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "schema" / "verifica_eta_output.json"
+ROOT = Path(__file__).resolve().parents[2]
+OUTPUT = ROOT / "schema" / "verifiche" / "verifica_eta_output.json"
 MAX_ESEMPI = 20  # per tipo di differenza; i conteggi sono completi
 spec = importlib.util.spec_from_file_location("transform", ROOT / "import" / "04_transform.py")
 transform = importlib.util.module_from_spec(spec)

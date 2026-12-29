@@ -1,9 +1,9 @@
 # Relazione - SAI - Giovani promesse
 Componenti: Annunziata Armando, 0622702607 – Iannone Ursula Giovanna, IE22700126 – Stanco Mario, IE22700225
 
-## 1. Dominio e applicazione
+## Dominio e applicazione
 
-Il progetto studia la crisi dei calciatori italiani, tornata d'attualità dopo il terzo Mondiale consecutivo mancato dall'Italia. Confronta la Serie A e la Premier League inglese nella stagione 2015/16 e segue le carriere dei giocatori fino ad oggi. L'idea è di confrontare, rispetto ad una nazione che attualmente fornisce molti giocatori talentuosi, l'utilizzo passato dei calciatori giovani nei campionati federali, per analizzare le possibili cause della mancata crescita dei giocatori nella nostra nazionale attuale.
+Il progetto studia la crisi dei calciatori italiani, tornata d'attualità dopo il terzo Mondiale consecutivo mancato dall'Italia. Confronta la Serie A e la Premier League inglese nella stagione 2015/16 e segue le carriere dei giocatori fino ad oggi. Il termine di paragone è una nazione che oggi produce molti giocatori di talento: vogliamo vedere quanto spazio i due campionati davano allora ai giovani di casa e che strada hanno fatto dopo.
 
 L'applicazione immaginata è un **osservatorio per analisti federali, scout e giornalisti**: consulta partite e profili, misura i minuti concessi ai giovani, confronta il loro utilizzo in campo con quello dei veterani e ricostruisce il percorso successivo.
 
@@ -12,20 +12,20 @@ Attraverso le fonti **StatsBomb Open Data** e **Wikidata** otteniamo informazion
 <img src="statsbomb-logo.png" alt="StatsBomb" width="160">
 
 
-## 2. Operazioni e workload
+## 1. Operazioni e workload
 
 | ID  | Operazione | Tipo (R/W) | Frequenza stimata (A/M/B) | Campi di filtro/ordinamento | Motivazione della stima |
 |-----|------------|------------|---------------------------|-----------------------------|-------------------------------------|
 | OP1 | Scheda partita: dati, allenatori e formazioni con minuti (`matches`) | R | A | `_id` (match_id) | È la pagina d'ingresso di ogni analisi: un solo documento che contiene formazioni e proiezioni dei campi utili. |
 | OP2 | Profilo giocatore e squadra: anagrafica e carriera del giocatore (`players`); eventi del giocatore di un tipo (passaggio, tiro...) in ordine cronologico, con gli eventi collegati; tiri di una squadra in un periodo (`events`) | R | A | `players._id`; `player.id` (=), `type` (=), ordinamento `match_date`, `index`; `_id` (`$in` sui `related_events`); `team.id` (=), `type: "Shot"`, `match_date` (range) | È la vista più usata da scout e analisti, ripetuta su molti giocatori. |
 | OP3 | Cruscotto giovani: quota di minuti per età e nazionalità (`appearances`); per squadra e periodo in panchina (`teams` → `appearances`); classifica per minuti e per area di nascita (`players`) | R | M | `competition`, `nationality` (=), `age_at_match` (range); `team_id` (=), `match_date` (range); `nationality` (=), ordinamento `season_totals.minutes`, `wikidata.dob` (range); `wikidata.birth_location` (`$geoWithin`) | Report settimanali e confronti prima/dopo un cambio di allenatore, non consultati a ogni accesso. |
-| OP4 | Mappa del campo: azioni eseguite in una zona o entro un raggio da un punto (`events`) | R | M | `location` (`$geoWithin` / `$geoNear`), `player.u23` (=), `type` (=) | Analisi tattica su richiesta (es. tocchi in area degli attaccanti U23). |
+| OP4 | Mappa del campo: azioni eseguite in una zona o entro un raggio da un punto, distanza dei tiri dalla porta (`events`) | R | M | `location` (`$geoWithin` / `$geoNear`), `player.u23` (=), `type` (=) | Analisi tattica su richiesta (es. tocchi in area degli attaccanti U23). |
 | OP5 | Caricamento (o ricaricamento) di una partita in un'unica transazione: partita, formazioni ed eventi, sincronizzazione dei giocatori (OP6), poi ricalcolo delle presenze, dei periodi in panchina e delle squadre degli allenatori (tutte le collezioni) | W | B | `_id` / `match_id` (=), ordinamento `index` | Avviene una volta per partita a fine gara, ma inserisce circa 3.500 eventi in blocco. |
 | OP6 | Sincronizzazione dei giocatori di una partita (upsert): aggiorna i campi Wikidata diversi dalla data di nascita, la carriera, le squadre e i minuti stagionali; crea il giocatore alla sua prima partita (`players`). Fa parte di OP5, ma si può eseguire anche da sola | W | B | `_id` (player_id); `matches.lineups.player_id` (`$in`) | Dopo ogni caricamento di partita, i minuti stagionali dei giocatori cambiano, i dati Wikidata quasi mai. La data di nascita si scrive solo quando il giocatore viene creato. |
 
-OP3 è un cruscotto di aggregazioni: le sue varianti sono le query e le pipeline della sezione 7 (Q1, Q2, Q4, A1–A3, A5).
+OP3 è un cruscotto di aggregazioni: le sue varianti sono Q1, Q2, Q4, A1–A3 e A5 della sezione 6. Q3, A4 e A6 sono varianti di OP4.
 
-## 3. Modellazione
+## 2. Modellazione
 
 Collezioni: `events` (2.667.508), `matches` (760), `appearances` (30.428), `players` (1.335), `teams` (40), `coaches` (64 dopo la correzione applicata in trasformazione). Dati 1,87 GB, 0,46 GB su disco (compressione WiredTiger).
 
@@ -192,31 +192,30 @@ Documenti reali presi dal database (`…` indica campi o elementi omessi; date i
   playing_career: [ … ] }
 ```
 
-## 4. Validazione
+## 3. Validazione
 
-Ogni regola (`schema/validators.json`) blocca un errore preciso:
-- **tutte le collezioni:** tipi BSON controllati (niente date come stringhe) e campi necessari alle query obbligatori;
-- **`events`, `matches`, `appearances`, `teams`:** `competition` solo "Serie A" o "Premier League";
-- **`events`:** `type` tra i 35 tipi StatsBomb; `location` dentro il campo 120×80; tiro con xG tra 0 e 1, passaggio con una destinazione (`oneOf`);
-- **`matches`, `appearances`:** minuti 0–130; in `matches` 22–60 giocatori;
-- **`players`:** `nationality` obbligatoria, minuti stagionali ≥ 0, luogo di nascita GeoJSON con coordinate valide;
-- **`teams`, `coaches`:** periodi in panchina e carriere con date e identificativi del tipo giusto.
+Regole: `schema/validators.json`.
+
+- **Tutte le collezioni:** tipi BSON e campi obbligatori. Una data salvata come testo falserebbe gli intervalli; senza un campo il documento sparirebbe dalle query.
+- **`events`:** `type` e `competition` a elenco chiuso, `location` dentro il campo 120×80, xG nei tiri, destinazione nei passaggi (`oneOf`), o mappe e conteggi sarebbero sbagliati.
+- **`matches`, `appearances`:** minuti 0–130, formazioni di 22–60 giocatori: valori impossibili falserebbero le quote.
+- **`players`:** luogo di nascita GeoJSON valido, per la ricerca per area.
+- **`teams`, `coaches`:** periodi e carriere con date vere, per ordinarli.
 
 Esempi di inserimento rifiutato (`schema/test_rifiutati.py`):
 
-Tiro fuori dal campo, con `location: [130, 40]` (`maximum`):
+- Tiro fuori dal campo, `location: [130, 40]` → `maximum` →
 ```
 location: items[0] maximum 120, consideredValue 130 ("comparison failed")
 ```
-
-Tiro senza xG (`oneOf`):
+- Tiro senza xG → `oneOf` →
 ```
 oneOf[0] shot: missingProperties ["statsbomb_xg"]
 ```
 
-Vincolo non imposto: `wikidata.dob` facoltativa (22 giocatori senza voce Wikidata).
+Vincolo NON imposto e motivo: `wikidata.dob`. Manca per 22 giocatori: scartarli lascerebbe presenze senza giocatore.
 
-## 5. CRUD
+## 4. CRUD
 
 | Script | Operazione | OP |
 | --- | --- | --- |
@@ -228,57 +227,64 @@ Vincolo non imposto: `wikidata.dob` facoltativa (22 giocatori senza voce Wikidat
 
 **Coerenza dei dati duplicati.** Alcuni dati sono copiati in più punti per evitare join nelle letture frequenti. Quelli derivati si ricalcolano dalle partite in OP5: minuti stagionali (con OP6), presenze in `appearances`, periodi in panchina e squadre degli allenatori, tutti nella stessa transazione della ricarica, così un errore annulla tutto. Data e stagione copiate negli eventi non cambiano. I nomi si riallineano da `players.name` (caso reale: “Roza” corretto in “Rosa” in 379 copie; in tutto 12.017 documenti, quasi sempre per un apostrofo raddoppiato).
 
-## 6. Indici
+## 5. Indici
 
-Misure con MongoDB 8.0.38; i tempi sono mediane di tre prove.
+Misure con MongoDB 8.0.38; i tempi sono mediane di tre prove. Sotto i 10 ms contano i documenti letti, non il tempo.
 
 | Indice | OP servite | Stage prima → dopo | docsExamined prima → dopo | keysExamined | nReturned | ms prima → dopo | File explain |
 |--------|------------|--------------------|---------------------------|--------------|-----------|-----------------|--------------|
-| `events {player.id:1, type:1, match_date:1, index:1}` | OP2 | SORT+COLLSCAN → FETCH+IXSCAN | 2.667.508 → 1.583 | 1.583 | 1.583 | 866 → 3 | `op2_*` |
-| `events {match_id:1, index:1}` | OP5 | SORT+COLLSCAN → FETCH+IXSCAN | 2.667.508 → 3.683 | 3.683 | 3.683 | 946 → 2 | `op5_*` |
-| `events {location:"2d", player.u23:1}`, `min:0, max:121` | OP4, Q3, A6 | COLLSCAN → FETCH+IXSCAN | 2.667.508 → 23.463 | 145.768 | 6.357 | 876 → 96 | `op4_B_*` |
-| `events {team.id:1, match_date:1}` parziale (`type: "Shot"`) | OP2 (tiri di una squadra in un periodo) | COLLSCAN → FETCH+IXSCAN | 2.667.508 → 327 | 327 | 327 | 809 → 1 | `tiri_*` |
-| `appearances {competition:1, nationality:1, age_at_match:1}` | OP3, Q2, A3 | GROUP+COLLSCAN → GROUP+FETCH+IXSCAN | 30.428 → 1.555 | 1.555 | 20 gruppi | 8 → 2 | `op3_*` |
-| `appearances {team_id:1, match_date:1}` | OP3 (per periodo in panchina; A5) | COLLSCAN → FETCH+IXSCAN | 30.428 → 422 | 422 | 422 | 7 → 0 | `a5_periodo_*`, `a5_lookup_*` |
-| `players {nationality:1, season_totals.minutes:-1, wikidata.dob:1}` | OP3 (classifica; Q1) | SORT+COLLSCAN → LIMIT+FETCH+IXSCAN | 1.335 → 10 | 214 | 10 | 1 → 0 | `q1_esr_senza_indice.json`, `q1_esr_dopo.json` |
-| `players {wikidata.birth_location:"2dsphere"}` | OP3 (area di nascita; Q4) | SORT+COLLSCAN → SORT+FETCH+IXSCAN | 1.335 → 111 | 121 | 57 | 1 → 4 | `q4_2dsphere_*` |
+| `events {player.id:1, type:1, match_date:1, index:1}` | OP2 | SORT+COLLSCAN → FETCH+IXSCAN | 2.667.508 → 1.583 | 1.583 | 1.583 | 826 → 2 | `op2_*` |
+| `events {match_id:1, index:1}` | OP5 | SORT+COLLSCAN → FETCH+IXSCAN | 2.667.508 → 3.683 | 3.683 | 3.683 | 913 → 1 | `op5_*` |
+| `events {location:"2d", player.u23:1}`, `min:0, max:121` | OP4, Q3, A6 | COLLSCAN → FETCH+IXSCAN | 2.667.508 → 23.463 | 145.768 | 6.357 | 846 → 90 | `op4_B_*` |
+| `events {type:1, team.id:1, match_date:1}` parziale (`type: "Shot"`) | OP2 (tiri di una squadra in un periodo) | COLLSCAN → FETCH+IXSCAN | 2.667.508 → 327 | 327 | 327 | 778 → 0 | `tiri_*` |
+| lo stesso | OP4 (tutti i tiri, A4) | COLLSCAN → FETCH+IXSCAN | 2.667.508 → 19.905 | 19.905 | 19.693 | 739 → 44 | `a4_tiri_*` |
+| `appearances {match_id:1}` | OP5 | COLLSCAN → FETCH+IXSCAN | 30.428 → 36 | 36 | 36 | 6 → 0 | `op5_presenze_*` |
+| `appearances {competition:1, nationality:1, age_at_match:1}` | OP3, Q2, A3 | GROUP+COLLSCAN → GROUP+FETCH+IXSCAN | 30.428 → 1.555 | 1.555 | 20 gruppi | 8 → 1 | `op3_*` |
+| `appearances {team_id:1, match_date:1}` | OP3 (per periodo in panchina; A5) | COLLSCAN → FETCH+IXSCAN | 30.428 → 422 | 422 | 422 | 6 → 0 | `a5_periodo_*`, `a5_lookup_*` |
+| `players {nationality:1, season_totals.minutes:-1, wikidata.dob:1}` | OP3 (classifica; Q1) | SORT+COLLSCAN → LIMIT+FETCH+IXSCAN | 1.335 → 10 | 214 | 10 | 0 → 0 | `q1_esr_senza_indice.json`, `q1_esr_dopo.json` |
+| `players {wikidata.birth_location:"2dsphere"}` | OP3 (area di nascita; Q4) | SORT+COLLSCAN → SORT+FETCH+IXSCAN | 1.335 → 111 | 121 | 57 | 1 → 1 | `q4_2dsphere_*` |
 
-OP1 e l'upsert di OP6 usano l'indice predefinito su _id (per OP1 EXPRESS_IXSCAN, 1 chiave, 1 documento: op1_scheda_partita.json)
+OP1 e l'upsert di OP6 usano l'indice predefinito su _id (per OP1 EXPRESS_IXSCAN, 1 chiave, 1 documento: `op1_scheda_partita.json`).
 
 **Indice `{player.id, type, match_date, index}` su `events` (composto)**
 - *A cosa serve:* Elenca gli eventi di un certo tipo di un giocatore, già in ordine cronologico. È la pagina profilo di OP2: "tutti i passaggi di Alessio Romagnoli nella stagione, dal primo all'ultimo".
 - *Come funziona:* l'indice è un elenco ordinato per giocatore, poi per tipo, poi per data e posizione nella partita. MongoDB salta al blocco "Romagnoli – passaggi" e lo legge dall'inizio alla fine: gli eventi escono già ordinati. Prima le uguaglianze, poi l'ordinamento (ESR).
-- *Cosa cambia:* senza indice legge tutti i 2.667.508 eventi e li ordina in memoria (866 ms), mentre con l'indice legge solo i 1.583 passaggi richiesti, senza ordinamento (3 ms).
+- *Cosa cambia:* senza indice legge tutti i 2.667.508 eventi e li ordina in memoria (826 ms), mentre con l'indice legge solo i 1.583 passaggi richiesti, senza ordinamento (2 ms).
 
 **Indice `{match_id, index}` su `events` (composto)**
 - *A cosa serve:* Trova tutti gli eventi di una partita, in ordine. Serve a OP5: per ricaricare una partita bisogna prima trovare e cancellare i suoi eventi (circa 3.500).
 - *Come funziona:* Elenco ordinato per partita e, dentro la partita, per numero progressivo dell'evento.
-- *Cosa cambia:* La lettura passa da 946 a 2 ms; la cancellazione da 976 a 61 ms, perché senza indice anche per cancellare bisogna scorrere tutta la collezione. Il prezzo: ogni inserimento aggiorna anche gli indici, e inserire i 3.683 eventi del test passa da 81 a 106 ms, accettabile per un'operazione a bassa frequenza.
+- *Cosa cambia:* La lettura passa da 913 a 1 ms; la cancellazione da 944 a 52 ms, perché senza indice anche per cancellare bisogna scorrere tutta la collezione. Il prezzo: ogni inserimento aggiorna tutti gli indici, e i 3.683 eventi del test passano da 60 a 83 ms. Per un'operazione rara va bene.
 
 **Indice `{location:"2d", player.u23}` su `events` (geospaziale 2d composto, `min:0, max:121`)**
 - *A cosa serve:* Trova gli eventi avvenuti in una zona del campo. È la mappa di OP4: "tutti i palloni ricevuti in area di rigore da giocatori Under 23". Lo usano anche Q3 e A6.
 - *Come funziona:* Le coordinate sono punti su un piano 2d (il campo, 120×80). L'indice divide il campo in celle e legge solo quelle che toccano la zona richiesta. Il secondo campo scarta subito gli eventi dei giocatori non Under 23. `max: 121` perché alcuni eventi hanno x = 120.
-- *Cosa cambia:* Da 2.667.508 a 23.463 documenti letti, da 876 a 96 ms. L'alternativa con `type` al posto di `player.u23` ne legge 57.107 (210 ms).
+- *Cosa cambia:* Da 2.667.508 a 23.463 documenti letti, da 846 a 90 ms. L'alternativa con `type` al posto di `player.u23` ne legge 57.107 (206 ms).
 
-**Indice `{team.id, match_date}` su `events`, parziale (solo `type: "Shot"`)**
-- *A cosa serve:* Trova i tiri di una squadra in un periodo (OP2), ad esempio "i tiri della Juventus nel girone di ritorno".
-- *Come funziona:* Un indice parziale contiene solo i documenti che rispettano un filtro: qui i tiri, circa un evento su cento. La query deve contenere `type: "Shot"`, altrimenti MongoDB non può usarlo.
-- *Cosa cambia:* Da 2.667.508 a 327 documenti letti, da 809 a 1 ms. Pesa 0,27 MB contro i 23,9 MB dell'indice completo sugli stessi campi, che inoltre legge 41.401 documenti (38 ms) perché non distingue i tiri dagli altri eventi.
+**Indice `{type, team.id, match_date}` su `events`, parziale (solo `type: "Shot"`)**
+- *A cosa serve:* Trova i tiri di una squadra in un periodo (OP2) e tutti i tiri del dataset (OP4, pipeline A4).
+- *Come funziona:* Un indice parziale contiene solo i documenti che rispettano un filtro: qui i tiri, meno di un evento su cento. `type` sta all'inizio perché un indice composto si usa a partire dal primo campo: A4 non filtra per squadra, e con `team.id` in testa non potrebbe sfruttarlo.
+- *Cosa cambia:* OP2 legge 327 documenti invece di 2.667.508, A4 19.905. Pesa 0,27 MB contro i 23,9 dell'indice completo su squadra e data, che per OP2 legge 41.401 documenti.
+
+**Indice `{match_id}` su `appearances`**
+- *A cosa serve:* Trova le presenze di una partita. Quando OP5 la ricarica le cerca due volte: per cancellarle e per riportare l'età sugli eventi.
+- *Come funziona:* `appearances` è la *junction collection* tra partite e giocatori: si indicizza il riferimento con cui viene letta. Su `player_id` non c'è indice, perché nessuna operazione cerca per giocatore.
+- *Cosa cambia:* Da 30.428 a 36 documenti letti ogni volta.
 
 **Indice `{competition, nationality, age_at_match}` su `appearances` (composto)**
 - *A cosa serve:* Seleziona le presenze di un gruppo di giocatori per campionato, nazionalità ed età. È il cruscotto di OP3: "minuti giocati dagli italiani Under 23 in Serie A, squadra per squadra".
 - *Come funziona:* Due uguaglianze (campionato, nazionalità), poi l'intervallo sull'età (ESR). `season` è escluso: c'è una sola stagione, e un campo che vale sempre uguale non seleziona nulla.
-- *Cosa cambia:* Da 30.428 a 1.555 documenti letti. La collezione è piccola, quindi i millisecondi contano poco (8 → 2).
+- *Cosa cambia:* Da 30.428 a 1.555 documenti letti. La collezione è piccola, quindi i millisecondi contano poco (8 → 1).
 
 **Indice `{team_id, match_date}` su `appearances` (composto)**
 - *A cosa serve:* Trova le presenze di una squadra tra due date, cioè durante il periodo di un allenatore (OP3). Esempio: "le presenze della Roma con Spalletti, dal 17 gennaio al 14 maggio 2016".
 - *Come funziona:* Uguaglianza sulla squadra, poi l'intervallo di date.
-- *Cosa cambia:* Una ricerca passa da 30.428 a 422 documenti letti. L'effetto si vede nel `$lookup` di A5, che la ripete per ogni periodo in panchina: da 46 scansioni complete e 1.399.688 documenti letti (524 ms) a 12.412 chiavi (33 ms).
+- *Cosa cambia:* Una ricerca passa da 30.428 a 422 documenti letti. L'effetto si vede nel `$lookup` di A5, che la ripete per ogni periodo in panchina: da 46 scansioni complete e 1.399.688 documenti letti (515 ms) a 12.412 (21 ms).
 
 **Indice `{wikidata.birth_location:"2dsphere"}` su `players` (geospaziale 2dsphere)**
 - *A cosa serve:* Trova i giocatori nati in un'area geografica (OP3, Q4): "gli italiani nati al Sud e nelle isole che hanno giocato nel 2015/16".
-- *Come funziona:* I luoghi di nascita sono punti GeoJSON sulla Terra e le aree sono poligoni: serve il 2dsphere, che calcola sulla sfera.
-- *Cosa cambia:* Documenti letti 1.335 senza indici, 111 con il 2dsphere. Il tempo non migliora (1 → 4 ms): su 1.335 giocatori conta che la geometria sia corretta, non la velocità.
+- *Come funziona:* I luoghi di nascita sono punti GeoJSON e le aree sono poligoni. `$geoWithin` funziona anche senza indice; il 2dsphere gli fa controllare solo i punti vicini all'area.
+- *Cosa cambia:* Da 1.335 a 111 documenti letti. Il tempo resta di 1 ms: la collezione è troppo piccola perché si veda la differenza.
 
 **Indici composti – ordine dei campi (ESR)**
 
@@ -296,19 +302,21 @@ Gli indici composti seguono la regola ESR: prima i campi di uguaglianza, poi que
 | nati dal 1985 (poco selettivo) | 248 chiavi + SORT in memoria | 16 chiavi, nessun SORT | E-S-R |
 
 
-**Indice scartato: `{type}` su `events`**
-- *A cosa servirebbe:* Trova tutti gli eventi di un tipo, ad esempio tutti i passaggi.
-- *Perché non funziona:* `type` ha solo 33 valori nei nostri dati e pochi tipi coprono quasi tutti gli eventi, quindi l'indice seleziona poco.
-- *Cosa mostra la misura:* Sui passaggi si passa da 872 a 748 ms leggendo gli stessi documenti. Sui quattro tipi più comuni è dannoso: 788 ms con COLLSCAN, 1.693 con l'indice (e il planner lo usa comunque senza valutare piani alternativi).
-- *Costo:* rallenterebbe ogni inserimento di OP5.
+**Indici scartati**
 
-## 7. Query e aggregation
+`{type}` su `events`, completo:
+- *Perché non funziona:* pochi tipi coprono quasi tutti gli eventi. Sui passaggi il tempo cambia poco (851 → 746 ms, stessi documenti letti dall'indice); sui quattro tipi più comuni raddoppia (846 → 1.676 ms), e il planner usa l'indice lo stesso.
+- *Quando funzionerebbe:* con i tipi rari. I 66 autogol si trovano leggendo 66 documenti. È la ragione dell'indice parziale: teniamo solo i tiri, senza pagare un aggiornamento dell'indice per ognuno dei 2.667.508 eventi.
 
-Script: `queries/01_query_e_aggregation.py`; risultati in `queries/risultati/`, explain in `explain/queries/`.
+`{lineups.player_id}` su `matches`: per OP5 e OP6 porta le partite lette da 760 a 92, ma fa risparmiare 4 ms su una ricarica che dura qualche secondo.
+
+## 6. Query e aggregation
+
+Script: `queries/01_query_e_aggregation.py`; risultati completi in `queries/risultati/`, explain in `explain/queries/`.
 
 ### Query
 
-**Q1 – I 10 Under 21 con più minuti, italiani e inglesi** (confronto, proiezione, ordinamento, limit)
+**Q1 – I 10 Under 21 con più minuti, italiani e inglesi** · OP3 · confronto, proiezione, ordinamento, limit
 
 ```js
 // squadre: _id delle squadre di Serie A (o Premier League), letti da teams
@@ -318,13 +326,10 @@ db.players.find({ nationality: "Italy" /* oppure "England" */, "wikidata.dob": {
           .sort({ "season_totals.minutes": -1 }).limit(10)
 ```
 
-*A cosa serve.* È la classifica del cruscotto (OP3): chi sono i ragazzi nati dal 1995 a cui gli allenatori hanno dato più spazio nel 2015/16. Mettere fianco a fianco le due liste mostra subito se un campionato punta su pochi giovani o su molti. Il filtro sulle squadre tiene solo gli italiani di Serie A e gli inglesi di Premier League.
+- *Esecuzione:* indice ESR su `players`, 214 e 120 chiavi, 10 documenti letti.
+- *Risultato:* i dieci italiani sommano 12.349 minuti, gli inglesi 9.360, ma in Italia sono concentrati su pochi: dal settimo in poi nessuno supera i 410.
 
-*Esecuzione.* Indice ESR su `players`: 214 e 120 chiavi esaminate, 10 documenti letti, meno di 1 ms (`Q1_italia`, `Q1_inghilterra`).
-
-*Risultato.* I 10 italiani sommano 12.349 minuti, gli inglesi 9.360, ma con una distribuzione molto diversa. In Italia superano i 2.000 minuti solo in tre: Romagnoli (3.184), Donnarumma (2.785) e Gollini (2.458), due dei quali portieri; dal settimo in poi nessuno supera i 410 minuti. In Inghilterra solo Alli supera i 2.000 minuti, ma i minuti sono distribuiti meglio: anche il decimo (Ojo) arriva a 426, e compaiono Rashford, Grealish, Gomez e Loftus-Cheek. Tra i primi 10, quindi, il minutaggio italiano è più concentrato su pochi giocatori. La classifica da sola non dice quanti giovani siano stati impiegati in tutto nei due campionati.
-
-**Q2 – Under 23 arrivati in nazionale maggiore** (operatori su array, proiezione posizionale)
+**Q2 – Under 23 arrivati in nazionale maggiore** · OP3 · operatori su array, proiezione posizionale
 
 ```js
 // coorte: giocatori del paese con meno di 23 anni con minuti nel proprio campionato, letti da appearances
@@ -336,14 +341,12 @@ db.players.find({ _id: { $in: coorte },
                 { name: 1, "wikidata.dob": 1, "career.$": 1 })
 ```
 
-*A cosa serve.* Collega il presente al futuro: tra i giovani che giocavano nel 2015/16, chi è poi arrivato nella nazionale maggiore del proprio paese? Consideriamo chi aveva meno di 23 anni e ha giocato almeno un minuto nel proprio campionato, la stessa coorte di A3. `$elemMatch` cerca nella carriera una voce che sia la nazionale, abbia almeno una presenza *e* cominci dopo la fine della stagione; `$not` esclude chi in nazionale c'era già o ha una voce senza data; `career.$` restituisce solo quella voce, con le presenze, invece dell'intera carriera.
+`$elemMatch` chiede che sia la stessa voce di carriera a essere la nazionale, con presenze e dopo la stagione; `$not` esclude chi c'era già; `career.$` restituisce solo quella voce.
 
-*Esecuzione.* La coorte si legge con l'indice di OP3: 2.511 chiavi, 117 giocatori, 3 ms (`Q2_coorte`). Le due ricerche usano l'indice predefinito su `_id`: 107 e 117 chiavi, 55 e 62 documenti letti, meno di 1 ms (`Q2_italia`, `Q2_inghilterra`).
+- *Esecuzione:* la coorte usa l'indice di OP3 (2.511 chiavi, 117 giocatori); le due ricerche usano `_id`.
+- *Risultato:* 15 italiani su 55 e 12 inglesi su 62.
 
-*Risultato.* Ci sono arrivati 15 italiani su 55 (27,3%) e 12 inglesi su 62 (19,4%): la quota italiana è un po' più alta, ma con numeri così piccoli la differenza può essere un caso. Tra gli italiani i più impiegati erano Romagnoli, Donnarumma e Belotti, tra gli inglesi Redmond, Ward-Prowse e Grealish. Il dato va però letto insieme ad A3, perché qui non compare chi in nazionale c'era già, e in Inghilterra sono molti: Kane, Dier, Barkley, Stones e Alli. Il significato pratico è che, dopo quella stagione, l'Italia ha portato in nazionale una quota di giovani non inferiore a quella inglese, ma l'Inghilterra partiva da un gruppo che ne aveva già di più.
-
-
-**Q3 – Azioni decisive degli Under 23 nella trequarti** (operatori logici, geospaziale)
+**Q3 – Azioni decisive degli Under 23 nella trequarti** · OP4 · operatori logici, geospaziale
 
 ```js
 db.events.find({ $and: [ { location: { $geoWithin: { $box: [[80, 0], [120, 80]] } } },
@@ -355,13 +358,10 @@ db.events.find({ $and: [ { location: { $geoWithin: { $box: [[80, 0], [120, 80]] 
                { _id: 0, type: 1, "player.name": 1, "team.name": 1, location: 1 })
 ```
 
-*A cosa serve.* È la mappa del campo (OP4) usata da uno scout: quali giovani creano pericoli nell'ultimo terzo del campo? Un'azione è "decisiva" se è un tiro, un dribbling riuscito o un passaggio che porta al tiro o al gol; `$or` mette insieme i quattro casi, `$and` li limita alla zona e agli Under 23.
+- *Esecuzione:* indice 2d, 821.316 chiavi, 132.694 documenti letti, 534 ms.
+- *Risultato:* 6.333 azioni. I più attivi sono Kane (225), Dybala (203) e Barkley (201); il primo italiano è Berardi (142), settimo.
 
-*Esecuzione.* Indice 2d di OP4: 821.316 chiavi, 132.694 documenti letti, 6.333 risultati, 557 ms.
-
-*Risultato.* 6.333 azioni: 3.286 tiri, 1.718 passaggi decisivi e 1.329 dribbling riusciti. I più attivi sono Harry Kane (225), Paulo Dybala (203) e Ross Barkley (201); il primo italiano è Domenico Berardi (142), settimo. Il giovane che incide negli ultimi metri c'è anche in Serie A, ma in testa ci sono un argentino e due inglesi.
-
-**Q4 – Italiani che hanno giocato, per area di nascita** (geospaziale su GeoJSON)
+**Q4 – Italiani che hanno giocato, per area di nascita** · OP3 · geospaziale su GeoJSON
 
 ```js
 // inSerieA: db.appearances.distinct("player_id", { competition: "Serie A", season: "2015/2016",
@@ -372,15 +372,12 @@ db.players.find({ _id: { $in: inSerieA }, nationality: "Italy",
           .sort({ "wikidata.dob": -1 })
 ```
 
-*A cosa serve.* Risponde a una domanda territoriale del cruscotto (OP3): da quali zone d'Italia vengono i calciatori italiani che giocano in Serie A? Le aree sono poligoni approssimati delle macro-aree ISTAT (`queries/aree_italia.geojson`); l'ordine per data di nascita mette in testa i più giovani. I giocatori si scelgono prima da `appearances`, così restano solo quelli con minuti in Serie A.
-
-*Esecuzione.* Indice 2dsphere: per il Sud 121 chiavi, 111 documenti letti, 57 giocatori, 1 ms.
-
-*Risultato.* Hanno giocato 111 italiani nati al Nord, 62 al Centro e 57 al Sud e nelle isole. Il Nord dà circa metà dei giocatori, il Sud e le isole circa un quarto. Il dataset non contiene la popolazione delle aree, quindi queste quote da sole non misurano uno squilibrio. Inoltre riguardano tutti gli italiani impiegati, non solo i giovani: indicano dove approfondire, non una causa. I nomi più noti del Sud sono Donnarumma (Castellammare di Stabia) e Berardi (Cariati).
+- *Esecuzione:* indice 2dsphere; per il Sud 121 chiavi e 111 documenti letti.
+- *Risultato:* 111 giocatori nati al Nord, 62 al Centro, 57 al Sud e nelle isole.
 
 ### Pipeline di aggregation
 
-**Pipeline A1 – quota di minuti U23 per squadra** (≥3 stage) · COLLSCAN su 30.428 presenze, 18 ms
+**Pipeline A1 – quota di minuti U23 per squadra** (≥3 stage) · COLLSCAN su 30.428 presenze, 16 ms
 
 | Stage | Ruolo |
 |-------|----------------|
@@ -389,24 +386,9 @@ db.players.find({ _id: { $in: inSerieA }, nationality: "Italy",
 | `$project` | calcola le quote percentuali |
 | `$sort` | ordina per campionato e quota |
 
-*Perché l'ordine conta.* `$match` sta in testa perché è l'unico punto in cui un filtro riduce le presenze da elaborare e può usare un indice; spostato dopo `$group` filtrerebbe solo i gruppi già calcolati, dopo aver letto e sommato tutto.
+*L'ordine conta?* Sì: `$match` in testa riduce le presenze prima di sommarle; dopo `$group` filtrerebbe a lavoro già fatto.
 
-*Risultato.* In Serie A le squadre che danno più minuti agli U23 italiani sono Torino (13,1%), Sassuolo (12,9%) e Milan (12,7%); in Premier Tottenham arriva al 26,7% ed Everton al 18,6%. Il dato più eloquente sono le squadre che danno spazio ai giovani ma non a quelli del paese: la Roma dà agli U23 il 23,2% dei minuti, ma solo lo 0,7% agli italiani; Udinese e Inter danno il 17,9% e il 12,8% agli U23 e lo 0,0% agli U23 italiani.
-
-| Campionato | Posizione (per minuti agli U23 del paese) | Squadra | Minuti agli U23 | Minuti agli U23 del paese |
-|---|---|---|---|---|
-| Serie A | 1ª | Torino | 18,5% | 13,1% |
-| Serie A | 2ª | Sassuolo | 17,6% | 12,9% |
-| Serie A | 3ª | AC Milan | 16,8% | 12,7% |
-| Serie A | 18ª | Inter Milan | 12,8% | 0,0% |
-| Serie A | 19ª | Napoli | 9,7% | 0,0% |
-| Serie A | 20ª | Udinese | 17,9% | 0,0% |
-| Premier League | 1ª | Tottenham Hotspur | 31,3% | 26,7% |
-| Premier League | 2ª | Everton | 36,1% | 18,6% |
-| Premier League | 3ª | Norwich City | 10,0% | 10,0% |
-| Premier League | 18ª | AFC Bournemouth | 1,2% | 0,0% |
-| Premier League | 19ª | Stoke City | 1,6% | 0,0% |
-| Premier League | 20ª | Watford | 5,6% | 0,0% |
+*Risultato:* le squadre che danno più minuti agli U23 del paese sono Torino (13,1%, su 18,5% a tutti gli U23) e Sassuolo (12,9% su 17,6%) in Serie A, Tottenham in Premier (26,7% su 31,3%). Roma, Inter e Udinese i giovani li schierano (23,2%, 12,8% e 17,9%), ma quasi mai italiani (0,7%, 0,0% e 0,0%).
 
 **Pipeline A2 – minuti per campionato, gruppo e fascia d'età** · COLLSCAN su 30.428 presenze, 38 ms
 
@@ -422,20 +404,18 @@ db.players.find({ _id: { $in: inSerieA }, nationality: "Italy",
 | `$project` | quota sul campionato, quota sul gruppo, squadre senza minuti nella fascia |
 | `$sort` | ordina per campionato, gruppo e fascia d'età (`$indexOfArray`) |
 
-*Perché l'ordine conta.* Le finestre (`$setWindowFields`) vengono dopo i raggruppamenti, così lavorano su poche decine di documenti invece che sulle 30.428 presenze. Il `$group` per squadra precede quello per fascia perché serve a sapere quali squadre danno minuti a ogni fascia: invertiti, le squadre senza minuti sparirebbero e non si potrebbero contare.
+*L'ordine conta?* Sì: le finestre vengono dopo i `$group`, così lavorano su poche decine di documenti e non su 30.428 presenze.
 
-*Risultato (portieri esclusi).* Gli U23 hanno il 16,0% dei minuti in Serie A e il 12,2% in Premier, ma gli U23 la cui nazionalità è la stessa del paese in cui giocano sono alla pari (4,7% contro 5,3%; in entrambi i campionati 2 squadre su 20 non danno loro minuti). La differenza viene dagli U23 stranieri, che hanno l'11,3% dei minuti in Serie A e il 7,0% in Premier. Quasi metà dei minuti giocati dagli italiani va a chi ha 29 anni o più (45,8%, di cui 18,6% agli Over 32, contro 29,3% e 8,2% degli inglesi), mentre agli U23 va l'11,4% contro il 17,5%. Tra gli stranieri i due campionati non differiscono così (29 anni o più: 27,6% in Serie A, 30,5% in Premier). In quella stagione, quindi, i minuti degli italiani erano distribuiti su età più alte di quelli degli inglesi. È la fotografia di un solo anno: non dice se la differenza sia stabile né da che cosa dipenda.
+*Risultato:* gli U23 del paese hanno quote vicine (4,7% dei minuti in Serie A, 5,3% in Premier); quelli stranieri l'11,3% e il 7,0%. La differenza più forte è tra i giocatori di casa più esperti:
 
-Quota dei minuti di ogni gruppo per fascia d'età (ogni riga somma a 100%, minuti a età ignota trascurabili):
+| Minuti per fascia d'età (portieri esclusi) | <23 | 23-28 | 29-32 | >32 |
+|---|---|---|---|---|
+| Italiani in Serie A | 11,4% | 42,8% | 27,1% | 18,6% |
+| Inglesi in Premier League | 17,5% | 53,2% | 21,1% | 8,2% |
 
-| Campionato | Gruppo | Minuti del gruppo sul campionato | <23 | 23-28 | 29-32 | >32 |
-|---|---|---|---|---|---|---|
-| Serie A | italiani | 41,3% | 11,4% | 42,8% | 27,1% | 18,6% |
-| Serie A | stranieri | 58,7% | 19,2% | 53,1% | 22,5% | 5,1% |
-| Premier League | inglesi | 30,0% | 17,5% | 53,2% | 21,1% | 8,2% |
-| Premier League | stranieri | 70,0% | 9,9% | 59,5% | 26,6% | 4,0% |
+A chi ha almeno 29 anni va il 45,8% dei minuti degli italiani e il 29,3% di quelli degli inglesi.
 
-**Pipeline A3 – minutaggio e voci di nazionale maggiore nello snapshot Wikidata** (`$lookup`) · indice OP3: 2.511 chiavi, 117 ricerche nel `$lookup`, 8 ms
+**Pipeline A3 – minutaggio e voci di nazionale maggiore nello snapshot Wikidata** (`$lookup`) · indice OP3: 2.511 chiavi, 117 ricerche nel `$lookup`, 9 ms
 
 | Stage | Ruolo |
 |-------|----------------|
@@ -448,23 +428,11 @@ Quota dei minuti di ogni gruppo per fascia d'età (ogni riga somma a 100%, minut
 | `$group` | per nazionalità e fascia di minuti: giocatori per ogni esito |
 | `$sort` | ordina le fasce |
 
-*Perché l'ordine conta.* `$group` sta prima di `$lookup` perché il join si paga una volta per documento: raggruppando prima, le ricerche in `players` scendono da una per presenza a una per giocatore (117).
+*L'ordine conta?* Sì: con `$group` prima di `$lookup` le ricerche in `players` sono una per giocatore (117) e non una per presenza.
 
-*Cosa misura.* È la coorte "dieci anni dopo", la stessa di Q2: i giovani con meno di 23 anni che hanno giocato nel proprio campionato nel 2015/16, divisi per minuti, e quanti di loro hanno nella carriera Wikidata una voce della nazionale maggiore del proprio paese. Distinguiamo chi ci è entrato dopo la stagione da chi ha una voce qualsiasi, anche precedente o con data incerta. In Wikidata 23 voci di nazionale mancavano o erano incomplete: le abbiamo corrette a mano, con la fonte, in `import/data/manual/nazionali_integrazioni.json`.
+*Risultato:* in nazionale maggiore sono arrivati 19 italiani su 55 (35%) e 23 inglesi su 62 (37%). A fine stagione c'erano già 4 italiani e 11 inglesi, tra cui Kane, Dier, Barkley, Stones e Alli. Dopo sono entrati 15 italiani, tra cui Romagnoli, Donnarumma e Belotti, e 12 inglesi, tra cui Redmond, Ward-Prowse e Grealish. 23 voci di nazionale, mancanti o incomplete in Wikidata, sono state corrette a mano con la fonte (`import/data/manual/nazionali_integrazioni.json`).
 
-*Risultato.* Hanno una voce di carriera in nazionale maggiore 19 italiani su 55 (35%) e 23 inglesi su 62 (37%): quote quasi uguali. La differenza sta in quando ci arrivano: prima della fine della stagione c'erano già 4 italiani contro 11 inglesi, mentre dopo sono entrati 15 italiani e 12 inglesi (come in Q2). Non restano casi con data incerta. In pratica i giovani inglesi arrivavano in nazionale prima, non più spesso negli anni successivi. Le fasce con più minuti contano pochi giocatori, quindi le loro percentuali vanno lette con cautela.
-
-| Minuti idonei nel 2015/16 | Italiani entrati dopo | Inglesi entrati dopo | Italiani in nazionale (tutte le voci) | Inglesi in nazionale (tutte le voci) |
-|---|---|---|---|---|
-| meno di 500 | 6 su 29 (21%) | 9 su 43 (21%) | 7 su 29 (24%) | 11 su 43 (26%) |
-| da 500 a 1.500 | 4 su 17 (24%) | 1 su 10 (10%) | 6 su 17 (35%) | 3 su 10 (30%) |
-| da 1.500 a 2.500 | 2 su 6 (33%) | 1 su 2 (50%) | 3 su 6 (50%) | 2 su 2 (100%) |
-| oltre 2.500 | 3 su 3 (100%) | 1 su 7 (14%) | 3 su 3 (100%) | 7 su 7 (100%) |
-| **totale** | **15 su 55 (27%)** | **12 su 62 (19%)** | **19 su 55 (35%)** | **23 su 62 (37%)** |
-
-I minuti idonei sono quelli giocati prima dei 23 anni: per chi compie 23 anni durante la stagione il totale è parziale. Escludendo chi era già in nazionale, gli ingressi successivi sono 15 su 51 (29%) per l'Italia e 12 su 51 (24%) per l'Inghilterra.
-
-**Pipeline A4 – distanza dei tiri dalla porta, per campionato** · COLLSCAN su 2.667.508 eventi, 19.693 tiri, 1.569 ms
+**Pipeline A4 – distanza dei tiri dalla porta, per campionato** (`$lookup`) · indice parziale sui tiri: 19.905 documenti letti, 863 ms, quasi tutti nel `$lookup`
 
 | Stage | Ruolo |
 |-------|----------------|
@@ -476,24 +444,11 @@ I minuti idonei sono quelli giocati prima dei 23 anni: per chi compie 23 anni du
 | `$group` | tiri, distanza media, xG medio e totale, gol per campionato, gruppo e fascia |
 | `$sort` | ordina per campionato, gruppo e fascia |
 
-*Perché l'ordine conta.* `$match` per primo porta i documenti da 2,67 milioni a 19.693 tiri prima del `$lookup`, che così cerca la nazionalità solo per i tiri. 
+*L'ordine conta?* Sì: `$match` in testa usa l'indice e porta al `$lookup` solo 19.693 tiri.
 
-*Alternativa scartata.* Una versione alternativa della pipeline con l'utilizzo di `$geoNear` è stata scartata, e verrà discussa nella sezione 8.
+*Risultato:* gli U23 italiani segnano il 6,6% dei tiri, gli Over 23 della Serie A l'8,9%: lo scarto non basta a escludere il caso (p ≈ 0,08). Gli U23 inglesi sono al 10,3%. La versione con `$geoNear`, scartata, è discussa nella sezione 7.
 
-*Risultato.* In Serie A gli U23 italiani segnano il 6,6% dei tiri contro l'8,9% degli Over 23: una differenza di 2,3 punti percentuali, non abbastanza netta da escludere il caso (test sulle due proporzioni: p ≈ 0,08). Segnano 6,5 gol in meno di quanto previsto dagli xG, ma su 512 tiri lo scarto è compatibile con il caso. Gli U23 stranieri in Serie A segnano l'8,1% e superano gli xG: il dato è compatibile con giovani italiani meno pronti, ma anche con un effetto di selezione (i giovani stranieri arrivano già scelti tra i migliori, gli Over 23 sono chi è rimasto ad alto livello). In Premier League gli U23 inglesi (10,3%) sono in linea con gli altri gruppi.
-
-Tiri esclusi i rigori, totali per gruppo:
-
-| Campionato | Gruppo | Tiri | Gol | Gol su tiri | xG | Gol − xG |
-|---|---|---|---|---|---|---|
-| Serie A | U23 italiani | 512 | 34 | 6,6% | 40,5 | −6,5 |
-| Serie A | U23 stranieri | 1.287 | 104 | 8,1% | 97,9 | +6,1 |
-| Serie A | Over 23 / età ignota | 8.078 | 720 | 8,9% | 687,6 | +32,4 |
-| Premier League | U23 inglesi | 697 | 72 | 10,3% | 62,5 | +9,5 |
-| Premier League | U23 stranieri | 766 | 81 | 10,6% | 79,5 | +1,5 |
-| Premier League | Over 23 / età ignota | 8.353 | 760 | 9,1% | 758,1 | +1,9 |
-
-**Pipeline A5 – periodi in panchina** (`$unwind`, `$lookup` con pipeline) · 46 ricerche nel `$lookup` (indice `{team_id, match_date}`), 23 ms
+**Pipeline A5 – periodi in panchina** (`$unwind`, `$lookup` con pipeline) · 46 ricerche nel `$lookup` (indice `{team_id, match_date}`), 22 ms
 
 | Stage | Ruolo |
 |-------|----------------|
@@ -505,30 +460,11 @@ Tiri esclusi i rigori, totali per gruppo:
 | `$set` | ordina i periodi (`$sortArray`) |
 | `$sort` | ordina per campionato e squadra |
 
-*Perché l'ordine conta.* `$match` prima di `$unwind` esclude subito le 24 squadre senza cambi in panchina, che non verrebbero mai usate. Il `$group` dentro la pipeline del `$lookup` somma le presenze sul posto e restituisce un documento per periodo invece di tutte le presenze.
+*L'ordine conta?* Sì: `$match` prima di `$unwind` toglie subito le 24 squadre che non hanno cambiato allenatore.
 
-*Risultato.* In 16 squadre con più allenatori il cambio non sposta in modo sistematico i minuti agli U23 del paese: chi dava poco spazio continua a darne poco (Udinese 0,0% con entrambi gli allenatori, Roma e Sampdoria sotto l'1%). Le variazioni maggiori sono poche e vanno nei due sensi (Verona da 5,1% a 11,2% con Delneri, Bologna da 9,7% a 2,1% con Donadoni). Il dato è compatibile con un peso del club maggiore di quello dell'allenatore, ma non lo dimostra: la stagione è una sola, alcuni periodi durano una partita, e infortuni, rosa e calendario non sono considerati.
+*Risultato:* in 16 squadre il cambio non sposta in modo regolare i minuti degli U23 del paese: Verona sale da 5,1% a 11,2%, Bologna scende da 9,7% a 2,1%, Udinese resta a 0,0%.
 
-| Campionato | Squadra | Periodi in panchina: allenatore (partite) e minuti agli U23 del paese |
-|---|---|---|
-| Serie A | AC Milan | Mihajlović (32) 17,2% → Brocchi (6) 25,7% |
-| Serie A | AS Roma | Garcia (19) 0,3% → Spalletti (19) 0,9% |
-| Serie A | Bologna | Rossi (10) 9,7% → Donadoni (28) 2,1% |
-| Serie A | Carpi | Castori (6) 2,8% → Sannino (5) 4,2% → Castori (27) 1,2% |
-| Serie A | Hellas Verona | Mandorlini (14) 5,1% → Delneri (24) 11,2% |
-| Serie A | Lazio | Pioli (31) 4,1% → Inzaghi (7) 1,1% |
-| Serie A | Palermo | Iachini (12) 0,6% → Ballardini (7) 9,6% → Schelotto (1) 16,2% → senza allenatore indicato (1) 9,1% → Tedesco (3) 10,1% → Bosi (1) 6,9% → Iachini (3) 12,1% → Novellino (4) 7,1% → Ballardini (6) 2,7% |
-| Serie A | Sampdoria | Zenga (12) 0,5% → Montella (26) 0,2% |
-| Serie A | Udinese | Colantuono (29) 0,0% → De Canio (9) 0,0% |
-| Premier League | Aston Villa | Sherwood (10) 5,5% → MacDonald (1) 6,3% → Garde (20) 1,1% → Black (7) 1,2% |
-| Premier League | Chelsea | Mourinho (16) 0,4% → Holland (1) 0,0% → Hiddink (21) 2,2% |
-| Premier League | Everton | Martínez (37) 16,4% → Unsworth (1) 36,4% |
-| Premier League | Liverpool | Rodgers (8) 8,4% → Klopp (30) 5,6% |
-| Premier League | Newcastle United | McClaren (28) 3,2% → Benítez (10) 7,1% |
-| Premier League | Sunderland | Advocaat (8) 0,6% → Allardyce (30) 4,2% |
-| Premier League | Swansea City | Monk (15) 0,0% → Curtis (7) 1,3% → Guidolin (6) 0,0% → Curtis / Guidolin (2) 0,0% → Guidolin (8) 0,0% |
-
-**Pipeline A6 – tentativi di ricezione per 90' vicino al dischetto** (`$geoNear`, `$unionWith`) · 42 anelli, 96.878 chiavi, 25.187 documenti; `$unionWith`: COLLSCAN su 30.428 presenze; 116 ms
+**Pipeline A6 – tentativi di ricezione per 90' vicino al dischetto** (`$geoNear`, `$unionWith`) · 42 anelli, 96.878 chiavi, 25.187 documenti; `$unionWith`: COLLSCAN su 30.428 presenze
 
 | Stage | Ruolo |
 |-------|----------------|
@@ -542,23 +478,22 @@ Tiri esclusi i rigori, totali per gruppo:
 | `$project` | distanza media e tentativi di ricezione per 90' aggregati (tentativi di ricezione / minuti × 90) |
 | `$sort` | ordina per campionato e gruppo |
 
-*Perché l'ordine conta.* `$geoNear` deve essere il primo stage: è l'unico che può usare l'indice geospaziale. Il `$group` subito dopo riduce 3.503 tentativi di ricezione a un documento per giocatore prima dell'unione con `appearances`. Il `$match` sui minuti può stare solo dopo il secondo `$group`, perché i minuti di un giocatore esistono solo dopo averli sommati.
+*L'ordine conta?* Sì: `$geoNear` deve essere il primo stage; il `$match` sui minuti può stare solo dopo averli sommati.
 
-*Cosa misura.* Tutti gli eventi `Ball Receipt*` che rispettano i filtri, anche quelli `Incomplete`: conta quante volte un attaccante si fa trovare vicino al dischetto, anche se il pallone poi non arriva.
+*Risultato:* gli U23 del paese si fanno trovare vicino al dischetto meno degli stranieri: 4,48 tentativi per 90' contro 4,77 in Serie A, 3,78 contro 5,37 in Premier. I gruppi sono piccoli, da 5 a 19 giocatori.
 
-*Risultato.* Gli U23 del paese registrano meno tentativi di ricezione per 90' degli U23 stranieri in entrambi i campionati. Tasso aggregato (mediana dei tassi individuali): Serie A 4,48 (2,80) contro 4,77 (4,03), Premier 3,78 (2,03) contro 5,37 (3,23). Campioni piccoli: 5, 19, 12 e 12 giocatori. Approssimazione: se in una partita il giocatore ha più ruoli, i minuti sono divisi in parti uguali (un calciatore che gioca in difesa ha meno probabilità di segnare rispetto a chi gioca in attacco).
+## 7. Riflessione critica e uso dell'AI
 
-| Campionato | Gruppo | Giocatori | Ricezioni per 90' (aggregato) | Ricezioni per 90' (mediana) |
-|---|---|---|---|---|
-| Serie A | U23 italiani | 5 | 4,48 | 2,80 |
-| Serie A | U23 stranieri | 19 | 4,77 | 4,03 |
-| Premier League | U23 inglesi | 12 | 3,78 | 2,03 |
-| Premier League | U23 stranieri | 12 | 5,37 | 3,23 |
+**Parti in cui è stata usata l'AI:**
 
-## 8. Riflessione critica e uso dell'AI
+Nelle parti più tecniche e legate all'ottenimento dei dati e a migliorie al formato dell'homework (script di download, import e preprocessing dei dati StatsBomb e Wikidata e salvataggio automatico degli output di explain() e stats()) è stato utile considerare suggerimenti attraverso l'utilizzo dell'AI.
 
-Nelle parti più tecniche e legate all'ottenimento dei dati e a migliorie al formato dell'homework (script di download, import e preprocessing dei dati StatsBomb e Wikidata e salvataggio automatico degli output di explain() e stats()) è stato utile considerare suggerimenti attraverso l'utilizzo dell'AI. 
+**Un suggerimento rifiutato e perché:**
 
 Un suggerimento rifiutato riguarda la pipeline A4: usare $geoNear sull'indice 2d di OP4. Sembrava la scelta naturale, ma $geoNear serve a trovare i punti più vicini a un riferimento, mentre A4 ha bisogno della distanza di tutti i tiri. L'unico modo per renderlo veloce era fissare un raggio, che però avrebbe escluso quasi un terzo dei tiri, proprio quelli da lontano. Abbiamo quindi scartato questa soluzione: la distanza dalla porta è un attributo di ogni tiro, da calcolare, non qualcosa da cercare.
 
-I dati mostrano che nel 2015/16 la Serie A dava ai giovani stranieri l'11,3% dei minuti (Premier 7,0%) e quasi metà dei minuti degli italiani (45,8%) andava a chi aveva 29 anni o più. Sono associazioni, non cause: una sola stagione, gruppi piccoli e una fonte, Wikidata, incompleta per alcuni giocatori. Soprattutto non vediamo dove giocavano i giovani esclusi: Serie B, prestiti, Primavera. Con i dati commerciali di StatsBomb si potrebbe seguire la stessa coorte stagione per stagione fino a oggi, anche nelle serie minori, sostituendo le carriere di Wikidata con molte altre partite giocate, per avere un quadro più preciso per l'analisi di tutto il movimento calcistico italiano, in modo da avere altri tipi di risposte.
+**La decisione di cui siamo meno convinti:**
+
+L'indice 2dsphere sui luoghi di nascita. Riduce i documenti letti da 1.335 a 111, ma il tempo resta di 1 ms: con così pochi giocatori basta la scansione completa. L'abbiamo tenuto perché è piccolo e servirebbe con molti più campionati, ma oggi se ne può fare a meno.
+
+I giovani di casa hanno quasi lo stesso spazio: 4,7% dei minuti in Serie A, 5,3% in Premier. Cambia chi gioca accanto a loro: a chi ha almeno 29 anni va il 45,8% dei minuti degli italiani, contro il 29,3% degli inglesi. A fine stagione erano già in nazionale 4 giovani italiani su 55 e 11 inglesi su 62. Il giovane italiano, insomma, gioca quanto l'inglese, ma in un gruppo più anziano, e in nazionale arriva dopo.

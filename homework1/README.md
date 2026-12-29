@@ -79,10 +79,10 @@ python3 import/04_transform.py         # le sei collezioni in import/data/proces
 ```bash
 python3 import/05_load_mongodb.py           # crea le collezioni con i validatori e importa
 python3 schema/test_rifiutati.py            # prove positive/negative dei validatori in database temporaneo
-python3 schema/verifica_validatori.py      # compatibilita' dei documenti esistenti con validators.json (sola lettura)
-python3 schema/test_integrita_referenziale.py # audit in sola lettura dei riferimenti e dei dati derivati
-python3 schema/verifica_eta.py             # eta' di presenze ed eventi (sola lettura)
-python3 schema/verifica_nomi.py            # copie dei nomi rispetto a players.name (sola lettura)
+python3 schema/verifiche/verifica_validatori.py      # compatibilita' dei documenti esistenti con validators.json (sola lettura)
+python3 schema/verifiche/test_integrita_referenziale.py # audit in sola lettura dei riferimenti e dei dati derivati
+python3 schema/verifiche/verifica_eta.py             # eta' di presenze ed eventi (sola lettura)
+python3 schema/verifiche/verifica_nomi.py            # copie dei nomi rispetto a players.name (sola lettura)
 python3 indexes/01_indici_con_explain.py    # explain prima/dopo ogni indice
 ```
 
@@ -90,20 +90,20 @@ Le quattro verifiche vanno lanciate in quest'ordine, una alla volta. L'esito att
 
 | Verifica | Script | Esito atteso |
 |----------|--------|--------------|
-| Validatori | `schema/verifica_validatori.py` | 0 documenti non conformi |
-| Integrita' | `schema/test_integrita_referenziale.py` | 0 anomalie inattese (3 documentate, dovute agli eventi rifiutati) |
-| Eta' | `schema/verifica_eta.py` | 0 differenze |
-| Nomi | `schema/verifica_nomi.py` | 0 copie discordanti |
+| Validatori | `schema/verifiche/verifica_validatori.py` | 0 documenti non conformi |
+| Integrita' | `schema/verifiche/test_integrita_referenziale.py` | 0 anomalie inattese (3 documentate, dovute agli eventi rifiutati) |
+| Eta' | `schema/verifiche/verifica_eta.py` | 0 differenze |
+| Nomi | `schema/verifiche/verifica_nomi.py` | 0 copie discordanti |
 
 `indexes/01_indici_con_explain.py` elimina e ricrea gli indici secondari e, per misurare le scritture di OP5, cancella e reinserisce gli eventi di una partita: va eseguito sul database appena importato, non durante una dimostrazione. Se viene interrotto da un errore o da Ctrl+C rimette gli eventi mancanti; dopo un arresto forzato basta reimportare con `import/05_load_mongodb.py`.
 
 05 **cancella e ricrea** le collezioni (tutte, salvo `--only`). Gli indici vanno misurati subito dopo l'import, prima dei CRUD, che modificano i dati.
 
-`schema/test_rifiutati.py` crea per default un database temporaneo con i validatori del repository e lo elimina al termine: verifica sia documenti validi sia documenti da rifiutare con codice 121. L'opzione `--db <copia>` permette di verificare quelli gia' installati in una copia di prova. `schema/verifica_validatori.py` controlla invece tutti i documenti del database esistente con `$nor` e `$jsonSchema`, senza cambiare i suoi validatori; salva `schema/verifica_validatori_output.json`. I validatori sono applicati alle collezioni all'import con lo script 05.
+`schema/test_rifiutati.py` crea per default un database temporaneo con i validatori del repository e lo elimina al termine: verifica sia documenti validi sia documenti da rifiutare con codice 121. L'opzione `--db <copia>` permette di verificare quelli gia' installati in una copia di prova. `schema/verifiche/verifica_validatori.py` controlla invece tutti i documenti del database esistente con `$nor` e `$jsonSchema`, senza cambiare i suoi validatori; salva `schema/verifiche/verifica_validatori_output.json`. I validatori sono applicati alle collezioni all'import con lo script 05.
 
-L'audit di integrita' referenziale (`schema/test_integrita_referenziale.py`) legge tutte le collezioni senza modificarle. Produce `schema/test_integrita_referenziale_output.json`, distinguendo i riferimenti orfani a eventi rifiutati e gia' documentati da quelli inattesi; verifica anche le presenze e i totali stagionali rispetto alle formazioni. Va eseguito senza scritture concorrenti; gli eventi sono letti in streaming, ma l'insieme dei loro ID richiede memoria aggiuntiva. L'exit code e' 0 se non emergono anomalie inattese, 1 se ne emergono, 2 se l'audit non e' conclusivo. Puo' essere ripetuto dopo i CRUD.
+L'audit di integrita' referenziale (`schema/verifiche/test_integrita_referenziale.py`) legge tutte le collezioni senza modificarle. Produce `schema/verifiche/test_integrita_referenziale_output.json`, distinguendo i riferimenti orfani a eventi rifiutati e gia' documentati da quelli inattesi; verifica anche le presenze e i totali stagionali rispetto alle formazioni. Va eseguito senza scritture concorrenti; gli eventi sono letti in streaming, ma l'insieme dei loro ID richiede memoria aggiuntiva. L'exit code e' 0 se non emergono anomalie inattese, 1 se ne emergono, 2 se l'audit non e' conclusivo. Puo' essere ripetuto dopo i CRUD.
 
-`schema/verifica_eta.py` ricalcola l'eta' di ogni presenza dalla data di nascita in `players`, poi controlla che eta' e flag U23 degli eventi coincidano con la presenza. `schema/verifica_nomi.py` controlla che ogni copia di un nome coincida con `players.name`. Non modificano il database e salvano l'esito in `schema/verifica_eta_output.json` e `schema/verifica_nomi_output.json`. L'exit code e' 0 senza differenze, 1 se ce ne sono. Anche queste si possono ripetere dopo i CRUD.
+`schema/verifiche/verifica_eta.py` ricalcola l'eta' di ogni presenza dalla data di nascita in `players`, poi controlla che eta' e flag U23 degli eventi coincidano con la presenza. `schema/verifiche/verifica_nomi.py` controlla che ogni copia di un nome coincida con `players.name`. Non modificano il database e salvano l'esito in `schema/verifiche/verifica_eta_output.json` e `schema/verifiche/verifica_nomi_output.json`. L'exit code e' 0 senza differenze, 1 se ce ne sono. Anche queste si possono ripetere dopo i CRUD.
 
 ### 3.4 CRUD
 
@@ -162,11 +162,11 @@ Dati 1,87 GB, 0,46 GB su disco.
 | Cartella | Contenuto |
 |----------|-----------|
 | `import/` | script di download, abbinamento, trasformazione e import; `data/raw/` dati grezzi (mai modificati), `data/processed/` dati trasformati e report, `data/manual/` correzioni manuali con motivazione: abbinamento (`wikidata_overrides.json`) e voci di nazionale (`nazionali_integrazioni.json`) |
-| `schema/` | validatori `$jsonSchema` (`validators.json`), scarti all'import, prove positive e negative, verifica di compatibilita' sui documenti esistenti, audit di integrita' referenziale, verifiche di eta' e nomi e relativi output; dettagli in `schema/VERIFICHE.md` |
+| `schema/` | validatori `$jsonSchema` (`validators.json`), scarti all'import, prove positive e negative, verifica di compatibilita' sui documenti esistenti, audit di integrita' referenziale, verifiche di eta' e nomi e relativi output; verifiche e dettagli in `schema/verifiche/` (`VERIFICHE.md`) |
 | `indexes/` | creazione degli indici con le misure |
 | `explain/` | stats() completi dopo l'import e dopo gli indici, explain completi prima/dopo ogni indice, `riepilogo_indici.json` (mediane dei tempi e misure aggiuntive); explain delle query in `explain/queries/` |
 | `crud/` | operazioni CRUD |
-| `queries/` | query e pipeline, aree geografiche (`aree_italia.geojson`); risultati in `queries/risultati/`, commento e tabelle in `RELAZIONE.md` |
+| `queries/` | query e pipeline, aree geografiche (`aree_italia.geojson`); risultati in `queries/risultati/`, sintesi in `RELAZIONE.md` |
 | `sample/` | campioni fino a 1000 documenti per collezione |
 
 ## 6. Fonti e preparazione dei dati

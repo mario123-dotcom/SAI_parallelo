@@ -6,7 +6,7 @@ collezioni sono caricati in insiemi, poi gli eventi sono letti in streaming con
 una proiezione dei soli campi utili. I riferimenti a eventi rifiutati all'import
 sono distinti dagli orfani inattesi. Nessun dato MongoDB viene modificato.
 
-Uso: python3 schema/test_integrita_referenziale.py [--uri ...] [--db dms_giovani]
+Uso: python3 schema/verifiche/test_integrita_referenziale.py [--uri ...] [--db dms_giovani]
 Exit code: 0 = controlli superati (anche con scarti noti); 1 = anomalie inattese;
            2 = database incompleto o audit non conclusivo.
 """
@@ -25,7 +25,7 @@ from pymongo import MongoClient
 ROOT = Path(__file__).resolve().parent
 COLLECTIONS = ("matches", "events", "appearances", "players", "teams", "coaches")
 OUTPUT = ROOT / "test_integrita_referenziale_output.json"
-REJECTED = ROOT / "rifiutati_import.json"
+REJECTED = ROOT.parent / "rifiutati_import.json"
 
 
 class Audit:
