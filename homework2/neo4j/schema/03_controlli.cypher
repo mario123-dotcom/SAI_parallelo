@@ -37,8 +37,26 @@ UNION ALL
 MATCH ()-[r:GIOCA_PER]->() WHERE NOT coalesce(r.minuti >= 0 AND r.presenze >= 0, false)
 WITH count(*) AS violazioni RETURN 'GIOCA_PER: minuti e presenze non negativi' AS controllo, violazioni
 UNION ALL
-MATCH (a)-[r:PASSA_A]->(b) WHERE a = b OR NOT coalesce(r.passaggi >= 1, false)
-WITH count(*) AS violazioni RETURN 'PASSA_A: almeno un passaggio, mai verso se stessi' AS controllo, violazioni
+MATCH (g:Giocatore)-[r:ALLENATO_DA]->(a:Allenatore) WITH g, a, count(r) AS n WHERE n > 1
+WITH count(*) AS violazioni RETURN 'ALLENATO_DA: una sola per giocatore e allenatore' AS controllo, violazioni
+UNION ALL
+MATCH (t:Tiro) WHERE NOT coalesce(t.id <> '' AND t.xg >= 0 AND t.xg <= 1 AND t.gol IN [true, false], false)
+WITH count(*) AS violazioni RETURN 'Tiro: id, xG tra 0 e 1, gol booleano' AS controllo, violazioni
+UNION ALL
+MATCH (t:Tiro) WHERE COUNT { (t)<-[:TIRA]-() } <> 1
+WITH count(*) AS violazioni RETURN 'Tiro: un solo tiratore' AS controllo, violazioni
+UNION ALL
+MATCH (p:Passaggio) WHERE COUNT { (p)<-[:ESEGUE]-() } <> 1 OR NOT EXISTS { (p)-[:PORTA_A]->() }
+WITH count(*) AS violazioni RETURN 'Passaggio: un solo autore e almeno un PORTA_A in uscita' AS controllo, violazioni
+UNION ALL
+MATCH ()-[r:TOCCA]->() WHERE NOT coalesce(r.azioni >= 0 AND r.quota >= 0 AND r.xg_tiri >= 0 AND r.xg_creato >= 0, false)
+WITH count(*) AS violazioni RETURN 'TOCCA: azioni, quota e xG non negativi' AS controllo, violazioni
+UNION ALL
+MATCH (g:Giocatore)-[r:TOCCA]->() WITH g, sum(r.quota) AS totale WHERE NOT coalesce(abs(totale - 100) <= 0.01, false)
+WITH count(*) AS violazioni RETURN 'TOCCA: quote che sommano a 100 per giocatore' AS controllo, violazioni
+UNION ALL
+MATCH (z:Zona) WITH count(z) AS zone
+RETURN 'Zona: esattamente cinque' AS controllo, CASE WHEN zone = 5 THEN 0 ELSE 1 END AS violazioni
 UNION ALL
 MATCH ()-[r:CARRIERA|CONVOCATO]->() WHERE NOT coalesce(r.giovanile IN [true, false] AND r.prestito IN [true, false]
   AND coalesce(r.presenze, 0) >= 0 AND coalesce(r.gol, 0) >= 0, false)

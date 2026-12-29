@@ -1,20 +1,21 @@
-OP3 - senza nazionale_qid: 14794 db hits, 8 righe, mediana 5.7 ms su 20 esecuzioni (min 5.0, max 13.6)
+OP3 - senza nazionale_qid: 15835 db hits, 8 righe, mediana 5.7 ms (min 4.5, max 9.8)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           8          0  nazionalita, fascia, giocatori, dopo, gia_prima, incerto, carriera_assente, nessuna_evidenza
   PartialSort                                            8          0  nazionalita ASC, fascia ASC
     OrderedAggregation                                   8          0  nazionalita, fascia, sum(CASE esito
-  WHEN $autostring_46 THEN $autoint_47
-  ELSE $autoint_48
-END) AS nessuna_
-      Projection                                       108         72  CASE
-  WHEN minuti < $autoint_18 THEN $autostring_19
-  WHEN minuti < $autoint_20 THEN $autostring_21
+  WHEN $autostring_33 THEN $autoint_34
+  ELSE $autoint_35
+END) AS dopo, su
+      Projection                                       117         75  CASE
+  WHEN minuti < $autoint_17 THEN $autostring_18
+  WHEN minuti < $autoint_19 THEN $autostring_20
   WHEN mi
-        Projection                                     108        237  [v IN voci WHERE cache[v.inizio] IS NULL OR cache[v.inizio] < RuntimeConstant(date($autostring_17))] AS dubbie
-          OrderedAggregation                           108          0  nazionalita, g, minuti, collect(v) AS voci
-            OptionalExpand(All)                        108       2529  (g)-[v:CONVOCATO]->(n) WHERE n:Nazionale AND n.qid = CASE nazionalita
-  WHEN $autostring_9 THEN $autostring_10
-              OrderedAggregation                       108          0  cache[h.nazionalita] AS nazionalita, g, sum(cache[h.minuti]) AS minuti
-                Filter                                1197       9564  cache[h.nazionalita] IN $autolist_0 AND p.stagione = $autostring_1 AND cache[p.campionato] IN [$autostring_6, 
-                  DirectedRelationshipIndexSeek       2390       2392  RANGE INDEX (g)-[h:HA_GIOCATO(nazionalita, eta)]->(p) WHERE nazionalita IN [$autostring_5, $autostring_7] AND 
+        Projection                                     117        271  [v IN voci WHERE cache[v.inizio] IS NULL OR cache[v.inizio] < RuntimeConstant(date($autostring_16))] AS dubbie
+          OrderedAggregation                           117          0  nazionalita, g, minuti, collect(v) AS voci
+            OptionalExpand(All)                        117       2819  (g)-[v:CONVOCATO]->(n) WHERE n:Nazionale AND n.qid = CASE nazionalita
+  WHEN $autostring_8 THEN $autostring_9
+
+              OrderedAggregation                       117          0  cache[h.nazionalita] AS nazionalita, g, sum(cache[h.minuti]) AS minuti
+                Filter                                1248      10125  cache[h.nazionalita] IN $autolist_0 AND p.stagione = $autostring_1 AND cache[p.campionato] IN [$autostring_5, 
+                  DirectedRelationshipIndexSeek       2543       2545  RANGE INDEX (g)-[h:HA_GIOCATO(nazionalita, eta)]->(p) WHERE nazionalita IN [$autostring_4, $autostring_6] AND 

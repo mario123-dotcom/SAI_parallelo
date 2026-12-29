@@ -87,7 +87,7 @@
       "isCached": false,
       "stage": "PROJECTION_DEFAULT",
       "nReturned": 1583,
-      "executionTimeMillisEstimate": 2,
+      "executionTimeMillisEstimate": 0,
       "works": 1584,
       "advanced": 1583,
       "needTime": 0,
@@ -105,7 +105,7 @@
       "inputStage": {
         "stage": "FETCH",
         "nReturned": 1583,
-        "executionTimeMillisEstimate": 2,
+        "executionTimeMillisEstimate": 0,
         "works": 1584,
         "advanced": 1583,
         "needTime": 0,
@@ -118,7 +118,7 @@
         "inputStage": {
           "stage": "IXSCAN",
           "nReturned": 1583,
-          "executionTimeMillisEstimate": 2,
+          "executionTimeMillisEstimate": 0,
           "works": 1584,
           "advanced": 1583,
           "needTime": 0,
@@ -209,7 +209,7 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798397725,
+        "t": 1798469414,
         "i": 3
       }
     },
@@ -225,7 +225,7 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798397725,
+      "t": 1798469414,
       "i": 3
     }
   }

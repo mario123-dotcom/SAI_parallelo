@@ -2519,7 +2519,7 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 3503,
-     "executionTimeMillis": 90,
+     "executionTimeMillis": 103,
      "totalKeysExamined": 96878,
      "totalDocsExamined": 25187,
      "executionStages": {
@@ -2549,26 +2549,26 @@
        ]
       },
       "nReturned": 3503,
-      "executionTimeMillisEstimate": 52,
+      "executionTimeMillisEstimate": 62,
       "works": 107209,
       "advanced": 3503,
       "needTime": 103705,
       "needYield": 0,
-      "saveState": 9,
-      "restoreState": 9,
+      "saveState": 10,
+      "restoreState": 10,
       "isEOF": 1,
       "docsExamined": 10286,
       "alreadyHasObj": 10286,
       "inputStage": {
        "stage": "GEO_NEAR_2D",
        "nReturned": 10286,
-       "executionTimeMillisEstimate": 52,
+       "executionTimeMillisEstimate": 51,
        "works": 107209,
        "advanced": 10286,
        "needTime": 96922,
        "needYield": 0,
-       "saveState": 9,
-       "restoreState": 9,
+       "saveState": 10,
+       "restoreState": 10,
        "isEOF": 1,
        "keyPattern": {
         "location": "2d",
@@ -2884,8 +2884,8 @@
          "advanced": 14,
          "needTime": 66,
          "needYield": 0,
-         "saveState": 8,
-         "restoreState": 8,
+         "saveState": 9,
+         "restoreState": 9,
          "isEOF": 1,
          "docsExamined": 14,
          "alreadyHasObj": 0,
@@ -2902,8 +2902,8 @@
           "advanced": 14,
           "needTime": 66,
           "needYield": 0,
-          "saveState": 8,
-          "restoreState": 8,
+          "saveState": 9,
+          "restoreState": 9,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -2953,8 +2953,8 @@
          "advanced": 0,
          "needTime": 1,
          "needYield": 0,
-         "saveState": 8,
-         "restoreState": 8,
+         "saveState": 9,
+         "restoreState": 9,
          "isEOF": 1,
          "docsExamined": 0,
          "alreadyHasObj": 0,
@@ -2971,8 +2971,8 @@
           "advanced": 0,
           "needTime": 1,
           "needYield": 0,
-          "saveState": 8,
-          "restoreState": 8,
+          "saveState": 9,
+          "restoreState": 9,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -3060,8 +3060,8 @@
          "advanced": 0,
          "needTime": 1,
          "needYield": 0,
-         "saveState": 8,
-         "restoreState": 8,
+         "saveState": 9,
+         "restoreState": 9,
          "isEOF": 1,
          "docsExamined": 0,
          "alreadyHasObj": 0,
@@ -3078,8 +3078,8 @@
           "advanced": 0,
           "needTime": 1,
           "needYield": 0,
-          "saveState": 8,
-          "restoreState": 8,
+          "saveState": 9,
+          "restoreState": 9,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -3164,8 +3164,8 @@
          "advanced": 0,
          "needTime": 1,
          "needYield": 0,
-         "saveState": 8,
-         "restoreState": 8,
+         "saveState": 9,
+         "restoreState": 9,
          "isEOF": 1,
          "docsExamined": 0,
          "alreadyHasObj": 0,
@@ -3182,8 +3182,8 @@
           "advanced": 0,
           "needTime": 1,
           "needYield": 0,
-          "saveState": 8,
-          "restoreState": 8,
+          "saveState": 9,
+          "restoreState": 9,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -3274,8 +3274,8 @@
          "advanced": 0,
          "needTime": 1,
          "needYield": 0,
-         "saveState": 8,
-         "restoreState": 8,
+         "saveState": 9,
+         "restoreState": 9,
          "isEOF": 1,
          "docsExamined": 0,
          "alreadyHasObj": 0,
@@ -3292,8 +3292,8 @@
           "advanced": 0,
           "needTime": 1,
           "needYield": 0,
-          "saveState": 8,
-          "restoreState": 8,
+          "saveState": 9,
+          "restoreState": 9,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -3374,8 +3374,8 @@
          "advanced": 0,
          "needTime": 1,
          "needYield": 0,
-         "saveState": 8,
-         "restoreState": 8,
+         "saveState": 9,
+         "restoreState": 9,
          "isEOF": 1,
          "docsExamined": 0,
          "alreadyHasObj": 0,
@@ -3392,8 +3392,8 @@
           "advanced": 0,
           "needTime": 1,
           "needYield": 0,
-          "saveState": 8,
-          "restoreState": 8,
+          "saveState": 9,
+          "restoreState": 9,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -3479,8 +3479,8 @@
          "advanced": 0,
          "needTime": 1,
          "needYield": 0,
-         "saveState": 8,
-         "restoreState": 8,
+         "saveState": 9,
+         "restoreState": 9,
          "isEOF": 1,
          "docsExamined": 0,
          "alreadyHasObj": 0,
@@ -3497,8 +3497,8 @@
           "advanced": 0,
           "needTime": 1,
           "needYield": 0,
-          "saveState": 8,
-          "restoreState": 8,
+          "saveState": 9,
+          "restoreState": 9,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -3571,8 +3571,8 @@
          "advanced": 0,
          "needTime": 2,
          "needYield": 0,
-         "saveState": 8,
-         "restoreState": 8,
+         "saveState": 9,
+         "restoreState": 9,
          "isEOF": 1,
          "docsExamined": 0,
          "alreadyHasObj": 0,
@@ -3589,8 +3589,8 @@
           "advanced": 0,
           "needTime": 2,
           "needYield": 0,
-          "saveState": 8,
-          "restoreState": 8,
+          "saveState": 9,
+          "restoreState": 9,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -3657,8 +3657,8 @@
          "advanced": 0,
          "needTime": 2,
          "needYield": 0,
-         "saveState": 8,
-         "restoreState": 8,
+         "saveState": 9,
+         "restoreState": 9,
          "isEOF": 1,
          "docsExamined": 0,
          "alreadyHasObj": 0,
@@ -3675,8 +3675,8 @@
           "advanced": 0,
           "needTime": 2,
           "needYield": 0,
-          "saveState": 8,
-          "restoreState": 8,
+          "saveState": 9,
+          "restoreState": 9,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -3745,8 +3745,8 @@
          "advanced": 0,
          "needTime": 2,
          "needYield": 0,
-         "saveState": 8,
-         "restoreState": 8,
+         "saveState": 9,
+         "restoreState": 9,
          "isEOF": 1,
          "docsExamined": 0,
          "alreadyHasObj": 0,
@@ -3763,8 +3763,8 @@
           "advanced": 0,
           "needTime": 2,
           "needYield": 0,
-          "saveState": 8,
-          "restoreState": 8,
+          "saveState": 9,
+          "restoreState": 9,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -3853,8 +3853,8 @@
          "advanced": 0,
          "needTime": 2,
          "needYield": 0,
-         "saveState": 8,
-         "restoreState": 8,
+         "saveState": 9,
+         "restoreState": 9,
          "isEOF": 1,
          "docsExamined": 0,
          "alreadyHasObj": 0,
@@ -3871,8 +3871,8 @@
           "advanced": 0,
           "needTime": 2,
           "needYield": 0,
-          "saveState": 8,
-          "restoreState": 8,
+          "saveState": 9,
+          "restoreState": 9,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -3954,8 +3954,8 @@
          "advanced": 0,
          "needTime": 2,
          "needYield": 0,
-         "saveState": 8,
-         "restoreState": 8,
+         "saveState": 9,
+         "restoreState": 9,
          "isEOF": 1,
          "docsExamined": 0,
          "alreadyHasObj": 0,
@@ -3972,8 +3972,8 @@
           "advanced": 0,
           "needTime": 2,
           "needYield": 0,
-          "saveState": 8,
-          "restoreState": 8,
+          "saveState": 9,
+          "restoreState": 9,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -4043,8 +4043,8 @@
          "advanced": 5,
          "needTime": 18,
          "needYield": 0,
-         "saveState": 8,
-         "restoreState": 8,
+         "saveState": 9,
+         "restoreState": 9,
          "isEOF": 1,
          "docsExamined": 5,
          "alreadyHasObj": 0,
@@ -4061,8 +4061,8 @@
           "advanced": 5,
           "needTime": 18,
           "needYield": 0,
-          "saveState": 8,
-          "restoreState": 8,
+          "saveState": 9,
+          "restoreState": 9,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -4153,8 +4153,8 @@
          "advanced": 14,
          "needTime": 86,
          "needYield": 0,
-         "saveState": 8,
-         "restoreState": 8,
+         "saveState": 9,
+         "restoreState": 9,
          "isEOF": 1,
          "docsExamined": 14,
          "alreadyHasObj": 0,
@@ -4171,8 +4171,8 @@
           "advanced": 14,
           "needTime": 86,
           "needYield": 0,
-          "saveState": 8,
-          "restoreState": 8,
+          "saveState": 9,
+          "restoreState": 9,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -4257,8 +4257,8 @@
          "advanced": 15,
          "needTime": 118,
          "needYield": 0,
-         "saveState": 8,
-         "restoreState": 8,
+         "saveState": 9,
+         "restoreState": 9,
          "isEOF": 1,
          "docsExamined": 15,
          "alreadyHasObj": 0,
@@ -4275,8 +4275,8 @@
           "advanced": 15,
           "needTime": 118,
           "needYield": 0,
-          "saveState": 8,
-          "restoreState": 8,
+          "saveState": 9,
+          "restoreState": 9,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -4361,8 +4361,8 @@
          "advanced": 43,
          "needTime": 278,
          "needYield": 0,
-         "saveState": 8,
-         "restoreState": 8,
+         "saveState": 9,
+         "restoreState": 9,
          "isEOF": 1,
          "docsExamined": 43,
          "alreadyHasObj": 0,
@@ -4379,8 +4379,8 @@
           "advanced": 43,
           "needTime": 278,
           "needYield": 0,
-          "saveState": 8,
-          "restoreState": 8,
+          "saveState": 9,
+          "restoreState": 9,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -4449,8 +4449,8 @@
          "advanced": 226,
          "needTime": 1239,
          "needYield": 0,
-         "saveState": 8,
-         "restoreState": 8,
+         "saveState": 9,
+         "restoreState": 9,
          "isEOF": 1,
          "docsExamined": 226,
          "alreadyHasObj": 0,
@@ -4467,8 +4467,8 @@
           "advanced": 226,
           "needTime": 1239,
           "needYield": 0,
-          "saveState": 8,
-          "restoreState": 8,
+          "saveState": 9,
+          "restoreState": 9,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -4549,13 +4549,13 @@
           "$TwoDPtInAnnulusExpression": true
          },
          "nReturned": 1090,
-         "executionTimeMillisEstimate": 5,
+         "executionTimeMillisEstimate": 3,
          "works": 7517,
          "advanced": 1090,
          "needTime": 6426,
          "needYield": 0,
-         "saveState": 7,
-         "restoreState": 7,
+         "saveState": 8,
+         "restoreState": 8,
          "isEOF": 1,
          "docsExamined": 1090,
          "alreadyHasObj": 0,
@@ -4572,8 +4572,8 @@
           "advanced": 1090,
           "needTime": 6426,
           "needYield": 0,
-          "saveState": 7,
-          "restoreState": 7,
+          "saveState": 8,
+          "restoreState": 8,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -4644,13 +4644,13 @@
           "$TwoDPtInAnnulusExpression": true
          },
          "nReturned": 463,
-         "executionTimeMillisEstimate": 0,
+         "executionTimeMillisEstimate": 1,
          "works": 3220,
          "advanced": 463,
          "needTime": 2756,
          "needYield": 0,
-         "saveState": 5,
-         "restoreState": 5,
+         "saveState": 6,
+         "restoreState": 6,
          "isEOF": 1,
          "docsExamined": 463,
          "alreadyHasObj": 0,
@@ -4662,13 +4662,13 @@
            }
           },
           "nReturned": 463,
-          "executionTimeMillisEstimate": 0,
+          "executionTimeMillisEstimate": 1,
           "works": 3220,
           "advanced": 463,
           "needTime": 2756,
           "needYield": 0,
-          "saveState": 5,
-          "restoreState": 5,
+          "saveState": 6,
+          "restoreState": 6,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -4729,8 +4729,8 @@
          "advanced": 944,
          "needTime": 5630,
          "needYield": 0,
-         "saveState": 4,
-         "restoreState": 4,
+         "saveState": 5,
+         "restoreState": 5,
          "isEOF": 1,
          "docsExamined": 944,
          "alreadyHasObj": 0,
@@ -4747,8 +4747,8 @@
           "advanced": 944,
           "needTime": 5630,
           "needYield": 0,
-          "saveState": 4,
-          "restoreState": 4,
+          "saveState": 5,
+          "restoreState": 5,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -4805,13 +4805,13 @@
           "$TwoDPtInAnnulusExpression": true
          },
          "nReturned": 493,
-         "executionTimeMillisEstimate": 6,
+         "executionTimeMillisEstimate": 0,
          "works": 3404,
          "advanced": 493,
          "needTime": 2910,
          "needYield": 0,
-         "saveState": 4,
-         "restoreState": 4,
+         "saveState": 5,
+         "restoreState": 5,
          "isEOF": 1,
          "docsExamined": 493,
          "alreadyHasObj": 0,
@@ -4828,8 +4828,8 @@
           "advanced": 493,
           "needTime": 2910,
           "needYield": 0,
-          "saveState": 4,
-          "restoreState": 4,
+          "saveState": 5,
+          "restoreState": 5,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -4883,13 +4883,13 @@
           "$TwoDPtInAnnulusExpression": true
          },
          "nReturned": 634,
-         "executionTimeMillisEstimate": 0,
+         "executionTimeMillisEstimate": 8,
          "works": 4068,
          "advanced": 634,
          "needTime": 3433,
          "needYield": 0,
-         "saveState": 4,
-         "restoreState": 4,
+         "saveState": 5,
+         "restoreState": 5,
          "isEOF": 1,
          "docsExamined": 634,
          "alreadyHasObj": 0,
@@ -4906,8 +4906,8 @@
           "advanced": 634,
           "needTime": 3433,
           "needYield": 0,
-          "saveState": 4,
-          "restoreState": 4,
+          "saveState": 5,
+          "restoreState": 5,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -4988,8 +4988,8 @@
          "advanced": 0,
          "needTime": 0,
          "needYield": 0,
-         "saveState": 3,
-         "restoreState": 3,
+         "saveState": 4,
+         "restoreState": 4,
          "isEOF": 1,
          "docsExamined": 0,
          "alreadyHasObj": 0,
@@ -5006,8 +5006,8 @@
           "advanced": 0,
           "needTime": 0,
           "needYield": 0,
-          "saveState": 3,
-          "restoreState": 3,
+          "saveState": 4,
+          "restoreState": 4,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -5043,8 +5043,8 @@
          "advanced": 673,
          "needTime": 3885,
          "needYield": 0,
-         "saveState": 3,
-         "restoreState": 3,
+         "saveState": 4,
+         "restoreState": 4,
          "isEOF": 1,
          "docsExamined": 673,
          "alreadyHasObj": 0,
@@ -5061,8 +5061,8 @@
           "advanced": 673,
           "needTime": 3885,
           "needYield": 0,
-          "saveState": 3,
-          "restoreState": 3,
+          "saveState": 4,
+          "restoreState": 4,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -5100,13 +5100,13 @@
           "$TwoDPtInAnnulusExpression": true
          },
          "nReturned": 1078,
-         "executionTimeMillisEstimate": 2,
+         "executionTimeMillisEstimate": 7,
          "works": 7219,
          "advanced": 1078,
          "needTime": 6140,
          "needYield": 0,
-         "saveState": 3,
-         "restoreState": 3,
+         "saveState": 4,
+         "restoreState": 4,
          "isEOF": 1,
          "docsExamined": 1078,
          "alreadyHasObj": 0,
@@ -5123,8 +5123,8 @@
           "advanced": 1078,
           "needTime": 6140,
           "needYield": 0,
-          "saveState": 3,
-          "restoreState": 3,
+          "saveState": 4,
+          "restoreState": 4,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -5194,8 +5194,8 @@
          "advanced": 466,
          "needTime": 2911,
          "needYield": 0,
-         "saveState": 3,
-         "restoreState": 3,
+         "saveState": 4,
+         "restoreState": 4,
          "isEOF": 1,
          "docsExamined": 466,
          "alreadyHasObj": 0,
@@ -5212,8 +5212,8 @@
           "advanced": 466,
           "needTime": 2911,
           "needYield": 0,
-          "saveState": 3,
-          "restoreState": 3,
+          "saveState": 4,
+          "restoreState": 4,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -5263,8 +5263,8 @@
          "advanced": 848,
          "needTime": 4863,
          "needYield": 0,
-         "saveState": 3,
-         "restoreState": 3,
+         "saveState": 4,
+         "restoreState": 4,
          "isEOF": 1,
          "docsExamined": 848,
          "alreadyHasObj": 0,
@@ -5276,13 +5276,13 @@
            }
           },
           "nReturned": 848,
-          "executionTimeMillisEstimate": 0,
+          "executionTimeMillisEstimate": 10,
           "works": 5712,
           "advanced": 848,
           "needTime": 4863,
           "needYield": 0,
-          "saveState": 3,
-          "restoreState": 3,
+          "saveState": 4,
+          "restoreState": 4,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -5349,8 +5349,8 @@
          "advanced": 370,
          "needTime": 2182,
          "needYield": 0,
-         "saveState": 2,
-         "restoreState": 2,
+         "saveState": 3,
+         "restoreState": 3,
          "isEOF": 1,
          "docsExamined": 370,
          "alreadyHasObj": 0,
@@ -5367,8 +5367,8 @@
           "advanced": 370,
           "needTime": 2182,
           "needYield": 0,
-          "saveState": 2,
-          "restoreState": 2,
+          "saveState": 3,
+          "restoreState": 3,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -5411,8 +5411,8 @@
          "advanced": 437,
          "needTime": 2404,
          "needYield": 0,
-         "saveState": 2,
-         "restoreState": 2,
+         "saveState": 3,
+         "restoreState": 3,
          "isEOF": 1,
          "docsExamined": 437,
          "alreadyHasObj": 0,
@@ -5429,8 +5429,8 @@
           "advanced": 437,
           "needTime": 2404,
           "needYield": 0,
-          "saveState": 2,
-          "restoreState": 2,
+          "saveState": 3,
+          "restoreState": 3,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -5473,8 +5473,8 @@
          "advanced": 220,
          "needTime": 1694,
          "needYield": 0,
-         "saveState": 1,
-         "restoreState": 1,
+         "saveState": 2,
+         "restoreState": 2,
          "isEOF": 1,
          "docsExamined": 336,
          "alreadyHasObj": 0,
@@ -5491,8 +5491,8 @@
           "advanced": 336,
           "needTime": 1578,
           "needYield": 0,
-          "saveState": 1,
-          "restoreState": 1,
+          "saveState": 2,
+          "restoreState": 2,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -5531,8 +5531,8 @@
          "advanced": 19,
          "needTime": 101,
          "needYield": 0,
-         "saveState": 1,
-         "restoreState": 1,
+         "saveState": 2,
+         "restoreState": 2,
          "isEOF": 1,
          "docsExamined": 19,
          "alreadyHasObj": 0,
@@ -5549,8 +5549,8 @@
           "advanced": 19,
           "needTime": 101,
           "needYield": 0,
-          "saveState": 1,
-          "restoreState": 1,
+          "saveState": 2,
+          "restoreState": 2,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -5595,8 +5595,8 @@
          "advanced": 68,
          "needTime": 340,
          "needYield": 0,
-         "saveState": 1,
-         "restoreState": 1,
+         "saveState": 2,
+         "restoreState": 2,
          "isEOF": 1,
          "docsExamined": 68,
          "alreadyHasObj": 0,
@@ -5613,8 +5613,8 @@
           "advanced": 68,
           "needTime": 340,
           "needYield": 0,
-          "saveState": 1,
-          "restoreState": 1,
+          "saveState": 2,
+          "restoreState": 2,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -5666,8 +5666,8 @@
          "advanced": 74,
          "needTime": 392,
          "needYield": 0,
-         "saveState": 1,
-         "restoreState": 1,
+         "saveState": 2,
+         "restoreState": 2,
          "isEOF": 1,
          "docsExamined": 74,
          "alreadyHasObj": 0,
@@ -5684,8 +5684,8 @@
           "advanced": 74,
           "needTime": 392,
           "needYield": 0,
-          "saveState": 1,
-          "restoreState": 1,
+          "saveState": 2,
+          "restoreState": 2,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -5723,13 +5723,13 @@
           "$TwoDPtInAnnulusExpression": true
          },
          "nReturned": 525,
-         "executionTimeMillisEstimate": 4,
+         "executionTimeMillisEstimate": 2,
          "works": 4623,
          "advanced": 525,
          "needTime": 4097,
          "needYield": 0,
-         "saveState": 1,
-         "restoreState": 1,
+         "saveState": 2,
+         "restoreState": 2,
          "isEOF": 1,
          "docsExamined": 704,
          "alreadyHasObj": 0,
@@ -5741,13 +5741,13 @@
            }
           },
           "nReturned": 704,
-          "executionTimeMillisEstimate": 0,
+          "executionTimeMillisEstimate": 2,
           "works": 4623,
           "advanced": 704,
           "needTime": 3918,
           "needYield": 0,
-          "saveState": 1,
-          "restoreState": 1,
+          "saveState": 2,
+          "restoreState": 2,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -5850,7 +5850,7 @@
           "$TwoDPtInAnnulusExpression": true
          },
          "nReturned": 610,
-         "executionTimeMillisEstimate": 10,
+         "executionTimeMillisEstimate": 7,
          "works": 9056,
          "advanced": 610,
          "needTime": 8445,
@@ -5932,8 +5932,8 @@
          "advanced": 323,
          "needTime": 1635,
          "needYield": 0,
-         "saveState": 0,
-         "restoreState": 0,
+         "saveState": 1,
+         "restoreState": 1,
          "isEOF": 1,
          "docsExamined": 327,
          "alreadyHasObj": 0,
@@ -5950,8 +5950,8 @@
           "advanced": 327,
           "needTime": 1631,
           "needYield": 0,
-          "saveState": 0,
-          "restoreState": 0,
+          "saveState": 1,
+          "restoreState": 1,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -6002,8 +6002,8 @@
          "advanced": 217,
          "needTime": 5701,
          "needYield": 0,
-         "saveState": 0,
-         "restoreState": 0,
+         "saveState": 1,
+         "restoreState": 1,
          "isEOF": 1,
          "docsExamined": 975,
          "alreadyHasObj": 0,
@@ -6020,8 +6020,8 @@
           "advanced": 975,
           "needTime": 4943,
           "needYield": 0,
-          "saveState": 0,
-          "restoreState": 0,
+          "saveState": 1,
+          "restoreState": 1,
           "isEOF": 1,
           "keyPattern": {
            "location": "2d",
@@ -6065,7 +6065,7 @@
           "$TwoDPtInAnnulusExpression": true
          },
          "nReturned": 32,
-         "executionTimeMillisEstimate": 0,
+         "executionTimeMillisEstimate": 1,
          "works": 1137,
          "advanced": 32,
          "needTime": 1104,
@@ -6083,7 +6083,7 @@
            }
           },
           "nReturned": 178,
-          "executionTimeMillisEstimate": 0,
+          "executionTimeMillisEstimate": 1,
           "works": 1137,
           "advanced": 178,
           "needTime": 958,
@@ -6124,7 +6124,7 @@
           "$TwoDPtInAnnulusExpression": true
          },
          "nReturned": 29,
-         "executionTimeMillisEstimate": 10,
+         "executionTimeMillisEstimate": 0,
          "works": 5919,
          "advanced": 29,
          "needTime": 5889,
@@ -6184,7 +6184,7 @@
           "$TwoDPtInAnnulusExpression": true
          },
          "nReturned": 23,
-         "executionTimeMillisEstimate": 0,
+         "executionTimeMillisEstimate": 9,
          "works": 9235,
          "advanced": 23,
          "needTime": 9211,
@@ -6202,7 +6202,7 @@
            }
           },
           "nReturned": 1476,
-          "executionTimeMillisEstimate": 0,
+          "executionTimeMillisEstimate": 9,
           "works": 9235,
           "advanced": 1476,
           "needTime": 7758,
@@ -6312,7 +6312,7 @@
     }
    },
    "nReturned": 3503,
-   "executionTimeMillisEstimate": 68
+   "executionTimeMillisEstimate": 80
   },
   {
    "$group": {
@@ -6340,7 +6340,7 @@
    "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
    "nReturned": 98,
-   "executionTimeMillisEstimate": 68
+   "executionTimeMillisEstimate": 80
   },
   {
    "$unionWith": {
@@ -6436,7 +6436,7 @@
        "executionStats": {
         "executionSuccess": true,
         "nReturned": 1320,
-        "executionTimeMillis": 102,
+        "executionTimeMillis": 116,
         "totalKeysExamined": 0,
         "totalDocsExamined": 30428,
         "executionStages": {
@@ -6505,7 +6505,7 @@
        }
       },
       "nReturned": 1320,
-      "executionTimeMillisEstimate": 8
+      "executionTimeMillisEstimate": 9
      },
      {
       "$group": {
@@ -6571,12 +6571,12 @@
       "numBytesSpilledEstimate": 0,
       "spilledRecords": 0,
       "nReturned": 162,
-      "executionTimeMillisEstimate": 8
+      "executionTimeMillisEstimate": 9
      }
     ]
    },
    "nReturned": 260,
-   "executionTimeMillisEstimate": 88
+   "executionTimeMillisEstimate": 93
   },
   {
    "$group": {
@@ -6607,7 +6607,7 @@
    "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
    "nReturned": 162,
-   "executionTimeMillisEstimate": 88
+   "executionTimeMillisEstimate": 93
   },
   {
    "$match": {
@@ -6616,7 +6616,7 @@
     }
    },
    "nReturned": 48,
-   "executionTimeMillisEstimate": 88
+   "executionTimeMillisEstimate": 93
   },
   {
    "$set": {
@@ -6668,7 +6668,7 @@
     }
    },
    "nReturned": 48,
-   "executionTimeMillisEstimate": 88
+   "executionTimeMillisEstimate": 93
   },
   {
    "$group": {
@@ -6732,7 +6732,7 @@
    "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
    "nReturned": 4,
-   "executionTimeMillisEstimate": 88
+   "executionTimeMillisEstimate": 93
   },
   {
    "$project": {
@@ -6806,7 +6806,7 @@
     }
    },
    "nReturned": 4,
-   "executionTimeMillisEstimate": 88
+   "executionTimeMillisEstimate": 93
   },
   {
    "$sort": {
@@ -6820,7 +6820,7 @@
    "spills": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 4,
-   "executionTimeMillisEstimate": 88
+   "executionTimeMillisEstimate": 93
   }
  ],
  "queryShapeHash": "A5853AF3791E3E189C62500D829DE23BB30579AA2791CC23D50E23224890CF31",
@@ -7133,8 +7133,8 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798397815,
-    "i": 767
+    "t": 1798469539,
+    "i": 24
    }
   },
   "signature": {
@@ -7149,8 +7149,8 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798397815,
-   "i": 767
+   "t": 1798469539,
+   "i": 24
   }
  }
 }

@@ -68,20 +68,20 @@
   "executionStats": {
     "executionSuccess": true,
     "nReturned": 1583,
-    "executionTimeMillis": 1282,
+    "executionTimeMillis": 845,
     "totalKeysExamined": 0,
     "totalDocsExamined": 2667508,
     "executionStages": {
       "isCached": false,
       "stage": "PROJECTION_DEFAULT",
       "nReturned": 1583,
-      "executionTimeMillisEstimate": 1237,
+      "executionTimeMillisEstimate": 827,
       "works": 2669093,
       "advanced": 1583,
       "needTime": 2667509,
       "needYield": 0,
-      "saveState": 65,
-      "restoreState": 65,
+      "saveState": 44,
+      "restoreState": 44,
       "isEOF": 1,
       "transformBy": {
         "match_date": 1,
@@ -93,13 +93,13 @@
       "inputStage": {
         "stage": "SORT",
         "nReturned": 1583,
-        "executionTimeMillisEstimate": 1227,
+        "executionTimeMillisEstimate": 804,
         "works": 2669093,
         "advanced": 1583,
         "needTime": 2667509,
         "needYield": 0,
-        "saveState": 65,
-        "restoreState": 65,
+        "saveState": 44,
+        "restoreState": 44,
         "isEOF": 1,
         "sortPattern": {
           "match_date": 1,
@@ -128,13 +128,13 @@
             ]
           },
           "nReturned": 1583,
-          "executionTimeMillisEstimate": 1207,
+          "executionTimeMillisEstimate": 781,
           "works": 2667509,
           "advanced": 1583,
           "needTime": 2665925,
           "needYield": 0,
-          "saveState": 65,
-          "restoreState": 65,
+          "saveState": 44,
+          "restoreState": 44,
           "isEOF": 1,
           "direction": "forward",
           "docsExamined": 2667508
@@ -184,8 +184,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798397717,
-        "i": 150
+        "t": 1798469407,
+        "i": 379
       }
     },
     "signature": {
@@ -200,8 +200,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798397717,
-      "i": 150
+      "t": 1798469407,
+      "i": 379
     }
   }
 }

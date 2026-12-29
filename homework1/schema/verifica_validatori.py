@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verifica i nuovi $jsonSchema su tutti i documenti senza applicare collMod.
+"""Verifica i $jsonSchema di validators.json su tutti i documenti, senza applicare collMod.
 
 La query $nor/$jsonSchema restituisce i documenti che sarebbero rifiutati.
 Il report e' separato dal log degli scarti all'import; il database non viene modificato.

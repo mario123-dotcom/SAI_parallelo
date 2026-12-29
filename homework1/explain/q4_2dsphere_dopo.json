@@ -414,7 +414,7 @@
     "queryHash": "AE85FA2D",
     "planCacheShapeHash": "AE85FA2D",
     "planCacheKey": "C4783B33",
-    "optimizationTimeMillis": 5,
+    "optimizationTimeMillis": 4,
     "maxIndexedOrSolutionsReached": false,
     "maxIndexedAndSolutionsReached": false,
     "maxScansToExplodeReached": false,
@@ -1815,7 +1815,7 @@
   "executionStats": {
     "executionSuccess": true,
     "nReturned": 57,
-    "executionTimeMillis": 5,
+    "executionTimeMillis": 4,
     "totalKeysExamined": 121,
     "totalDocsExamined": 111,
     "executionStages": {
@@ -2793,8 +2793,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798397814,
-        "i": 9
+        "t": 1798469502,
+        "i": 22
       }
     },
     "signature": {
@@ -2809,8 +2809,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798397814,
-      "i": 9
+      "t": 1798469502,
+      "i": 22
     }
   }
 }

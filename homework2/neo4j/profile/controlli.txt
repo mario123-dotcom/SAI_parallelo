@@ -10,5 +10,11 @@ violazioni  controllo
   0  Partita: una squadra in casa e una in trasferta
   0  DISPUTA: gol, squadra, allenatori
   0  GIOCA_PER: minuti e presenze non negativi
-  0  PASSA_A: almeno un passaggio, mai verso se stessi
+  0  ALLENATO_DA: una sola per giocatore e allenatore
+  0  Tiro: id, xG tra 0 e 1, gol booleano
+  0  Tiro: un solo tiratore
+  0  Passaggio: un solo autore e almeno un PORTA_A in uscita
+  0  TOCCA: azioni, quota e xG non negativi
+  0  TOCCA: quote che sommano a 100 per giocatore
+  0  Zona: esattamente cinque
   0  CARRIERA e CONVOCATO: flag booleani, presenze e gol non negativi

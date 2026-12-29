@@ -1,7 +1,11 @@
-// OP8 - Catena di carriera piu' corta tra Berardi e Kane, gli stessi due Under 23 di OP7: li uniscono i club
-// in cui hanno giocato, su tutta la carriera e non solo nel 2015/16.
-// Contano solo le voci con almeno una presenza. Essere passati dallo stesso club non vuol dire averci giocato insieme.
+// OP8 - Quanti allenatori separano Berardi e Kane, due Under 23 del 2015/16.
+// Due giocatori sono vicini se lo stesso allenatore li ha guidati entrambi: in una partita del 2015/16 o nello stesso club nello stesso periodo.
+// Prima istruzione: una catena piu' corta. E' quella che si misura.
 MATCH (a:Giocatore {nome: 'Domenico Berardi'}), (b:Giocatore {nome: 'Harry Kane'})
-MATCH cammino = shortestPath((a)-[:CARRIERA*..12]-(b))
-WHERE all(r IN relationships(cammino) WHERE r.presenze > 0)
-RETURN length(cammino) / 2 AS club_intermedi, [n IN nodes(cammino) | n.nome] AS catena, [n IN nodes(cammino) | CASE WHEN n:Giocatore THEN n.id ELSE n.qid END] AS ids;
+MATCH cammino = shortestPath((a)-[:ALLENATO_DA*..10]-(b))
+RETURN length(cammino) / 2 AS allenatori, [n IN nodes(cammino) | n.nome] AS catena, [n IN nodes(cammino) | n.id] AS ids;
+// Seconda istruzione: tutte le catene piu' corte
+MATCH (a:Giocatore {nome: 'Domenico Berardi'}), (b:Giocatore {nome: 'Harry Kane'})
+MATCH cammino = allShortestPaths((a)-[:ALLENATO_DA*..10]-(b))
+RETURN length(cammino) / 2 AS allenatori, [n IN nodes(cammino) | n.nome] AS catena, [n IN nodes(cammino) | n.id] AS ids
+ORDER BY catena;

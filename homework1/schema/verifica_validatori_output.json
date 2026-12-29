@@ -1,6 +1,6 @@
 {
   "database": "dms_giovani",
-  "eseguito_utc": "2026-12-23T11:11:17+00:00",
+  "eseguito_utc": "2026-12-28T14:52:44+00:00",
   "collezioni": {
     "events": {
       "documenti": 2667508,
@@ -36,5 +36,5 @@
   "nota": "Query in sola lettura; nessun collMod eseguito. Richiede assenza di scritture concorrenti.",
   "documenti_totali": 2700135,
   "non_conformi": 0,
-  "secondi": 18.4
+  "secondi": 17.6
 }

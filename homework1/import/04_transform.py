@@ -2,7 +2,8 @@
 """
 Dai dati grezzi alle collezioni: un file JSON Lines per collezione in import/data/processed/mongo/.
 
-Input: import/data/raw/statsbomb, import/data/raw/wikidata, import/data/processed/wikidata_links.json.
+Input: import/data/raw/statsbomb, import/data/raw/wikidata, import/data/processed/wikidata_links.json,
+import/data/manual/nazionali_integrazioni.json.
 
   events.jsonl       un documento per evento, con il sottodocumento del suo tipo (pass, shot, ...)
   matches.jsonl      partita con allenatori e formazioni incorporati, minuti calcolati
@@ -20,6 +21,7 @@ Trasformazioni:
   - minuti giocati dalle posizioni in formazione e dalla fine di ogni tempo ("Half End");
   - eta' alla partita dalla data di nascita Wikidata; senza abbinamento resta null;
   - nome canonico dei giocatori (nome prevalente nelle formazioni), propagato alle copie;
+  - voci di nazionale maggiore assenti o incomplete in Wikidata corrette da nazionali_integrazioni.json;
   - apostrofi raddoppiati corretti in "name" ("N''Golo Kanté"), originale in "name_raw".
 """
 
@@ -38,6 +40,7 @@ SB_DIR = PROJECT_ROOT / "import" / "data" / "raw" / "statsbomb"
 WD_DIR = PROJECT_ROOT / "import" / "data" / "raw" / "wikidata"
 LINKS = PROJECT_ROOT / "import" / "data" / "processed" / "wikidata_links.json"
 MATCH_REPORT = PROJECT_ROOT / "import" / "data" / "processed" / "report_wikidata_match.json"
+NATIONAL_FIXES = PROJECT_ROOT / "import" / "data" / "manual" / "nazionali_integrazioni.json"
 OUT_DIR = PROJECT_ROOT / "import" / "data" / "processed" / "mongo"
 
 COMPETITIONS = [(12, 27), (2, 27)]
@@ -47,6 +50,13 @@ NATIONAL_RX = re.compile(r"national|nazionale|selecci", re.I)
 YOUTH_RX = re.compile(r"under[- ]?\d|\bU-?\d{2}\b|youth|primavera|giovanil|academy|reserve|juvenil"
                       r"|olimpic|olympic|\bII\b| B$|next gen|sub-?\d", re.I)
 LOAN_RX = re.compile(r"loan|prestito", re.I)
+
+# Campi ammessi in nazionali_integrazioni.json
+FIX_VALUES = {"start", "end", "apps", "goals"}
+FIX_COMMON = {"player_id", "qid", "nome", "club_qid", "fonte", "motivo"}
+FIX_FIELDS = {"aggiunte": FIX_COMMON | FIX_VALUES | {"esordio_contro"}, "completamenti": FIX_COMMON | {"campi"}}
+FIX_INFO = {"_info", "_elenchi_di_controllo", "_verificato_il"}
+fixes_applied = Counter()  # correzioni applicate dall'ultima load_wikidata(), per il report
 
 
 # ---------------------------------------------------------------------------
@@ -92,7 +102,7 @@ def qid(uri):
 
 
 def age_at(dob, when):
-    # Eta' con due decimali. la parte intera cambia solo il giorno del compleanno.
+    # Eta' con due decimali: la parte intera cambia solo il giorno del compleanno.
     if dob is None or when is None:
         return None
     completed = when.year - dob.year - ((when.month, when.day) < (dob.month, dob.day))
@@ -161,6 +171,66 @@ class JsonlWriter:
 # ---------------------------------------------------------------------------
 # Wikidata
 # ---------------------------------------------------------------------------
+def fix_values(values, where):
+    """Valori di una correzione nel formato di `career`; ValueError se una data o un numero non e' valido."""
+    out = {}
+    for k, v in values.items():
+        if k in ("start", "end"):
+            day = parse_date(v)
+            if v is not None and day is None:
+                raise ValueError(f"{where}: data non valida in '{k}': {v!r}")
+            out[k] = d(day)
+            if k == "start":
+                out["_sort"] = day or date(1900, 1, 1)
+        else:
+            if v is not None and type(v) is not int:
+                raise ValueError(f"{where}: numero non valido in '{k}': {v!r}")
+            out[k] = v
+    return out
+
+
+def apply_national_fixes(persons, careers, clubs):
+    """Applica nazionali_integrazioni.json alle carriere, prima dell'ordinamento; ValueError se non e' coerente."""
+    fixes = json.loads(NATIONAL_FIXES.read_text(encoding="utf-8"))
+    fixes_applied.clear()
+
+    def check_fields(found, allowed, required, where):
+        if found - allowed:
+            raise ValueError(f"{where}: campi sconosciuti {sorted(found - allowed)}")
+        if required - found:
+            raise ValueError(f"{where}: campi mancanti {sorted(required - found)}")
+
+    check_fields(set(fixes), set(FIX_FIELDS) | FIX_INFO, set(FIX_FIELDS), NATIONAL_FIXES.name)
+    for kind, allowed in FIX_FIELDS.items():
+        for fix in fixes[kind]:
+            where = f"{NATIONAL_FIXES.name}, {kind}, {fix.get('nome')} ({fix.get('qid')})"
+            check_fields(set(fix), allowed, allowed, where)
+            q, team = fix["qid"], fix["club_qid"]
+            if q not in persons:
+                raise ValueError(f"{where}: giocatore assente nei dati Wikidata")
+            found = [x for x in careers.get(q, []) if x["club_qid"] == team]
+            if kind == "aggiunte":
+                if found:
+                    raise ValueError(f"{where}: la voce {team} esiste gia'")
+                if team not in clubs or not clubs[team]["label"]:
+                    raise ValueError(f"{where}: squadra {team} senza nome nei dati Wikidata")
+                v = fix_values({k: fix[k] for k in FIX_VALUES}, where)
+                careers[q].append({
+                    "club_qid": team, "club": clubs[team]["label"],
+                    "start": v["start"], "end": v["end"],
+                    "loan": False, "acquisition": None, "departure": None,
+                    "apps": v["apps"], "goals": v["goals"],
+                    "national_team": True, "youth_team": False,
+                    "_sort": v["_sort"],
+                })
+            else:
+                check_fields(set(fix["campi"]), FIX_VALUES, set(), f"{where}, 'campi'")
+                if len(found) != 1:
+                    raise ValueError(f"{where}: attesa una sola voce {team}, trovate {len(found)}")
+                found[0].update(fix_values(fix["campi"], where))
+            fixes_applied[kind] += 1
+
+
 def load_wikidata():
     labels = {}
     for r in read_bindings("countries", "labels"):
@@ -235,6 +305,7 @@ def load_wikidata():
             "youth_team": bool(YOUTH_RX.search(label)),
             "_sort": e["start"] or date(1900, 1, 1),
         })
+    apply_national_fixes(persons, careers, clubs)
     for lst in careers.values():
         lst.sort(key=lambda x: x["_sort"])
         for x in lst:
@@ -320,7 +391,11 @@ def main() -> int:
         for t in json.loads(MATCH_REPORT.read_text(encoding="utf-8")).get("squadre", []):
             team_qid[t["team"]] = t["club_qid"]
     print("Carico Wikidata...")
-    persons, careers, coaching = load_wikidata()
+    try:
+        persons, careers, coaching = load_wikidata()
+    except (ValueError, OSError) as error:
+        print(f"Dati Wikidata o correzioni non validi: {error}", file=sys.stderr)
+        return 2
 
     # Partite
     matches = []
@@ -526,6 +601,7 @@ def main() -> int:
         "documenti": {"events": report["eventi"], "matches": len(matches),
                       "appearances": w_apps.n,
                       "players": len(players), "teams": len(teams), "coaches": len(coaches)},
+        "correzioni_nazionale": {kind: fixes_applied[kind] for kind in FIX_FIELDS},
         "eventi_fuori_dal_campo": report["eventi_fuori_dal_campo"],
         "copie_nomi_eventi_allineate": report["copie_nomi_eventi_allineate"],
         "giocatori_senza_wikidata": {
@@ -553,6 +629,7 @@ def main() -> int:
     g = rep["giocatori_senza_wikidata"]
     print(f"Giocatori senza Wikidata: {g['numero']}, di cui {g['con_almeno_un_minuto']} con almeno un minuto "
           f"giocato ({g['minuti_totali']} minuti in totale)")
+    print("Correzioni di nazionale: " + ", ".join(f"{n} {k}" for k, n in rep["correzioni_nazionale"].items()))
     print(f"Eventi con coordinate fuori dal campo: {rep['eventi_fuori_dal_campo']}")
     print(f"Tempo: {rep['secondi']}s. Report: import/data/processed/mongo/transform_report.json")
     for collection, check in rep["duplicati"].items():

@@ -34,7 +34,7 @@
         "executionStats": {
           "executionSuccess": true,
           "nReturned": 16,
-          "executionTimeMillis": 21,
+          "executionTimeMillis": 33,
           "totalKeysExamined": 0,
           "totalDocsExamined": 40,
           "executionStages": {
@@ -122,7 +122,7 @@
         "op3_team_data"
       ],
       "nReturned": 46,
-      "executionTimeMillisEstimate": 21
+      "executionTimeMillisEstimate": 33
     }
   ],
   "queryShapeHash": "435B5CA75394C9F5B1C5BBF3E059ACDCD76150D4CD737588735AC3B245E2F194",
@@ -212,8 +212,8 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798397814,
-        "i": 14
+        "t": 1798469503,
+        "i": 5
       }
     },
     "signature": {
@@ -228,8 +228,8 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798397814,
-      "i": 14
+      "t": 1798469503,
+      "i": 5
     }
   }
 }

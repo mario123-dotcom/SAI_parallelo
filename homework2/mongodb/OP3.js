@@ -1,4 +1,4 @@
-// OP3 - Pipeline A3 dell'homework 1: minuti dei giovani (18-22 anni) e ingresso in nazionale dopo il 2015/16
+// OP3 - Pipeline A3 dell'homework 1: minuti dei giovani (meno di 23 anni) e ingresso in nazionale dopo il 2015/16
 load(__dirname + "/comune.js");
 const NOME = "OP3";
 const FINE = ISODate("2016-07-01"), ANNO_2016 = ISODate("2016-01-01");
@@ -7,7 +7,7 @@ const presente = { $and: [{ $isNumber: "$$this.apps" }, { $gt: ["$$this.apps", 0
 const esiste = cond => ({ $gt: [{ $size: { $filter: { input: "$senior", cond } } }, 0] });
 const conta = s => ({ $sum: { $cond: [{ $eq: ["$esito", s] }, 1, 0] } });
 const pipeline = [
-  { $match: { season: "2015/2016", age_at_match: { $gte: 18, $lt: 23 }, minutes: { $gt: 0 },
+  { $match: { season: "2015/2016", age_at_match: { $lt: 23 }, minutes: { $gt: 0 },
               $or: [{ competition: "Serie A", nationality: "Italy" }, { competition: "Premier League", nationality: "England" }] } },
   { $group: { _id: { player: "$player_id", naz: "$nationality" }, minuti: { $sum: "$minutes" } } },
   { $lookup: { from: "players", localField: "_id.player", foreignField: "_id",

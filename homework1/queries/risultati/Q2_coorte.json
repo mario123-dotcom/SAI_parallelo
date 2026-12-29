@@ -6,7 +6,6 @@
     "$match": {
      "season": "2015/2016",
      "age_at_match": {
-      "$gte": 18,
       "$lt": 23
      },
      "minutes": {
@@ -234,6 +233,14 @@
   },
   {
    "_id": {
+    "player": 3652,
+    "naz": "England"
+   },
+   "nome": "Tom Davies",
+   "minuti": 107.1
+  },
+  {
+   "_id": {
     "player": 3656,
     "naz": "England"
    },
@@ -282,6 +289,14 @@
   },
   {
    "_id": {
+    "player": 4273,
+    "naz": "England"
+   },
+   "nome": "Reece Oxford",
+   "minuti": 239.3
+  },
+  {
+   "_id": {
     "player": 4275,
     "naz": "England"
    },
@@ -327,6 +342,22 @@
    },
    "nome": "Hiram Boateng",
    "minuti": 22.9
+  },
+  {
+   "_id": {
+    "player": 9630,
+    "naz": "England"
+   },
+   "nome": "Andre Green",
+   "minuti": 64.80000000000001
+  },
+  {
+   "_id": {
+    "player": 9636,
+    "naz": "England"
+   },
+   "nome": "Rushian Hepburn-Murphy",
+   "minuti": 6.3
   },
   {
    "_id": {
@@ -474,6 +505,14 @@
   },
   {
    "_id": {
+    "player": 22702,
+    "naz": "England"
+   },
+   "nome": "Jonathan Leko",
+   "minuti": 288.8
+  },
+  {
+   "_id": {
     "player": 24120,
     "naz": "England"
    },
@@ -586,6 +625,14 @@
   },
   {
    "_id": {
+    "player": 7036,
+    "naz": "Italy"
+   },
+   "nome": "Gianluigi Donnarumma",
+   "minuti": 2784.8
+  },
+  {
+   "_id": {
     "player": 7038,
     "naz": "Italy"
    },
@@ -607,6 +654,14 @@
    },
    "nome": "Matteo Politano",
    "minuti": 1114.9
+  },
+  {
+   "_id": {
+    "player": 7120,
+    "naz": "Italy"
+   },
+   "nome": "Claud Adjapong",
+   "minuti": 27.0
   },
   {
    "_id": {
@@ -735,6 +790,14 @@
    },
    "nome": "Matteo Bianchetti",
    "minuti": 934.9
+  },
+  {
+   "_id": {
+    "player": 8424,
+    "naz": "Italy"
+   },
+   "nome": "Marco Tumminello",
+   "minuti": 2.9
   },
   {
    "_id": {
@@ -871,6 +934,14 @@
    },
    "nome": "Accursio Bentivegna",
    "minuti": 12.5
+  },
+  {
+   "_id": {
+    "player": 41063,
+    "naz": "Italy"
+   },
+   "nome": "Aaron Mattia Tabacchi",
+   "minuti": 10.8
   },
   {
    "_id": {

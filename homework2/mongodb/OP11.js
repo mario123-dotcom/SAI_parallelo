@@ -1,37 +1,30 @@
-// OP11 - Chi gioca piu' dei giovani: compagni di squadra con piu' minuti
+// OP11 - Quali giovani italiani giocano nelle zone di Berardi e di Kane
 load(__dirname + "/comune.js");
 const NOME = "OP11";
+const tocchi = { $lookup: { from: "tocchi_zone", localField: "_id", foreignField: "player_id", as: "t" } };
 const pipeline = [
-  // minuti di ogni giocatore in ogni squadra (in Neo4j sono gia' pronti in GIOCA_PER)
-  { $match: { season: "2015/2016", minutes: { $gt: 0 } } },
-  { $group: { _id: { giocatore: "$player_id", squadra: "$team_id" },
-              campionato: { $first: "$competition" }, minuti: { $sum: "$minutes" } } },
-  // nazionalita' e data di nascita
-  { $lookup: { from: "players", localField: "_id.giocatore", foreignField: "_id", as: "p",
-               pipeline: [{ $project: { nationality: 1, "wikidata.dob": 1 } }] } },
-  { $unwind: "$p" },
-  { $set: { minuti: { $round: ["$minuti", 1] }, nascita: "$p.wikidata.dob",
-            del_paese: { $eq: ["$p.nationality", { $cond: [{ $eq: ["$campionato", "Serie A"] }, "Italy", "England"] }] } } },
-  // rosa di ogni squadra e minuti del giovane del paese che ha giocato meno
-  { $group: { _id: "$_id.squadra", campionato: { $first: "$campionato" },
-      rosa: { $push: { id: "$_id.giocatore", minuti: "$minuti", del_paese: "$del_paese",
-        // una data assente e' "minore" di ogni data: va esclusa a mano
-        veterano: { $and: ["$del_paese", { $gt: ["$nascita", null] }, { $lt: ["$nascita", ISODate("1987-01-01")] }] } } },
-      soglia: { $min: { $cond: [{ $and: ["$del_paese", { $gte: ["$nascita", ISODate("1993-01-01")] }] }, "$minuti", null] } } } },
-  { $match: { soglia: { $ne: null } } },
-  // compagni che hanno giocato di piu' di almeno un giovane
-  { $unwind: "$rosa" },
-  { $match: { $expr: { $gt: ["$rosa.minuti", "$soglia"] } } },
-  // ogni compagno conta una volta sola per campionato
-  { $group: { _id: { campionato: "$campionato", giocatore: "$rosa.id" },
-              del_paese: { $first: "$rosa.del_paese" }, veterano: { $first: "$rosa.veterano" } } },
-  { $group: { _id: "$_id.campionato", davanti: { $sum: 1 },
-              stranieri: { $sum: { $cond: ["$del_paese", 0, 1] } }, veterani: { $sum: { $cond: ["$veterano", 1, 0] } } } },
-  { $sort: { _id: -1 } },
-  { $project: { _id: 0, campionato: "$_id", davanti: 1,
-      stranieri: { $round: [{ $multiply: [100, { $divide: ["$stranieri", "$davanti"] }] }, 1] },
-      veterani_del_paese: { $round: [{ $multiply: [100, { $divide: ["$veterani", "$davanti"] }] }, 1] } } }
+  { $match: { season: "2015/2016", competition: "Serie A", nationality: "Italy", age_at_match: { $lt: 23 }, minutes: { $gt: 0 } } },
+  { $group: { _id: "$player_id" } },
+  { $lookup: { from: "players", localField: "_id", foreignField: "_id", as: "g",
+               pipeline: [{ $match: { "season_totals.minutes": { $gte: 900 } } }, { $project: { name: 1, nickname: 1 } }] } },
+  { $unwind: "$g" },
+  tocchi, { $unwind: "$t" },
+  // le zone di Berardi e Kane: sotto-pipeline uguale per tutti i giovani, eseguita una volta sola
+  { $lookup: { from: "players", as: "x", pipeline: [
+      { $match: { name: { $in: ["Domenico Berardi", "Harry Kane"] } } },
+      tocchi, { $unwind: "$t" }, { $project: { name: 1, zona: "$t.zona", quota: "$t.quota" } }] } },
+  { $unwind: "$x" },
+  { $match: { $expr: { $and: [{ $eq: ["$t.zona", "$x.zona"] }, { $ne: ["$_id", "$x._id"] }] } } },
+  // somiglianza: per ogni zona la quota piu' piccola delle due, poi la somma
+  { $group: { _id: { x: "$x.name", g: "$_id" }, g: { $first: "$g" }, azioni: { $sum: "$t.azioni" },
+              somiglianza: { $sum: { $min: ["$t.quota", "$x.quota"] } } } },
+  { $match: { azioni: { $gte: 100 } } },  // esclude i portieri: in attacco toccano pochissimi palloni
+  { $group: { _id: "$_id.x", simili: { $topN: { n: 5, sortBy: { somiglianza: -1, "g.name": 1 },
+      output: { nome: { $ifNull: ["$g.nickname", "$g.name"] }, somiglianza: { $round: ["$somiglianza", 1] } } } } } },
+  { $sort: { _id: 1 } },
+  { $project: { _id: 0, giocatore: "$_id", simili: 1 } }
 ];
 const esegui = () => db.appearances.aggregate(pipeline).toArray();
 const spiega = () => db.appearances.explain("executionStats").aggregate(pipeline);
+
 avvia({ nome: NOME, collezione: "appearances", pipeline, esegui, spiega, mostra: r => r.forEach(d => print(JSON.stringify(d))) });

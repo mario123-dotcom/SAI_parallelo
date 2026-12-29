@@ -5,12 +5,12 @@ PROFILE delle query di queries/, con e senza vincoli e indici.
   profile/<OP>_before.txt          nessun vincolo o indice sulle proprieta'; restano gli indici LOOKUP predefiniti di Neo4j
   profile/<OP>_after.txt           tutti i vincoli e gli indici
   profile/<OP>_senza_<indice>.txt  tutti tranne quello: isola l'effetto del singolo indice
-  profile/scartato_club_nome_*.txt controprova dell'indice scartato: stessa query, senza e con
+  profile/scartato_giocatore_nazionalita_*.txt  indice scartato: stessa query, senza e con
   profile/controlli.txt            controlli di qualita' di schema/03_controlli.cypher
   profile/supernodi.txt            nodi con piu' relazioni
   profile/riepilogo.md             tabelle riassuntive
 
-I tempi sono mediane di RIPETIZIONI esecuzioni senza PROFILE, dopo tre a vuoto.
+I tempi sono misurati senza PROFILE, con la regola di connessione.py: la stessa di benchmark.py.
 Vengono tolti e ricreati solo i vincoli e gli indici del progetto. Se il database ne contiene altri lo script si
 ferma senza toccare nulla. Alla fine quelli del progetto vengono sempre ricreati, anche dopo un errore.
 
@@ -18,25 +18,28 @@ Uso: python homework2/neo4j/02_profile.py [--solo-risultati]
 """
 import argparse
 import re
-import statistics
 import sys
-import time
 from pathlib import Path
 
 QUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(QUI))
-from connessione import apri_neo4j, istruzioni, opzioni  # noqa: E402
+from connessione import REGOLA, apri_neo4j, cronometra, istruzioni, opzioni  # noqa: E402
 
 ORDINE = ["OP1", "OP3", "OP7", "OP8", "OP9", "OP10", "OP11"]
-# operazioni che motivano ogni indice. I vincoli giocatore_id e allenatore_id servono all'import, che cerca i nodi
-# per ID prima di creare le relazioni: si misurano con la stessa ricerca
+# operazioni che motivano ogni indice. I vincoli che servono solo all'import, che cerca i nodi per ID prima di creare
+# le relazioni, si misurano con la stessa ricerca
 RICERCHE = {"IMPORT_giocatore": "MATCH (n:Giocatore {id: 7131}) RETURN n.nome AS nome",
-            "IMPORT_allenatore": "MATCH (n:Allenatore {id: 383}) RETURN n.nome AS nome"}
-INDICI = {"partita_id": ["OP1"], "nazionale_qid": ["OP3"], "club_qid": ["OP10"],
-          "giocatore_nome": ["OP7", "OP8"], "presenza_naz_eta": ["OP3", "OP9"],
-          "giocatore_id": ["IMPORT_giocatore"], "allenatore_id": ["IMPORT_allenatore"]}
-SCARTATO = "club_nome"  # creato anche dalle prime versioni dell'import
-RIPETIZIONI = 20
+            "IMPORT_allenatore": "MATCH (n:Allenatore {id: 383}) RETURN n.nome AS nome",
+            "IMPORT_club": "MATCH (n:Club {qid: 'Q8603'}) RETURN n.nome AS nome",
+            "IMPORT_tiro": "MATCH (n:Tiro {id: '018abfd4-ee98-402b-85d8-97a49c43b08e'}) RETURN n.xg AS xg",
+            "IMPORT_passaggio": "MATCH (n:Passaggio {id: '23d5f015-80fc-47d9-9a5d-f94705ba8eb0'}) RETURN n.id AS id",
+            "IMPORT_zona": "MATCH (n:Zona {nome: 'Area'}) RETURN n.nome AS nome"}
+INDICI = {"partita_id": ["OP1"], "nazionale_qid": ["OP3", "OP9"],
+          "giocatore_nome": ["OP8", "OP10", "OP11"], "presenza_naz_eta": ["OP3", "OP7", "OP11"],
+          "giocatore_id": ["IMPORT_giocatore"], "allenatore_id": ["IMPORT_allenatore"], "club_qid": ["IMPORT_club"],
+          "tiro_id": ["IMPORT_tiro"], "passaggio_id": ["IMPORT_passaggio"], "zona_nome": ["IMPORT_zona"]}
+SCARTATO = "giocatore_nazionalita"  # provato su OP9, non fa parte dello schema
+CREA_SCARTATO = f"CREATE INDEX {SCARTATO} IF NOT EXISTS FOR (n:Giocatore) ON (n.nazionalita)"
 PROFILE = QUI / "profile"
 
 
@@ -53,6 +56,13 @@ def leggi_schema():
     """{nome: istruzione} di vincoli e indici."""
     testi = [s for f in ("01_vincoli", "02_indici") for s in istruzioni(QUI / "schema" / f"{f}.cypher")]
     return {re.match(r"CREATE (?:CONSTRAINT|INDEX) (\w+)", s).group(1): s for s in testi}
+
+
+def bersaglio(istruzione):
+    """Come compare l'indice nei piani, per esempio Partita(id) o HA_GIOCATO(nazionalita, eta)."""
+    etichetta = re.search(r"FOR .*?:(\w+)", istruzione).group(1)
+    campi = re.findall(r"\w+\.(\w+)", istruzione)
+    return f"{etichetta}({', '.join(campi)})"
 
 
 def main() -> int:
@@ -88,24 +98,19 @@ def main() -> int:
                 togli(nome)
 
         def misura(titolo, testo, file):
-            for _ in range(3):  # a vuoto: compila il piano e riempie la cache
-                esegui(testo)
-            tempi = []
-            for _ in range(RIPETIZIONI):
-                t = time.perf_counter()
-                esegui(testo)
-                tempi.append((time.perf_counter() - t) * 1000)
+            t = cronometra(lambda: [r.data() for r in driver.execute_query(testo, database_=args.database, routing_="r").records])
             nodi = list(albero(esegui("PROFILE " + testo).summary.profile))
-            hits, ms = sum(n["db_hits"] for n in nodi), statistics.median(tempi)
-            righe = [f"{titolo}: {hits} db hits, {nodi[0]['righe']} righe, mediana {ms:.1f} ms su {RIPETIZIONI} esecuzioni "
-                     f"(min {min(tempi):.1f}, max {max(tempi):.1f})", "",
+            hits, ms = sum(n["db_hits"] for n in nodi), t["mediana"]
+            righe = [f"{titolo}: {hits} db hits, {nodi[0]['righe']} righe, mediana {ms:.1f} ms "
+                     f"(min {t['min']:.1f}, max {t['max']:.1f})", "",
                      f"{'operatore':48} {'righe':>9} {'db hits':>10}  dettagli"]
             righe += [f"{'  ' * n['livello'] + n['operatore']:48} {n['righe']:>9} {n['db_hits']:>10}  {n['dettagli'][:110]}"
                       for n in nodi]
             (PROFILE / f"{file}.txt").write_text("\n".join(righe) + "\n", encoding="utf-8")
             accesso = ", ".join(sorted({n["operatore"] for n in nodi if n["operatore"].endswith("Scan") or "Seek" in n["operatore"]}))
             print(f"  {file:28} {hits:>8} db hits {ms:>8.1f} ms  {accesso}")
-            return accesso, hits, ms, nodi[0]["righe"]
+            usati = " ".join(n["dettagli"] for n in nodi if "Index" in n["operatore"])
+            return accesso, hits, ms, nodi[0]["righe"], usati
 
         print("Controlli di qualita' (devono essere tutti 0)")
         violazioni, controlli = 0, []
@@ -142,32 +147,33 @@ def main() -> int:
                 for op in operazioni:
                     senza[nome, op] = misura(f"{op} - senza {nome}", query[op], f"{op}_senza_{nome}")
                 crea([nome])
-            # OP10 cerca il club per QID e non usa il nome. Si prova la variante con entrambi, identica prima e dopo:
-            # e' il caso piu' favorevole all'indice sul nome
-            print("\nIndice scartato: OP10 con QID e nome, senza e con club_nome")
-            variante = query["OP10"].replace("{qid: 'Q1886'}", "{qid: 'Q1886', nome: 'Atalanta'}")
-            scartato = [misura("OP10 con QID e nome - senza club_nome", variante, "scartato_club_nome_before")]
-            esegui("CREATE INDEX club_nome IF NOT EXISTS FOR (n:Club) ON (n.nome)")
+            # OP9 filtra i giocatori per nazionalita': si prova se un indice su quel campo serve, senza cambiare la query
+            print("\nIndice scartato: OP9 senza e con giocatore_nazionalita")
+            scartato = [misura(f"OP9 - senza {SCARTATO}", query["OP9"], f"scartato_{SCARTATO}_before")]
+            esegui(CREA_SCARTATO)
             esegui("CALL db.awaitIndexes(300)")
-            scartato.append(misura("OP10 con QID e nome - con club_nome", variante, "scartato_club_nome_after"))
+            scartato.append(misura(f"OP9 - con {SCARTATO}", query["OP9"], f"scartato_{SCARTATO}_after"))
         finally:
             togli_schema()
             crea(schema)
 
-        gradi = [dict(r) for r in esegui(istruzioni(QUI / "schema" / "04_supernodi.cypher")[0]).records]
+        gradi, allenatori = ([dict(r) for r in esegui(q).records] for q in istruzioni(QUI / "schema" / "04_supernodi.cypher"))
 
     freccia = lambda a, b: f"{a[0]} → {b[0]} | {a[1]} → {b[1]} | {b[3]} | {a[2]:.1f} → {b[2]:.1f} |"
-    tab = [f"Mediane di {RIPETIZIONI} esecuzioni.", "", "## Effetto del singolo indice (tutti gli altri presenti)", "",
-           "| Indice | OP | Operatore prima → dopo | db hits prima → dopo | righe | ms prima → dopo |",
-           "| --- | --- | --- | --- | --- | --- |"]
-    tab += [f"| `{nome}` | {op} | {freccia(v, dopo[op])}" for (nome, op), v in senza.items()]
+    usato = lambda istruzione, m: "si'" if bersaglio(istruzione) in m[4] else "no"
+    tab = [f"Tempi in ms. {REGOLA}.", "", "## Effetto del singolo indice (tutti gli altri presenti)", "",
+           "| Indice | OP | Usato | Operatore prima → dopo | db hits prima → dopo | righe | ms prima → dopo |",
+           "| --- | --- | --- | --- | --- | --- | --- |"]
+    tab += [f"| `{nome}` | {op} | {usato(schema[nome], dopo[op])} | {freccia(v, dopo[op])}" for (nome, op), v in senza.items()]
     tab += ["", "## Solo indici LOOKUP predefiniti → tutti i vincoli e gli indici", "", "| OP | Operatore prima → dopo | db hits prima → dopo | righe | ms prima → dopo |",
             "| --- | --- | --- | --- | --- |"]
     tab += [f"| {op} | {freccia(prima[op], dopo[op])}" for op in ORDINE]
-    tab += ["", "## Indice scartato", "", "OP10 con QID e nome del club, senza → con `club_nome`:", "",
+    tab += ["", "## Indice scartato", "", f"OP9, senza → con `{SCARTATO}` (usato: {usato(CREA_SCARTATO, scartato[1])}):", "",
             "| Operatore | db hits | righe | ms |", "| --- | --- | --- | --- |", f"| {freccia(*scartato)}"]
     sup = ["| Label | Nodi | Grado medio | Grado massimo | Nodo |", "| --- | --- | --- | --- | --- |"]
     sup += [f"| {g['label']} | {g['nodi']} | {g['grado_medio']} | {g['grado_massimo']} | {g['nodo_massimo']} |" for g in gradi]
+    sup += ["", "Allenatori con piu' giocatori (`ALLENATO_DA`):", "", "| Allenatore | Giocatori |", "| --- | --- |"]
+    sup += [f"| {a['allenatore']} | {a['giocatori']} |" for a in allenatori]
     (PROFILE / "supernodi.txt").write_text("\n".join(sup) + "\n", encoding="utf-8")
     (PROFILE / "riepilogo.md").write_text("\n".join(tab + ["", "## Supernodi", ""] + sup) + "\n", encoding="utf-8")
     print("\n" + "\n".join(sup) + "\n\nSalvato profile/riepilogo.md")

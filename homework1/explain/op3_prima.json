@@ -65,7 +65,7 @@
             },
             "slotBasedPlan": {
               "slots": "$$RESULT=s12 env: {  }",
-              "stages": "[3] project [s12 = newObj(\"_id\", s9, \"minuti_u23_italiani\", s11)] \n[3] project [s11 = doubleDoubleSumFinalize(s10)] \n[3] group [s9] [s10 = aggDoubleDoubleSum(s1)] spillSlots[s8] mergingExprs[aggMergeDoubleDoubleSums(s8)] \n[3] project [s9 = (s2 ?: null)] \n[1] filter {(traverseF(s4, lambda(l4.0) { ((move(l4.0) == \"Serie A\") ?: false) }, false) && (traverseF(s5, lambda(l5.0) { ((move(l5.0) == \"Italy\") ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) < 23) ?: false) }, false)))} \n[1] scan s6 s7 none none none none none none lowPriority [s1 = minutes, s2 = team, s3 = age_at_match, s4 = competition, s5 = nationality] @\"3716a137-87bd-4ff1-9d9b-d6216ab91e8f\" true false "
+              "stages": "[3] project [s12 = newObj(\"_id\", s9, \"minuti_u23_italiani\", s11)] \n[3] project [s11 = doubleDoubleSumFinalize(s10)] \n[3] group [s9] [s10 = aggDoubleDoubleSum(s1)] spillSlots[s8] mergingExprs[aggMergeDoubleDoubleSums(s8)] \n[3] project [s9 = (s2 ?: null)] \n[1] filter {(traverseF(s4, lambda(l4.0) { ((move(l4.0) == \"Serie A\") ?: false) }, false) && (traverseF(s5, lambda(l5.0) { ((move(l5.0) == \"Italy\") ?: false) }, false) && traverseF(s3, lambda(l6.0) { ((move(l6.0) < 23) ?: false) }, false)))} \n[1] scan s6 s7 none none none none none none lowPriority [s1 = minutes, s2 = team, s3 = age_at_match, s4 = competition, s5 = nationality] @\"6a3ced2f-5c7d-4802-9fa1-4f3b5d754729\" true false "
             }
           },
           "rejectedPlans": []
@@ -80,7 +80,7 @@
             "stage": "project",
             "planNodeId": 3,
             "nReturned": 20,
-            "executionTimeMillisEstimate": 0,
+            "executionTimeMillisEstimate": 2,
             "opens": 1,
             "closes": 1,
             "saveState": 1,
@@ -93,7 +93,7 @@
               "stage": "project",
               "planNodeId": 3,
               "nReturned": 20,
-              "executionTimeMillisEstimate": 0,
+              "executionTimeMillisEstimate": 2,
               "opens": 1,
               "closes": 1,
               "saveState": 1,
@@ -106,7 +106,7 @@
                 "stage": "group",
                 "planNodeId": 3,
                 "nReturned": 20,
-                "executionTimeMillisEstimate": 0,
+                "executionTimeMillisEstimate": 2,
                 "opens": 1,
                 "closes": 1,
                 "saveState": 1,
@@ -133,7 +133,7 @@
                   "stage": "project",
                   "planNodeId": 3,
                   "nReturned": 1555,
-                  "executionTimeMillisEstimate": 0,
+                  "executionTimeMillisEstimate": 2,
                   "opens": 1,
                   "closes": 1,
                   "saveState": 1,
@@ -146,7 +146,7 @@
                     "stage": "filter",
                     "planNodeId": 1,
                     "nReturned": 1555,
-                    "executionTimeMillisEstimate": 0,
+                    "executionTimeMillisEstimate": 2,
                     "opens": 1,
                     "closes": 1,
                     "saveState": 1,
@@ -158,7 +158,7 @@
                       "stage": "scan",
                       "planNodeId": 1,
                       "nReturned": 30428,
-                      "executionTimeMillisEstimate": 0,
+                      "executionTimeMillisEstimate": 2,
                       "opens": 1,
                       "closes": 1,
                       "saveState": 1,
@@ -190,7 +190,7 @@
         }
       },
       "nReturned": 20,
-      "executionTimeMillisEstimate": 0
+      "executionTimeMillisEstimate": 2
     },
     {
       "$sort": {
@@ -203,7 +203,7 @@
       "spills": 0,
       "spilledDataStorageSize": 0,
       "nReturned": 20,
-      "executionTimeMillisEstimate": 0
+      "executionTimeMillisEstimate": 2
     }
   ],
   "queryShapeHash": "A905E64C196DB02F24DD0AB15DF2A3B25F35CB0D6E66777659E2F9C8A458C702",
@@ -258,7 +258,7 @@
   "$clusterTime": {
     "clusterTime": {
       "$timestamp": {
-        "t": 1798397813,
+        "t": 1798469502,
         "i": 1
       }
     },
@@ -274,7 +274,7 @@
   },
   "operationTime": {
     "$timestamp": {
-      "t": 1798397813,
+      "t": 1798469502,
       "i": 1
     }
   }

@@ -114,7 +114,7 @@ def explain(db, cmd):
     blk = find_stats(expl)
     es = blk["executionStats"]
     stages = plan_stages(blk["queryPlanner"]["winningPlan"])
-    # gli stage di un'aggregation non spinti nel motivo di query (es. $group) stanno fuori dal $cursor
+    # gli stage di un'aggregation non spinti nel motore di query (es. $group) stanno fuori dal $cursor
     for st in expl.get("stages", [])[1:]:
         stages += [k for k in st if k.startswith("$")]
     summary = {
@@ -217,7 +217,7 @@ def main() -> int:
     print(f"    delete {w_before['delete_ms_mediana']} ms, insert {w_before['insert_ms_mediana']} ms "
           f"({w_before['eventi']} eventi)")
 
-    # --- OP1: riferimento, nesun indice da creare
+    # --- OP1: riferimento, nessun indice da creare
     print("\n[op1] scheda partita per _id (indice _id predefinito)")
     expl, s = explain(db, {"find": "matches", "filter": {"_id": match_id}})
     save("op1_scheda_partita", expl)

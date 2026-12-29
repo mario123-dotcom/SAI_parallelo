@@ -1,0 +1,730 @@
+{
+ "explainVersion": "1",
+ "stages": [
+  {
+   "$cursor": {
+    "queryPlanner": {
+     "namespace": "dms_giovani.players",
+     "parsedQuery": {
+      "$and": [
+       {
+        "career": {
+         "$elemMatch": {
+          "$and": [
+           {
+            "club_qid": {
+             "$eq": "Q676899"
+            }
+           },
+           {
+            "start": {
+             "$lt": {
+              "$date": "2016-07-01T00:00:00Z"
+             }
+            }
+           }
+          ]
+         }
+        }
+       },
+       {
+        "nationality": {
+         "$eq": "Italy"
+        }
+       }
+      ]
+     },
+     "indexFilterSet": false,
+     "queryHash": "5F31E339",
+     "planCacheShapeHash": "5F31E339",
+     "planCacheKey": "F6F469F3",
+     "optimizationTimeMillis": 0,
+     "maxIndexedOrSolutionsReached": false,
+     "maxIndexedAndSolutionsReached": false,
+     "maxScansToExplodeReached": false,
+     "prunedSimilarIndexes": false,
+     "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+       "_id": 1,
+       "career": 1
+      },
+      "inputStage": {
+       "stage": "FETCH",
+       "filter": {
+        "career": {
+         "$elemMatch": {
+          "$and": [
+           {
+            "club_qid": {
+             "$eq": "Q676899"
+            }
+           },
+           {
+            "start": {
+             "$lt": {
+              "$date": "2016-07-01T00:00:00Z"
+             }
+            }
+           }
+          ]
+         }
+        }
+       },
+       "inputStage": {
+        "stage": "IXSCAN",
+        "keyPattern": {
+         "nationality": 1,
+         "season_totals.minutes": -1,
+         "wikidata.dob": 1
+        },
+        "indexName": "q1_esr_naz_minuti_dob",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+         "nationality": [],
+         "season_totals.minutes": [],
+         "wikidata.dob": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+         "nationality": [
+          "[\"Italy\", \"Italy\"]"
+         ],
+         "season_totals.minutes": [
+          "[MaxKey, MinKey]"
+         ],
+         "wikidata.dob": [
+          "[MinKey, MaxKey]"
+         ]
+        }
+       }
+      }
+     },
+     "rejectedPlans": []
+    },
+    "executionStats": {
+     "executionSuccess": true,
+     "nReturned": 83,
+     "executionTimeMillis": 28,
+     "totalKeysExamined": 346,
+     "totalDocsExamined": 346,
+     "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "nReturned": 83,
+      "executionTimeMillisEstimate": 0,
+      "works": 347,
+      "advanced": 83,
+      "needTime": 263,
+      "needYield": 0,
+      "saveState": 2,
+      "restoreState": 2,
+      "isEOF": 1,
+      "transformBy": {
+       "_id": 1,
+       "career": 1
+      },
+      "inputStage": {
+       "stage": "FETCH",
+       "filter": {
+        "career": {
+         "$elemMatch": {
+          "$and": [
+           {
+            "club_qid": {
+             "$eq": "Q676899"
+            }
+           },
+           {
+            "start": {
+             "$lt": {
+              "$date": "2016-07-01T00:00:00Z"
+             }
+            }
+           }
+          ]
+         }
+        }
+       },
+       "nReturned": 83,
+       "executionTimeMillisEstimate": 0,
+       "works": 347,
+       "advanced": 83,
+       "needTime": 263,
+       "needYield": 0,
+       "saveState": 2,
+       "restoreState": 2,
+       "isEOF": 1,
+       "docsExamined": 346,
+       "alreadyHasObj": 0,
+       "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 346,
+        "executionTimeMillisEstimate": 0,
+        "works": 347,
+        "advanced": 346,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 2,
+        "restoreState": 2,
+        "isEOF": 1,
+        "keyPattern": {
+         "nationality": 1,
+         "season_totals.minutes": -1,
+         "wikidata.dob": 1
+        },
+        "indexName": "q1_esr_naz_minuti_dob",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+         "nationality": [],
+         "season_totals.minutes": [],
+         "wikidata.dob": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+         "nationality": [
+          "[\"Italy\", \"Italy\"]"
+         ],
+         "season_totals.minutes": [
+          "[MaxKey, MinKey]"
+         ],
+         "wikidata.dob": [
+          "[MinKey, MaxKey]"
+         ]
+        },
+        "keysExamined": 346,
+        "seeks": 1,
+        "dupsTested": 0,
+        "dupsDropped": 0
+       }
+      }
+     }
+    }
+   },
+   "nReturned": 83,
+   "executionTimeMillisEstimate": 1
+  },
+  {
+   "$set": {
+    "esordio": {
+     "$min": [
+      {
+       "$map": {
+        "input": {
+         "$filter": {
+          "input": "$career",
+          "as": "this",
+          "cond": {
+           "$eq": [
+            "$$this.club_qid",
+            {
+             "$const": "Q676899"
+            }
+           ]
+          }
+         }
+        },
+        "as": "this",
+        "in": "$$this.start"
+       }
+      }
+     ]
+    }
+   },
+   "nReturned": 83,
+   "executionTimeMillisEstimate": 1
+  },
+  {
+   "$unwind": {
+    "path": "$career"
+   },
+   "nReturned": 1076,
+   "executionTimeMillisEstimate": 1
+  },
+  {
+   "$match": {
+    "$and": [
+     {
+      "career.apps": {
+       "$gt": 0
+      }
+     },
+     {
+      "career.youth_team": {
+       "$eq": false
+      }
+     },
+     {
+      "career.start": {
+       "$type": [
+        9
+       ]
+      }
+     },
+     {
+      "$expr": {
+       "$lt": [
+        "$career.start",
+        "$esordio"
+       ]
+      }
+     }
+    ]
+   },
+   "nReturned": 327,
+   "executionTimeMillisEstimate": 1
+  },
+  {
+   "$group": {
+    "_id": "$career.club_qid",
+    "arrivati": {
+     "$addToSet": "$_id"
+    }
+   },
+   "maxAccumulatorMemoryUsageBytes": {
+    "arrivati": 15712
+   },
+   "totalOutputDataSizeBytes": 36880,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledDataStorageSize": 0,
+   "numBytesSpilledEstimate": 0,
+   "spilledRecords": 0,
+   "nReturned": 112,
+   "executionTimeMillisEstimate": 1
+  },
+  {
+   "$lookup": {
+    "from": "teams",
+    "as": "t",
+    "localField": "_id",
+    "foreignField": "wikidata_qid",
+    "let": {},
+    "pipeline": [
+     {
+      "$match": {
+       "competition": "Serie A"
+      }
+     }
+    ],
+    "unwinding": {
+     "preserveNullAndEmptyArrays": false
+    }
+   },
+   "totalDocsExamined": 4480,
+   "totalKeysExamined": 0,
+   "collectionScans": 112,
+   "indexesUsed": [],
+   "nReturned": 19,
+   "executionTimeMillisEstimate": 8
+  },
+  {
+   "$lookup": {
+    "from": "appearances",
+    "as": "under23",
+    "let": {},
+    "pipeline": [
+     {
+      "$match": {
+       "age_at_match": {
+        "$lt": 23
+       },
+       "minutes": {
+        "$gt": 0
+       }
+      }
+     },
+     {
+      "$group": {
+       "_id": "$player_id"
+      }
+     }
+    ]
+   },
+   "totalDocsExamined": 30428,
+   "totalKeysExamined": 0,
+   "collectionScans": 1,
+   "indexesUsed": [],
+   "nReturned": 19,
+   "executionTimeMillisEstimate": 13
+  },
+  {
+   "$lookup": {
+    "from": "minuti_squadra",
+    "as": "giovani",
+    "localField": "t._id",
+    "foreignField": "team_id",
+    "let": {
+     "under23": "$under23._id"
+    },
+    "pipeline": [
+     {
+      "$match": {
+       "minuti": {
+        "$gt": 0
+       },
+       "$expr": {
+        "$in": [
+         "$player_id",
+         "$$under23"
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "players",
+       "localField": "player_id",
+       "foreignField": "_id",
+       "as": "g",
+       "pipeline": [
+        {
+         "$match": {
+          "nationality": "Italy",
+          "career": {
+           "$not": {
+            "$elemMatch": {
+             "club_qid": "Q676899",
+             "start": {
+              "$lt": {
+               "$date": "2016-07-01T00:00:00Z"
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        {
+         "$project": {
+          "name": 1,
+          "nickname": 1
+         }
+        }
+       ]
+      }
+     },
+     {
+      "$unwind": "$g"
+     },
+     {
+      "$sort": {
+       "minuti": -1,
+       "g.name": 1
+      }
+     },
+     {
+      "$project": {
+       "_id": 0,
+       "nome": {
+        "$ifNull": [
+         "$g.nickname",
+         "$g.name"
+        ]
+       },
+       "minuti": 1
+      }
+     }
+    ]
+   },
+   "totalDocsExamined": 837,
+   "totalKeysExamined": 837,
+   "collectionScans": 0,
+   "indexesUsed": [
+    "_id_",
+    "minuti_team"
+   ],
+   "nReturned": 19,
+   "executionTimeMillisEstimate": 28
+  },
+  {
+   "$project": {
+    "giovani": true,
+    "club": "$t.name",
+    "arrivati": {
+     "$size": [
+      "$arrivati"
+     ]
+    },
+    "_id": false
+   },
+   "nReturned": 19,
+   "executionTimeMillisEstimate": 28
+  },
+  {
+   "$sort": {
+    "sortKey": {
+     "arrivati": -1,
+     "club": 1
+    }
+   },
+   "totalDataSizeSortedBytesEstimate": 22378,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledDataStorageSize": 0,
+   "nReturned": 19,
+   "executionTimeMillisEstimate": 28
+  }
+ ],
+ "queryShapeHash": "7714DAB9C47374622CEDA0B10495CF120B7D49F38EBDAE67866D1D9173970573",
+ "serverInfo": {
+  "host": "armann",
+  "port": 27017,
+  "version": "8.0.38",
+  "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+ },
+ "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+  "internalQueryFrameworkControl": "trySbeRestricted",
+  "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+ },
+ "command": {
+  "aggregate": "players",
+  "pipeline": [
+   {
+    "$match": {
+     "nationality": "Italy",
+     "career": {
+      "$elemMatch": {
+       "club_qid": "Q676899",
+       "start": {
+        "$lt": {
+         "$date": "2016-07-01T00:00:00Z"
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "$set": {
+     "esordio": {
+      "$min": {
+       "$map": {
+        "in": "$$this.start",
+        "input": {
+         "$filter": {
+          "input": "$career",
+          "cond": {
+           "$eq": [
+            "$$this.club_qid",
+            "Q676899"
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "$unwind": "$career"
+   },
+   {
+    "$match": {
+     "career.apps": {
+      "$gt": 0
+     },
+     "career.youth_team": false,
+     "career.start": {
+      "$type": "date"
+     },
+     "$expr": {
+      "$lt": [
+       "$career.start",
+       "$esordio"
+      ]
+     }
+    }
+   },
+   {
+    "$group": {
+     "_id": "$career.club_qid",
+     "arrivati": {
+      "$addToSet": "$_id"
+     }
+    }
+   },
+   {
+    "$lookup": {
+     "from": "teams",
+     "localField": "_id",
+     "foreignField": "wikidata_qid",
+     "as": "t",
+     "pipeline": [
+      {
+       "$match": {
+        "competition": "Serie A"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "$unwind": "$t"
+   },
+   {
+    "$lookup": {
+     "from": "appearances",
+     "as": "under23",
+     "pipeline": [
+      {
+       "$match": {
+        "age_at_match": {
+         "$lt": 23
+        },
+        "minutes": {
+         "$gt": 0
+        }
+       }
+      },
+      {
+       "$group": {
+        "_id": "$player_id"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "$lookup": {
+     "from": "minuti_squadra",
+     "localField": "t._id",
+     "foreignField": "team_id",
+     "as": "giovani",
+     "let": {
+      "under23": "$under23._id"
+     },
+     "pipeline": [
+      {
+       "$match": {
+        "minuti": {
+         "$gt": 0
+        },
+        "$expr": {
+         "$in": [
+          "$player_id",
+          "$$under23"
+         ]
+        }
+       }
+      },
+      {
+       "$lookup": {
+        "from": "players",
+        "localField": "player_id",
+        "foreignField": "_id",
+        "as": "g",
+        "pipeline": [
+         {
+          "$match": {
+           "nationality": "Italy",
+           "career": {
+            "$not": {
+             "$elemMatch": {
+              "club_qid": "Q676899",
+              "start": {
+               "$lt": {
+                "$date": "2016-07-01T00:00:00Z"
+               }
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "$project": {
+           "name": 1,
+           "nickname": 1
+          }
+         }
+        ]
+       }
+      },
+      {
+       "$unwind": "$g"
+      },
+      {
+       "$sort": {
+        "minuti": -1,
+        "g.name": 1
+       }
+      },
+      {
+       "$project": {
+        "_id": 0,
+        "nome": {
+         "$ifNull": [
+          "$g.nickname",
+          "$g.name"
+         ]
+        },
+        "minuti": 1
+       }
+      }
+     ]
+    }
+   },
+   {
+    "$project": {
+     "_id": 0,
+     "club": "$t.name",
+     "arrivati": {
+      "$size": "$arrivati"
+     },
+     "giovani": 1
+    }
+   },
+   {
+    "$sort": {
+     "arrivati": -1,
+     "club": 1
+    }
+   }
+  ],
+  "cursor": {},
+  "$db": "dms_giovani"
+ },
+ "ok": 1,
+ "$clusterTime": {
+  "clusterTime": {
+   "$timestamp": {
+    "t": 1798562886,
+    "i": 1
+   }
+  },
+  "signature": {
+   "hash": {
+    "$binary": {
+     "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+     "subType": "00"
+    }
+   },
+   "keyId": 0
+  }
+ },
+ "operationTime": {
+  "$timestamp": {
+   "t": 1798562886,
+   "i": 1
+  }
+ }
+}

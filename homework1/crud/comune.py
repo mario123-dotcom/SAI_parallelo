@@ -8,7 +8,6 @@ Funzioni comuni agli script CRUD.
 """
 
 import argparse
-import sys
 
 from pymongo import MongoClient, UpdateOne
 
@@ -127,8 +126,3 @@ def sync_coaches(db, names, profiles=None, *, session=None):
     if not ops:
         return []
     return sorted(db.coaches.bulk_write(ops, session=session).upserted_ids.values())
-
-
-def fail(msg):
-    print(msg)
-    sys.exit(1)

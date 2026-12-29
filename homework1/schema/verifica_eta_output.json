@@ -1,0 +1,25 @@
+{
+ "database": "dms_giovani",
+ "utc": {
+  "$date": "2026-12-28T15:06:52.785Z"
+ },
+ "documenti_controllati": {
+  "players": 1335,
+  "appearances": 30428,
+  "events": 2667508,
+  "events_con_giocatore": 2657462
+ },
+ "differenze": {
+  "presenze_senza_giocatore": 0,
+  "presenze_con_eta_errata": 0,
+  "eventi_senza_presenza": 0,
+  "eventi_non_allineati": 0
+ },
+ "esempi": {
+  "presenze_senza_giocatore": [],
+  "presenze_con_eta_errata": [],
+  "eventi_senza_presenza": [],
+  "eventi_non_allineati": []
+ },
+ "esito": "ok"
+}
