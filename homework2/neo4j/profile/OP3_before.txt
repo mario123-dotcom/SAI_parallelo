@@ -1,4 +1,4 @@
-OP3 - senza vincoli e indici: 84364 db hits, 8 righe, mediana 24.4 ms (min 21.6, max 37.5)
+OP3 - senza vincoli e indici: 84364 db hits, 8 righe, mediana 16.9 ms (min 15.0, max 24.1)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           8          0  nazionalita, fascia, giocatori, dopo, gia_prima, incerto, carriera_assente, nessuna_evidenza

@@ -1,8 +1,8 @@
-OP11 - senza vincoli e indici: 237651 db hits, 2 righe, mediana 55.3 ms (min 52.5, max 77.1)
+OP11 - senza vincoli e indici: 237651 db hits, 2 righe, mediana 40.9 ms (min 37.4, max 45.4)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  giocatore, simili
-  Projection                                             2          0  anon_6[..$autoint_8] AS simili
+  Projection                                             2          0  anon_26[..$autoint_8] AS simili
     Sort                                                 2          0  giocatore ASC
       EagerAggregation                                   2         74  cache[x.nome] AS giocatore, collect({nome: coalesce(g.soprannome, cache[g.nome]), somiglianza: round(somiglian
         Sort                                            37          0  somiglianza DESC, `g.nome` ASC

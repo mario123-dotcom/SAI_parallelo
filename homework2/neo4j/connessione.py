@@ -42,6 +42,11 @@ def cronometra(f):
     return {"mediana": round(statistics.median(tempi), 2), "min": round(min(tempi), 2), "max": round(max(tempi), 2)}
 
 
+# OP5 corregge i minuti di una presenza: valore corretto e valore originale. Nelle misure si alternano, cosi' ogni
+# esecuzione scrive davvero; alla fine si rimette l'originale
+MINUTI_OP5 = (62.4, 61.4)
+
+
 def opzioni(ap):
     ap.add_argument("--neo4j", default="neo4j://127.0.0.1:7687")
     ap.add_argument("--utente", default="neo4j")

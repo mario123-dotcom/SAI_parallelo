@@ -1,17 +1,17 @@
-OP3 - senza nazionale_qid: 15777 db hits, 8 righe, mediana 6.5 ms (min 6.1, max 12.9)
+OP3 - senza nazionale_qid: 15777 db hits, 8 righe, mediana 4.6 ms (min 4.2, max 8.2)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           8          0  nazionalita, fascia, giocatori, dopo, gia_prima, incerto, carriera_assente, nessuna_evidenza
   PartialSort                                            8          0  nazionalita ASC, fascia ASC
     OrderedAggregation                                   8          0  nazionalita, fascia, sum(CASE esito
-  WHEN $autostring_45 THEN $autoint_46
-  ELSE $autoint_47
-END) AS nessuna_
+  WHEN $autostring_33 THEN $autoint_34
+  ELSE $autoint_35
+END) AS dopo, su
       Projection                                       117         75  CASE
   WHEN minuti < $autoint_17 THEN $autostring_18
   WHEN minuti < $autoint_19 THEN $autostring_20
   WHEN mi
-        Projection                                     117        271  [v IN voci WHERE cache[v.inizio] IS NULL OR cache[v.inizio] < RuntimeConstant(date($autostring_16))] AS dubbie
+        Projection                                     117        271  [v IN voci WHERE v.presenze > $autoint_11 AND v.inizio >= RuntimeConstant(date($autostring_12))] AS dopo, [v I
           OrderedAggregation                           117          0  nazionalita, g, minuti, collect(v) AS voci
             OptionalExpand(All)                        117       2761  (g)-[v:CONVOCATO]->(n) WHERE n:Nazionale AND n.qid = CASE nazionalita
   WHEN $autostring_8 THEN $autostring_9

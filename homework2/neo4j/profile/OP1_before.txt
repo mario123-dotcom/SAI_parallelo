@@ -1,4 +1,4 @@
-OP1 - senza vincoli e indici: 1905 db hits, 2 righe, mediana 3.6 ms (min 2.6, max 7.4)
+OP1 - senza vincoli e indici: 1905 db hits, 2 righe, mediana 1.0 ms (min 0.9, max 3.1)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  data, squadra, team_id, casa, gol, allenatori, formazione

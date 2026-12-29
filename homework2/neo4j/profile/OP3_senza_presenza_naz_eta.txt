@@ -1,4 +1,4 @@
-OP3 - senza presenza_naz_eta: 83961 db hits, 8 righe, mediana 22.7 ms (min 20.1, max 29.2)
+OP3 - senza presenza_naz_eta: 83961 db hits, 8 righe, mediana 17.4 ms (min 15.3, max 25.2)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           8          0  nazionalita, fascia, giocatori, dopo, gia_prima, incerto, carriera_assente, nessuna_evidenza
@@ -11,7 +11,7 @@ END) AS nessuna_
   WHEN minuti < $autoint_17 THEN $autostring_18
   WHEN minuti < $autoint_19 THEN $autostring_20
   WHEN mi
-        Projection                                     117        271  [v IN voci WHERE v.presenze > $autoint_13 AND cache[v.inizio] < RuntimeConstant(date($autostring_14)) AND NOT 
+        Projection                                     117        271  [v IN voci WHERE cache[v.inizio] IS NULL OR cache[v.inizio] < RuntimeConstant(date($autostring_16))] AS dubbie
           EagerAggregation                             117          0  g, nazionalita, minuti, collect(v) AS voci
             Apply                                      117          0  
               EagerAggregation                         117          0  g, cache[h.nazionalita] AS nazionalita, sum(cache[h.minuti]) AS minuti

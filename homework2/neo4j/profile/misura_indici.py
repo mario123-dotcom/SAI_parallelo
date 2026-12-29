@@ -12,21 +12,23 @@ PROFILE delle query di neo4j/queries/, con e senza vincoli e indici.
 
 I tempi sono misurati senza PROFILE, con la regola di connessione.py: la stessa di benchmark.py.
 Vengono tolti e ricreati solo i vincoli e gli indici del progetto. Se il database ne contiene altri lo script si
-ferma senza toccare nulla. Alla fine quelli del progetto vengono sempre ricreati, anche dopo un errore.
+ferma senza toccare nulla. OP5 e' una scrittura: ogni esecuzione, PROFILE compreso, alterna due valori e alla fine
+si rimette quello originale. Alla fine quelli del progetto vengono sempre ricreati, anche dopo un errore.
 
 Uso: python homework2/neo4j/profile/misura_indici.py [--solo-risultati]
 """
 import argparse
 import re
 import sys
+from itertools import cycle
 from pathlib import Path
 
 QUI = Path(__file__).resolve().parent
 NEO4J = QUI.parent
 sys.path.insert(0, str(NEO4J))
-from connessione import REGOLA, apri_neo4j, cronometra, istruzioni, opzioni  # noqa: E402
+from connessione import MINUTI_OP5, REGOLA, apri_neo4j, cronometra, istruzioni, opzioni  # noqa: E402
 
-ORDINE = ["OP1", "OP3", "OP7", "OP8", "OP9", "OP10", "OP11"]
+ORDINE = ["OP1", "OP3", "OP5", "OP7", "OP8", "OP9", "OP10", "OP11"]
 # operazioni che motivano ogni indice. I vincoli che servono solo all'import, che cerca i nodi per ID prima di creare
 # le relazioni, si misurano con la stessa ricerca
 RICERCHE = {"IMPORT_giocatore": "MATCH (n:Giocatore {id: 7131}) RETURN n.nome AS nome",
@@ -35,9 +37,9 @@ RICERCHE = {"IMPORT_giocatore": "MATCH (n:Giocatore {id: 7131}) RETURN n.nome AS
             "IMPORT_tiro": "MATCH (n:Tiro {id: '018abfd4-ee98-402b-85d8-97a49c43b08e'}) RETURN n.xg AS xg",
             "IMPORT_passaggio": "MATCH (n:Passaggio {id: '23d5f015-80fc-47d9-9a5d-f94705ba8eb0'}) RETURN n.id AS id",
             "IMPORT_zona": "MATCH (n:Zona {nome: 'Area'}) RETURN n.nome AS nome"}
-INDICI = {"partita_id": ["OP1"], "nazionale_qid": ["OP3", "OP9"],
+INDICI = {"partita_id": ["OP1", "OP5"], "nazionale_qid": ["OP3", "OP9"],
           "giocatore_nome": ["OP8", "OP10", "OP11"], "presenza_naz_eta": ["OP3", "OP7", "OP11"],
-          "giocatore_id": ["IMPORT_giocatore"], "allenatore_id": ["IMPORT_allenatore"], "club_qid": ["IMPORT_club"],
+          "giocatore_id": ["OP5", "IMPORT_giocatore"], "allenatore_id": ["IMPORT_allenatore"], "club_qid": ["IMPORT_club"],
           "tiro_id": ["IMPORT_tiro"], "passaggio_id": ["IMPORT_passaggio"], "zona_nome": ["IMPORT_zona"]}
 SCARTATO = "giocatore_nazionalita"  # provato su OP9, non fa parte dello schema
 CREA_SCARTATO = f"CREATE INDEX {SCARTATO} IF NOT EXISTS FOR (n:Giocatore) ON (n.nazionalita)"
@@ -75,8 +77,16 @@ def main() -> int:
     schema = leggi_schema()
 
     with apri_neo4j(args) as driver:
-        def esegui(q):
-            return driver.execute_query(q, database_=args.database)
+        minuti = cycle(MINUTI_OP5)
+
+        def esegui(q, lettura=False):
+            """OP5 e' l'unica query con un parametro, e l'unica che scrive."""
+            if "$minuti" in q:
+                return driver.execute_query(q, minuti=next(minuti), database_=args.database)
+            return driver.execute_query(q, database_=args.database, routing_="r" if lettura else "w")
+
+        def ripristina():
+            driver.execute_query(query["OP5"], minuti=MINUTI_OP5[1], database_=args.database)
 
         def crea(nomi):
             for nome in nomi:
@@ -99,7 +109,7 @@ def main() -> int:
                 togli(nome)
 
         def misura(titolo, testo, file):
-            t = cronometra(lambda: [r.data() for r in driver.execute_query(testo, database_=args.database, routing_="r").records])
+            t = cronometra(lambda: [r.data() for r in esegui(testo, lettura=True).records])
             nodi = list(albero(esegui("PROFILE " + testo).summary.profile))
             hits, ms = sum(n["db_hits"] for n in nodi), t["mediana"]
             righe = [f"{titolo}: {hits} db hits, {nodi[0]['righe']} righe, mediana {ms:.1f} ms "
@@ -124,6 +134,7 @@ def main() -> int:
             for r in esegui(query[op]).records:
                 print("  " + " | ".join(f"{k}: {v if not isinstance(v, list) or len(v) < 12 else str(len(v)) + ' elementi'}"
                                         for k, v in r.items()))
+        ripristina()
         if args.solo_risultati:
             return int(violazioni > 0)
 
@@ -156,6 +167,7 @@ def main() -> int:
         finally:
             togli_schema()
             crea(schema)
+            ripristina()
 
         gradi, allenatori = ([dict(r) for r in esegui(q).records] for q in istruzioni(NEO4J / "schema" / "04_supernodi.cypher"))
 

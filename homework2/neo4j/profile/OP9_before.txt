@@ -1,4 +1,4 @@
-OP9 - senza vincoli e indici: 26688 db hits, 19 righe, mediana 8.7 ms (min 7.7, max 21.5)
+OP9 - senza vincoli e indici: 26688 db hits, 19 righe, mediana 5.6 ms (min 5.0, max 9.3)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                          19          0  club, arrivati, giovani

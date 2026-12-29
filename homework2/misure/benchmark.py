@@ -4,9 +4,10 @@ Lavoro fatto e tempi di MongoDB e Neo4j, misurati nello stesso modo: stesso comp
 regola (e' in connessione.py, la stessa di profile/misura_indici.py).
 
 Le pipeline MongoDB si leggono dai file mongodb/OP*.js e le query da neo4j/queries/. OP1 e OP8 hanno anche una
-parte svolta dall'applicazione: qui e' riscritta in Python ed e' compresa nel tempo. Prima di misurare, ogni risultato
+parte svolta dall'applicazione: qui e' riscritta in Python ed e' compresa nel tempo. OP5 e' una scrittura, riscritta in
+Python anche lei: alterna due valori, compreso il commit, e alla fine rimette quello originale. Prima di misurare, ogni risultato
 e' confrontato con il riferimento indipendente di test_equivalenza.py: se non coincide lo script si ferma.
-MongoDB si misura con i soli indici dell'homework 1 e, per OP9-OP11, anche con indici dedicati al nuovo workload:
+MongoDB si misura con i soli indici dell'homework 1 e, per OP5 e OP9-OP11, anche con indici dedicati al nuovo workload:
 temporanei, creati e tolti qui, cosi' le collezioni dell'homework 1 restano invariate. Le collezioni create per
 l'homework 2 hanno sempre i loro indici. Neo4j ha gli indici del progetto.
 Il lavoro si legge da explain in MongoDB (documenti letti) e da PROFILE in Neo4j (db hits).
@@ -20,18 +21,20 @@ import platform
 import subprocess
 import sys
 import time
+from itertools import cycle
 from pathlib import Path
 
 from bson import json_util
 from pymongo.monitoring import CommandListener
 
-from test_equivalenza import HW2, ORDINE, QUI, controlla, riferimenti
-from connessione import REGOLA, MongoClient, apri_neo4j, cronometra, istruzioni, opzioni
+from test_equivalenza import DA, HW2, ORDINE, PARTITA_OP5, QUI, controlla, riferimenti
+from connessione import MINUTI_OP5, REGOLA, MongoClient, apri_neo4j, cronometra, istruzioni, opzioni
 
 BERARDI, KANE = "Domenico Berardi", "Harry Kane"
 # indici dedicati alle nuove operazioni
 NOME, SQUADRA = ("players", "name", "hw2_nome"), ("teams", "wikidata_qid", "hw2_squadra_qid")
-DEDICATI = {"OP9": [SQUADRA], "OP10": [NOME], "OP11": [NOME]}
+PRESENZE = ("appearances", "player_id", "hw2_presenze_giocatore")
+DEDICATI = {"OP5": [PRESENZE], "OP9": [SQUADRA], "OP10": [NOME], "OP11": [NOME]}
 CON_INDICI = "MongoDB con indici dedicati"
 GRAPH_LOOKUP = "OP8 con $graphLookup"
 
@@ -56,6 +59,28 @@ def mongo_op1(db):
                      formazione=[dict(id=p["player_id"], nome=p["name"], titolare=p["started"], minuti=p["minutes"])
                                  for p in m["lineups"] if p["team_id"] == m[lato]["team_id"]]) for lato in ("home", "away")]
     return esegui
+
+
+def correggi_op5(db, minuti):
+    """OP5.js in Python: corregge i minuti nelle quattro collezioni, in una transazione, e ricalcola i totali."""
+    def scrivi(s):
+        db.matches.update_one({"_id": PARTITA_OP5, "lineups.player_id": DA}, {"$set": {"lineups.$.minutes": minuti}}, session=s)
+        db.appearances.update_one({"_id": f"{PARTITA_OP5}-{DA}"}, {"$set": {"minutes": minuti}}, session=s)
+        squadre = {r["_id"]: r["minuti"] for r in db.appearances.aggregate(
+            [{"$match": {"player_id": DA}}, {"$group": {"_id": "$team_id", "minuti": {"$sum": "$minutes"}}}], session=s)}
+        totale = round(sum(squadre.values()), 1)
+        g = db.players.find_one_and_update({"_id": DA}, {"$set": {"season_totals.minutes": totale}}, {"name": 1}, session=s)
+        for t, n in squadre.items():
+            db.minuti_squadra.update_one({"_id": f"{DA}-{t}"}, {"$set": {"minuti": round(n, 1)}}, session=s)
+        # Berardi ha giocato in una sola squadra
+        return [{"giocatore": g["name"], "minuti": minuti, "totale": totale, "in_squadra": round(next(iter(squadre.values())), 1)}]
+    with db.client.start_session() as sessione:
+        return sessione.with_transaction(scrivi)
+
+
+def mongo_op5(db):
+    valori = cycle(MINUTI_OP5)
+    return lambda: correggi_op5(db, next(valori))
 
 
 def mongo_op8(db):
@@ -101,8 +126,12 @@ def operazioni_mongo(db, pipeline):
         return [{"nazionalita": d["_id"]["naz"], "fascia": d["_id"]["fascia"], **{k: v for k, v in d.items() if k != "_id"}}
                 for d in aggrega("OP3")()]
 
-    return {"OP1": mongo_op1(db), "OP3": op3, "OP7": aggrega("OP7"), "OP8": mongo_op8(db), "OP9": aggrega("OP9"),
+    return {"OP1": mongo_op1(db), "OP3": op3, "OP5": mongo_op5(db), "OP7": aggrega("OP7"), "OP8": mongo_op8(db), "OP9": aggrega("OP9"),
             "OP10": aggrega("OP10"), "OP11": aggrega("OP11"), GRAPH_LOOKUP: aggrega("OP8")}
+
+
+# campi di sessione e transazione, che explain non accetta
+SESSIONE = {"lsid", "txnNumber", "startTransaction", "autocommit", "readConcern", "writeConcern"}
 
 
 class Registro(CommandListener):
@@ -111,8 +140,8 @@ class Registro(CommandListener):
         self.query = []
 
     def started(self, event):
-        if event.command_name in ("find", "aggregate"):
-            self.query.append({k: v for k, v in event.command.items() if k != "lsid" and not k.startswith("$")})
+        if event.command_name in ("find", "aggregate", "update", "findAndModify"):
+            self.query.append({k: v for k, v in event.command.items() if k not in SESSIONE and not k.startswith("$")})
 
     def succeeded(self, event):
         pass
@@ -200,12 +229,20 @@ def main() -> int:
     def testo(op):
         return istruzioni(HW2 / "neo4j" / "queries" / f"{op}.cypher")[0]
 
+    minuti = cycle(MINUTI_OP5)
+
+    def corregge_neo4j(prefisso="", valore=None):
+        return driver.execute_query(prefisso + testo("OP5"), minuti=valore or next(minuti), database_=args.database)
+
     def cypher(op):
+        if op == "OP5":
+            return lambda: [r.data() for r in corregge_neo4j().records]
         query = testo(op)
         return lambda: [r.data() for r in driver.execute_query(query, database_=args.database, routing_="r").records]
 
     def misura_neo4j(op, f):
-        piano = driver.execute_query("PROFILE " + testo(op), database_=args.database).summary.profile
+        profilo = corregge_neo4j("PROFILE ") if op == "OP5" else driver.execute_query("PROFILE " + testo(op), database_=args.database)
+        piano = profilo.summary.profile
         return {"lavoro": db_hits(piano), "ms": cronometra(f)}
 
     def togli_dedicati():
@@ -246,7 +283,9 @@ def main() -> int:
         r = driver.execute_query("CALL dbms.components() YIELD versions, edition RETURN versions[0] AS v, edition", database_=args.database).records[0]
         ambiente["neo4j"] = f"{r['v']} {r['edition']}"
     finally:
+        correggi_op5(db, MINUTI_OP5[1])   # OP5: si rimette il valore originale
         if driver is not None:
+            corregge_neo4j(valore=MINUTI_OP5[1])
             driver.close()
         client.close()
         osservato.close()

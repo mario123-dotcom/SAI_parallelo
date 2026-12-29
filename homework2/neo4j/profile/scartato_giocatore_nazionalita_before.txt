@@ -1,4 +1,4 @@
-OP9 - senza giocatore_nazionalita: 25999 db hits, 19 righe, mediana 7.2 ms (min 6.7, max 12.5)
+OP9 - senza giocatore_nazionalita: 25999 db hits, 19 righe, mediana 5.6 ms (min 5.0, max 9.1)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                          19          0  club, arrivati, giovani

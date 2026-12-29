@@ -1,4 +1,4 @@
-OP10 - senza vincoli e indici: 2757 db hits, 10 righe, mediana 2.0 ms (min 1.5, max 4.5)
+OP10 - senza vincoli e indici: 2757 db hits, 10 righe, mediana 0.9 ms (min 0.8, max 17.5)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                          10          0  giocatore, zona, azioni, quota, xg_tiri, xg_creato

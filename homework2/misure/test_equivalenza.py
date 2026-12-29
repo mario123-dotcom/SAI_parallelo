@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Confronto di tutte le query HW2 con risultati di riferimento Python indipendenti.
 
-Non modifica i database, gli indici o i file explain/profile. I riferimenti si calcolano da events, players,
+Non modifica gli indici o i file explain/profile. OP5 e' una scrittura: corregge i minuti di una presenza e poi rimette
+il valore originale; le altre operazioni leggono soltanto. I riferimenti si calcolano da events, players,
 appearances, matches e coaches, non dalle collezioni derivate create da mongodb/00_*.js.
 Esegue i file mongodb/OP*.js e neo4j/queries/OP*.cypher. Exit code 1 se un'operazione da' un
 risultato diverso o va in errore, 2 se il test non puo' iniziare o si interrompe
@@ -19,19 +20,20 @@ import sys
 QUI = Path(__file__).resolve().parent
 HW2 = QUI.parent
 sys.path.insert(0, str(HW2 / "neo4j"))
-from connessione import MongoClient, apri_neo4j, istruzioni, nazionale, opzioni
+from connessione import MINUTI_OP5, MongoClient, apri_neo4j, istruzioni, nazionale, opzioni
 
-ORDINE = ("OP1", "OP3", "OP7", "OP8", "OP9", "OP10", "OP11")
+ORDINE = ("OP1", "OP3", "OP5", "OP7", "OP8", "OP9", "OP10", "OP11")
 FINE = datetime(2016, 7, 1)
 STAGIONE = "2015/2016"
 DA, A = 7131, 10955   # Berardi e Kane
+PARTITA_OP5 = 3878546  # Sassuolo-Napoli: OP5 corregge i minuti di Berardi
 ITALIA = "Q676899"
 ANNO_FINALE = 2026   # fine degli incarichi ancora in corso, come in mongodb/00_allenatori.js
 CATENE_OP8 = 8
 PIAZZATI = {"Corner", "Throw-in", "Free Kick", "Goal Kick", "Kick Off", "Penalty"}
 AZIONI = ["Pass", "Ball Receipt*", "Carry", "Shot", "Dribble"]
 # i risultati sono arrotondati, i riferimenti no: scarto massimo ammesso per ogni campo
-SCARTI = {"quota": 0.0501, "somiglianza": 0.0501, "minuti": 0.0501, "xg_tiri": 0.00501, "xg_creato": 0.00501}
+SCARTI = {"quota": 0.0501, "somiglianza": 0.0501, "minuti": 0.0501, "totale": 0.0501, "in_squadra": 0.0501, "xg_tiri": 0.00501, "xg_creato": 0.00501}
 
 
 def coppie_allenatori(db, players):
@@ -112,6 +114,19 @@ def leggi_eventi(db):
         zone[pid] = {z: dict(azioni=n, quota=100 * n / totale if totale else 0, xg_tiri=a, xg_creato=b)
                      for z, (n, a, b) in per_zona.items() if n or a or b}
     return tiri, zone
+
+
+def stati_op5(db, players):
+    """Minuti e totali di Berardi attesi con ognuno dei due valori di OP5, ricalcolati dalle formazioni."""
+    righe = [(m["_id"], r["team_id"], r["minutes"]) for m in db.matches.find({"lineups.player_id": DA}, {"lineups": 1})
+             for r in m["lineups"] if r["player_id"] == DA]
+    squadra = next(t for p, t, _ in righe if p == PARTITA_OP5)
+    stati = {}
+    for minuti in MINUTI_OP5:
+        nuovi = [(t, minuti if p == PARTITA_OP5 else n) for p, t, n in righe]
+        stati[minuti] = [dict(giocatore=players[DA]["name"], minuti=minuti, totale=sum(n for _, n in nuovi),
+                              in_squadra=sum(n for t, n in nuovi if t == squadra))]
+    return stati
 
 
 def riferimenti(db):
@@ -197,7 +212,7 @@ def riferimenti(db):
                   for pid in candidati if pid != x]
         simili.sort(key=lambda s: (-s[0], players[s[1]]["name"]))
         op11.append(dict(giocatore=players[x]["name"], simili=[dict(nome=mostrato[pid], somiglianza=n) for n, pid in simili[:5]]))
-    return {"OP1": op1, "OP3": a3, "OP7": op7, "OP8": catene_minime(coppie_allenatori(db, players)), "OP9": op9, "OP10": op10, "OP11": op11}
+    return {"OP1": op1, "OP3": a3, "OP5": stati_op5(db, players), "OP7": op7, "OP8": catene_minime(coppie_allenatori(db, players)), "OP9": op9, "OP10": op10, "OP11": op11}
 
 
 def normalizza(op, risultato):
@@ -229,6 +244,9 @@ def controlla(op, risultato, atteso):
         assert (ids[0], ids[-1]) == (DA, A), "Estremi errati"
         assert ids in atteso, "Un passo della catena non e' nei dati sorgente"
         return f"{lunghezza // 2} allenatori (catena piu' corta valida)"
+    if op == "OP5":   # il valore scritto deve essere uno dei due previsti, con i totali corrispondenti
+        assert len(risultato) == 1 and risultato[0]["minuti"] in atteso, f"Risultato inatteso: {risultato!r}"
+        atteso = atteso[risultato[0]["minuti"]]
     a, b = normalizza(op, risultato), normalizza(op, atteso)
     assert uguali(a, b), f"Risultati diversi:\n  ottenuto: {a!r}\n  atteso:   {b!r}"
     return f"{len(a)} righe"
@@ -265,12 +283,34 @@ def main():
                 print(f"ERRORE {sistema} {op}: {e}", flush=True)
 
     verifica("MongoDB", lambda op: esegui_mongo(op, args.mongo))
+    with MongoClient(args.mongo) as client:
+        d = client.get_default_database()
+        if not uguali(stati_op5(d, {DA: d.players.find_one({"_id": DA})})[MINUTI_OP5[1]][0]["totale"],
+                      d.players.find_one({"_id": DA})["season_totals"]["minutes"], "totale"):
+            errori += 1
+            print("ERRORE MongoDB OP5: valore originale non ripristinato", flush=True)
     if not args.solo_mongo:
         with apri_neo4j(args) as driver:
             def esegui_neo(op, istruzione=0):
                 query = istruzioni(HW2 / "neo4j" / "queries" / f"{op}.cypher")[istruzione]
                 return driver.execute_query(query, database_=args.database, routing_="r").records
-            verifica("Neo4j", lambda op: [r.data() for r in esegui_neo(op)])
+            def op5_neo():
+                """Corregge, rilegge i valori salvati e rimette l'originale."""
+                query = istruzioni(HW2 / "neo4j" / "queries" / "OP5.cypher")[0]
+                scrivi = lambda minuti: driver.execute_query(query, minuti=minuti, database_=args.database)
+                rileggi = lambda: [r.data() for r in driver.execute_query(
+                    "MATCH (c:Club)<-[s:GIOCA_PER]-(g:Giocatore {id: $g})-[r:IN_LISTA]->(:Partita {id: $p}) WHERE c.team_id = r.team_id "
+                    "RETURN g.nome AS giocatore, r.minuti AS minuti, g.minuti AS totale, s.minuti AS in_squadra",
+                    g=DA, p=PARTITA_OP5, database_=args.database, routing_="r").records]
+                try:
+                    scrivi(MINUTI_OP5[0])
+                    corretto = rileggi()
+                finally:
+                    scrivi(MINUTI_OP5[1])
+                assert corretto[0]["minuti"] == MINUTI_OP5[0], "Correzione non salvata"
+                assert uguali(rileggi(), attesi["OP5"][MINUTI_OP5[1]]), "Valore originale non ripristinato"
+                return corretto
+            verifica("Neo4j", lambda op: op5_neo() if op == "OP5" else [r.data() for r in esegui_neo(op)])
             # la seconda istruzione di OP8 elenca tutte le catene piu' corte
             catene = [tuple(r["ids"]) for r in esegui_neo("OP8", 1)]
             giuste = len(catene) == CATENE_OP8 and set(catene) == attesi["OP8"]

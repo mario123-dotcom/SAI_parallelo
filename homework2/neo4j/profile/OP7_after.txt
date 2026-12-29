@@ -1,10 +1,10 @@
-OP7 - con tutti i vincoli e gli indici: 37660 db hits, 2 righe, mediana 11.2 ms (min 10.2, max 24.2)
+OP7 - con tutti i vincoli e gli indici: 37660 db hits, 2 righe, mediana 8.5 ms (min 7.9, max 17.2)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  campionato, tiri, dai_e_vai, quota, primi
-  Projection                                             2          0  round((anon_30 * $autodouble_8) / anon_32, $autoint_9) AS quota, anon_31[..$autoint_10] AS primi
+  Projection                                             2          0  round((anon_75 * $autodouble_8) / anon_74, $autoint_9) AS quota, anon_76[..$autoint_10] AS primi
     Sort                                                 2          0  campionato DESC
-      EagerAggregation                                   2         74  campionato, sum(volte) AS dai_e_vai, sum(tiri) AS tiri, collect({nome: coalesce(g.soprannome, cache[g.nome]), 
+      EagerAggregation                                   2         74  campionato, sum(volte) AS anon_75, sum(tiri) AS tiri, sum(tiri) AS anon_74, collect({nome: coalesce(g.sopranno
         Sort                                            74          0  volte DESC, `g.nome` ASC
           Projection                                    74         74  cache[g.nome] AS `g.nome`
             EagerAggregation                            74          0  campionato, g, count(t) AS tiri, sum(CASE

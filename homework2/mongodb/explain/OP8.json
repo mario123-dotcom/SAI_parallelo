@@ -141,8 +141,8 @@
    "$clusterTime": {
     "clusterTime": {
      "$timestamp": {
-      "t": 1798582193,
-      "i": 1
+      "t": 1798583314,
+      "i": 2
      }
     },
     "signature": {
@@ -157,8 +157,8 @@
    },
    "operationTime": {
     "$timestamp": {
-     "t": 1798582193,
-     "i": 1
+     "t": 1798583314,
+     "i": 2
     }
    }
   },
@@ -307,8 +307,8 @@
    "$clusterTime": {
     "clusterTime": {
      "$timestamp": {
-      "t": 1798582193,
-      "i": 1
+      "t": 1798583314,
+      "i": 2
      }
     },
     "signature": {
@@ -323,8 +323,8 @@
    },
    "operationTime": {
     "$timestamp": {
-     "t": 1798582193,
-     "i": 1
+     "t": 1798583314,
+     "i": 2
     }
    }
   },
@@ -463,8 +463,8 @@
    "$clusterTime": {
     "clusterTime": {
      "$timestamp": {
-      "t": 1798582193,
-      "i": 1
+      "t": 1798583314,
+      "i": 2
      }
     },
     "signature": {
@@ -479,8 +479,8 @@
    },
    "operationTime": {
     "$timestamp": {
-     "t": 1798582193,
-     "i": 1
+     "t": 1798583314,
+     "i": 2
     }
    }
   }
@@ -544,7 +544,7 @@
      "executionStats": {
       "executionSuccess": true,
       "nReturned": 1,
-      "executionTimeMillis": 6,
+      "executionTimeMillis": 4,
       "totalKeysExamined": 1,
       "totalDocsExamined": 1,
       "executionStages": {
@@ -616,7 +616,7 @@
      }
     },
     "nReturned": 1,
-    "executionTimeMillisEstimate": 0
+    "executionTimeMillisEstimate": 1
    },
    {
     "$graphLookup": {
@@ -629,7 +629,7 @@
      "maxDepth": 4
     },
     "nReturned": 1,
-    "executionTimeMillisEstimate": 6
+    "executionTimeMillisEstimate": 4
    },
    {
     "$set": {
@@ -653,7 +653,7 @@
      }
     },
     "nReturned": 1,
-    "executionTimeMillisEstimate": 6
+    "executionTimeMillisEstimate": 4
    },
    {
     "$match": {
@@ -662,7 +662,7 @@
      }
     },
     "nReturned": 1,
-    "executionTimeMillisEstimate": 6
+    "executionTimeMillisEstimate": 4
    },
    {
     "$project": {
@@ -743,7 +743,7 @@
      }
     },
     "nReturned": 1,
-    "executionTimeMillisEstimate": 6
+    "executionTimeMillisEstimate": 4
    },
    {
     "$set": {
@@ -807,7 +807,7 @@
      }
     },
     "nReturned": 1,
-    "executionTimeMillisEstimate": 6
+    "executionTimeMillisEstimate": 4
    },
    {
     "$lookup": {
@@ -831,7 +831,7 @@
      "_id_"
     ],
     "nReturned": 1,
-    "executionTimeMillisEstimate": 6
+    "executionTimeMillisEstimate": 5
    },
    {
     "$set": {
@@ -906,7 +906,7 @@
      }
     },
     "nReturned": 1,
-    "executionTimeMillisEstimate": 6
+    "executionTimeMillisEstimate": 5
    },
    {
     "$project": {
@@ -920,7 +920,7 @@
      "_id": false
     },
     "nReturned": 1,
-    "executionTimeMillisEstimate": 6
+    "executionTimeMillisEstimate": 5
    }
   ],
   "queryShapeHash": "668A98A4DE490334A21649441D89F5B740E90B81317B4F106FD2447852B601B2",
@@ -1200,8 +1200,8 @@
   "$clusterTime": {
    "clusterTime": {
     "$timestamp": {
-     "t": 1798582193,
-     "i": 1
+     "t": 1798583314,
+     "i": 2
     }
    },
    "signature": {
@@ -1216,8 +1216,8 @@
   },
   "operationTime": {
    "$timestamp": {
-    "t": 1798582193,
-    "i": 1
+    "t": 1798583314,
+    "i": 2
    }
   }
  }

@@ -169,14 +169,14 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 117,
-     "executionTimeMillis": 27,
+     "executionTimeMillis": 20,
      "totalKeysExamined": 2511,
      "totalDocsExamined": 2511,
      "executionStages": {
       "stage": "project",
       "planNodeId": 6,
       "nReturned": 117,
-      "executionTimeMillisEstimate": 3,
+      "executionTimeMillisEstimate": 4,
       "opens": 1,
       "closes": 1,
       "saveState": 4,
@@ -189,7 +189,7 @@
        "stage": "project",
        "planNodeId": 6,
        "nReturned": 117,
-       "executionTimeMillisEstimate": 3,
+       "executionTimeMillisEstimate": 4,
        "opens": 1,
        "closes": 1,
        "saveState": 4,
@@ -202,7 +202,7 @@
         "stage": "group",
         "planNodeId": 6,
         "nReturned": 117,
-        "executionTimeMillisEstimate": 3,
+        "executionTimeMillisEstimate": 4,
         "opens": 1,
         "closes": 1,
         "saveState": 4,
@@ -221,7 +221,7 @@
          "stage": "filter",
          "planNodeId": 4,
          "nReturned": 1248,
-         "executionTimeMillisEstimate": 3,
+         "executionTimeMillisEstimate": 4,
          "opens": 1,
          "closes": 1,
          "saveState": 4,
@@ -233,7 +233,7 @@
           "stage": "nlj",
           "planNodeId": 4,
           "nReturned": 2511,
-          "executionTimeMillisEstimate": 3,
+          "executionTimeMillisEstimate": 4,
           "opens": 1,
           "closes": 1,
           "saveState": 4,
@@ -263,7 +263,7 @@
            "stage": "unique",
            "planNodeId": 3,
            "nReturned": 2511,
-           "executionTimeMillisEstimate": 2,
+           "executionTimeMillisEstimate": 0,
            "opens": 1,
            "closes": 1,
            "saveState": 4,
@@ -278,7 +278,7 @@
             "stage": "union",
             "planNodeId": 3,
             "nReturned": 2511,
-            "executionTimeMillisEstimate": 2,
+            "executionTimeMillisEstimate": 0,
             "opens": 1,
             "closes": 1,
             "saveState": 4,
@@ -331,7 +331,7 @@
               "stage": "ixseek",
               "planNodeId": 2,
               "nReturned": 956,
-              "executionTimeMillisEstimate": 2,
+              "executionTimeMillisEstimate": 0,
               "opens": 1,
               "closes": 1,
               "saveState": 4,
@@ -357,7 +357,7 @@
            "stage": "limit",
            "planNodeId": 4,
            "nReturned": 2511,
-           "executionTimeMillisEstimate": 1,
+           "executionTimeMillisEstimate": 4,
            "opens": 2511,
            "closes": 1,
            "saveState": 4,
@@ -368,7 +368,7 @@
             "stage": "seek",
             "planNodeId": 4,
             "nReturned": 2511,
-            "executionTimeMillisEstimate": 1,
+            "executionTimeMillisEstimate": 4,
             "opens": 2511,
             "closes": 1,
             "saveState": 4,
@@ -404,7 +404,7 @@
     }
    },
    "nReturned": 117,
-   "executionTimeMillisEstimate": 4
+   "executionTimeMillisEstimate": 5
   },
   {
    "$lookup": {
@@ -447,7 +447,7 @@
     "tiri_player"
    ],
    "nReturned": 117,
-   "executionTimeMillisEstimate": 20
+   "executionTimeMillisEstimate": 17
   },
   {
    "$match": {
@@ -456,7 +456,7 @@
     }
    },
    "nReturned": 74,
-   "executionTimeMillisEstimate": 20
+   "executionTimeMillisEstimate": 17
   },
   {
    "$lookup": {
@@ -489,7 +489,7 @@
     "_id_"
    ],
    "nReturned": 74,
-   "executionTimeMillisEstimate": 28
+   "executionTimeMillisEstimate": 21
   },
   {
    "$set": {
@@ -511,7 +511,7 @@
     }
    },
    "nReturned": 74,
-   "executionTimeMillisEstimate": 28
+   "executionTimeMillisEstimate": 21
   },
   {
    "$group": {
@@ -541,7 +541,7 @@
    "maxAccumulatorMemoryUsageBytes": {
     "tiri": 256,
     "dai_e_vai": 256,
-    "primi": 3688
+    "primi": 3760
    },
    "totalOutputDataSizeBytes": 2463,
    "usedDisk": false,
@@ -550,7 +550,7 @@
    "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
    "nReturned": 2,
-   "executionTimeMillisEstimate": 28
+   "executionTimeMillisEstimate": 21
   },
   {
    "$sort": {
@@ -563,7 +563,7 @@
    "spills": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 2,
-   "executionTimeMillisEstimate": 28
+   "executionTimeMillisEstimate": 21
   },
   {
    "$project": {
@@ -594,7 +594,7 @@
     "_id": false
    },
    "nReturned": 2,
-   "executionTimeMillisEstimate": 28
+   "executionTimeMillisEstimate": 21
   }
  ],
  "queryShapeHash": "74E432BB2F21A04F7050AF795EEB768018DF14B465B0389DE53FCD8BC023E36B",
@@ -790,8 +790,8 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798582193,
-    "i": 1
+    "t": 1798583314,
+    "i": 2
    }
   },
   "signature": {
@@ -806,8 +806,8 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798582193,
-   "i": 1
+   "t": 1798583314,
+   "i": 2
   }
  }
 }
