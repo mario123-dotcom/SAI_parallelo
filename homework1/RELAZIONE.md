@@ -292,15 +292,16 @@ Gli indici composti seguono la regola ESR: prima i campi di uguaglianza, poi que
 
 **Indice `{nationality, season_totals.minutes, wikidata.dob}` su `players` (composto)**
 - *A cosa serve:* Costruisce la classifica di OP3 (Q1): "i 10 italiani di Serie A nati dal 1995 con più minuti".
-- *Come funziona:* Uguaglianza (nazionalità), poi ordinamento (minuti), poi intervallo (data di nascita). L'indice restituisce gli italiani già in ordine di minuti e MongoDB si ferma al decimo che rispetta l'intervallo.
+- *Come funziona:* Uguaglianza (nazionalità), poi ordinamento (minuti), poi intervallo (data di nascita). Gli italiani escono già in ordine di minuti e MongoDB si ferma al decimo valido.
 - *Cosa cambia:* Senza indice legge 1.335 giocatori e li ordina in memoria. Con l'indice esamina 214 chiavi e legge 10 documenti.
-- *Controprova:* Lo abbiamo confrontato con un indice E-R-S (`nationality`, `wikidata.dob`, minuti), eliminato dopo la misura, su due intervalli di date:
+- *Controprova:* confronto con un indice E-R-S (`nationality`, `wikidata.dob`, minuti), poi eliminato, su due intervalli di date:
 
 | Intervallo su `wikidata.dob` | E-R-S | E-S-R | Scelta del planner |
 |---|---|---|---|
 | nati dal 1995 (molto selettivo) | 91 chiavi + SORT in memoria | 214 chiavi, nessun SORT | E-R-S |
 | nati dal 1985 (poco selettivo) | 248 chiavi + SORT in memoria | 16 chiavi, nessun SORT | E-S-R |
 
+- *Perché teniamo E-S-R:* sui nati dal 1995 il planner sceglie E-R-S, perché l'intervallo è stretto. E-S-R però non ordina mai in memoria e, con un intervallo più largo, legge molte meno chiavi (16 contro 248).
 
 **Indici scartati**
 
@@ -358,7 +359,7 @@ db.events.find({ $and: [ { location: { $geoWithin: { $box: [[80, 0], [120, 80]] 
                { _id: 0, type: 1, "player.name": 1, "team.name": 1, location: 1 })
 ```
 
-- *Esecuzione:* indice 2d, 821.316 chiavi, 132.694 documenti letti, 534 ms.
+- *Esecuzione:* indice 2d, 821.316 chiavi, 132.694 documenti letti, 534 ms. Senza indice leggerebbe tutti i 2.667.508 eventi. Il guadagno è minore che in OP4, perché la zona è un terzo del campo.
 - *Risultato:* 6.333 azioni. I più attivi sono Kane (225), Dybala (203) e Barkley (201); il primo italiano è Berardi (142), settimo.
 
 **Q4 – Italiani che hanno giocato, per area di nascita** · OP3 · geospaziale su GeoJSON
@@ -446,7 +447,7 @@ A chi ha almeno 29 anni va il 45,8% dei minuti degli italiani e il 29,3% di quel
 
 *L'ordine conta?* Sì: `$match` in testa usa l'indice e porta al `$lookup` solo 19.693 tiri.
 
-*Risultato:* gli U23 italiani segnano il 6,6% dei tiri, gli Over 23 della Serie A l'8,9%: lo scarto non basta a escludere il caso (p ≈ 0,08). Gli U23 inglesi sono al 10,3%. La versione con `$geoNear`, scartata, è discussa nella sezione 7.
+*Risultato:* gli U23 italiani segnano il 6,6% dei tiri, gli Over 23 della Serie A l'8,9%, gli U23 inglesi il 10,3%. I gol degli U23 italiani sono pochi. La versione con `$geoNear`, scartata, è discussa nella sezione 7.
 
 **Pipeline A5 – periodi in panchina** (`$unwind`, `$lookup` con pipeline) · 46 ricerche nel `$lookup` (indice `{team_id, match_date}`), 22 ms
 
