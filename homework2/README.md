@@ -90,9 +90,9 @@ python3 homework2/figure/figura_op10.py                                # scrive 
 mongosh dms_giovani --quiet homework2/mongodb/verifica_xg_medio.js     # numeri citati nella sezione 7 della relazione
 ```
 
-Entrambi leggono soltanto MongoDB.
+Entrambi leggono soltanto MongoDB. La figura consegnata usa il carattere Inter: se lo script non lo trova ne usa un altro, e cambia l'aspetto, non i numeri.
 
-Tutti gli script si possono rilanciare; per ripetere l'import serve `--ricrea`.
+Tutti gli script si possono rilanciare; per ripetere l'import serve `--ricrea`. Gli script riscrivono gli output consegnati, quindi è normale che git li segni come modificati: cambiano tempi e date, non i risultati.
 
 ## 4. Risultato atteso
 

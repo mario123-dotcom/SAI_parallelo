@@ -63,6 +63,8 @@ I dati StatsBomb (2,3 GB) non sono nel repository, che contiene solo il manifest
 python3 import/01_download_statsbomb.py
 ```
 
+Il contatore arriva a 2.280 perché lo script cerca anche i dati 360, che per queste partite non esistono: i file scaricati sono 1.523.
+
 Lo snapshot Wikidata è incluso: `import/02_download_wikidata.py --contact <email>` serve solo per acquisirne uno nuovo, e in quel caso i risultati possono cambiare.
 
 ### 3.2 Preprocessing
@@ -140,7 +142,7 @@ Con `--solo-coorte` si rigenerano soltanto Q1, Q2, la selezione della coorte com
 python3 import/05_load_mongodb.py --solo-campioni    # sample/ dal database finale, senza reimportare
 ```
 
-Tutti gli script si possono rilanciare: 05 (senza opzioni) riparte da zero, gli altri sono idempotenti.
+Tutti gli script si possono rilanciare: 05 (senza opzioni) riparte da zero, gli altri sono idempotenti. Gli script riscrivono gli output consegnati, quindi è normale che git li segni come modificati: cambiano tempi, date e campioni, non i risultati.
 
 ## 4. Risultato atteso
 
