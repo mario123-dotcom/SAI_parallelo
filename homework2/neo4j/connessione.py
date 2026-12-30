@@ -5,6 +5,8 @@ import os
 import statistics
 import sys
 import time
+from functools import lru_cache
+from pathlib import Path
 
 try:
     from neo4j import GraphDatabase
@@ -60,7 +62,24 @@ def apri_neo4j(args):
     return driver
 
 
+# OP2 risponde a tre domande, con tre istruzioni; negli altri file la query e' la prima istruzione
+PARTI_OP2 = ("profilo", "passaggi", "tiri")
+
+
 def istruzioni(percorso):
     """Istruzioni Cypher di un file, separate da ';' e senza righe di commento."""
     righe = [r for r in percorso.read_text(encoding="utf-8").splitlines() if not r.strip().startswith("//")]
     return [s.strip() for s in "\n".join(righe).split(";") if s.strip()]
+
+
+@lru_cache
+def query_di(op):
+    """Istruzioni da eseguire e misurare per un'operazione: tre per OP2, una per le altre."""
+    tutte = istruzioni(Path(__file__).resolve().parent / "queries" / f"{op}.cypher")
+    return tutte if op == "OP2" else tutte[:1]
+
+
+def risultato(op, esegui):
+    """Risultato di un'operazione; esegui riceve un'istruzione e restituisce le sue righe."""
+    righe = [esegui(q) for q in query_di(op)]
+    return dict(zip(PARTI_OP2, righe)) if op == "OP2" else righe[0]

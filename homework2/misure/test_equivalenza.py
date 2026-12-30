@@ -20,12 +20,14 @@ import sys
 QUI = Path(__file__).resolve().parent
 HW2 = QUI.parent
 sys.path.insert(0, str(HW2 / "neo4j"))
-from connessione import MINUTI_OP5, MongoClient, apri_neo4j, istruzioni, nazionale, opzioni
+from connessione import MINUTI_OP5, MongoClient, apri_neo4j, istruzioni, nazionale, opzioni, query_di, risultato as risultato_neo4j
 
-ORDINE = ("OP1", "OP3", "OP5", "OP7", "OP8", "OP9", "OP10", "OP11")
+ORDINE = ("OP1", "OP2", "OP3", "OP5", "OP7", "OP8", "OP9", "OP10", "OP11")
 FINE = datetime(2016, 7, 1)
 STAGIONE = "2015/2016"
 DA, A = 7131, 10955   # Berardi e Kane
+ROMAGNOLI, JUVENTUS = 7458, 224   # OP2
+RITORNO = datetime(2016, 1, 1)
 PARTITA_OP5 = 3878546  # Sassuolo-Napoli: OP5 corregge i minuti di Berardi
 ITALIA = "Q676899"
 ANNO_FINALE = 2026   # fine degli incarichi ancora in corso, come in mongodb/00_allenatori.js
@@ -129,6 +131,33 @@ def stati_op5(db, players):
     return stati
 
 
+def riferimento_op2(db, players):
+    """Profilo di Romagnoli, suoi passaggi con i tipi degli eventi collegati, tiri della Juventus nel girone di ritorno.
+    Si leggono gli eventi di ogni partita in cui il giocatore e' in lista o gioca la squadra."""
+    giorno = lambda d: d.date().isoformat() if d else None
+    g = players[ROMAGNOLI]
+    w = g.get("wikidata") or {}
+    profilo = dict(giocatore=g["name"], nazionalita=g["nationality"], nascita=giorno(w.get("dob")), luogo_nascita=w.get("birthplace"),
+                   minuti=g["season_totals"]["minutes"],
+                   carriera=[dict(qid=v["club_qid"], squadra=v["club"], inizio=giorno(v["start"]), fine=giorno(v["end"]),
+                                  prestito=v["loan"], presenze=v["apps"], gol=v["goals"]) for v in g["career"]])
+    passaggi, tiri = [], []
+    cerca = {"$or": [{"lineups.player_id": ROMAGNOLI}, {"home.team_id": JUVENTUS}, {"away.team_id": JUVENTUS}]}
+    for m in sorted(db.matches.find(cerca, {"match_date": 1}), key=lambda m: m["match_date"]):
+        eventi = sorted(db.events.find({"match_id": m["_id"]}, {"type": 1, "index": 1, "minute": 1, "second": 1, "player": 1, "team.id": 1,
+                                                                "related_events": 1, "shot.statsbomb_xg": 1, "shot.outcome": 1}),
+                        key=lambda e: e["index"])
+        tipo = {e["_id"]: e["type"] for e in eventi}
+        for e in eventi:
+            if e["type"] == "Pass" and e["player"]["id"] == ROMAGNOLI:
+                passaggi.append(dict(data=giorno(m["match_date"]), minuto=e["minute"], secondo=e["second"],
+                                     collegati=[tipo[i] for i in e.get("related_events") or [] if i in tipo]))
+            if e["type"] == "Shot" and e["team"]["id"] == JUVENTUS and m["match_date"] >= RITORNO:
+                tiri.append(dict(data=giorno(m["match_date"]), minuto=e["minute"], giocatore=e["player"]["name"],
+                                 xg=e["shot"]["statsbomb_xg"], gol=e["shot"]["outcome"] == "Goal"))
+    return dict(profilo=[profilo], passaggi=passaggi, tiri=tiri)
+
+
 def riferimenti(db):
     players = {p["_id"]: p for p in db.players.find()}
     mostrato = {pid: p.get("nickname") or p["name"] for pid, p in players.items()}
@@ -212,7 +241,7 @@ def riferimenti(db):
                   for pid in candidati if pid != x]
         simili.sort(key=lambda s: (-s[0], players[s[1]]["name"]))
         op11.append(dict(giocatore=players[x]["name"], simili=[dict(nome=mostrato[pid], somiglianza=n) for n, pid in simili[:5]]))
-    return {"OP1": op1, "OP3": a3, "OP5": stati_op5(db, players), "OP7": op7, "OP8": catene_minime(coppie_allenatori(db, players)), "OP9": op9, "OP10": op10, "OP11": op11}
+    return {"OP1": op1, "OP2": riferimento_op2(db, players), "OP3": a3, "OP5": stati_op5(db, players), "OP7": op7, "OP8": catene_minime(coppie_allenatori(db, players)), "OP9": op9, "OP10": op10, "OP11": op11}
 
 
 def normalizza(op, risultato):
@@ -220,6 +249,11 @@ def normalizza(op, risultato):
         return sorted([dict(r, allenatori=sorted(r["allenatori"], key=lambda a: a["id"]),
                             formazione=sorted(r["formazione"], key=lambda p: p["id"])) for r in risultato],
                       key=lambda r: not r["casa"])
+    if op == "OP2":
+        # carriera e collegati non hanno un ordine; il nome della squadra cambia tra le fonti (Juventus, Juventus FC): conta il codice
+        carriera = lambda g: sorted(({k: v for k, v in c.items() if k != "squadra"} for c in g["carriera"]), key=lambda c: str(sorted(c.items())))
+        return dict(risultato, profilo=[dict(g, carriera=carriera(g)) for g in risultato["profilo"]],
+                    passaggi=[dict(e, collegati=sorted(e["collegati"])) for e in risultato["passaggi"]])
     return risultato
 
 
@@ -249,7 +283,7 @@ def controlla(op, risultato, atteso):
         atteso = atteso[risultato[0]["minuti"]]
     a, b = normalizza(op, risultato), normalizza(op, atteso)
     assert uguali(a, b), f"Risultati diversi:\n  ottenuto: {a!r}\n  atteso:   {b!r}"
-    return f"{len(a)} righe"
+    return ", ".join(f"{len(v)} {k}" for k, v in a.items()) if op == "OP2" else f"{len(a)} righe"
 
 
 def esegui_mongo(op, uri):
@@ -291,15 +325,14 @@ def main():
             print("ERRORE MongoDB OP5: valore originale non ripristinato", flush=True)
     if not args.solo_mongo:
         with apri_neo4j(args) as driver:
-            def esegui_neo(op, istruzione=0):
-                query = istruzioni(HW2 / "neo4j" / "queries" / f"{op}.cypher")[istruzione]
-                return driver.execute_query(query, database_=args.database, routing_="r").records
+            def esegui_neo(query):
+                return [r.data() for r in driver.execute_query(query, database_=args.database, routing_="r").records]
             def op5_neo():
                 """Corregge, rilegge i valori salvati e rimette l'originale."""
-                query = istruzioni(HW2 / "neo4j" / "queries" / "OP5.cypher")[0]
+                query = query_di("OP5")[0]
                 scrivi = lambda minuti: driver.execute_query(query, minuti=minuti, database_=args.database)
                 rileggi = lambda: [r.data() for r in driver.execute_query(
-                    "MATCH (c:Club)<-[s:GIOCA_PER]-(g:Giocatore {id: $g})-[r:IN_LISTA]->(:Partita {id: $p}) WHERE c.team_id = r.team_id "
+                    "MATCH (g:Giocatore {id: $g})-[r:IN_LISTA]->(:Partita {id: $p})<-[d:DISPUTA]-(c:Club)<-[s:GIOCA_PER]-(g) WHERE d.casa = r.casa "
                     "RETURN g.nome AS giocatore, r.minuti AS minuti, g.minuti AS totale, s.minuti AS in_squadra",
                     g=DA, p=PARTITA_OP5, database_=args.database, routing_="r").records]
                 try:
@@ -310,9 +343,9 @@ def main():
                 assert corretto[0]["minuti"] == MINUTI_OP5[0], "Correzione non salvata"
                 assert uguali(rileggi(), attesi["OP5"][MINUTI_OP5[1]]), "Valore originale non ripristinato"
                 return corretto
-            verifica("Neo4j", lambda op: op5_neo() if op == "OP5" else [r.data() for r in esegui_neo(op)])
+            verifica("Neo4j", lambda op: op5_neo() if op == "OP5" else risultato_neo4j(op, esegui_neo))
             # la seconda istruzione di OP8 elenca tutte le catene piu' corte
-            catene = [tuple(r["ids"]) for r in esegui_neo("OP8", 1)]
+            catene = [tuple(r["ids"]) for r in esegui_neo(istruzioni(HW2 / "neo4j" / "queries" / "OP8.cypher")[1])]
             giuste = len(catene) == CATENE_OP8 and set(catene) == attesi["OP8"]
             errori += not giuste
             print(f"{'OK' if giuste else 'ERRORE'} Neo4j   OP8 : {len(catene)} catene piu' corte, attese {CATENE_OP8}", flush=True)

@@ -3,7 +3,7 @@
 Lavoro fatto e tempi di MongoDB e Neo4j, misurati nello stesso modo: stesso computer, stesso client (Python), stessa
 regola (e' in connessione.py, la stessa di profile/misura_indici.py).
 
-Le pipeline MongoDB si leggono dai file mongodb/OP*.js e le query da neo4j/queries/. OP1 e OP8 hanno anche una
+Le pipeline MongoDB si leggono dai file mongodb/OP*.js e le query da neo4j/queries/. OP1, OP2 e OP8 hanno anche una
 parte svolta dall'applicazione: qui e' riscritta in Python ed e' compresa nel tempo. OP5 e' una scrittura, riscritta in
 Python anche lei: alterna due valori, compreso il commit, e alla fine rimette quello originale. Prima di misurare, ogni risultato
 e' confrontato con il riferimento indipendente di test_equivalenza.py: se non coincide lo script si ferma.
@@ -27,8 +27,8 @@ from pathlib import Path
 from bson import json_util
 from pymongo.monitoring import CommandListener
 
-from test_equivalenza import DA, HW2, ORDINE, PARTITA_OP5, QUI, controlla, riferimenti
-from connessione import MINUTI_OP5, REGOLA, MongoClient, apri_neo4j, cronometra, istruzioni, opzioni
+from test_equivalenza import DA, HW2, JUVENTUS, ORDINE, PARTITA_OP5, QUI, RITORNO, ROMAGNOLI, controlla, riferimenti
+from connessione import MINUTI_OP5, REGOLA, MongoClient, apri_neo4j, cronometra, opzioni, query_di, risultato
 
 BERARDI, KANE = "Domenico Berardi", "Harry Kane"
 # indici dedicati alle nuove operazioni
@@ -58,6 +58,34 @@ def mongo_op1(db):
                      allenatori=[dict(id=a["coach_id"], nome=a["name"]) for a in m[lato]["managers"]],
                      formazione=[dict(id=p["player_id"], nome=p["name"], titolare=p["started"], minuti=p["minutes"])
                                  for p in m["lineups"] if p["team_id"] == m[lato]["team_id"]]) for lato in ("home", "away")]
+    return esegui
+
+
+def mongo_op2(db):
+    """OP2.js in Python: profilo, passaggi con una sola ricerca per tutti gli eventi collegati, tiri della squadra."""
+    giorno = lambda d: d.date().isoformat() if d else None
+
+    def esegui():
+        profilo = []
+        for g in db.players.find({"_id": ROMAGNOLI}, {"name": 1, "nationality": 1, "wikidata.dob": 1, "wikidata.birthplace": 1,
+                                                      "season_totals.minutes": 1, "career": 1}):
+            w = g.get("wikidata") or {}
+            profilo.append(dict(giocatore=g["name"], nazionalita=g["nationality"], nascita=giorno(w.get("dob")),
+                                luogo_nascita=w.get("birthplace"), minuti=g["season_totals"]["minutes"],
+                                carriera=[dict(qid=v["club_qid"], squadra=v["club"], inizio=giorno(v["start"]), fine=giorno(v["end"]),
+                                               prestito=v["loan"], presenze=v["apps"], gol=v["goals"]) for v in g["career"]]))
+        passaggi = list(db.events.find({"player.id": ROMAGNOLI, "type": "Pass"}, {"match_date": 1, "minute": 1, "second": 1, "related_events": 1})
+                        .sort([("match_date", 1), ("index", 1)]))
+        collegati = [i for e in passaggi for i in e.get("related_events") or []]
+        tipo = {e["_id"]: e["type"] for e in db.events.find({"_id": {"$in": collegati}}, {"type": 1})}
+        tiri = db.events.find({"type": "Shot", "team.id": JUVENTUS, "match_date": {"$gte": RITORNO}},
+                              {"match_date": 1, "minute": 1, "player.name": 1, "shot.statsbomb_xg": 1, "shot.outcome": 1})
+        return dict(profilo=profilo,
+                    passaggi=[dict(data=giorno(e["match_date"]), minuto=e["minute"], secondo=e["second"],
+                                   collegati=[tipo[i] for i in e.get("related_events") or [] if i in tipo]) for e in passaggi],
+                    tiri=[dict(data=giorno(e["match_date"]), minuto=e["minute"], giocatore=e["player"]["name"],
+                               xg=e["shot"]["statsbomb_xg"], gol=e["shot"]["outcome"] == "Goal")
+                          for e in tiri.sort([("match_date", 1), ("index", 1)])])
     return esegui
 
 
@@ -126,7 +154,7 @@ def operazioni_mongo(db, pipeline):
         return [{"nazionalita": d["_id"]["naz"], "fascia": d["_id"]["fascia"], **{k: v for k, v in d.items() if k != "_id"}}
                 for d in aggrega("OP3")()]
 
-    return {"OP1": mongo_op1(db), "OP3": op3, "OP5": mongo_op5(db), "OP7": aggrega("OP7"), "OP8": mongo_op8(db), "OP9": aggrega("OP9"),
+    return {"OP1": mongo_op1(db), "OP2": mongo_op2(db), "OP3": op3, "OP5": mongo_op5(db), "OP7": aggrega("OP7"), "OP8": mongo_op8(db), "OP9": aggrega("OP9"),
             "OP10": aggrega("OP10"), "OP11": aggrega("OP11"), GRAPH_LOOKUP: aggrega("OP8")}
 
 
@@ -226,24 +254,20 @@ def main() -> int:
     def misura_mongo(op):
         return {"lavoro": documenti_letti(db, registro, da_contare[op]), "ms": cronometra(mongo[op])}
 
-    def testo(op):
-        return istruzioni(HW2 / "neo4j" / "queries" / f"{op}.cypher")[0]
-
     minuti = cycle(MINUTI_OP5)
 
     def corregge_neo4j(prefisso="", valore=None):
-        return driver.execute_query(prefisso + testo("OP5"), minuti=valore or next(minuti), database_=args.database)
+        return driver.execute_query(prefisso + query_di("OP5")[0], minuti=valore or next(minuti), database_=args.database)
 
     def cypher(op):
         if op == "OP5":
             return lambda: [r.data() for r in corregge_neo4j().records]
-        query = testo(op)
-        return lambda: [r.data() for r in driver.execute_query(query, database_=args.database, routing_="r").records]
+        return lambda: risultato(op, lambda q: [r.data() for r in driver.execute_query(q, database_=args.database, routing_="r").records])
 
     def misura_neo4j(op, f):
-        profilo = corregge_neo4j("PROFILE ") if op == "OP5" else driver.execute_query("PROFILE " + testo(op), database_=args.database)
-        piano = profilo.summary.profile
-        return {"lavoro": db_hits(piano), "ms": cronometra(f)}
+        profili = [corregge_neo4j("PROFILE ")] if op == "OP5" else [
+            driver.execute_query("PROFILE " + q, database_=args.database) for q in query_di(op)]
+        return {"lavoro": sum(db_hits(p.summary.profile) for p in profili), "ms": cronometra(f)}
 
     def togli_dedicati():
         for coll, _, nome in {i for v in DEDICATI.values() for i in v}:

@@ -58,7 +58,7 @@ I quattro script leggono le collezioni dell'homework 1 e creano quattro collezio
 python3 homework2/neo4j/import/01_mongodb_to_neo4j.py    # vincoli, nodi, relazioni, indici
 ```
 
-Termina con `Conteggi uguali a MongoDB`. Se il database Neo4j non è vuoto si ferma; con `--ricrea` **cancella** i dati presenti e riparte.
+Termina con `Conteggi uguali a MongoDB`. Dura circa 4 minuti; il grafo occupa circa 1,1 GB, più circa 1,6 GB di log delle transazioni. Se il database Neo4j non è vuoto si ferma; con `--ricrea` **cancella** i dati presenti e riparte.
 
 ### 3.3 Misure
 
@@ -100,17 +100,21 @@ Dopo l'import il grafo contiene:
 
 | Nodo         | Numero | Relazione     | Numero |
 | ------------ | -----: | ------------- | -----: |
-| `Giocatore`  |  1.335 | `IN_LISTA`    | 30.428 |
-| `Partita`    |    760 | `GIOCA_PER`   |  1.403 |
-| `Club`       |  1.475 | `CARRIERA`    |  9.514 |
-| `Nazionale`  |    345 | `CONVOCATO`   |  3.383 |
-| `Allenatore` |     64 | `DISPUTA`     |  1.520 |
-| `Tiro`       | 19.693 | `HA_ALLENATO` |     70 |
-| `Passaggio`  | 59.187 | `TIRA`        | 19.693 |
-| `Zona`       |      5 | `ESEGUE`      | 59.187 |
-|              |        | `PORTA_A`     | 59.361 |
-|              |        | `TOCCA`       |  4.682 |
+| `Evento`     | 2.667.508 | `IN_PARTITA`  | 2.667.508 |
+| `Giocatore`  |  1.335 | `ESEGUE`      | 2.657.462 |
+| `Partita`    |    760 | `COLLEGATO_A` | 2.515.901 |
+| `Club`       |  1.494 | `PORTA_A`     | 59.361 |
+| `Nazionale`  |    350 | `IN_LISTA`    | 30.428 |
+| `Allenatore` |     64 | `CARRIERA`    |  9.502 |
+| `Zona`       |      5 | `TOCCA`       |  4.682 |
+|              |        | `CONVOCATO`   |  3.378 |
 |              |        | `ALLENATO_DA` |  2.936 |
+|              |        | `GUIDA`       |  1.521 |
+|              |        | `DISPUTA`     |  1.520 |
+|              |        | `GIOCA_PER`   |  1.403 |
+|              |        | `HA_ALLENATO` |    473 |
+
+Tra gli eventi, 19.905 sono anche `Tiro` e 742.283 anche `Passaggio`.
 
 Il test di equivalenza stampa `MongoDB + Neo4j: 0 errori`. Per OP8 la distanza è di 2 allenatori; le catene più corte sono 8 e i due database possono mostrarne una diversa. Per elencarle tutte c'è la seconda istruzione di `neo4j/queries/OP8.cypher`.
 

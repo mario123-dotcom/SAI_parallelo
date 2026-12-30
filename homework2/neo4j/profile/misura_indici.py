@@ -26,21 +26,20 @@ from pathlib import Path
 QUI = Path(__file__).resolve().parent
 NEO4J = QUI.parent
 sys.path.insert(0, str(NEO4J))
-from connessione import MINUTI_OP5, REGOLA, apri_neo4j, cronometra, istruzioni, opzioni  # noqa: E402
+from connessione import MINUTI_OP5, REGOLA, apri_neo4j, cronometra, istruzioni, opzioni, query_di  # noqa: E402
 
-ORDINE = ["OP1", "OP3", "OP5", "OP7", "OP8", "OP9", "OP10", "OP11"]
+ORDINE = ["OP1", "OP2", "OP3", "OP5", "OP7", "OP8", "OP9", "OP10", "OP11"]
 # operazioni che motivano ogni indice. I vincoli che servono solo all'import, che cerca i nodi per ID prima di creare
 # le relazioni, si misurano con la stessa ricerca
 RICERCHE = {"IMPORT_giocatore": "MATCH (n:Giocatore {id: 7131}) RETURN n.nome AS nome",
             "IMPORT_allenatore": "MATCH (n:Allenatore {id: 383}) RETURN n.nome AS nome",
             "IMPORT_club": "MATCH (n:Club {qid: 'Q8603'}) RETURN n.nome AS nome",
-            "IMPORT_tiro": "MATCH (n:Tiro {id: '018abfd4-ee98-402b-85d8-97a49c43b08e'}) RETURN n.xg AS xg",
-            "IMPORT_passaggio": "MATCH (n:Passaggio {id: '23d5f015-80fc-47d9-9a5d-f94705ba8eb0'}) RETURN n.id AS id",
+            "IMPORT_evento": "MATCH (n:Evento {id: '018abfd4-ee98-402b-85d8-97a49c43b08e'}) RETURN n.xg AS xg",
             "IMPORT_zona": "MATCH (n:Zona {nome: 'Area'}) RETURN n.nome AS nome"}
 INDICI = {"partita_id": ["OP1", "OP5"], "nazionale_qid": ["OP3", "OP9"],
           "giocatore_nome": ["OP8", "OP10", "OP11"], "presenza_naz_eta": ["OP3", "OP7", "OP11"],
-          "giocatore_id": ["OP5", "IMPORT_giocatore"], "allenatore_id": ["IMPORT_allenatore"], "club_qid": ["IMPORT_club"],
-          "tiro_id": ["IMPORT_tiro"], "passaggio_id": ["IMPORT_passaggio"], "zona_nome": ["IMPORT_zona"]}
+          "giocatore_id": ["OP2", "OP5", "IMPORT_giocatore"], "allenatore_id": ["IMPORT_allenatore"], "club_qid": ["OP2", "IMPORT_club"],
+          "evento_id": ["IMPORT_evento"], "zona_nome": ["IMPORT_zona"]}
 SCARTATO = "giocatore_nazionalita"  # provato su OP9, non fa parte dello schema
 CREA_SCARTATO = f"CREATE INDEX {SCARTATO} IF NOT EXISTS FOR (n:Giocatore) ON (n.nazionalita)"
 PROFILE = QUI
@@ -73,7 +72,7 @@ def main() -> int:
     ap.add_argument("--solo-risultati", action="store_true", help="mostra solo i risultati, senza misure")
     opzioni(ap)
     args = ap.parse_args()
-    query = {op: istruzioni(NEO4J / "queries" / f"{op}.cypher")[0] for op in ORDINE}
+    query = {op: query_di(op) for op in ORDINE}
     schema = leggi_schema()
 
     with apri_neo4j(args) as driver:
@@ -86,7 +85,7 @@ def main() -> int:
             return driver.execute_query(q, database_=args.database, routing_="r" if lettura else "w")
 
         def ripristina():
-            driver.execute_query(query["OP5"], minuti=MINUTI_OP5[1], database_=args.database)
+            driver.execute_query(query["OP5"][0], minuti=MINUTI_OP5[1], database_=args.database)
 
         def crea(nomi):
             for nome in nomi:
@@ -108,11 +107,12 @@ def main() -> int:
             for nome in [*schema, SCARTATO]:
                 togli(nome)
 
-        def misura(titolo, testo, file):
-            t = cronometra(lambda: [r.data() for r in esegui(testo, lettura=True).records])
-            nodi = list(albero(esegui("PROFILE " + testo).summary.profile))
-            hits, ms = sum(n["db_hits"] for n in nodi), t["mediana"]
-            righe = [f"{titolo}: {hits} db hits, {nodi[0]['righe']} righe, mediana {ms:.1f} ms "
+        def misura(titolo, testi, file):
+            """OP2 ha tre istruzioni: tempi, righe e db hits si sommano."""
+            t = cronometra(lambda: [[r.data() for r in esegui(q, lettura=True).records] for q in testi])
+            nodi = [n for q in testi for n in albero(esegui("PROFILE " + q).summary.profile)]
+            hits, ms, trovate = sum(n["db_hits"] for n in nodi), t["mediana"], sum(n["righe"] for n in nodi if not n["livello"])
+            righe = [f"{titolo}: {hits} db hits, {trovate} righe, mediana {ms:.1f} ms "
                      f"(min {t['min']:.1f}, max {t['max']:.1f})", "",
                      f"{'operatore':48} {'righe':>9} {'db hits':>10}  dettagli"]
             righe += [f"{'  ' * n['livello'] + n['operatore']:48} {n['righe']:>9} {n['db_hits']:>10}  {n['dettagli'][:110]}"
@@ -121,7 +121,7 @@ def main() -> int:
             accesso = ", ".join(sorted({n["operatore"] for n in nodi if n["operatore"].endswith("Scan") or "Seek" in n["operatore"]}))
             print(f"  {file:28} {hits:>8} db hits {ms:>8.1f} ms  {accesso}")
             usati = " ".join(n["dettagli"] for n in nodi if "Index" in n["operatore"])
-            return accesso, hits, ms, nodi[0]["righe"], usati
+            return accesso, hits, ms, trovate, usati
 
         print("Controlli di qualita' (devono essere tutti 0)")
         violazioni, controlli = 0, []
@@ -131,9 +131,13 @@ def main() -> int:
             print("  " + controlli[-1])
         for op in ORDINE:
             print(f"\n[{op}]")
-            for r in esegui(query[op]).records:
-                print("  " + " | ".join(f"{k}: {v if not isinstance(v, list) or len(v) < 12 else str(len(v)) + ' elementi'}"
-                                        for k, v in r.items()))
+            for q in query[op]:
+                righe = esegui(q).records
+                for r in righe[:20]:
+                    print("  " + " | ".join(f"{k}: {v if not isinstance(v, list) or len(v) < 12 else str(len(v)) + ' elementi'}"
+                                            for k, v in r.items()))
+                if len(righe) > 20:
+                    print(f"  ... {len(righe)} righe in tutto")
         ripristina()
         if args.solo_risultati:
             return int(violazioni > 0)
@@ -143,7 +147,7 @@ def main() -> int:
                   "Usare un database dedicato. Nulla e' stato modificato.", file=sys.stderr)
             return 2
         (PROFILE / "controlli.txt").write_text("violazioni  controllo\n" + "\n".join(controlli) + "\n", encoding="utf-8")
-        query |= RICERCHE
+        query |= {nome: [q] for nome, q in RICERCHE.items()}
         senza = {}
         try:
             togli_schema()
