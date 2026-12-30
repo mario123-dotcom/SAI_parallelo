@@ -1,4 +1,4 @@
-OP3 - senza presenza_naz_eta: 83961 db hits, 8 righe, mediana 17.4 ms (min 15.3, max 25.2)
+OP3 - senza presenza_naz_eta: 84019 db hits, 8 righe, mediana 16.9 ms (min 15.3, max 25.1)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           8          0  nazionalita, fascia, giocatori, dopo, gia_prima, incerto, carriera_assente, nessuna_evidenza
@@ -20,7 +20,7 @@ END) AS nessuna_
                     Filter                             760       1520  p.stagione = $autostring_1 AND cache[p.campionato] IN [$autostring_5, $autostring_7]
                       NodeByLabelScan                  760        761  p:Partita
               Optional                                 117          0  g, nazionalita, minuti
-                Expand(Into)                            42       2124  (g)-[v:CONVOCATO]->(n)
+                Expand(Into)                            42       2182  (g)-[v:CONVOCATO]->(n)
                   NodeUniqueIndexSeek                  117        234  UNIQUE n:Nazionale(qid) WHERE qid = CASE nazionalita
   WHEN $autostring_8 THEN $autostring_9
   ELSE $autostrin

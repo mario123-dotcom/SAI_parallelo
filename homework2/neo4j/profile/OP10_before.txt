@@ -1,4 +1,4 @@
-OP10 - senza vincoli e indici: 2757 db hits, 10 righe, mediana 0.9 ms (min 0.8, max 17.5)
+OP10 - senza vincoli e indici: 2759 db hits, 10 righe, mediana 1.0 ms (min 0.9, max 23.9)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                          10          0  giocatore, zona, azioni, quota, xg_tiri, xg_creato
@@ -9,6 +9,6 @@ ProduceResults                                          10          0  giocatore
           CacheProperties                               10         20  cache[t.xg_tiri], cache[t.xg_creato]
             Projection                                  10          0  cache[g.nome] AS giocatore
               Filter                                    10         10  z:Zona
-                Expand(All)                             10         26  (g)-[t:TOCCA]->(z)
+                Expand(All)                             10         28  (g)-[t:TOCCA]->(z)
                   Filter                                 2       1335  cache[g.nome] IN $autolist_0
                     NodeByLabelScan                   1335       1336  g:Giocatore

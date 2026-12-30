@@ -1,4 +1,4 @@
-OP11 - con tutti i vincoli e gli indici: 8082 db hits, 2 righe, mediana 2.1 ms (min 1.9, max 4.5)
+OP11 - con tutti i vincoli e gli indici: 8148 db hits, 2 righe, mediana 1.9 ms (min 1.8, max 4.7)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  giocatore, simili
@@ -20,8 +20,8 @@ END)
                     NodeHashJoin                       197          0  anon_1
                       CacheProperties                  101        101  cache[t2.azioni]
                         Filter                         101        101  anon_1:Zona
-                          Expand(All)                  101        279  (g)-[t2:TOCCA]->(anon_1)
+                          Expand(All)                  101        302  (g)-[t2:TOCCA]->(anon_1)
                             Argument                    23          0  g
-                      Expand(All)                      215        559  (x)-[t1:TOCCA]->(anon_1)
+                      Expand(All)                      215        602  (x)-[t1:TOCCA]->(anon_1)
                         Filter                          43          0  NOT x = g
                           NodeIndexSeek                 44         88  RANGE INDEX x:Giocatore(nome) WHERE nome IN $autolist_5, cache[x.nome]

@@ -8,7 +8,7 @@ Guida per configurare l'ambiente ed eseguire tutti gli script, da zero e nell'or
 - MongoDB e `mongosh` (nel PATH), con il database `dms_giovani` dell'homework 1 già costruito, **compresi gli indici** e il replica set, che serve alla transazione di OP5: seguire `homework1/README.md`, sezioni 2 e 3. Quei comandi si lanciano dentro `homework1/`; alla fine tornare nella cartella principale.
 - Neo4j 5.13 o successivo, Community o Enterprise, con un database **vuoto** e dedicato al progetto.
 
-Le misure consegnate sono state prodotte con MongoDB 8.0.38 e Neo4j 2026.11.0 Community su Linux.
+Le misure consegnate sono state prodotte con MongoDB 8.0.38 e Neo4j 2026.11.0 Community su Linux, con il database Neo4j in formato `aligned`. Dalla versione 2026.11 i database nuovi nascono in formato `block`, e con un formato diverso db hits e tempi possono cambiare: per usare lo stesso, aggiungere `db.format=aligned` a `neo4j.conf` prima di creare il database.
 
 ## 2. Configurazione (una volta sola)
 

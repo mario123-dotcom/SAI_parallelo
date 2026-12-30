@@ -110,7 +110,7 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 83,
-     "executionTimeMillis": 14,
+     "executionTimeMillis": 13,
      "totalKeysExamined": 346,
      "totalDocsExamined": 346,
      "executionStages": {
@@ -211,7 +211,7 @@
     }
    },
    "nReturned": 83,
-   "executionTimeMillisEstimate": 0
+   "executionTimeMillisEstimate": 1
   },
   {
    "$set": {
@@ -241,14 +241,14 @@
     }
    },
    "nReturned": 83,
-   "executionTimeMillisEstimate": 0
+   "executionTimeMillisEstimate": 1
   },
   {
    "$unwind": {
     "path": "$career"
    },
    "nReturned": 1076,
-   "executionTimeMillisEstimate": 0
+   "executionTimeMillisEstimate": 1
   },
   {
    "$match": {
@@ -325,7 +325,7 @@
    "collectionScans": 112,
    "indexesUsed": [],
    "nReturned": 19,
-   "executionTimeMillisEstimate": 4
+   "executionTimeMillisEstimate": 6
   },
   {
    "$lookup": {
@@ -364,7 +364,7 @@
     "op3_comp_naz_eta"
    ],
    "nReturned": 19,
-   "executionTimeMillisEstimate": 6
+   "executionTimeMillisEstimate": 8
   },
   {
    "$lookup": {
@@ -723,7 +723,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798583314,
+    "t": 1798593161,
     "i": 2
    }
   },
@@ -739,7 +739,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798583314,
+   "t": 1798593161,
    "i": 2
   }
  }

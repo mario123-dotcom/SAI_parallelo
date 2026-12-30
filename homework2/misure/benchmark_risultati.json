@@ -1,6 +1,6 @@
 {
   "ambiente": {
-    "data": "2026-12-29 23:30",
+    "data": "2026-12-30 02:14",
     "sistema": "Linux-7.0.0-56-generic-x86_64-with-glibc2.43",
     "processore": "",
     "cpu": 16,
@@ -16,15 +16,15 @@
         "ms": {
           "mediana": 0.16,
           "min": 0.15,
-          "max": 0.24
+          "max": 0.36
         }
       },
       "Neo4j": {
         "lavoro": 386,
         "ms": {
-          "mediana": 0.89,
-          "min": 0.8,
-          "max": 3.19
+          "mediana": 0.86,
+          "min": 0.78,
+          "max": 2.21
         }
       }
     },
@@ -32,17 +32,17 @@
       "MongoDB": {
         "lavoro": 2628,
         "ms": {
-          "mediana": 7.5,
-          "min": 7.06,
-          "max": 10.99
+          "mediana": 7.37,
+          "min": 7.3,
+          "max": 8.31
         }
       },
       "Neo4j": {
-        "lavoro": 15374,
+        "lavoro": 15432,
         "ms": {
-          "mediana": 4.62,
-          "min": 4.3,
-          "max": 7.87
+          "mediana": 4.0,
+          "min": 3.89,
+          "max": 6.28
         }
       }
     },
@@ -50,25 +50,25 @@
       "MongoDB": {
         "lavoro": 30432,
         "ms": {
-          "mediana": 8.37,
-          "min": 7.52,
-          "max": 11.69
+          "mediana": 8.53,
+          "min": 7.87,
+          "max": 9.91
         }
       },
       "MongoDB con indici dedicati": {
         "lavoro": 33,
         "ms": {
-          "mediana": 2.2,
-          "min": 1.78,
-          "max": 4.17
+          "mediana": 1.91,
+          "min": 1.77,
+          "max": 2.75
         }
       },
       "Neo4j": {
-        "lavoro": 246,
+        "lavoro": 241,
         "ms": {
-          "mediana": 1.37,
-          "min": 1.11,
-          "max": 10.21
+          "mediana": 1.49,
+          "min": 1.13,
+          "max": 8.43
         }
       }
     },
@@ -76,17 +76,17 @@
       "MongoDB": {
         "lavoro": 3864,
         "ms": {
-          "mediana": 17.86,
-          "min": 16.45,
-          "max": 22.46
+          "mediana": 16.78,
+          "min": 16.64,
+          "max": 18.51
         }
       },
       "Neo4j": {
-        "lavoro": 37660,
+        "lavoro": 37780,
         "ms": {
           "mediana": 8.11,
-          "min": 7.85,
-          "max": 14.58
+          "min": 7.42,
+          "max": 11.05
         }
       }
     },
@@ -94,17 +94,17 @@
       "MongoDB": {
         "lavoro": 105,
         "ms": {
-          "mediana": 0.91,
+          "mediana": 0.72,
           "min": 0.69,
-          "max": 2.68
+          "max": 1.46
         }
       },
       "Neo4j": {
-        "lavoro": 150,
+        "lavoro": 151,
         "ms": {
-          "mediana": 0.42,
+          "mediana": 0.43,
           "min": 0.39,
-          "max": 0.94
+          "max": 0.73
         }
       }
     },
@@ -112,25 +112,25 @@
       "MongoDB": {
         "lavoro": 7138,
         "ms": {
-          "mediana": 12.8,
-          "min": 12.15,
-          "max": 15.73
+          "mediana": 12.4,
+          "min": 12.33,
+          "max": 12.95
         }
       },
       "MongoDB con indici dedicati": {
         "lavoro": 2683,
         "ms": {
-          "mediana": 12.55,
-          "min": 12.12,
-          "max": 16.13
+          "mediana": 12.26,
+          "min": 12.18,
+          "max": 13.04
         }
       },
       "Neo4j": {
-        "lavoro": 25999,
+        "lavoro": 24970,
         "ms": {
-          "mediana": 5.85,
-          "min": 4.96,
-          "max": 18.85
+          "mediana": 4.78,
+          "min": 4.25,
+          "max": 17.72
         }
       }
     },
@@ -138,9 +138,9 @@
       "MongoDB": {
         "lavoro": 1345,
         "ms": {
-          "mediana": 0.62,
-          "min": 0.59,
-          "max": 2.34
+          "mediana": 0.61,
+          "min": 0.57,
+          "max": 0.66
         }
       },
       "MongoDB con indici dedicati": {
@@ -148,41 +148,41 @@
         "ms": {
           "mediana": 0.34,
           "min": 0.33,
-          "max": 0.35
+          "max": 0.36
         }
       },
       "Neo4j": {
-        "lavoro": 90,
+        "lavoro": 92,
         "ms": {
-          "mediana": 0.56,
-          "min": 0.51,
-          "max": 0.8
+          "mediana": 0.64,
+          "min": 0.59,
+          "max": 0.75
         }
       }
     },
     "OP11": {
       "MongoDB": {
-        "lavoro": 3061,
+        "lavoro": 3062,
         "ms": {
-          "mediana": 7.62,
-          "min": 7.43,
-          "max": 11.01
+          "mediana": 7.4,
+          "min": 7.34,
+          "max": 8.07
         }
       },
       "MongoDB con indici dedicati": {
         "lavoro": 1729,
         "ms": {
-          "mediana": 7.35,
-          "min": 7.14,
-          "max": 10.31
+          "mediana": 7.2,
+          "min": 7.12,
+          "max": 8.08
         }
       },
       "Neo4j": {
-        "lavoro": 8082,
+        "lavoro": 8148,
         "ms": {
-          "mediana": 2.0,
-          "min": 1.85,
-          "max": 4.21
+          "mediana": 1.84,
+          "min": 1.79,
+          "max": 1.98
         }
       }
     },
@@ -191,8 +191,8 @@
         "lavoro": null,
         "ms": {
           "mediana": 4.48,
-          "min": 4.33,
-          "max": 7.75
+          "min": 4.41,
+          "max": 4.71
         }
       }
     }

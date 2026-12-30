@@ -161,7 +161,7 @@
       },
       "slotBasedPlan": {
        "slots": "$$RESULT=s22 env: { s5 = {\"competition\" : 1, \"nationality\" : 1, \"age_at_match\" : 1} }",
-       "stages": "[6] project [s22 = newObj(\"_id\", s21)] \n[6] project [s21 = newObj(\"giocatore\", s18, \"campionato\", s17)] \n[6] group [s18, s17] [] \n[4] filter {(traverseF(s19, lambda(l3.0) { ((move(l3.0) > 0) ?: false) }, false) && traverseF(s20, lambda(l4.0) { ((move(l4.0) == \"2015/2016\") ?: false) }, false))} \n[4] nlj inner [] [s13, s14, s10, s11, s12] \n    left \n        [3] unique [s13] \n        [3] union [s10, s11, s12, s13, s14] \n            branch0 [s3, s4, s5, s1, s2] \n                [1] ixseek KS(3C53657269652041003C4974616C79001F00000000000000000104) KS(3C53657269652041003C4974616C79002B2E0104) s4 s1 s2 s3 [] @\"612056ab-b40a-45c9-9bf7-297c8c7749b6\" @\"op3_comp_naz_eta\" true \n            branch1 [s8, s9, s5, s6, s7] \n                [2] ixseek KS(3C5072656D696572204C6561677565003C456E676C616E64001F00000000000000000104) KS(3C5072656D696572204C6561677565003C456E676C616E64002B2E0104) s9 s6 s7 s8 [] @\"612056ab-b40a-45c9-9bf7-297c8c7749b6\" @\"op3_comp_naz_eta\" true \n    right \n        [4] limit 1ll \n        [4] seek s13 s15 s16 s14 s10 s11 s12 none none [s17 = competition, s18 = player_id, s19 = minutes, s20 = season] @\"612056ab-b40a-45c9-9bf7-297c8c7749b6\" true false \n"
+       "stages": "[6] project [s22 = newObj(\"_id\", s21)] \n[6] project [s21 = newObj(\"giocatore\", s18, \"campionato\", s17)] \n[6] group [s18, s17] [] \n[4] filter {(traverseF(s19, lambda(l3.0) { ((move(l3.0) > 0) ?: false) }, false) && traverseF(s20, lambda(l4.0) { ((move(l4.0) == \"2015/2016\") ?: false) }, false))} \n[4] nlj inner [] [s13, s14, s10, s11, s12] \n    left \n        [3] unique [s13] \n        [3] union [s10, s11, s12, s13, s14] \n            branch0 [s3, s4, s5, s1, s2] \n                [1] ixseek KS(3C53657269652041003C4974616C79001F00000000000000000104) KS(3C53657269652041003C4974616C79002B2E0104) s4 s1 s2 s3 [] @\"b6fad26b-a847-46e0-a62f-0fb57d0c5844\" @\"op3_comp_naz_eta\" true \n            branch1 [s8, s9, s5, s6, s7] \n                [2] ixseek KS(3C5072656D696572204C6561677565003C456E676C616E64001F00000000000000000104) KS(3C5072656D696572204C6561677565003C456E676C616E64002B2E0104) s9 s6 s7 s8 [] @\"b6fad26b-a847-46e0-a62f-0fb57d0c5844\" @\"op3_comp_naz_eta\" true \n    right \n        [4] limit 1ll \n        [4] seek s13 s15 s16 s14 s10 s11 s12 none none [s17 = competition, s18 = player_id, s19 = minutes, s20 = season] @\"b6fad26b-a847-46e0-a62f-0fb57d0c5844\" true false \n"
       }
      },
      "rejectedPlans": []
@@ -169,14 +169,14 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 117,
-     "executionTimeMillis": 20,
+     "executionTimeMillis": 19,
      "totalKeysExamined": 2511,
      "totalDocsExamined": 2511,
      "executionStages": {
       "stage": "project",
       "planNodeId": 6,
       "nReturned": 117,
-      "executionTimeMillisEstimate": 4,
+      "executionTimeMillisEstimate": 0,
       "opens": 1,
       "closes": 1,
       "saveState": 4,
@@ -189,7 +189,7 @@
        "stage": "project",
        "planNodeId": 6,
        "nReturned": 117,
-       "executionTimeMillisEstimate": 4,
+       "executionTimeMillisEstimate": 0,
        "opens": 1,
        "closes": 1,
        "saveState": 4,
@@ -202,7 +202,7 @@
         "stage": "group",
         "planNodeId": 6,
         "nReturned": 117,
-        "executionTimeMillisEstimate": 4,
+        "executionTimeMillisEstimate": 0,
         "opens": 1,
         "closes": 1,
         "saveState": 4,
@@ -221,7 +221,7 @@
          "stage": "filter",
          "planNodeId": 4,
          "nReturned": 1248,
-         "executionTimeMillisEstimate": 4,
+         "executionTimeMillisEstimate": 0,
          "opens": 1,
          "closes": 1,
          "saveState": 4,
@@ -233,7 +233,7 @@
           "stage": "nlj",
           "planNodeId": 4,
           "nReturned": 2511,
-          "executionTimeMillisEstimate": 4,
+          "executionTimeMillisEstimate": 0,
           "opens": 1,
           "closes": 1,
           "saveState": 4,
@@ -357,7 +357,7 @@
            "stage": "limit",
            "planNodeId": 4,
            "nReturned": 2511,
-           "executionTimeMillisEstimate": 4,
+           "executionTimeMillisEstimate": 0,
            "opens": 2511,
            "closes": 1,
            "saveState": 4,
@@ -368,7 +368,7 @@
             "stage": "seek",
             "planNodeId": 4,
             "nReturned": 2511,
-            "executionTimeMillisEstimate": 4,
+            "executionTimeMillisEstimate": 0,
             "opens": 2511,
             "closes": 1,
             "saveState": 4,
@@ -404,7 +404,7 @@
     }
    },
    "nReturned": 117,
-   "executionTimeMillisEstimate": 5
+   "executionTimeMillisEstimate": 1
   },
   {
    "$lookup": {
@@ -447,7 +447,7 @@
     "tiri_player"
    ],
    "nReturned": 117,
-   "executionTimeMillisEstimate": 17
+   "executionTimeMillisEstimate": 15
   },
   {
    "$match": {
@@ -456,7 +456,7 @@
     }
    },
    "nReturned": 74,
-   "executionTimeMillisEstimate": 17
+   "executionTimeMillisEstimate": 15
   },
   {
    "$lookup": {
@@ -489,7 +489,7 @@
     "_id_"
    ],
    "nReturned": 74,
-   "executionTimeMillisEstimate": 21
+   "executionTimeMillisEstimate": 19
   },
   {
    "$set": {
@@ -511,7 +511,7 @@
     }
    },
    "nReturned": 74,
-   "executionTimeMillisEstimate": 21
+   "executionTimeMillisEstimate": 19
   },
   {
    "$group": {
@@ -550,7 +550,7 @@
    "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
    "nReturned": 2,
-   "executionTimeMillisEstimate": 21
+   "executionTimeMillisEstimate": 19
   },
   {
    "$sort": {
@@ -563,7 +563,7 @@
    "spills": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 2,
-   "executionTimeMillisEstimate": 21
+   "executionTimeMillisEstimate": 19
   },
   {
    "$project": {
@@ -594,7 +594,7 @@
     "_id": false
    },
    "nReturned": 2,
-   "executionTimeMillisEstimate": 21
+   "executionTimeMillisEstimate": 19
   }
  ],
  "queryShapeHash": "74E432BB2F21A04F7050AF795EEB768018DF14B465B0389DE53FCD8BC023E36B",
@@ -790,7 +790,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798583314,
+    "t": 1798593161,
     "i": 2
    }
   },
@@ -806,7 +806,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798583314,
+   "t": 1798593161,
    "i": 2
   }
  }

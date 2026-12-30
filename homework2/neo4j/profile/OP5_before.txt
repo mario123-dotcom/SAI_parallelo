@@ -1,4 +1,4 @@
-OP5 - senza vincoli e indici: 1809 db hits, 1 righe, mediana 1.7 ms (min 1.3, max 3.9)
+OP5 - senza vincoli e indici: 1804 db hits, 1 righe, mediana 1.4 ms (min 1.2, max 4.0)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           1          0  giocatore, minuti, totale, in_squadra
@@ -9,14 +9,14 @@ ProduceResults                                           1          0  giocatore
           Eager                                          1          0  read/set conflict for property: minuti (Operator: 6 vs 1, and 1 more conflicting operators)
             SetProperty                                  1          1  g.minuti = totale
               Filter                                     1          2  anon_2.team_id = cache[r.team_id] AND anon_2:Club
-                Expand(All)                              1          4  (g)-[c:GIOCA_PER]->(anon_2)
-                  Projection                             1          0  round(anon_7, $autoint_2) AS totale, round(anon_8, $autoint_4) AS in_squadra
+                Expand(All)                              1          5  (g)-[c:GIOCA_PER]->(anon_2)
+                  Projection                             1          0  round(anon_55, $autoint_2) AS totale, round(anon_56, $autoint_4) AS in_squadra
                     CacheProperties                      1          1  cache[r.team_id]
-                      EagerAggregation                   1        116  g, r, sum(t.minuti) AS anon_7, sum(CASE
+                      EagerAggregation                   1        116  g, r, sum(t.minuti) AS anon_55, sum(CASE
   WHEN t.team_id = cache[r.team_id] THEN t.minuti
-  ELSE $autodouble_3
+  ELSE $autodouble_
                         Filter                          29         29  anon_1:Partita
-                          Expand(All)                   29         38  (g)-[t:IN_LISTA]->(anon_1)
+                          Expand(All)                   29         32  (g)-[t:IN_LISTA]->(anon_1)
                             Eager                        1          0  read/set conflict for property: minuti (Operator: 15 vs 11)
                               SetProperty                1          1  r.minuti = $minuti
                                 Filter                   1         45  g.id = $autoint_0 AND g:Giocatore

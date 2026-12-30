@@ -1,4 +1,4 @@
-OP7 - con tutti i vincoli e gli indici: 37660 db hits, 2 righe, mediana 8.5 ms (min 7.9, max 17.2)
+OP7 - con tutti i vincoli e gli indici: 37780 db hits, 2 righe, mediana 7.7 ms (min 7.2, max 13.4)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  campionato, tiri, dai_e_vai, quota, primi
@@ -13,11 +13,11 @@ ProduceResults                                           2          0  campionat
 END) AS volte
               LetSemiApply                            1278          0  dai_e_vai
                 Filter                                1278       1278  t:Tiro
-                  Expand(All)                         1278       3054  (g)-[:TIRA]->(t)
+                  Expand(All)                         1278       3170  (g)-[:TIRA]->(t)
                     Distinct                           117          0  g, cache[p.campionato] AS campionato
                       Filter                          1248       7582  cache[p.campionato] IN [$autostring_2, $autostring_4] AND h.minuti > $autoint_1 AND ((cache[h.nazionalita] = $
                         DirectedRelationshipIndexSeek      2543       2545  RANGE INDEX (g)-[h:IN_LISTA(nazionalita, eta)]->(p) WHERE nazionalita IN [$autostring_3, $autostring_5] AND et
-                Expand(Into)                             0      12497  (g)-[:ESEGUE]->(anon_2)
+                Expand(Into)                             0      12501  (g)-[:ESEGUE]->(anon_2)
                   Filter                              2404       2404  anon_2:Passaggio
                     VarLengthExpand(All)              2404       8152  (t)<-[:PORTA_A*2..]-(anon_2)
-                      Argument                        1278          0  g, t
+                      Argument                        1278          0  t, g

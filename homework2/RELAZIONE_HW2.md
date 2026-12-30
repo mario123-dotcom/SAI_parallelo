@@ -168,30 +168,30 @@ Neo4j Community impone solo l'unicità: non controlla campi obbligatori, tipi, v
 
 | Indice | OP che lo usano | Neo4j Operatore prima → dopo | db hits prima → dopo | ms prima → dopo | File PROFILE |
 | --- | --- | --- | --- | --- | --- |
-| `Partita(id)`, da vincolo | OP1 | NodeByLabelScan → NodeUniqueIndexSeek | 1.905 → 386 (2 righe) | 1,1 → 0,8 | `OP1_senza_partita_id`, `OP1_after` |
-| `Partita(id)`, da vincolo | OP5 | NodeUniqueIndexSeek(Locking) sul giocatore → lo stesso, su giocatore e partita | 265 → 246 (1 riga) | 1,3 → 1,6 | `OP5_senza_partita_id`, `OP5_after` |
-| `Giocatore(id)`, da vincolo | OP5 | NodeUniqueIndexSeek(Locking) sulla partita → lo stesso, su giocatore e partita | 289 → 246 (1 riga) | 1,3 → 1,6 | `OP5_senza_giocatore_id`, `OP5_after` |
-| `Nazionale(qid)`, da vincolo | OP3 | DirectedRelationshipIndexSeek → DirectedRelationshipIndexSeek + NodeUniqueIndexSeek | 15.777 → 15.374 (8 righe) | 4,6 → 4,6 | `OP3_senza_nazionale_qid`, `OP3_after` |
-| `Nazionale(qid)`, da vincolo | OP9 | NodeByLabelScan → NodeUniqueIndexSeek | 26.688 → 25.999 (19 righe) | 5,7 → 5,7 | `OP9_senza_nazionale_qid`, `OP9_after` |
-| `Giocatore(nome)` | OP8 | NodeByLabelScan → NodeIndexSeek | 5.488 → 150 (1 riga) | 1,1 → 0,5 | `OP8_senza_giocatore_nome`, `OP8_after` |
-| `Giocatore(nome)` | OP10 | NodeByLabelScan → NodeIndexSeek | 2.757 → 90 (10 righe) | 0,9 → 0,6 | `OP10_senza_giocatore_nome`, `OP10_after` |
-| `Giocatore(nome)` | OP11 | DirectedRelationshipIndexSeek → DirectedRelationshipIndexSeek + NodeIndexSeek | 197.345 → 8.082 (2 righe) | 34,2 → 2,1 | `OP11_senza_giocatore_nome`, `OP11_after` |
-| `IN_LISTA(nazionalita, eta)` | OP3 | NodeByLabelScan + NodeUniqueIndexSeek → DirectedRelationshipIndexSeek + NodeUniqueIndexSeek | 83.961 → 15.374 (8 righe) | 17,4 → 4,6 | `OP3_senza_presenza_naz_eta`, `OP3_after` |
-| `IN_LISTA(nazionalita, eta)` | OP7 | NodeByLabelScan → DirectedRelationshipIndexSeek | 109.069 → 37.660 (2 righe) | 22,3 → 8,5 | `OP7_senza_presenza_naz_eta`, `OP7_after` |
-| `IN_LISTA(nazionalita, eta)` | OP11 | NodeByLabelScan + NodeIndexSeek → DirectedRelationshipIndexSeek + NodeIndexSeek | 48.388 → 8.082 (2 righe) | 7,7 → 2,1 | `OP11_senza_presenza_naz_eta`, `OP11_after` |
-| `Giocatore(id)`, da vincolo | import | NodeByLabelScan → NodeUniqueIndexSeek | 2.672 → 3 (1 riga) | 0,6 → 0,4 | `IMPORT_giocatore_*` |
-| `Allenatore(id)`, da vincolo | import | NodeByLabelScan → NodeUniqueIndexSeek | 130 → 3 (1 riga) | 0,4 → 0,4 | `IMPORT_allenatore_*` |
-| `Club(qid)`, da vincolo | import | NodeByLabelScan → NodeUniqueIndexSeek | 2.952 → 3 (1 riga) | 0,7 → 0,3 | `IMPORT_club_*` |
-| `Tiro(id)`, da vincolo | import | NodeByLabelScan → NodeUniqueIndexSeek | 39.388 → 3 (1 riga) | 6,6 → 0,3 | `IMPORT_tiro_*` |
-| `Passaggio(id)`, da vincolo | import | NodeByLabelScan → NodeUniqueIndexSeek | 118.375 → 2 (1 riga) | 19,6 → 0,3 | `IMPORT_passaggio_*` |
-| `Zona(nome)`, da vincolo | import | NodeByLabelScan → NodeUniqueIndexSeek | 11 → 2 (1 riga) | 0,3 → 0,4 | `IMPORT_zona_*` |
+| `Partita(id)`, da vincolo | OP1 | NodeByLabelScan → NodeUniqueIndexSeek | 1.905 → 386 (2 righe) | 1,1 → 0,9 | `OP1_senza_partita_id`, `OP1_after` |
+| `Partita(id)`, da vincolo | OP5 | NodeUniqueIndexSeek(Locking) sul giocatore → lo stesso, su giocatore e partita | 254 → 241 (1 riga) | 1,2 → 1,4 | `OP5_senza_partita_id`, `OP5_after` |
+| `Giocatore(id)`, da vincolo | OP5 | NodeUniqueIndexSeek(Locking) sulla partita → lo stesso, su giocatore e partita | 284 → 241 (1 riga) | 1,3 → 1,4 | `OP5_senza_giocatore_id`, `OP5_after` |
+| `Nazionale(qid)`, da vincolo | OP3 | DirectedRelationshipIndexSeek → DirectedRelationshipIndexSeek + NodeUniqueIndexSeek | 15.835 → 15.432 (8 righe) | 4,5 → 4,3 | `OP3_senza_nazionale_qid`, `OP3_after` |
+| `Nazionale(qid)`, da vincolo | OP9 | NodeByLabelScan → NodeUniqueIndexSeek | 25.659 → 24.970 (19 righe) | 5,2 → 4,9 | `OP9_senza_nazionale_qid`, `OP9_after` |
+| `Giocatore(nome)` | OP8 | NodeByLabelScan → NodeIndexSeek | 5.489 → 151 (1 riga) | 1,2 → 0,4 | `OP8_senza_giocatore_nome`, `OP8_after` |
+| `Giocatore(nome)` | OP10 | NodeByLabelScan → NodeIndexSeek | 2.759 → 92 (10 righe) | 1,0 → 0,6 | `OP10_senza_giocatore_nome`, `OP10_after` |
+| `Giocatore(nome)` | OP11 | DirectedRelationshipIndexSeek → DirectedRelationshipIndexSeek + NodeIndexSeek | 197.368 → 8.148 (2 righe) | 37,8 → 1,9 | `OP11_senza_giocatore_nome`, `OP11_after` |
+| `IN_LISTA(nazionalita, eta)` | OP3 | NodeByLabelScan + NodeUniqueIndexSeek → DirectedRelationshipIndexSeek + NodeUniqueIndexSeek | 84.019 → 15.432 (8 righe) | 16,9 → 4,3 | `OP3_senza_presenza_naz_eta`, `OP3_after` |
+| `IN_LISTA(nazionalita, eta)` | OP7 | NodeByLabelScan → DirectedRelationshipIndexSeek | 109.191 → 37.780 (2 righe) | 21,4 → 7,7 | `OP7_senza_presenza_naz_eta`, `OP7_after` |
+| `IN_LISTA(nazionalita, eta)` | OP11 | NodeByLabelScan + NodeIndexSeek → DirectedRelationshipIndexSeek + NodeIndexSeek | 48.454 → 8.148 (2 righe) | 7,6 → 1,9 | `OP11_senza_presenza_naz_eta`, `OP11_after` |
+| `Giocatore(id)`, da vincolo | import | NodeByLabelScan → NodeUniqueIndexSeek | 2.672 → 3 (1 riga) | 0,6 → 0,3 | `IMPORT_giocatore_*` |
+| `Allenatore(id)`, da vincolo | import | NodeByLabelScan → NodeUniqueIndexSeek | 130 → 3 (1 riga) | 0,3 → 0,3 | `IMPORT_allenatore_*` |
+| `Club(qid)`, da vincolo | import | NodeByLabelScan → NodeUniqueIndexSeek | 2.952 → 3 (1 riga) | 0,6 → 0,3 | `IMPORT_club_*` |
+| `Tiro(id)`, da vincolo | import | NodeByLabelScan → NodeUniqueIndexSeek | 39.388 → 3 (1 riga) | 7,1 → 0,3 | `IMPORT_tiro_*` |
+| `Passaggio(id)`, da vincolo | import | NodeByLabelScan → NodeUniqueIndexSeek | 118.375 → 2 (1 riga) | 18,8 → 0,3 | `IMPORT_passaggio_*` |
+| `Zona(nome)`, da vincolo | import | NodeByLabelScan → NodeUniqueIndexSeek | 11 → 2 (1 riga) | 0,3 → 0,3 | `IMPORT_zona_*` |
 
 Le misure sono prodotte in `neo4j/profile/misura_indici.py`, che toglie e ricrea un indice alla volta, con Neo4j 2026.11.0 Community; i tempi sono mediane di 100 esecuzioni, dopo 100 a vuoto. «Prima» significa senza quel solo indice, con tutti gli altri presenti; il confronto senza alcun indice è nei file `*_before.txt`. I db hits sono la misura più affidabile: i tempi sono di pochi millisecondi e cambiano da una prova all'altra.
 
 **Indici da vincolo (`id`, `qid` e `nome` della zona)**
 
 - _A cosa servono:_ trovano il nodo di partenza di OP1, i due nodi di OP5, la nazionale di OP3 e OP9 e, durante l'import, i due nodi da collegare.
-- _Cosa cambia:_ senza indice Neo4j legge tutti i nodi della label. Il guadagno maggiore è nell'import: cercare un passaggio scende da 19,6 a 0,3 ms, e la ricerca si ripete per ognuna delle 192.177 relazioni. In OP5 e su `Nazionale(qid)` i db hits calano poco e il tempo non migliora: lì il vincolo serve soprattutto a impedire doppioni.
+- _Cosa cambia:_ senza indice Neo4j legge tutti i nodi della label. Il guadagno maggiore è nell'import: cercare un passaggio scende da 18,8 a 0,3 ms, e la ricerca si ripete per ognuna delle 192.177 relazioni. In OP5 e su `Nazionale(qid)` i db hits calano poco e il tempo quasi non cambia: lì il vincolo serve soprattutto a impedire doppioni.
 
 **Indice `Giocatore(nome)`**
 
@@ -207,7 +207,7 @@ Le misure sono prodotte in `neo4j/profile/misura_indici.py`, che toglie e ricrea
 **Indice scartato: `Giocatore(nazionalita)`**
 
 - _A cosa servirebbe:_ trovare gli italiani in OP9.
-- _Perché non serve:_ Neo4j parte dalla nazionale e segue le convocazioni: quando controlla la nazionalità ha già trovato il giocatore. Il piano resta uguale e i db hits pure: 25.999 → 25.999 (`scartato_giocatore_nazionalita_*`).
+- _Perché non serve:_ Neo4j parte dalla nazionale e segue le convocazioni: quando controlla la nazionalità ha già trovato il giocatore. Il piano resta uguale e i db hits pure: 24.970 → 24.970 (`scartato_giocatore_nazionalita_*`).
 
 ## 5. Query in Cypher
 
@@ -230,11 +230,10 @@ In entrambi i modelli si parte dalle operazioni e si accettano dati derivati per
 
 ### Differenze
 
-In MongoDB ogni `$lookup` è una nuova ricerca; in Neo4j la relazione è già salvata e si segue. MongoDB premia ciò che si legge insieme, Neo4j ciò che si attraversa. Cambia anche il controllo dei dati: MongoDB valida il contenuto ma non i riferimenti, Neo4j Community i collegamenti ma non il contenuto.
+In MongoDB ogni `$lookup` è una nuova ricerca; in Neo4j la relazione è già salvata e si segue (*index-free adjacency*). MongoDB premia ciò che si legge insieme, Neo4j ciò che si attraversa. Cambia anche il controllo dei dati: MongoDB valida il contenuto ma non i riferimenti, Neo4j Community i collegamenti ma non il contenuto.
 
 ### Esempi
 
-- **Scheda partita (OP1).** In MongoDB è un documento; in Neo4j si ricompone da 38 relazioni.
 - **Correggere un dato (OP5).** Gli stessi minuti in MongoDB sono in quattro collezioni, da aggiornare in una transazione. In Neo4j basta un'istruzione che segue le 29 presenze del giocatore.
 - **Dai e vai (OP7).** 85 tiri su 554 per gli italiani (15,3%), 126 su 724 per gli inglesi (17,4%). In testa Berardi (12), Kane e Barkley (21).
 - **Allenatori in comune (OP8).** Tra Berardi e Kane ne bastano 2: Di Francesco ha guidato Berardi e Pellegrini, Mourinho Pellegrini e Kane. È una delle 8 catene più corte.
@@ -248,7 +247,7 @@ In MongoDB ogni `$lookup` è una nuova ricerca; in Neo4j la relazione è già sa
 ### Vantaggi e limiti
 
 - **MongoDB** conviene per schede e letture dirette, e qui è l'archivio completo dei 2.667.508 eventi. Fatica quando una domanda incrocia più collezioni.
-- **Neo4j** conviene per cammini, carriere e raccomandazioni. Fatica a ricomporre una scheda, ed è una copia da tenere allineata: un secondo database da mantenere.
+- **Neo4j** conviene per cammini, carriere e raccomandazioni. Fatica a ricomporre una scheda, ed è una copia da tenere allineata.
 
 ### Prestazioni delle query
 
@@ -256,24 +255,24 @@ Mediane di 100 esecuzioni dopo 100 a vuoto (`misure/benchmark.py`); i risultati 
 
 | OP | MongoDB, documenti letti | MongoDB, ms | Neo4j, db hits | Neo4j, ms | Più veloce |
 | --- | --- | --- | --- | --- | --- |
-| OP1 | 1 | 0,16 | 386 | 0,89 | MongoDB, 5,6x |
-| OP3 | 2.628 | 7,50 | 15.374 | 4,62 | Neo4j, 1,6x |
-| OP5 | 30.432 (33) | 8,37 (2,20) | 246 | 1,37 | Neo4j, 1,6x |
-| OP7 | 3.864 | 17,86 | 37.660 | 8,11 | Neo4j, 2,2x |
-| OP8, 1 query (`$graphLookup`) | non riportati | 4,48 | 150 | 0,42 | Neo4j, 10,7x |
-| OP8, 3 query guidate dal nostro codice | 105 | 0,91 | 150 | 0,42 | Neo4j, 2,2x |
-| OP9 | 7.138 (2.683) | 12,80 (12,55) | 25.999 | 5,85 | Neo4j, 2,1x |
-| OP10 | 1.345 (12) | 0,62 (0,34) | 90 | 0,56 | MongoDB, 1,6x |
-| OP11 | 3.061 (1.729) | 7,62 (7,35) | 8.082 | 2,00 | Neo4j, 3,7x |
+| OP1 | 1 | 0,16 | 386 | 0,86 | MongoDB, 5,4x |
+| OP3 | 2.628 | 7,37 | 15.432 | 4,00 | Neo4j, 1,8x |
+| OP5 | 30.432 (33) | 8,53 (1,91) | 241 | 1,49 | Neo4j, 1,3x |
+| OP7 | 3.864 | 16,78 | 37.780 | 8,11 | Neo4j, 2,1x |
+| OP8, 1 query (`$graphLookup`) | non riportati | 4,48 | 151 | 0,43 | Neo4j, 10,4x |
+| OP8, 3 query guidate dal nostro codice | 105 | 0,72 | 151 | 0,43 | Neo4j, 1,7x |
+| OP9 | 7.138 (2.683) | 12,40 (12,26) | 24.970 | 4,78 | Neo4j, 2,6x |
+| OP10 | 1.345 (12) | 0,61 (0,34) | 92 | 0,64 | MongoDB, 1,9x |
+| OP11 | 3.062 (1.729) | 7,40 (7,20) | 8.148 | 1,84 | Neo4j, 3,9x |
 
-- **Lettura dei numeri:** documenti letti e db hits sono unità diverse, non si confrontano. Contano gli ordini di grandezza: dati in memoria, un solo computer.
+- **Uso delle risorse:** documenti letti e db hits dicono quanto lavora ogni query, ma sono unità diverse e non si confrontano. Contano gli ordini di grandezza: dati in memoria, un solo computer.
 - **Dati preparati:** anche MongoDB parte da collezioni pronte (`tiri`, `tocchi_zone`, `allenatori_giocatore`, `minuti_squadra`).
-- **OP3:** un report su tutti i dati non è il mestiere di un grafo. Qui però l'indice sceglie 2.511 presenze su 30.428, e da lì si seguono le relazioni.
-- **OP8:** abbiamo provato MongoDB in due modi. Con una sola query, `$graphLookup` parte da Berardi, raccoglie tutti i giocatori raggiungibili e solo alla fine cerca Kane: non si ferma quando lo trova. Con tre query, lanciate una dopo l'altra dal nostro codice, la ricerca parte da entrambi e si ferma appena hanno un allenatore in comune. Così MongoDB si avvicina, ma Neo4j resta 2,2 volte più veloce. Inoltre l'algoritmo lo abbiamo dovuto scrivere noi, in decine di righe; in Cypher bastano due `MATCH` e `shortestPath`.
+- **OP3:** un report su tutti i dati non è il mestiere di un grafo. Qui però l'indice sceglie 2.543 presenze su 30.428, e da lì si seguono le relazioni.
+- **OP8:** abbiamo provato MongoDB in due modi. Con una sola query, `$graphLookup` parte da Berardi, raccoglie tutti i giocatori raggiungibili e solo alla fine cerca Kane: non si ferma quando lo trova. Con tre query, lanciate una dopo l'altra dal nostro codice, la ricerca parte da entrambi e si ferma appena hanno un allenatore in comune. Così MongoDB si avvicina, ma Neo4j resta 1,7 volte più veloce. Inoltre l'algoritmo lo abbiamo dovuto scrivere noi, in decine di righe; in Cypher bastano due `MATCH` e `shortestPath`.
 
 ### Un'idea diffusa smentita o ridimensionata dai nostri dati
 
-_«Se i dati formano una rete, il posto giusto è il grafo.»_ Lo pensavamo dei dati di campo, dove i passaggi collegano i giocatori. I nostri risultati ridimensionano l'idea. Nel grafo è servito solo il 3% degli eventi (78.880 su 2.667.508): le azioni che portano al tiro, dove conta l'ordine dei passaggi e Neo4j è 2,2 volte più veloce (OP7). Per sapere dove un giocatore tocca palla, invece, la rete non serve e vince MongoDB (OP10, 1,6 volte). Lo stesso vale per la scheda partita: collega squadre e giocatori, ma è già un documento (OP1, 5,6 volte). Conta che cosa si chiede, più della forma dei dati.
+_«Se i dati formano una rete, il posto giusto è il grafo.»_ Lo pensavamo dei dati di campo, dove i passaggi collegano i giocatori. I risultati la ridimensionano. Le nostre operazioni hanno portato nel grafo solo il 3% degli eventi (78.880 su 2.667.508): le azioni che portano al tiro, dove conta l'ordine dei passaggi e Neo4j è 2,1 volte più veloce (OP7). Per sapere dove un giocatore tocca palla, invece, la rete non serve: Neo4j è alla pari, e con un indice dedicato vince MongoDB (OP10). La scheda partita collega squadre e giocatori, ma è già un documento: MongoDB è 5,4 volte più veloce (OP1). Conta che cosa si chiede, più della forma dei dati.
 
 ## 7. Riflessione critica e uso dell'AI
 
