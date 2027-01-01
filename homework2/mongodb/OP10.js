@@ -1,7 +1,7 @@
-// OP11 - Quali giovani italiani giocano nelle zone di Berardi e di Kane
+// OP10 - Quali giovani italiani giocano nelle zone di Berardi e di Kane
 // Ricerca per nome: nel dataset non ci sono omonimi; se ce ne fossero, servirebbe l'id.
 load(__dirname + "/comune.js");
-const NOME = "OP11";
+const NOME = "OP10";
 const tocchi = { $lookup: { from: "tocchi_zone", localField: "_id", foreignField: "player_id", as: "t" } };
 const pipeline = [
   { $match: { season: "2015/2016", competition: "Serie A", nationality: "Italy", age_at_match: { $lt: 23 }, minutes: { $gt: 0 } } },

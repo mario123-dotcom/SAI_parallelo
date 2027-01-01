@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Figura di OP11: il giovane italiano che gioca nelle zone piu' simili a quelle di Berardi e di Kane.
+"""Figura di OP10: il giovane italiano che gioca nelle zone piu' simili a quelle di Berardi e di Kane.
 
 Legge da MongoDB la collezione tocchi_zone (mongodb/00_tocchi_zone.js) e i nomi in players. Sola lettura.
-Uso: python3 homework2/figure/figura_op11.py [--mongo mongodb://localhost:27017/dms_giovani]
-Scrive homework2/figure/figura_op11.png
+Uso: python3 homework2/figure/figura_op10.py [--mongo mongodb://localhost:27017/dms_giovani]
+Scrive homework2/figure/figura_op10.png
 """
 import argparse
 from pathlib import Path
@@ -18,7 +18,7 @@ from pymongo import MongoClient
 
 QUI = Path(__file__).resolve().parent
 LOGO = QUI.parent.parent / "homework1" / "statsbomb-logo.png"
-# ognuno con il primo della sua lista in OP11
+# ognuno con il primo della sua lista in OP10
 COPPIE = [("Domenico Berardi", "Matteo Politano"), ("Harry Kane", "Andrea Belotti")]
 # x, y, larghezza, altezza: attacco verso l'alto, quindi in orizzontale c'e' la y di StatsBomb e in verticale la x
 ZONE = {"Area": (18, 102, 44, 18), "Trequarti centrale": (18, 80, 44, 22), "Fascia sinistra": (0, 80, 18, 40),
@@ -29,7 +29,7 @@ AZZURRI = ["#f3f7fc", "#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1
 
 
 def leggi(db):
-    """Per ogni giocatore la % delle azioni in ogni zona; per ogni coppia la somiglianza di OP11."""
+    """Per ogni giocatore la % delle azioni in ogni zona; per ogni coppia la somiglianza di OP10."""
     quote = {}
     for nome in (n for coppia in COPPIE for n in coppia):
         g = db.players.find_one({"name": nome}, {"_id": 1})
@@ -76,10 +76,10 @@ def main():
     args = ap.parse_args()
     with MongoClient(args.mongo, serverSelectionTimeoutMS=5000) as client:
         quote, somiglianze = leggi(client.get_default_database())
-    disegna(quote, somiglianze, QUI / "figura_op11.png")
+    disegna(quote, somiglianze, QUI / "figura_op10.png")
     for (a, b), n in zip(COPPIE, somiglianze):
         print(f"{a} - {b}: {n:.1f} su 100")
-    print("Salvato homework2/figure/figura_op11.png")
+    print("Salvato homework2/figure/figura_op10.png")
 
 
 if __name__ == "__main__":

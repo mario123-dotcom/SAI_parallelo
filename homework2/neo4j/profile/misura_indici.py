@@ -28,7 +28,7 @@ NEO4J = QUI.parent
 sys.path.insert(0, str(NEO4J))
 from connessione import MINUTI_OP5, REGOLA, apri_neo4j, cronometra, istruzioni, opzioni, query_di  # noqa: E402
 
-ORDINE = ["OP1", "OP2", "OP3", "OP4", "OP5", "OP7", "OP8", "OP9", "OP11"]
+ORDINE = ["OP1", "OP2", "OP3", "OP4", "OP5", "OP7", "OP8", "OP9", "OP10"]
 # operazioni che motivano ogni indice. I vincoli che servono solo all'import, che cerca i nodi per ID prima di creare
 # le relazioni, si misurano con la stessa ricerca
 RICERCHE = {"IMPORT_giocatore": "MATCH (n:Giocatore {id: 7131}) RETURN n.nome AS nome",
@@ -37,7 +37,7 @@ RICERCHE = {"IMPORT_giocatore": "MATCH (n:Giocatore {id: 7131}) RETURN n.nome AS
             "IMPORT_evento": "MATCH (n:Evento {id: '018abfd4-ee98-402b-85d8-97a49c43b08e'}) RETURN n.xg AS xg",
             "IMPORT_zona": "MATCH (n:Zona {nome: 'Area'}) RETURN n.nome AS nome"}
 INDICI = {"partita_id": ["OP1", "OP5"], "nazionale_qid": ["OP3", "OP9"],
-          "giocatore_nome": ["OP8", "OP11"], "presenza_naz_eta": ["OP3", "OP7", "OP11"], "evento_posizione": ["OP4"],
+          "giocatore_nome": ["OP8", "OP10"], "presenza_naz_eta": ["OP3", "OP7", "OP10"], "evento_posizione": ["OP4"],
           "giocatore_id": ["OP2", "OP5", "IMPORT_giocatore"], "allenatore_id": ["IMPORT_allenatore"], "club_qid": ["OP2", "IMPORT_club"],
           "evento_id": ["IMPORT_evento"], "zona_nome": ["IMPORT_zona"]}
 SCARTATO = "giocatore_nazionalita"  # provato su OP9, non fa parte dello schema

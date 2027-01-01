@@ -1,5 +1,5 @@
 // Crea la collezione tocchi_zone: per ogni giocatore e zona della meta' campo offensiva (x >= 60),
-// quante azioni con palla fa, piazzati esclusi. Serve a OP11 e all'import in Neo4j.
+// quante azioni con palla fa, piazzati esclusi. Serve a OP10 e all'import in Neo4j.
 // Legge solo events; si puo' rilanciare.
 // Uso: mongosh dms_giovani --quiet homework2/mongodb/00_tocchi_zone.js
 const PIAZZATI = ["Corner", "Throw-in", "Free Kick", "Goal Kick", "Kick Off", "Penalty"];

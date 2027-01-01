@@ -7,7 +7,7 @@ Le pipeline MongoDB si leggono dai file mongodb/OP*.js e le query da neo4j/queri
 parte svolta dall'applicazione: qui e' riscritta in Python ed e' compresa nel tempo. OP5 e' una scrittura, riscritta in
 Python anche lei: alterna due valori, compreso il commit, e alla fine rimette quello originale. Prima di misurare, ogni risultato
 e' confrontato con il riferimento indipendente di test_equivalenza.py: se non coincide lo script si ferma.
-MongoDB si misura con i soli indici dell'homework 1 e, per OP5, OP9 e OP11, anche con indici dedicati al nuovo workload:
+MongoDB si misura con i soli indici dell'homework 1 e, per OP5, OP9 e OP10, anche con indici dedicati al nuovo workload:
 temporanei, creati e tolti qui, cosi' le collezioni dell'homework 1 restano invariate. Le collezioni create per
 l'homework 2 hanno sempre i loro indici. Neo4j ha gli indici del progetto.
 Il lavoro si legge da explain in MongoDB (documenti letti) e da PROFILE in Neo4j (db hits).
@@ -34,7 +34,7 @@ BERARDI, KANE = "Domenico Berardi", "Harry Kane"
 # indici dedicati alle nuove operazioni
 NOME, SQUADRA = ("players", "name", "hw2_nome"), ("teams", "wikidata_qid", "hw2_squadra_qid")
 PRESENZE = ("appearances", "player_id", "hw2_presenze_giocatore")
-DEDICATI = {"OP5": [PRESENZE], "OP9": [SQUADRA], "OP11": [NOME]}
+DEDICATI = {"OP5": [PRESENZE], "OP9": [SQUADRA], "OP10": [NOME]}
 CON_INDICI = "MongoDB con indici dedicati"
 GRAPH_LOOKUP = "OP8 con $graphLookup"
 
@@ -155,7 +155,7 @@ def operazioni_mongo(db, pipeline):
                 for d in aggrega("OP3")()]
 
     return {"OP1": mongo_op1(db), "OP2": mongo_op2(db), "OP3": op3, "OP4": aggrega("OP4"), "OP5": mongo_op5(db), "OP7": aggrega("OP7"), "OP8": mongo_op8(db), "OP9": aggrega("OP9"),
-            "OP11": aggrega("OP11"), GRAPH_LOOKUP: aggrega("OP8")}
+            "OP10": aggrega("OP10"), GRAPH_LOOKUP: aggrega("OP8")}
 
 
 # campi di sessione e transazione, che explain non accetta
@@ -243,7 +243,7 @@ def main() -> int:
 
     client = MongoClient(args.mongo, serverSelectionTimeoutMS=5000)
     db = client.get_default_database()
-    pipeline = {op: leggi_pipeline(op, args.mongo) for op in ("OP3", "OP4", "OP7", "OP8", "OP9", "OP11")}
+    pipeline = {op: leggi_pipeline(op, args.mongo) for op in ("OP3", "OP4", "OP7", "OP8", "OP9", "OP10")}
     mongo = operazioni_mongo(db, pipeline)
     # il registro sta su una connessione a parte, per non pesare sui tempi
     registro = Registro()

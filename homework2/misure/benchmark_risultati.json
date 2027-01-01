@@ -136,32 +136,6 @@
     },
     "OP10": {
       "MongoDB": {
-        "lavoro": 1345,
-        "ms": {
-          "mediana": 0.61,
-          "min": 0.57,
-          "max": 0.66
-        }
-      },
-      "MongoDB con indici dedicati": {
-        "lavoro": 12,
-        "ms": {
-          "mediana": 0.34,
-          "min": 0.33,
-          "max": 0.36
-        }
-      },
-      "Neo4j": {
-        "lavoro": 92,
-        "ms": {
-          "mediana": 0.64,
-          "min": 0.59,
-          "max": 0.75
-        }
-      }
-    },
-    "OP11": {
-      "MongoDB": {
         "lavoro": 3062,
         "ms": {
           "mediana": 7.4,

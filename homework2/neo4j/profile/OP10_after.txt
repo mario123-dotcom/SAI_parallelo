@@ -1,8 +1,8 @@
-OP11 - senza presenza_naz_eta: 48454 db hits, 2 righe, mediana 7.6 ms (min 6.9, max 11.2)
+OP10 - con tutti i vincoli e gli indici: 8148 db hits, 2 righe, mediana 1.9 ms (min 1.8, max 4.7)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  giocatore, simili
-  Projection                                             2          0  anon_38[..$autoint_8] AS simili
+  Projection                                             2          0  anon_30[..$autoint_8] AS simili
     Sort                                                 2          0  giocatore ASC
       EagerAggregation                                   2         74  cache[x.nome] AS giocatore, collect({nome: coalesce(g.soprannome, cache[g.nome]), somiglianza: round(somiglian
         Sort                                            37          0  somiglianza DESC, `g.nome` ASC
@@ -15,10 +15,8 @@ END)
                 Filter                                 197          0  NOT t1 = t2
                   Apply                                197          0  
                     Distinct                            23          0  g
-                      Filter                           482      27147  h.nazionalita = $autostring_1 AND (h.eta < $autoint_2 AND h.minuti > $autoint_3 AND g.minuti >= $autoint_4) AN
-                        Expand(All)                  16750      17890  (anon_0)<-[h:IN_LISTA]-(g)
-                          Filter                       380        760  anon_0.campionato = $autostring_0
-                            NodeByLabelScan            760        761  anon_0:Partita
+                      Filter                           482       4696  anon_0.campionato = $autostring_0 AND (h.minuti > $autoint_3 AND g.minuti >= $autoint_4) AND (anon_0:Partita A
+                        DirectedRelationshipIndexSeek      1555       1556  RANGE INDEX (g)-[h:IN_LISTA(nazionalita, eta)]->(anon_0) WHERE nazionalita = $autostring_1 AND eta < $autoint_
                     NodeHashJoin                       197          0  anon_1
                       CacheProperties                  101        101  cache[t2.azioni]
                         Filter                         101        101  anon_1:Zona

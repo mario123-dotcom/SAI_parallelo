@@ -12,7 +12,7 @@ Le misure consegnate sono state prodotte con MongoDB 8.0.38 e Neo4j 2026.11.0 Co
 
 ## 2. Configurazione (una volta sola)
 
-**Ambiente Python.** Servono i driver `pymongo` e `neo4j`, e `matplotlib` per la figura di OP11.
+**Ambiente Python.** Servono i driver `pymongo` e `neo4j`, e `matplotlib` per la figura di OP10.
 
 ```bash
 python3 -m venv .venv
@@ -83,10 +83,10 @@ OP5 è una scrittura: il test e le misure correggono i minuti di una presenza e 
 
 `test_equivalenza.py` esegue gli stessi file `.js` e `.cypher` e li confronta con un riferimento calcolato a parte in Python; per OP8 (quanti allenatori separano Berardi e Kane) controlla distanza, estremi e ogni passo della catena, e che le catene più corte siano 8. Termina con codice 0 se i risultati coincidono, 1 se ci sono differenze o errori in un'operazione, 2 se la prova non può iniziare o si interrompe; con `--solo-mongo` controlla solo MongoDB.
 
-### 3.4 Figura di OP11 e verifica dell'xG medio
+### 3.4 Figura di OP10 e verifica dell'xG medio
 
 ```bash
-python3 homework2/figure/figura_op11.py                                # scrive homework2/figure/figura_op11.png
+python3 homework2/figure/figura_op10.py                                # scrive homework2/figure/figura_op10.png
 mongosh dms_giovani --quiet homework2/mongodb/verifica_xg_medio.js     # numeri citati nella sezione 7 della relazione
 ```
 
@@ -124,7 +124,7 @@ Il test di equivalenza stampa `MongoDB + Neo4j: 0 errori`. Per OP8 la distanza �
 | Percorso | Contenuto |
 | --- | --- |
 | `RELAZIONE_HW2.md` | relazione |
-| `figure/` | diagramma del modello e figura di OP11, con lo script che la disegna |
+| `figure/` | diagramma del modello e figura di OP10, con lo script che la disegna |
 | `mongodb/` | preparazione delle quattro collezioni nuove (`00_*.js`), versione MongoDB delle operazioni (`OP*.js`), verifica dell'xG medio; explain completi in `mongodb/explain/` |
 | `neo4j/import/` | script di import e `conteggi.json` |
 | `neo4j/schema/` | vincoli, indici, controlli di qualità, supernodi |

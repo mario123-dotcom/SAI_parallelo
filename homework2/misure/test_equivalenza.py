@@ -22,7 +22,7 @@ HW2 = QUI.parent
 sys.path.insert(0, str(HW2 / "neo4j"))
 from connessione import MINUTI_OP5, MongoClient, apri_neo4j, istruzioni, nazionale, opzioni, query_di, risultato as risultato_neo4j
 
-ORDINE = ("OP1", "OP2", "OP3", "OP4", "OP5", "OP7", "OP8", "OP9", "OP11")
+ORDINE = ("OP1", "OP2", "OP3", "OP4", "OP5", "OP7", "OP8", "OP9", "OP10")
 FINE = datetime(2016, 7, 1)
 STAGIONE = "2015/2016"
 DA, A = 7131, 10955   # Berardi e Kane
@@ -228,16 +228,16 @@ def riferimenti(db):
         if arrivati:
             op9.append(dict(club=t["name"], arrivati=len(arrivati), giovani=[dict(nome=mostrato[pid], minuti=n) for n, pid in giovani]))
     op9.sort(key=lambda r: (-r["arrivati"], r["club"]))
-    # OP11: per ogni zona la quota piu' piccola delle due, poi la somma
+    # OP10: per ogni zona la quota piu' piccola delle due, poi la somma
     candidati = [pid for pid, naz in minuti if naz == "Italy" and players[pid]["season_totals"]["minutes"] >= 900
                  and sum(v["azioni"] for v in zone.get(pid, {}).values()) >= 100]
-    op11 = []
+    op10 = []
     for x in (DA, A):
         simili = [(sum(min(v["quota"], zone[x][z]["quota"]) for z, v in zone[pid].items() if z in zone[x]), pid)
                   for pid in candidati if pid != x]
         simili.sort(key=lambda s: (-s[0], players[s[1]]["name"]))
-        op11.append(dict(giocatore=players[x]["name"], simili=[dict(nome=mostrato[pid], somiglianza=n) for n, pid in simili[:5]]))
-    return {"OP1": op1, "OP2": riferimento_op2(db, players), "OP3": a3, "OP4": op4, "OP5": stati_op5(db, players), "OP7": op7, "OP8": catene_minime(coppie_allenatori(db, players)), "OP9": op9, "OP11": op11}
+        op10.append(dict(giocatore=players[x]["name"], simili=[dict(nome=mostrato[pid], somiglianza=n) for n, pid in simili[:5]]))
+    return {"OP1": op1, "OP2": riferimento_op2(db, players), "OP3": a3, "OP4": op4, "OP5": stati_op5(db, players), "OP7": op7, "OP8": catene_minime(coppie_allenatori(db, players)), "OP9": op9, "OP10": op10}
 
 
 def normalizza(op, risultato):

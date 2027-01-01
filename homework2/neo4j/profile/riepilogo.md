@@ -9,11 +9,10 @@ Tempi in ms. Mediana di 100 esecuzioni consecutive, dopo 100 a vuoto.
 | `nazionale_qid` | OP3 | si' | DirectedRelationshipIndexSeek → DirectedRelationshipIndexSeek, NodeUniqueIndexSeek | 15835 → 15432 | 8 | 4.5 → 4.3 |
 | `nazionale_qid` | OP9 | si' | NodeByLabelScan → NodeUniqueIndexSeek | 25659 → 24970 | 19 | 5.2 → 4.9 |
 | `giocatore_nome` | OP8 | si' | NodeByLabelScan → NodeIndexSeek | 5489 → 151 | 1 | 1.2 → 0.4 |
-| `giocatore_nome` | OP10 | si' | NodeByLabelScan → NodeIndexSeek | 2759 → 92 | 10 | 1.0 → 0.6 |
-| `giocatore_nome` | OP11 | si' | DirectedRelationshipIndexSeek → DirectedRelationshipIndexSeek, NodeIndexSeek | 197368 → 8148 | 2 | 37.8 → 1.9 |
+| `giocatore_nome` | OP10 | si' | DirectedRelationshipIndexSeek → DirectedRelationshipIndexSeek, NodeIndexSeek | 197368 → 8148 | 2 | 37.8 → 1.9 |
 | `presenza_naz_eta` | OP3 | si' | NodeByLabelScan, NodeUniqueIndexSeek → DirectedRelationshipIndexSeek, NodeUniqueIndexSeek | 84019 → 15432 | 8 | 16.9 → 4.3 |
 | `presenza_naz_eta` | OP7 | si' | NodeByLabelScan → DirectedRelationshipIndexSeek | 109191 → 37780 | 2 | 21.4 → 7.7 |
-| `presenza_naz_eta` | OP11 | si' | NodeByLabelScan, NodeIndexSeek → DirectedRelationshipIndexSeek, NodeIndexSeek | 48454 → 8148 | 2 | 7.6 → 1.9 |
+| `presenza_naz_eta` | OP10 | si' | NodeByLabelScan, NodeIndexSeek → DirectedRelationshipIndexSeek, NodeIndexSeek | 48454 → 8148 | 2 | 7.6 → 1.9 |
 | `giocatore_id` | OP5 | si' | NodeUniqueIndexSeek(Locking) → NodeUniqueIndexSeek(Locking) | 284 → 241 | 1 | 1.3 → 1.4 |
 | `giocatore_id` | IMPORT_giocatore | si' | NodeByLabelScan → NodeUniqueIndexSeek | 2672 → 3 | 1 | 0.6 → 0.3 |
 | `allenatore_id` | IMPORT_allenatore | si' | NodeByLabelScan → NodeUniqueIndexSeek | 130 → 3 | 1 | 0.3 → 0.3 |
@@ -32,8 +31,7 @@ Tempi in ms. Mediana di 100 esecuzioni consecutive, dopo 100 a vuoto.
 | OP7 | NodeByLabelScan → DirectedRelationshipIndexSeek | 109191 → 37780 | 2 | 21.2 → 7.7 |
 | OP8 | NodeByLabelScan → NodeIndexSeek | 5489 → 151 | 1 | 1.4 → 0.4 |
 | OP9 | NodeByLabelScan → NodeUniqueIndexSeek | 25659 → 24970 | 19 | 4.8 → 4.9 |
-| OP10 | NodeByLabelScan → NodeIndexSeek | 2759 → 92 | 10 | 1.0 → 0.6 |
-| OP11 | NodeByLabelScan → DirectedRelationshipIndexSeek, NodeIndexSeek | 237674 → 8148 | 2 | 44.1 → 1.9 |
+| OP10 | NodeByLabelScan → DirectedRelationshipIndexSeek, NodeIndexSeek | 237674 → 8148 | 2 | 44.1 → 1.9 |
 
 ## Indice scartato
 
