@@ -1,4 +1,4 @@
-OP4 - senza vincoli e indici: 6367558 db hits, 5 righe, mediana 1939.0 ms (min 1922.3, max 2027.5)
+OP4 - senza vincoli e indici: 6367558 db hits, 5 righe, mediana 2002.9 ms (min 1981.5, max 2076.5)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           5          0  giocatore, palloni

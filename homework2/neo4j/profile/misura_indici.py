@@ -26,7 +26,7 @@ from pathlib import Path
 QUI = Path(__file__).resolve().parent
 NEO4J = QUI.parent
 sys.path.insert(0, str(NEO4J))
-from connessione import MINUTI_OP5, REGOLA, apri_neo4j, cronometra, istruzioni, opzioni, query_di  # noqa: E402
+from connessione import ESECUZIONI, MINUTI_OP5, REGOLA, apri_neo4j, cronometra, istruzioni, opzioni, query_di  # noqa: E402
 
 ORDINE = ["OP1", "OP2", "OP3", "OP4", "OP5", "OP7", "OP8", "OP9", "OP10"]
 # operazioni che motivano ogni indice. I vincoli che servono solo all'import, che cerca i nodi per ID prima di creare
@@ -150,18 +150,23 @@ def main() -> int:
         query |= {nome: [q] for nome, q in RICERCHE.items()}
         senza = {}
         try:
+            # riscaldamento: dopo l'avvio Neo4j e' piu' lento, e le prime misure sarebbero svantaggiate
+            for _ in range(ESECUZIONI):
+                for testi in query.values():
+                    for q in testi:
+                        esegui(q, lettura=True)
             togli_schema()
             print("\nSenza vincoli e indici")
             prima = {op: misura(f"{op} - senza vincoli e indici", query[op], f"{op}_before") for op in ORDINE}
             crea(schema)
-            print("\nCon tutti i vincoli e gli indici")
-            dopo = {op: misura(f"{op} - con tutti i vincoli e gli indici", query[op], f"{op}_after") for op in query}
             print("\nUn indice alla volta: tutti gli altri restano")
             for nome, operazioni in INDICI.items():
                 togli(nome)
                 for op in operazioni:
                     senza[nome, op] = misura(f"{op} - senza {nome}", query[op], f"{op}_senza_{nome}")
                 crea([nome])
+            print("\nCon tutti i vincoli e gli indici")
+            dopo = {op: misura(f"{op} - con tutti i vincoli e gli indici", query[op], f"{op}_after") for op in query}
             # OP9 filtra i giocatori per nazionalita': si prova se un indice su quel campo serve, senza cambiare la query
             print("\nIndice scartato: OP9 senza e con giocatore_nazionalita")
             scartato = [misura(f"OP9 - senza {SCARTATO}", query["OP9"], f"scartato_{SCARTATO}_before")]

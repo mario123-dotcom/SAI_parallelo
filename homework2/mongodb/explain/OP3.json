@@ -169,14 +169,14 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 117,
-     "executionTimeMillis": 9,
+     "executionTimeMillis": 10,
      "totalKeysExamined": 2511,
      "totalDocsExamined": 2511,
      "executionStages": {
       "stage": "project",
       "planNodeId": 6,
       "nReturned": 117,
-      "executionTimeMillisEstimate": 2,
+      "executionTimeMillisEstimate": 3,
       "opens": 1,
       "closes": 1,
       "saveState": 3,
@@ -189,7 +189,7 @@
        "stage": "project",
        "planNodeId": 6,
        "nReturned": 117,
-       "executionTimeMillisEstimate": 2,
+       "executionTimeMillisEstimate": 3,
        "opens": 1,
        "closes": 1,
        "saveState": 3,
@@ -203,7 +203,7 @@
         "stage": "group",
         "planNodeId": 6,
         "nReturned": 117,
-        "executionTimeMillisEstimate": 2,
+        "executionTimeMillisEstimate": 3,
         "opens": 1,
         "closes": 1,
         "saveState": 3,
@@ -231,7 +231,7 @@
          "stage": "filter",
          "planNodeId": 4,
          "nReturned": 1248,
-         "executionTimeMillisEstimate": 2,
+         "executionTimeMillisEstimate": 0,
          "opens": 1,
          "closes": 1,
          "saveState": 3,
@@ -243,7 +243,7 @@
           "stage": "nlj",
           "planNodeId": 4,
           "nReturned": 2511,
-          "executionTimeMillisEstimate": 2,
+          "executionTimeMillisEstimate": 0,
           "opens": 1,
           "closes": 1,
           "saveState": 3,
@@ -367,7 +367,7 @@
            "stage": "limit",
            "planNodeId": 4,
            "nReturned": 2511,
-           "executionTimeMillisEstimate": 2,
+           "executionTimeMillisEstimate": 0,
            "opens": 2511,
            "closes": 1,
            "saveState": 3,
@@ -378,7 +378,7 @@
             "stage": "seek",
             "planNodeId": 4,
             "nReturned": 2511,
-            "executionTimeMillisEstimate": 2,
+            "executionTimeMillisEstimate": 0,
             "opens": 2511,
             "closes": 1,
             "saveState": 3,
@@ -414,7 +414,7 @@
     }
    },
    "nReturned": 117,
-   "executionTimeMillisEstimate": 3
+   "executionTimeMillisEstimate": 4
   },
   {
    "$lookup": {
@@ -1338,7 +1338,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798834505,
+    "t": 1798838785,
     "i": 1
    }
   },
@@ -1354,7 +1354,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798834505,
+   "t": 1798838785,
    "i": 1
   }
  }

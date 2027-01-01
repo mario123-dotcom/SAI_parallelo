@@ -1,4 +1,4 @@
-OP2 - senza vincoli e indici: 221395 db hits, 1911 righe, mediana 63.5 ms (min 60.2, max 75.6)
+OP2 - senza vincoli e indici: 221395 db hits, 1911 righe, mediana 59.9 ms (min 57.8, max 71.0)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           1          0  giocatore, nazionalita, nascita, luogo_nascita, minuti, carriera

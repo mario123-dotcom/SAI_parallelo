@@ -1,555 +1,84 @@
 {
- "livelli": [
+ "explainVersion": "1",
+ "stages": [
   {
-   "explainVersion": "1",
-   "queryPlanner": {
-    "namespace": "dms_giovani.allenatori_giocatore",
-    "parsedQuery": {
-     "nome": {
-      "$in": [
-       "Domenico Berardi",
-       "Harry Kane"
-      ]
-     }
-    },
-    "indexFilterSet": false,
-    "queryHash": "31759BEF",
-    "planCacheShapeHash": "31759BEF",
-    "planCacheKey": "4C316E29",
-    "optimizationTimeMillis": 0,
-    "maxIndexedOrSolutionsReached": false,
-    "maxIndexedAndSolutionsReached": false,
-    "maxScansToExplodeReached": false,
-    "prunedSimilarIndexes": false,
-    "winningPlan": {
-     "isCached": false,
-     "stage": "FETCH",
-     "inputStage": {
-      "stage": "IXSCAN",
-      "keyPattern": {
+   "$cursor": {
+    "queryPlanner": {
+     "namespace": "dms_giovani.allenatori_giocatore",
+     "parsedQuery": {
+      "nome": {
+       "$eq": "Domenico Berardi"
+      }
+     },
+     "indexFilterSet": false,
+     "queryHash": "6E652A94",
+     "planCacheShapeHash": "6E652A94",
+     "planCacheKey": "B587D2BA",
+     "optimizationTimeMillis": 0,
+     "maxIndexedOrSolutionsReached": false,
+     "maxIndexedAndSolutionsReached": false,
+     "maxScansToExplodeReached": false,
+     "prunedSimilarIndexes": false,
+     "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+       "_id": 1,
+       "allenatori": 1,
        "nome": 1
       },
-      "indexName": "allenatori_nome",
-      "isMultiKey": false,
-      "multiKeyPaths": {
-       "nome": []
-      },
-      "isUnique": false,
-      "isSparse": false,
-      "isPartial": false,
-      "indexVersion": 2,
-      "direction": "forward",
-      "indexBounds": {
-       "nome": [
-        "[\"Domenico Berardi\", \"Domenico Berardi\"]",
-        "[\"Harry Kane\", \"Harry Kane\"]"
-       ]
-      }
-     }
-    },
-    "rejectedPlans": []
-   },
-   "executionStats": {
-    "executionSuccess": true,
-    "nReturned": 2,
-    "executionTimeMillis": 0,
-    "totalKeysExamined": 4,
-    "totalDocsExamined": 2,
-    "executionStages": {
-     "isCached": false,
-     "stage": "FETCH",
-     "nReturned": 2,
-     "executionTimeMillisEstimate": 0,
-     "works": 4,
-     "advanced": 2,
-     "needTime": 1,
-     "needYield": 0,
-     "saveState": 0,
-     "restoreState": 0,
-     "isEOF": 1,
-     "docsExamined": 2,
-     "alreadyHasObj": 0,
-     "inputStage": {
-      "stage": "IXSCAN",
-      "nReturned": 2,
-      "executionTimeMillisEstimate": 0,
-      "works": 4,
-      "advanced": 2,
-      "needTime": 1,
-      "needYield": 0,
-      "saveState": 0,
-      "restoreState": 0,
-      "isEOF": 1,
-      "keyPattern": {
-       "nome": 1
-      },
-      "indexName": "allenatori_nome",
-      "isMultiKey": false,
-      "multiKeyPaths": {
-       "nome": []
-      },
-      "isUnique": false,
-      "isSparse": false,
-      "isPartial": false,
-      "indexVersion": 2,
-      "direction": "forward",
-      "indexBounds": {
-       "nome": [
-        "[\"Domenico Berardi\", \"Domenico Berardi\"]",
-        "[\"Harry Kane\", \"Harry Kane\"]"
-       ]
-      },
-      "keysExamined": 4,
-      "seeks": 2,
-      "dupsTested": 0,
-      "dupsDropped": 0
-     }
-    }
-   },
-   "queryShapeHash": "4A59D3F2F2C4D52C7717CC3A8522D5FEA262000C95F57359125802E7ACC8FF59",
-   "command": {
-    "find": "allenatori_giocatore",
-    "filter": {
-     "nome": {
-      "$in": [
-       "Domenico Berardi",
-       "Harry Kane"
-      ]
-     }
-    },
-    "$db": "dms_giovani"
-   },
-   "serverInfo": {
-    "host": "armann",
-    "port": 27017,
-    "version": "8.0.38",
-    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
-   },
-   "serverParameters": {
-    "internalQueryFacetBufferSizeBytes": 104857600,
-    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
-    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
-    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
-    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
-    "internalQueryProhibitBlockingMergeOnMongoS": 0,
-    "internalQueryMaxAddToSetBytes": 104857600,
-    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
-    "internalQueryFrameworkControl": "trySbeRestricted",
-    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
-   },
-   "ok": 1,
-   "$clusterTime": {
-    "clusterTime": {
-     "$timestamp": {
-      "t": 1798834513,
-      "i": 2
-     }
-    },
-    "signature": {
-     "hash": {
-      "$binary": {
-       "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
-       "subType": "00"
-      }
-     },
-     "keyId": 0
-    }
-   },
-   "operationTime": {
-    "$timestamp": {
-     "t": 1798834513,
-     "i": 2
-    }
-   }
-  },
-  {
-   "explainVersion": "1",
-   "queryPlanner": {
-    "namespace": "dms_giovani.allenatori_giocatore",
-    "parsedQuery": {
-     "allenatori": {
-      "$in": [
-       107,
-       625
-      ]
-     }
-    },
-    "indexFilterSet": false,
-    "queryHash": "11C2996A",
-    "planCacheShapeHash": "11C2996A",
-    "planCacheKey": "9422B108",
-    "optimizationTimeMillis": 0,
-    "maxIndexedOrSolutionsReached": false,
-    "maxIndexedAndSolutionsReached": false,
-    "maxScansToExplodeReached": false,
-    "prunedSimilarIndexes": false,
-    "winningPlan": {
-     "isCached": false,
-     "stage": "FETCH",
-     "inputStage": {
-      "stage": "IXSCAN",
-      "keyPattern": {
-       "allenatori": 1
-      },
-      "indexName": "allenatori_id",
-      "isMultiKey": true,
-      "multiKeyPaths": {
-       "allenatori": [
-        "allenatori"
-       ]
-      },
-      "isUnique": false,
-      "isSparse": false,
-      "isPartial": false,
-      "indexVersion": 2,
-      "direction": "forward",
-      "indexBounds": {
-       "allenatori": [
-        "[107, 107]",
-        "[625, 625]"
-       ]
-      }
-     }
-    },
-    "rejectedPlans": []
-   },
-   "executionStats": {
-    "executionSuccess": true,
-    "nReturned": 101,
-    "executionTimeMillis": 0,
-    "totalKeysExamined": 105,
-    "totalDocsExamined": 101,
-    "executionStages": {
-     "isCached": false,
-     "stage": "FETCH",
-     "nReturned": 101,
-     "executionTimeMillisEstimate": 0,
-     "works": 105,
-     "advanced": 101,
-     "needTime": 3,
-     "needYield": 0,
-     "saveState": 0,
-     "restoreState": 0,
-     "isEOF": 1,
-     "docsExamined": 101,
-     "alreadyHasObj": 0,
-     "inputStage": {
-      "stage": "IXSCAN",
-      "nReturned": 101,
-      "executionTimeMillisEstimate": 0,
-      "works": 105,
-      "advanced": 101,
-      "needTime": 3,
-      "needYield": 0,
-      "saveState": 0,
-      "restoreState": 0,
-      "isEOF": 1,
-      "keyPattern": {
-       "allenatori": 1
-      },
-      "indexName": "allenatori_id",
-      "isMultiKey": true,
-      "multiKeyPaths": {
-       "allenatori": [
-        "allenatori"
-       ]
-      },
-      "isUnique": false,
-      "isSparse": false,
-      "isPartial": false,
-      "indexVersion": 2,
-      "direction": "forward",
-      "indexBounds": {
-       "allenatori": [
-        "[107, 107]",
-        "[625, 625]"
-       ]
-      },
-      "keysExamined": 105,
-      "seeks": 2,
-      "dupsTested": 103,
-      "dupsDropped": 2
-     }
-    }
-   },
-   "queryShapeHash": "D06025AE2D527DA63AD490D86951A81E6D2B2DFDAC301F1128C65D8884853842",
-   "command": {
-    "find": "allenatori_giocatore",
-    "filter": {
-     "allenatori": {
-      "$in": [
-       107,
-       625
-      ]
-     }
-    },
-    "$db": "dms_giovani"
-   },
-   "serverInfo": {
-    "host": "armann",
-    "port": 27017,
-    "version": "8.0.38",
-    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
-   },
-   "serverParameters": {
-    "internalQueryFacetBufferSizeBytes": 104857600,
-    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
-    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
-    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
-    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
-    "internalQueryProhibitBlockingMergeOnMongoS": 0,
-    "internalQueryMaxAddToSetBytes": 104857600,
-    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
-    "internalQueryFrameworkControl": "trySbeRestricted",
-    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
-   },
-   "ok": 1,
-   "$clusterTime": {
-    "clusterTime": {
-     "$timestamp": {
-      "t": 1798834513,
-      "i": 2
-     }
-    },
-    "signature": {
-     "hash": {
-      "$binary": {
-       "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
-       "subType": "00"
-      }
-     },
-     "keyId": 0
-    }
-   },
-   "operationTime": {
-    "$timestamp": {
-     "t": 1798834513,
-     "i": 2
-    }
-   }
-  },
-  {
-   "explainVersion": "1",
-   "queryPlanner": {
-    "namespace": "dms_giovani.coaches",
-    "parsedQuery": {
-     "_id": {
-      "$in": [
-       81,
-       107
-      ]
-     }
-    },
-    "indexFilterSet": false,
-    "queryHash": "388DC392",
-    "planCacheShapeHash": "388DC392",
-    "planCacheKey": "565628F1",
-    "optimizationTimeMillis": 0,
-    "maxIndexedOrSolutionsReached": false,
-    "maxIndexedAndSolutionsReached": false,
-    "maxScansToExplodeReached": false,
-    "prunedSimilarIndexes": false,
-    "winningPlan": {
-     "isCached": false,
-     "stage": "FETCH",
-     "inputStage": {
-      "stage": "IXSCAN",
-      "keyPattern": {
-       "_id": 1
-      },
-      "indexName": "_id_",
-      "isMultiKey": false,
-      "isUnique": true,
-      "isSparse": false,
-      "isPartial": false,
-      "indexVersion": 2,
-      "direction": "forward",
-      "indexBounds": {
-       "_id": [
-        "[81, 81]",
-        "[107, 107]"
-       ]
-      }
-     }
-    },
-    "rejectedPlans": []
-   },
-   "executionStats": {
-    "executionSuccess": true,
-    "nReturned": 2,
-    "executionTimeMillis": 0,
-    "totalKeysExamined": 4,
-    "totalDocsExamined": 2,
-    "executionStages": {
-     "isCached": false,
-     "stage": "FETCH",
-     "nReturned": 2,
-     "executionTimeMillisEstimate": 0,
-     "works": 4,
-     "advanced": 2,
-     "needTime": 1,
-     "needYield": 0,
-     "saveState": 0,
-     "restoreState": 0,
-     "isEOF": 1,
-     "docsExamined": 2,
-     "alreadyHasObj": 0,
-     "inputStage": {
-      "stage": "IXSCAN",
-      "nReturned": 2,
-      "executionTimeMillisEstimate": 0,
-      "works": 4,
-      "advanced": 2,
-      "needTime": 1,
-      "needYield": 0,
-      "saveState": 0,
-      "restoreState": 0,
-      "isEOF": 1,
-      "keyPattern": {
-       "_id": 1
-      },
-      "indexName": "_id_",
-      "isMultiKey": false,
-      "isUnique": true,
-      "isSparse": false,
-      "isPartial": false,
-      "indexVersion": 2,
-      "direction": "forward",
-      "indexBounds": {
-       "_id": [
-        "[81, 81]",
-        "[107, 107]"
-       ]
-      },
-      "keysExamined": 4,
-      "seeks": 2,
-      "dupsTested": 0,
-      "dupsDropped": 0
-     }
-    }
-   },
-   "queryShapeHash": "4F47C56478E3553114DDD1555452D87B3D1660FC1A82F2664AB4DC8E3CD221B3",
-   "command": {
-    "find": "coaches",
-    "filter": {
-     "_id": {
-      "$in": [
-       107,
-       81
-      ]
-     }
-    },
-    "$db": "dms_giovani"
-   },
-   "serverInfo": {
-    "host": "armann",
-    "port": 27017,
-    "version": "8.0.38",
-    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
-   },
-   "serverParameters": {
-    "internalQueryFacetBufferSizeBytes": 104857600,
-    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
-    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
-    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
-    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
-    "internalQueryProhibitBlockingMergeOnMongoS": 0,
-    "internalQueryMaxAddToSetBytes": 104857600,
-    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
-    "internalQueryFrameworkControl": "trySbeRestricted",
-    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
-   },
-   "ok": 1,
-   "$clusterTime": {
-    "clusterTime": {
-     "$timestamp": {
-      "t": 1798834513,
-      "i": 2
-     }
-    },
-    "signature": {
-     "hash": {
-      "$binary": {
-       "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
-       "subType": "00"
-      }
-     },
-     "keyId": 0
-    }
-   },
-   "operationTime": {
-    "$timestamp": {
-     "t": 1798834513,
-     "i": 2
-    }
-   }
-  }
- ],
- "graphLookup": {
-  "explainVersion": "1",
-  "stages": [
-   {
-    "$cursor": {
-     "queryPlanner": {
-      "namespace": "dms_giovani.allenatori_giocatore",
-      "parsedQuery": {
-       "nome": {
-        "$eq": "Domenico Berardi"
-       }
-      },
-      "indexFilterSet": false,
-      "queryHash": "6E652A94",
-      "planCacheShapeHash": "6E652A94",
-      "planCacheKey": "B587D2BA",
-      "optimizationTimeMillis": 0,
-      "maxIndexedOrSolutionsReached": false,
-      "maxIndexedAndSolutionsReached": false,
-      "maxScansToExplodeReached": false,
-      "prunedSimilarIndexes": false,
-      "winningPlan": {
-       "isCached": false,
-       "stage": "PROJECTION_SIMPLE",
-       "transformBy": {
-        "_id": 1,
-        "allenatori": 1,
-        "nome": 1
-       },
+      "inputStage": {
+       "stage": "FETCH",
        "inputStage": {
-        "stage": "FETCH",
-        "inputStage": {
-         "stage": "IXSCAN",
-         "keyPattern": {
-          "nome": 1
-         },
-         "indexName": "allenatori_nome",
-         "isMultiKey": false,
-         "multiKeyPaths": {
-          "nome": []
-         },
-         "isUnique": false,
-         "isSparse": false,
-         "isPartial": false,
-         "indexVersion": 2,
-         "direction": "forward",
-         "indexBounds": {
-          "nome": [
-           "[\"Domenico Berardi\", \"Domenico Berardi\"]"
-          ]
-         }
+        "stage": "IXSCAN",
+        "keyPattern": {
+         "nome": 1
+        },
+        "indexName": "allenatori_nome",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+         "nome": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+         "nome": [
+          "[\"Domenico Berardi\", \"Domenico Berardi\"]"
+         ]
         }
        }
-      },
-      "rejectedPlans": []
+      }
      },
-     "executionStats": {
-      "executionSuccess": true,
+     "rejectedPlans": []
+    },
+    "executionStats": {
+     "executionSuccess": true,
+     "nReturned": 1,
+     "executionTimeMillis": 5,
+     "totalKeysExamined": 1,
+     "totalDocsExamined": 1,
+     "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
       "nReturned": 1,
-      "executionTimeMillis": 5,
-      "totalKeysExamined": 1,
-      "totalDocsExamined": 1,
-      "executionStages": {
-       "isCached": false,
-       "stage": "PROJECTION_SIMPLE",
+      "executionTimeMillisEstimate": 0,
+      "works": 2,
+      "advanced": 1,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 1,
+      "restoreState": 1,
+      "isEOF": 1,
+      "transformBy": {
+       "_id": 1,
+       "allenatori": 1,
+       "nome": 1
+      },
+      "inputStage": {
+       "stage": "FETCH",
        "nReturned": 1,
        "executionTimeMillisEstimate": 0,
        "works": 2,
@@ -559,13 +88,10 @@
        "saveState": 1,
        "restoreState": 1,
        "isEOF": 1,
-       "transformBy": {
-        "_id": 1,
-        "allenatori": 1,
-        "nome": 1
-       },
+       "docsExamined": 1,
+       "alreadyHasObj": 0,
        "inputStage": {
-        "stage": "FETCH",
+        "stage": "IXSCAN",
         "nReturned": 1,
         "executionTimeMillisEstimate": 0,
         "works": 2,
@@ -575,98 +101,405 @@
         "saveState": 1,
         "restoreState": 1,
         "isEOF": 1,
-        "docsExamined": 1,
-        "alreadyHasObj": 0,
-        "inputStage": {
-         "stage": "IXSCAN",
-         "nReturned": 1,
-         "executionTimeMillisEstimate": 0,
-         "works": 2,
-         "advanced": 1,
-         "needTime": 0,
-         "needYield": 0,
-         "saveState": 1,
-         "restoreState": 1,
-         "isEOF": 1,
-         "keyPattern": {
-          "nome": 1
-         },
-         "indexName": "allenatori_nome",
-         "isMultiKey": false,
-         "multiKeyPaths": {
-          "nome": []
-         },
-         "isUnique": false,
-         "isSparse": false,
-         "isPartial": false,
-         "indexVersion": 2,
-         "direction": "forward",
-         "indexBounds": {
-          "nome": [
-           "[\"Domenico Berardi\", \"Domenico Berardi\"]"
-          ]
-         },
-         "keysExamined": 1,
-         "seeks": 1,
-         "dupsTested": 0,
-         "dupsDropped": 0
-        }
+        "keyPattern": {
+         "nome": 1
+        },
+        "indexName": "allenatori_nome",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+         "nome": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+         "nome": [
+          "[\"Domenico Berardi\", \"Domenico Berardi\"]"
+         ]
+        },
+        "keysExamined": 1,
+        "seeks": 1,
+        "dupsTested": 0,
+        "dupsDropped": 0
        }
       }
      }
+    }
+   },
+   "nReturned": 1,
+   "executionTimeMillisEstimate": 0
+  },
+  {
+   "$graphLookup": {
+    "from": "allenatori_giocatore",
+    "as": "rete",
+    "connectToField": "allenatori",
+    "connectFromField": "allenatori",
+    "startWith": "$allenatori",
+    "depthField": "passo",
+    "maxDepth": 4
+   },
+   "nReturned": 1,
+   "executionTimeMillisEstimate": 3
+  },
+  {
+   "$set": {
+    "arrivo": {
+     "$first": [
+      {
+       "$filter": {
+        "input": "$rete",
+        "as": "this",
+        "cond": {
+         "$eq": [
+          "$$this.nome",
+          {
+           "$const": "Harry Kane"
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   },
+   "nReturned": 1,
+   "executionTimeMillisEstimate": 3
+  },
+  {
+   "$match": {
+    "arrivo": {
+     "$exists": true
+    }
+   },
+   "nReturned": 1,
+   "executionTimeMillisEstimate": 3
+  },
+  {
+   "$project": {
+    "_id": true,
+    "giocatori": {
+     "$concatArrays": [
+      [
+       {
+        "_id": "$_id",
+        "nome": "$nome",
+        "allenatori": "$allenatori"
+       }
+      ],
+      {
+       "$reduce": {
+        "input": {
+         "$reverseArray": [
+          {
+           "$range": [
+            {
+             "$const": 0
+            },
+            "$arrivo.passo"
+           ]
+          }
+         ]
+        },
+        "initialValue": [
+         "$arrivo"
+        ],
+        "in": {
+         "$concatArrays": [
+          [
+           {
+            "$first": [
+             {
+              "$filter": {
+               "input": "$rete",
+               "as": "g",
+               "cond": {
+                "$and": [
+                 {
+                  "$eq": [
+                   "$$g.passo",
+                   "$$this"
+                  ]
+                 },
+                 {
+                  "$ne": [
+                   {
+                    "$setIntersection": [
+                     "$$g.allenatori",
+                     {
+                      "$first": [
+                       "$$value.allenatori"
+                      ]
+                     }
+                    ]
+                   },
+                   {
+                    "$const": []
+                   }
+                  ]
+                 }
+                ]
+               }
+              }
+             }
+            ]
+           }
+          ],
+          "$$value"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   },
+   "nReturned": 1,
+   "executionTimeMillisEstimate": 3
+  },
+  {
+   "$set": {
+    "guide": {
+     "$map": {
+      "input": {
+       "$range": [
+        {
+         "$const": 1
+        },
+        {
+         "$size": [
+          "$giocatori"
+         ]
+        }
+       ]
+      },
+      "as": "i",
+      "in": {
+       "$min": [
+        {
+         "$setIntersection": [
+          {
+           "$getField": {
+            "field": {
+             "$const": "allenatori"
+            },
+            "input": {
+             "$arrayElemAt": [
+              "$giocatori",
+              {
+               "$subtract": [
+                "$$i",
+                {
+                 "$const": 1
+                }
+               ]
+              }
+             ]
+            }
+           }
+          },
+          {
+           "$getField": {
+            "field": {
+             "$const": "allenatori"
+            },
+            "input": {
+             "$arrayElemAt": [
+              "$giocatori",
+              "$$i"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   "nReturned": 1,
+   "executionTimeMillisEstimate": 3
+  },
+  {
+   "$lookup": {
+    "from": "coaches",
+    "as": "nomi",
+    "localField": "guide",
+    "foreignField": "_id",
+    "let": {},
+    "pipeline": [
+     {
+      "$project": {
+       "name": 1
+      }
+     }
+    ]
+   },
+   "totalDocsExamined": 2,
+   "totalKeysExamined": 4,
+   "collectionScans": 0,
+   "indexesUsed": [
+    "_id_"
+   ],
+   "nReturned": 1,
+   "executionTimeMillisEstimate": 5
+  },
+  {
+   "$set": {
+    "passi": {
+     "$reduce": {
+      "input": {
+       "$range": [
+        {
+         "$const": 0
+        },
+        {
+         "$size": [
+          "$guide"
+         ]
+        }
+       ]
+      },
+      "initialValue": [
+       {
+        "$first": [
+         "$giocatori"
+        ]
+       }
+      ],
+      "in": {
+       "$concatArrays": [
+        "$$value",
+        {
+         "$map": {
+          "input": {
+           "$filter": {
+            "input": "$nomi",
+            "as": "c",
+            "cond": {
+             "$eq": [
+              "$$c._id",
+              {
+               "$arrayElemAt": [
+                "$guide",
+                "$$this"
+               ]
+              }
+             ]
+            }
+           }
+          },
+          "as": "this",
+          "in": {
+           "_id": "$$this._id",
+           "nome": "$$this.name"
+          }
+         }
+        },
+        [
+         {
+          "$arrayElemAt": [
+           "$giocatori",
+           {
+            "$add": [
+             "$$this",
+             {
+              "$const": 1
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       ]
+      }
+     }
+    }
+   },
+   "nReturned": 1,
+   "executionTimeMillisEstimate": 5
+  },
+  {
+   "$project": {
+    "allenatori": {
+     "$size": [
+      "$guide"
+     ]
     },
-    "nReturned": 1,
-    "executionTimeMillisEstimate": 0
+    "catena": "$passi.nome",
+    "ids": "$passi._id",
+    "_id": false
+   },
+   "nReturned": 1,
+   "executionTimeMillisEstimate": 5
+  }
+ ],
+ "queryShapeHash": "668A98A4DE490334A21649441D89F5B740E90B81317B4F106FD2447852B601B2",
+ "serverInfo": {
+  "host": "armann",
+  "port": 27017,
+  "version": "8.0.38",
+  "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+ },
+ "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+  "internalQueryFrameworkControl": "trySbeRestricted",
+  "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+ },
+ "command": {
+  "aggregate": "allenatori_giocatore",
+  "pipeline": [
+   {
+    "$match": {
+     "nome": "Domenico Berardi"
+    }
    },
    {
     "$graphLookup": {
      "from": "allenatori_giocatore",
-     "as": "rete",
-     "connectToField": "allenatori",
-     "connectFromField": "allenatori",
      "startWith": "$allenatori",
-     "depthField": "passo",
-     "maxDepth": 4
-    },
-    "nReturned": 1,
-    "executionTimeMillisEstimate": 3
+     "connectFromField": "allenatori",
+     "connectToField": "allenatori",
+     "as": "rete",
+     "maxDepth": 4,
+     "depthField": "passo"
+    }
    },
    {
     "$set": {
      "arrivo": {
-      "$first": [
-       {
-        "$filter": {
-         "input": "$rete",
-         "as": "this",
-         "cond": {
-          "$eq": [
-           "$$this.nome",
-           {
-            "$const": "Harry Kane"
-           }
-          ]
-         }
+      "$first": {
+       "$filter": {
+        "input": "$rete",
+        "cond": {
+         "$eq": [
+          "$$this.nome",
+          "Harry Kane"
+         ]
         }
        }
-      ]
+      }
      }
-    },
-    "nReturned": 1,
-    "executionTimeMillisEstimate": 3
+    }
    },
    {
     "$match": {
      "arrivo": {
       "$exists": true
      }
-    },
-    "nReturned": 1,
-    "executionTimeMillisEstimate": 3
+    }
    },
    {
     "$project": {
-     "_id": true,
      "giocatori": {
       "$concatArrays": [
        [
@@ -679,16 +512,12 @@
        {
         "$reduce": {
          "input": {
-          "$reverseArray": [
-           {
-            "$range": [
-             {
-              "$const": 0
-             },
-             "$arrivo.passo"
-            ]
-           }
-          ]
+          "$reverseArray": {
+           "$range": [
+            0,
+            "$arrivo.passo"
+           ]
+          }
          },
          "initialValue": [
           "$arrivo"
@@ -697,41 +526,35 @@
           "$concatArrays": [
            [
             {
-             "$first": [
-              {
-               "$filter": {
-                "input": "$rete",
-                "as": "g",
-                "cond": {
-                 "$and": [
-                  {
-                   "$eq": [
-                    "$$g.passo",
-                    "$$this"
-                   ]
-                  },
-                  {
-                   "$ne": [
-                    {
-                     "$setIntersection": [
-                      "$$g.allenatori",
-                      {
-                       "$first": [
-                        "$$value.allenatori"
-                       ]
-                      }
-                     ]
-                    },
-                    {
-                     "$const": []
-                    }
-                   ]
-                  }
-                 ]
-                }
+             "$first": {
+              "$filter": {
+               "input": "$rete",
+               "as": "g",
+               "cond": {
+                "$and": [
+                 {
+                  "$eq": [
+                   "$$g.passo",
+                   "$$this"
+                  ]
+                 },
+                 {
+                  "$ne": [
+                   {
+                    "$setIntersection": [
+                     "$$g.allenatori",
+                     {
+                      "$first": "$$value.allenatori"
+                     }
+                    ]
+                   },
+                   []
+                  ]
+                 }
+                ]
                }
               }
-             ]
+             }
             }
            ],
            "$$value"
@@ -741,9 +564,7 @@
        }
       ]
      }
-    },
-    "nReturned": 1,
-    "executionTimeMillisEstimate": 3
+    }
    },
    {
     "$set": {
@@ -751,71 +572,56 @@
       "$map": {
        "input": {
         "$range": [
+         1,
          {
-          "$const": 1
-         },
-         {
-          "$size": [
-           "$giocatori"
-          ]
+          "$size": "$giocatori"
          }
         ]
        },
        "as": "i",
        "in": {
-        "$min": [
-         {
-          "$setIntersection": [
-           {
-            "$getField": {
-             "field": {
-              "$const": "allenatori"
-             },
-             "input": {
-              "$arrayElemAt": [
-               "$giocatori",
-               {
-                "$subtract": [
-                 "$$i",
-                 {
-                  "$const": 1
-                 }
-                ]
-               }
-              ]
-             }
-            }
-           },
-           {
-            "$getField": {
-             "field": {
-              "$const": "allenatori"
-             },
-             "input": {
-              "$arrayElemAt": [
-               "$giocatori",
-               "$$i"
-              ]
-             }
+        "$min": {
+         "$setIntersection": [
+          {
+           "$getField": {
+            "field": "allenatori",
+            "input": {
+             "$arrayElemAt": [
+              "$giocatori",
+              {
+               "$subtract": [
+                "$$i",
+                1
+               ]
+              }
+             ]
             }
            }
-          ]
-         }
-        ]
+          },
+          {
+           "$getField": {
+            "field": "allenatori",
+            "input": {
+             "$arrayElemAt": [
+              "$giocatori",
+              "$$i"
+             ]
+            }
+           }
+          }
+         ]
+        }
        }
       }
      }
-    },
-    "nReturned": 1,
-    "executionTimeMillisEstimate": 3
+    }
    },
    {
     "$lookup": {
      "from": "coaches",
-     "as": "nomi",
      "localField": "guide",
      "foreignField": "_id",
-     "let": {},
+     "as": "nomi",
      "pipeline": [
       {
        "$project": {
@@ -823,15 +629,7 @@
        }
       }
      ]
-    },
-    "totalDocsExamined": 2,
-    "totalKeysExamined": 4,
-    "collectionScans": 0,
-    "indexesUsed": [
-     "_id_"
-    ],
-    "nReturned": 1,
-    "executionTimeMillisEstimate": 5
+    }
    },
    {
     "$set": {
@@ -839,21 +637,15 @@
       "$reduce": {
        "input": {
         "$range": [
+         0,
          {
-          "$const": 0
-         },
-         {
-          "$size": [
-           "$guide"
-          ]
+          "$size": "$guide"
          }
         ]
        },
        "initialValue": [
         {
-         "$first": [
-          "$giocatori"
-         ]
+         "$first": "$giocatori"
         }
        ],
        "in": {
@@ -878,7 +670,6 @@
              }
             }
            },
-           "as": "this",
            "in": {
             "_id": "$$this._id",
             "nome": "$$this.name"
@@ -892,9 +683,7 @@
             {
              "$add": [
               "$$this",
-              {
-               "$const": 1
-              }
+              1
              ]
             }
            ]
@@ -904,321 +693,44 @@
        }
       }
      }
-    },
-    "nReturned": 1,
-    "executionTimeMillisEstimate": 5
+    }
    },
    {
     "$project": {
+     "_id": 0,
      "allenatori": {
-      "$size": [
-       "$guide"
-      ]
+      "$size": "$guide"
      },
      "catena": "$passi.nome",
-     "ids": "$passi._id",
-     "_id": false
-    },
-    "nReturned": 1,
-    "executionTimeMillisEstimate": 5
+     "ids": "$passi._id"
+    }
    }
   ],
-  "queryShapeHash": "668A98A4DE490334A21649441D89F5B740E90B81317B4F106FD2447852B601B2",
-  "serverInfo": {
-   "host": "armann",
-   "port": 27017,
-   "version": "8.0.38",
-   "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
-  },
-  "serverParameters": {
-   "internalQueryFacetBufferSizeBytes": 104857600,
-   "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
-   "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
-   "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
-   "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
-   "internalQueryProhibitBlockingMergeOnMongoS": 0,
-   "internalQueryMaxAddToSetBytes": 104857600,
-   "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
-   "internalQueryFrameworkControl": "trySbeRestricted",
-   "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
-  },
-  "command": {
-   "aggregate": "allenatori_giocatore",
-   "pipeline": [
-    {
-     "$match": {
-      "nome": "Domenico Berardi"
-     }
-    },
-    {
-     "$graphLookup": {
-      "from": "allenatori_giocatore",
-      "startWith": "$allenatori",
-      "connectFromField": "allenatori",
-      "connectToField": "allenatori",
-      "as": "rete",
-      "maxDepth": 4,
-      "depthField": "passo"
-     }
-    },
-    {
-     "$set": {
-      "arrivo": {
-       "$first": {
-        "$filter": {
-         "input": "$rete",
-         "cond": {
-          "$eq": [
-           "$$this.nome",
-           "Harry Kane"
-          ]
-         }
-        }
-       }
-      }
-     }
-    },
-    {
-     "$match": {
-      "arrivo": {
-       "$exists": true
-      }
-     }
-    },
-    {
-     "$project": {
-      "giocatori": {
-       "$concatArrays": [
-        [
-         {
-          "_id": "$_id",
-          "nome": "$nome",
-          "allenatori": "$allenatori"
-         }
-        ],
-        {
-         "$reduce": {
-          "input": {
-           "$reverseArray": {
-            "$range": [
-             0,
-             "$arrivo.passo"
-            ]
-           }
-          },
-          "initialValue": [
-           "$arrivo"
-          ],
-          "in": {
-           "$concatArrays": [
-            [
-             {
-              "$first": {
-               "$filter": {
-                "input": "$rete",
-                "as": "g",
-                "cond": {
-                 "$and": [
-                  {
-                   "$eq": [
-                    "$$g.passo",
-                    "$$this"
-                   ]
-                  },
-                  {
-                   "$ne": [
-                    {
-                     "$setIntersection": [
-                      "$$g.allenatori",
-                      {
-                       "$first": "$$value.allenatori"
-                      }
-                     ]
-                    },
-                    []
-                   ]
-                  }
-                 ]
-                }
-               }
-              }
-             }
-            ],
-            "$$value"
-           ]
-          }
-         }
-        }
-       ]
-      }
-     }
-    },
-    {
-     "$set": {
-      "guide": {
-       "$map": {
-        "input": {
-         "$range": [
-          1,
-          {
-           "$size": "$giocatori"
-          }
-         ]
-        },
-        "as": "i",
-        "in": {
-         "$min": {
-          "$setIntersection": [
-           {
-            "$getField": {
-             "field": "allenatori",
-             "input": {
-              "$arrayElemAt": [
-               "$giocatori",
-               {
-                "$subtract": [
-                 "$$i",
-                 1
-                ]
-               }
-              ]
-             }
-            }
-           },
-           {
-            "$getField": {
-             "field": "allenatori",
-             "input": {
-              "$arrayElemAt": [
-               "$giocatori",
-               "$$i"
-              ]
-             }
-            }
-           }
-          ]
-         }
-        }
-       }
-      }
-     }
-    },
-    {
-     "$lookup": {
-      "from": "coaches",
-      "localField": "guide",
-      "foreignField": "_id",
-      "as": "nomi",
-      "pipeline": [
-       {
-        "$project": {
-         "name": 1
-        }
-       }
-      ]
-     }
-    },
-    {
-     "$set": {
-      "passi": {
-       "$reduce": {
-        "input": {
-         "$range": [
-          0,
-          {
-           "$size": "$guide"
-          }
-         ]
-        },
-        "initialValue": [
-         {
-          "$first": "$giocatori"
-         }
-        ],
-        "in": {
-         "$concatArrays": [
-          "$$value",
-          {
-           "$map": {
-            "input": {
-             "$filter": {
-              "input": "$nomi",
-              "as": "c",
-              "cond": {
-               "$eq": [
-                "$$c._id",
-                {
-                 "$arrayElemAt": [
-                  "$guide",
-                  "$$this"
-                 ]
-                }
-               ]
-              }
-             }
-            },
-            "in": {
-             "_id": "$$this._id",
-             "nome": "$$this.name"
-            }
-           }
-          },
-          [
-           {
-            "$arrayElemAt": [
-             "$giocatori",
-             {
-              "$add": [
-               "$$this",
-               1
-              ]
-             }
-            ]
-           }
-          ]
-         ]
-        }
-       }
-      }
-     }
-    },
-    {
-     "$project": {
-      "_id": 0,
-      "allenatori": {
-       "$size": "$guide"
-      },
-      "catena": "$passi.nome",
-      "ids": "$passi._id"
-     }
-    }
-   ],
-   "cursor": {},
-   "$db": "dms_giovani"
-  },
-  "ok": 1,
-  "$clusterTime": {
-   "clusterTime": {
-    "$timestamp": {
-     "t": 1798834513,
-     "i": 2
-    }
-   },
-   "signature": {
-    "hash": {
-     "$binary": {
-      "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
-      "subType": "00"
-     }
-    },
-    "keyId": 0
-   }
-  },
-  "operationTime": {
+  "cursor": {},
+  "$db": "dms_giovani"
+ },
+ "ok": 1,
+ "$clusterTime": {
+  "clusterTime": {
    "$timestamp": {
-    "t": 1798834513,
+    "t": 1798838796,
     "i": 2
    }
+  },
+  "signature": {
+   "hash": {
+    "$binary": {
+     "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+     "subType": "00"
+    }
+   },
+   "keyId": 0
+  }
+ },
+ "operationTime": {
+  "$timestamp": {
+   "t": 1798838796,
+   "i": 2
   }
  }
 }

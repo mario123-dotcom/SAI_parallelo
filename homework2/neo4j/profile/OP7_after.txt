@@ -1,8 +1,8 @@
-OP7 - con tutti i vincoli e gli indici: 194355 db hits, 2 righe, mediana 33.2 ms (min 31.8, max 39.9)
+OP7 - con tutti i vincoli e gli indici: 194355 db hits, 2 righe, mediana 31.9 ms (min 30.2, max 40.0)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  campionato, tiri, dai_e_vai, quota, primi
-  Projection                                             2          0  round((anon_34 * $autodouble_10) / anon_36, $autoint_11) AS quota, anon_35[..$autoint_12] AS primi
+  Projection                                             2          0  round((anon_94 * $autodouble_10) / anon_95, $autoint_11) AS quota, anon_96[..$autoint_12] AS primi
     Sort                                                 2          0  campionato DESC
       EagerAggregation                                   2        148  CASE g.nazionalita
   WHEN $autostring_7 THEN $autostring_8

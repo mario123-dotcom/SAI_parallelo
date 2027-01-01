@@ -1,21 +1,20 @@
 # Lavoro e tempi di MongoDB e Neo4j
 
-data: 2027-01-01 21:36, sistema: Linux-7.0.0-56-generic-x86_64-with-glibc2.43, processore: , cpu: 16, python: 3.14.4, mongodb: 8.0.38, neo4j: 2026.11.0 community
+data: 2027-01-01 22:48, sistema: Linux-7.0.0-56-generic-x86_64-with-glibc2.43, processore: AMD Ryzen 7 8840HS w/ Radeon 780M Graphics, cpu: 16, python: 3.14.4, mongodb: 8.0.38, neo4j: 2026.11.0 community
 
 Mediana di 100 esecuzioni consecutive, dopo 100 a vuoto, misurata dal client Python. Tempi in ms, tra parentesi minimo e massimo.
 
 | OP | Documenti letti, indici HW1 | ms MongoDB, indici HW1 | Documenti letti, indici dedicati | ms MongoDB, indici dedicati | db hits Neo4j | ms Neo4j | Piu' veloce, con gli indici migliori |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| OP1 | 1 | 0.18 (0.16–1.43) | – | – | 379 | 0.83 (0.79–7.56) | MongoDB, 4.6x |
-| OP2 | 4.072 | 18.91 (17.88–29.75) | – | – | 211.010 | 59.48 (57.13–73.30) | MongoDB, 3.1x |
-| OP3 | 2.628 | 7.55 (7.40–10.80) | – | – | 15.030 | 4.80 (4.38–10.00) | Neo4j, 1.6x |
-| OP4 | 23.463 | 81.08 (80.49–93.72) | – | – | 1.212.534 | 197.98 (193.20–246.33) | MongoDB, 2.4x |
-| OP5 | 30.432 | 8.67 (7.98–11.70) | 33 | 1.90 (1.67–4.28) | 499 | 1.24 (1.12–2.30) | Neo4j, 1.5x |
-| OP7 | 3.864 | 16.60 (15.73–21.03) | – | – | 194.355 | 31.86 (30.15–39.65) | MongoDB, 1.9x |
-| OP8, una query (`$graphLookup`) | non riportati | 4.44 (4.35–4.98) | – | – | 158 | 0.40 (0.37–6.96) | Neo4j, 11.1x |
-| OP8, ricerca nell'applicazione | 105 | 0.71 (0.68–1.13) | – | – | 158 | 0.40 (0.37–6.96) | Neo4j, 1.8x |
-| OP9 | 7.138 | 12.47 (12.34–17.08) | 2.683 | 12.31 (12.20–15.57) | 8.515 | 2.38 (2.16–3.77) | Neo4j, 5.2x |
-| OP10 | 3.061 | 7.44 (7.37–8.61) | 1.729 | 7.26 (7.08–10.07) | 8.086 | 2.17 (2.03–3.48) | Neo4j, 3.3x |
+| OP1 | 1 | 0.15 (0.15–0.16) | – | – | 379 | 0.88 (0.74–6.91) | MongoDB, 5.9x |
+| OP2 | 4.072 | 18.12 (15.38–30.46) | – | – | 211.010 | 59.67 (56.38–79.58) | MongoDB, 3.3x |
+| OP3 | 2.628 | 7.47 (7.37–12.63) | – | – | 15.030 | 4.78 (4.38–9.84) | Neo4j, 1.6x |
+| OP4 | 23.463 | 82.17 (81.14–107.92) | – | – | 1.212.534 | 199.22 (194.84–221.03) | MongoDB, 2.4x |
+| OP5 | 30.432 | 8.69 (7.78–11.57) | 33 | 1.94 (1.70–3.11) | 499 | 1.41 (1.10–3.62) | Neo4j, 1.4x |
+| OP7 | 3.864 | 9.72 (9.56–14.05) | – | – | 194.355 | 31.64 (30.35–36.54) | MongoDB, 3.3x |
+| OP8 | non riportati | 4.43 (4.37–4.52) | – | – | 158 | 0.48 (0.43–7.16) | Neo4j, 9.2x |
+| OP9 | 7.138 | 12.46 (12.19–15.88) | 2.683 | 12.18 (11.95–15.91) | 8.515 | 2.36 (2.24–3.67) | Neo4j, 5.2x |
+| OP10 | 3.062 | 7.43 (7.13–10.01) | 1.729 | 7.25 (7.14–10.10) | 8.086 | 2.13 (2.02–3.60) | Neo4j, 3.4x |
 
 Documenti letti e db hits sono unita' diverse e non si confrontano tra loro: dicono quanto lavora ogni database, non chi lavora meno.
 I documenti letti comprendono quelli dei `$lookup` e, se un'operazione usa piu' query, sono la somma di tutte.

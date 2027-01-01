@@ -62,7 +62,7 @@ Termina con `Conteggi uguali a MongoDB`. Dura circa 4 minuti; il grafo occupa ci
 
 ### 3.3 Misure
 
-Un solo comando ripete tutto, in ordine, e si ferma al primo errore:
+Un solo comando ripete tutto, in ordine, e si ferma al primo errore. Dura circa 25 minuti:
 
 ```bash
 python3 homework2/misure/misura_tutto.py

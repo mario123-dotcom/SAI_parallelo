@@ -1,4 +1,4 @@
-OP4 - con tutti i vincoli e gli indici: 1212534 db hits, 5 righe, mediana 197.6 ms (min 193.7, max 222.0)
+OP4 - con tutti i vincoli e gli indici: 1212534 db hits, 5 righe, mediana 199.5 ms (min 194.9, max 221.7)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           5          0  giocatore, palloni

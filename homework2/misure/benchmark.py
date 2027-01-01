@@ -3,7 +3,7 @@
 Lavoro fatto e tempi di MongoDB e Neo4j, misurati nello stesso modo: stesso computer, stesso client (Python), stessa
 regola (e' in connessione.py, la stessa di profile/misura_indici.py).
 
-Le pipeline MongoDB si leggono dai file mongodb/OP*.js e le query da neo4j/queries/. OP1, OP2 e OP8 hanno anche una
+Le pipeline MongoDB si leggono dai file mongodb/OP*.js e le query da neo4j/queries/. OP1 e OP2 hanno anche una
 parte svolta dall'applicazione: qui e' riscritta in Python ed e' compresa nel tempo. OP5 e' una scrittura, riscritta in
 Python anche lei: alterna due valori, compreso il commit, e alla fine rimette quello originale. Prima di misurare, ogni risultato
 e' confrontato con il riferimento indipendente di test_equivalenza.py: se non coincide lo script si ferma.
@@ -30,13 +30,11 @@ from pymongo.monitoring import CommandListener
 from test_equivalenza import DA, HW2, JUVENTUS, ORDINE, PARTITA_OP5, QUI, RITORNO, ROMAGNOLI, controlla, riferimenti
 from connessione import MINUTI_OP5, REGOLA, MongoClient, apri_neo4j, cronometra, opzioni, query_di, risultato
 
-BERARDI, KANE = "Domenico Berardi", "Harry Kane"
 # indici dedicati alle nuove operazioni
 NOME, SQUADRA = ("players", "name", "hw2_nome"), ("teams", "wikidata_qid", "hw2_squadra_qid")
 PRESENZE = ("appearances", "player_id", "hw2_presenze_giocatore")
 DEDICATI = {"OP5": [PRESENZE], "OP9": [SQUADRA], "OP10": [NOME]}
 CON_INDICI = "MongoDB con indici dedicati"
-GRAPH_LOOKUP = "OP8 con $graphLookup"
 
 
 def leggi_pipeline(op, uri):
@@ -111,42 +109,6 @@ def mongo_op5(db):
     return lambda: correggi_op5(db, next(valori))
 
 
-def mongo_op8(db):
-    """La ricerca per livelli di OP8.js: dai due giocatori, finche' i due lati non hanno un allenatore in comune."""
-    def esegui():
-        estremi = {g["nome"]: g for g in db.allenatori_giocatore.find({"nome": {"$in": [BERARDI, KANE]}})}
-        lati = [{"giocatori": {g["_id"]: (g["nome"], None)}, "allenatori": dict.fromkeys(g["allenatori"], g["_id"]),
-                 "fronte": g["allenatori"]} for g in (estremi[BERARDI], estremi[KANE])]
-        allenatori = 1
-        while (comune := next((c for c in lati[0]["fronte"] if c in lati[1]["fronte"]), None)) is None:
-            lato, allenatori = min(lati, key=lambda x: len(x["fronte"])), allenatori + 1
-            if not lato["fronte"] or allenatori > 5:
-                return None
-            nuovi = []
-            for g in db.allenatori_giocatore.find({"allenatori": {"$in": lato["fronte"]}}):
-                if g["_id"] in lato["giocatori"]:
-                    continue
-                lato["giocatori"][g["_id"]] = g["nome"], next(c for c in g["allenatori"] if c in lato["fronte"])
-                for c in g["allenatori"]:
-                    if c not in lato["allenatori"]:
-                        lato["allenatori"][c] = g["_id"]
-                        nuovi.append(c)
-            lato["fronte"] = nuovi
-        meta = []
-        for lato in lati:
-            passi, c = [], comune
-            while c is not None:
-                pid = lato["allenatori"][c]
-                nome, c = lato["giocatori"][pid]
-                passi += [(pid, nome)] + ([(c, None)] if c is not None else [])
-            meta.append(passi)
-        passi = [*reversed(meta[0]), (comune, None), *meta[1]]
-        ids = [i for i, _ in passi]
-        nomi = {c["_id"]: c["name"] for c in db.coaches.find({"_id": {"$in": ids[1::2]}}, {"name": 1})}
-        return {"allenatori": allenatori, "catena": [nome or nomi[i] for i, nome in passi], "ids": ids}
-    return esegui
-
-
 def operazioni_mongo(db, pipeline):
     aggrega = lambda op: lambda: list(db[pipeline[op][0]].aggregate(pipeline[op][1], allowDiskUse=True))
 
@@ -154,8 +116,8 @@ def operazioni_mongo(db, pipeline):
         return [{"nazionalita": d["_id"]["naz"], "fascia": d["_id"]["fascia"], **{k: v for k, v in d.items() if k != "_id"}}
                 for d in aggrega("OP3")()]
 
-    return {"OP1": mongo_op1(db), "OP2": mongo_op2(db), "OP3": op3, "OP4": aggrega("OP4"), "OP5": mongo_op5(db), "OP7": aggrega("OP7"), "OP8": mongo_op8(db), "OP9": aggrega("OP9"),
-            "OP10": aggrega("OP10"), GRAPH_LOOKUP: aggrega("OP8")}
+    return {"OP1": mongo_op1(db), "OP2": mongo_op2(db), "OP3": op3, "OP4": aggrega("OP4"), "OP5": mongo_op5(db), "OP7": aggrega("OP7"), "OP8": aggrega("OP8"), "OP9": aggrega("OP9"),
+            "OP10": aggrega("OP10")}
 
 
 # campi di sessione e transazione, che explain non accetta
@@ -195,6 +157,13 @@ def documenti_letti(db, registro, f):
     return totale
 
 
+def processore():
+    """Modello del processore: su Linux platform non lo riporta, si legge da /proc/cpuinfo."""
+    info = Path("/proc/cpuinfo")
+    righe = info.read_text().splitlines() if info.exists() else []
+    return next((r.split(":", 1)[1].strip() for r in righe if r.startswith("model name")), platform.processor())
+
+
 def db_hits(piano):
     return piano.get("dbHits", 0) + sum(db_hits(p) for p in piano.get("children", []))
 
@@ -215,16 +184,8 @@ def rapporto(ambiente, risultati):
              "| OP | Documenti letti, indici HW1 | ms MongoDB, indici HW1 | Documenti letti, indici dedicati | ms MongoDB, indici dedicati "
              "| db hits Neo4j | ms Neo4j | Piu' veloce, con gli indici migliori |",
              "| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |"]
-    # OP8 ha due righe: una sola query, come le altre operazioni, e la ricerca scritta nell'applicazione
-    voci = []
-    for op, m in risultati.items():
-        if op == "OP8":
-            voci += [("OP8, una query (`$graphLookup`)", {**risultati[GRAPH_LOOKUP], "Neo4j": m["Neo4j"]}),
-                     ("OP8, ricerca nell'applicazione", m)]
-        elif op != GRAPH_LOOKUP:
-            voci.append((op, m))
     righe += [f"| {nome} | {celle(m['MongoDB'])} | {celle(m.get(CON_INDICI))} | {celle(m['Neo4j'])} | {confronto(m)} |"
-              for nome, m in voci]
+              for nome, m in risultati.items()]
     return "\n".join(righe + [
         "", "Documenti letti e db hits sono unita' diverse e non si confrontano tra loro: dicono quanto lavora ogni database, non chi lavora meno.",
         "I documenti letti comprendono quelli dei `$lookup` e, se un'operazione usa piu' query, sono la somma di tutte.", "",
@@ -276,14 +237,13 @@ def main() -> int:
 
     try:
         attesi = riferimenti(db)
-        attesi[GRAPH_LOOKUP] = attesi["OP8"]
         risultati = {}
         togli_dedicati()
-        for op in (*ORDINE, GRAPH_LOOKUP):
-            funzioni = {"MongoDB": mongo[op]} | ({"Neo4j": cypher(op)} if driver and op in ORDINE else {})
+        for op in ORDINE:
+            funzioni = {"MongoDB": mongo[op]} | ({"Neo4j": cypher(op)} if driver else {})
             for nome, f in funzioni.items():
                 try:
-                    controlla(op.split()[0], f(), attesi[op])
+                    controlla(op, f(), attesi[op])
                 except AssertionError as e:
                     print(f"{op} {nome}: risultato sbagliato, benchmark interrotto. {e}", file=sys.stderr)
                     return 1
@@ -299,7 +259,7 @@ def main() -> int:
             if "Neo4j" in funzioni:
                 m["Neo4j"] = misura_neo4j(op, funzioni["Neo4j"])
             print(op, m, flush=True)
-        ambiente = {"data": time.strftime("%Y-%m-%d %H:%M"), "sistema": platform.platform(), "processore": platform.processor(),
+        ambiente = {"data": time.strftime("%Y-%m-%d %H:%M"), "sistema": platform.platform(), "processore": processore(),
                     "cpu": os.cpu_count(), "python": platform.python_version(), "mongodb": client.server_info()["version"]}
         if driver is None:
             print("Prova senza Neo4j: risultati non salvati")

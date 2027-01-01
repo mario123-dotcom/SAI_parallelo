@@ -1,4 +1,4 @@
-OP2 - senza giocatore_id: 216348 db hits, 1911 righe, mediana 59.3 ms (min 55.9, max 70.8)
+OP2 - senza giocatore_id: 216348 db hits, 1911 righe, mediana 59.0 ms (min 56.1, max 69.7)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           1          0  giocatore, nazionalita, nascita, luogo_nascita, minuti, carriera

@@ -1,4 +1,4 @@
-OP5 - con tutti i vincoli e gli indici: 499 db hits, 1 righe, mediana 1.8 ms (min 1.4, max 4.2)
+OP5 - con tutti i vincoli e gli indici: 499 db hits, 1 righe, mediana 1.9 ms (min 1.1, max 4.3)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           1          0  giocatore, minuti, totale, in_squadra
@@ -9,11 +9,11 @@ ProduceResults                                           1          0  giocatore
           Eager                                          1          0  read/set conflict for property: minuti (Operator: 6 vs 1, and 1 more conflicting operators)
             SetProperty                                  1          1  g.minuti = totale
               Expand(Into)                               1          7  (g)-[c:GIOCA_PER]->(squadra)
-                Projection                               1          0  round(anon_29, $autoint_2) AS totale, round(anon_30, $autoint_4) AS in_squadra
-                  EagerAggregation                       1         58  r, squadra, g, sum(CASE
+                Projection                               1          0  round(anon_106, $autoint_2) AS totale, round(anon_107, $autoint_4) AS in_squadra
+                  EagerAggregation                       1         58  g, r, squadra, sum(CASE
   WHEN s = squadra THEN t.minuti
   ELSE $autodouble_3
-END) AS anon_30, sum(t.minuti) A
+END) AS anon_107, sum(t.minuti) 
                     Filter                              29         87  d.casa = cache[t.casa] AND s:Club
                       Expand(All)                       58        203  (anon_0)<-[d:DISPUTA]-(s)
                         CacheProperties                 29         29  cache[t.casa]

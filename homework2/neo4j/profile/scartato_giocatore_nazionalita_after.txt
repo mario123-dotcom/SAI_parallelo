@@ -1,4 +1,4 @@
-OP9 - con giocatore_nazionalita: 8515 db hits, 19 righe, mediana 2.4 ms (min 2.2, max 4.5)
+OP9 - con giocatore_nazionalita: 8751 db hits, 19 righe, mediana 2.4 ms (min 2.2, max 4.5)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                          19          0  club, arrivati, giovani
@@ -10,7 +10,7 @@ ProduceResults                                          19          0  club, arr
         Projection                                      52          0  cache[io.minuti] AS `io.minuti`, cache[g.nome] AS `g.nome`
           Apply                                         52          0  
             EagerAggregation                            19          0  n, club, count(DISTINCT p) AS arrivati
-              Filter                                   125       2936  club.campionato = $autostring_3 AND NOT c.giovanile AND (c.inizio < esordio AND c.presenze > $autoint_4) AND c
+              Filter                                   125       3172  club.campionato = $autostring_3 AND NOT c.giovanile AND (c.presenze > $autoint_4 AND c.inizio < esordio) AND c
                 Expand(All)                            759       1270  (p)-[c:CARRIERA]->(club)
                   Filter                                83          1  esordio < RuntimeConstant(date($autostring_2))
                     EagerAggregation                   109        109  n, p, min(v.inizio) AS esordio

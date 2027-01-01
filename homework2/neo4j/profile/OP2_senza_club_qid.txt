@@ -1,4 +1,4 @@
-OP2 - senza club_qid: 216057 db hits, 1911 righe, mediana 58.8 ms (min 56.1, max 70.1)
+OP2 - senza club_qid: 216057 db hits, 1911 righe, mediana 59.9 ms (min 56.9, max 71.8)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           1          0  giocatore, nazionalita, nascita, luogo_nascita, minuti, carriera

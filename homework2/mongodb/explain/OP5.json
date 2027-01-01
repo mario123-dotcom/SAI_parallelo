@@ -170,7 +170,7 @@
   "$clusterTime": {
    "clusterTime": {
     "$timestamp": {
-     "t": 1798834513,
+     "t": 1798838796,
      "i": 2
     }
    },
@@ -186,7 +186,7 @@
   },
   "operationTime": {
    "$timestamp": {
-    "t": 1798834513,
+    "t": 1798838796,
     "i": 2
    }
   }
@@ -265,7 +265,7 @@
   "$clusterTime": {
    "clusterTime": {
     "$timestamp": {
-     "t": 1798834513,
+     "t": 1798838796,
      "i": 2
     }
    },
@@ -281,7 +281,7 @@
   },
   "operationTime": {
    "$timestamp": {
-    "t": 1798834513,
+    "t": 1798838796,
     "i": 2
    }
   }
@@ -338,7 +338,7 @@
     "stage": "project",
     "planNodeId": 3,
     "nReturned": 1,
-    "executionTimeMillisEstimate": 5,
+    "executionTimeMillisEstimate": 0,
     "opens": 1,
     "closes": 1,
     "saveState": 0,
@@ -351,7 +351,7 @@
      "stage": "project",
      "planNodeId": 3,
      "nReturned": 1,
-     "executionTimeMillisEstimate": 5,
+     "executionTimeMillisEstimate": 0,
      "opens": 1,
      "closes": 1,
      "saveState": 0,
@@ -364,7 +364,7 @@
       "stage": "group",
       "planNodeId": 3,
       "nReturned": 1,
-      "executionTimeMillisEstimate": 5,
+      "executionTimeMillisEstimate": 0,
       "opens": 1,
       "closes": 1,
       "saveState": 0,
@@ -391,7 +391,7 @@
        "stage": "project",
        "planNodeId": 3,
        "nReturned": 29,
-       "executionTimeMillisEstimate": 5,
+       "executionTimeMillisEstimate": 0,
        "opens": 1,
        "closes": 1,
        "saveState": 0,
@@ -404,7 +404,7 @@
         "stage": "filter",
         "planNodeId": 1,
         "nReturned": 29,
-        "executionTimeMillisEstimate": 5,
+        "executionTimeMillisEstimate": 0,
         "opens": 1,
         "closes": 1,
         "saveState": 0,
@@ -416,7 +416,7 @@
          "stage": "scan",
          "planNodeId": 1,
          "nReturned": 30428,
-         "executionTimeMillisEstimate": 5,
+         "executionTimeMillisEstimate": 0,
          "opens": 1,
          "closes": 1,
          "saveState": 0,
@@ -485,7 +485,7 @@
   "$clusterTime": {
    "clusterTime": {
     "$timestamp": {
-     "t": 1798834513,
+     "t": 1798838796,
      "i": 2
     }
    },
@@ -501,7 +501,7 @@
   },
   "operationTime": {
    "$timestamp": {
-    "t": 1798834513,
+    "t": 1798838796,
     "i": 2
    }
   }
@@ -580,7 +580,7 @@
   "$clusterTime": {
    "clusterTime": {
     "$timestamp": {
-     "t": 1798834513,
+     "t": 1798838796,
      "i": 2
     }
    },
@@ -596,7 +596,102 @@
   },
   "operationTime": {
    "$timestamp": {
-    "t": 1798834513,
+    "t": 1798838796,
+    "i": 2
+   }
+  }
+ },
+ "minuti_squadra": {
+  "explainVersion": "1",
+  "queryPlanner": {
+   "namespace": "dms_giovani.minuti_squadra",
+   "optimizationTimeMillis": 0,
+   "maxIndexedOrSolutionsReached": false,
+   "maxIndexedAndSolutionsReached": false,
+   "maxScansToExplodeReached": false,
+   "prunedSimilarIndexes": false,
+   "winningPlan": {
+    "isCached": false,
+    "stage": "EXPRESS_UPDATE",
+    "keyPattern": "{ _id: 1 }",
+    "indexName": "_id_"
+   },
+   "rejectedPlans": []
+  },
+  "executionStats": {
+   "executionSuccess": true,
+   "nReturned": 0,
+   "executionTimeMillis": 0,
+   "totalKeysExamined": 1,
+   "totalDocsExamined": 1,
+   "executionStages": {
+    "isCached": false,
+    "stage": "EXPRESS_UPDATE",
+    "keyPattern": "{ _id: 1 }",
+    "indexName": "_id_",
+    "keysExamined": 1,
+    "docsExamined": 1,
+    "nReturned": 0,
+    "nWouldModify": 1,
+    "nWouldUpsert": 0,
+    "nWouldDelete": 0
+   }
+  },
+  "command": {
+   "update": "minuti_squadra",
+   "updates": [
+    {
+     "q": {
+      "_id": "7131-232"
+     },
+     "u": {
+      "$set": {
+       "minuti": 0
+      }
+     }
+    }
+   ],
+   "$db": "dms_giovani"
+  },
+  "serverInfo": {
+   "host": "armann",
+   "port": 27017,
+   "version": "8.0.38",
+   "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+  },
+  "serverParameters": {
+   "internalQueryFacetBufferSizeBytes": 104857600,
+   "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+   "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+   "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+   "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+   "internalQueryProhibitBlockingMergeOnMongoS": 0,
+   "internalQueryMaxAddToSetBytes": 104857600,
+   "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+   "internalQueryFrameworkControl": "trySbeRestricted",
+   "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1,
+  "$clusterTime": {
+   "clusterTime": {
+    "$timestamp": {
+     "t": 1798838796,
+     "i": 2
+    }
+   },
+   "signature": {
+    "hash": {
+     "$binary": {
+      "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "subType": "00"
+     }
+    },
+    "keyId": 0
+   }
+  },
+  "operationTime": {
+   "$timestamp": {
+    "t": 1798838796,
     "i": 2
    }
   }

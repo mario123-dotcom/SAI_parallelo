@@ -266,11 +266,9 @@ def controlla(op, risultato, atteso):
     if op == "OP8":
         # atteso contiene tutte le catene piu' corte: se quella trovata e' tra queste, distanza, estremi e ogni passo sono giusti
         assert len(atteso) == CATENE_OP8, f"Catene piu' corte nel riferimento: {len(atteso)}"
-        # Neo4j e $graphLookup restituiscono una lista, la ricerca per livelli un oggetto
-        righe = risultato if isinstance(risultato, list) else [risultato]
-        assert len(righe) == 1 and righe[0], "Attesa una sola catena"
-        ids, lunghezza = tuple(righe[0]["ids"]), len(next(iter(atteso)))
-        assert len(ids) == lunghezza and righe[0]["allenatori"] == lunghezza // 2, "Distanza diversa dal riferimento"
+        assert len(risultato) == 1, "Attesa una sola catena"
+        ids, lunghezza = tuple(risultato[0]["ids"]), len(next(iter(atteso)))
+        assert len(ids) == lunghezza and risultato[0]["allenatori"] == lunghezza // 2, "Distanza diversa dal riferimento"
         assert (ids[0], ids[-1]) == (DA, A), "Estremi errati"
         assert ids in atteso, "Un passo della catena non e' nei dati sorgente"
         return f"{lunghezza // 2} allenatori (catena piu' corta valida)"

@@ -1,13 +1,13 @@
-OP7 - senza vincoli e indici: 266529 db hits, 2 righe, mediana 48.0 ms (min 46.8, max 55.9)
+OP7 - senza vincoli e indici: 266529 db hits, 2 righe, mediana 47.6 ms (min 46.6, max 53.0)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  campionato, tiri, dai_e_vai, quota, primi
-  Projection                                             2          0  round((anon_22 * $autodouble_10) / anon_23, $autoint_11) AS quota, anon_24[..$autoint_12] AS primi
+  Projection                                             2          0  round((anon_70 * $autodouble_10) / anon_72, $autoint_11) AS quota, anon_71[..$autoint_12] AS primi
     Sort                                                 2          0  campionato DESC
       EagerAggregation                                   2        148  CASE g.nazionalita
   WHEN $autostring_7 THEN $autostring_8
   ELSE $autostring_9
-END AS campionato, sum(tiri) A
+END AS campionato, sum(volte) 
         Sort                                            74          0  volte DESC, `g.nome` ASC
           Projection                                    74         74  cache[g.nome] AS `g.nome`
             EagerAggregation                            74          0  g, count(t) AS tiri, count(CASE

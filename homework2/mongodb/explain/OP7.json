@@ -68,100 +68,114 @@
      "winningPlan": {
       "isCached": false,
       "queryPlan": {
-       "stage": "GROUP",
-       "planNodeId": 6,
+       "stage": "EQ_LOOKUP",
+       "planNodeId": 7,
+       "foreignCollection": "dms_giovani.tiri",
+       "localField": "_id.giocatore",
+       "foreignField": "player_id",
+       "asField": "tiri",
+       "strategy": "IndexedLoopJoin",
+       "indexName": "tiri_player",
+       "indexKeyPattern": {
+        "player_id": 1
+       },
+       "scanDirection": "forward",
        "inputStage": {
-        "stage": "FETCH",
-        "planNodeId": 4,
-        "filter": {
-         "$and": [
-          {
-           "minutes": {
-            "$gt": 0
-           }
-          },
-          {
-           "season": {
-            "$eq": "2015/2016"
-           }
-          }
-         ]
-        },
+        "stage": "GROUP",
+        "planNodeId": 6,
         "inputStage": {
-         "stage": "OR",
-         "planNodeId": 3,
-         "inputStages": [
-          {
-           "stage": "IXSCAN",
-           "planNodeId": 1,
-           "keyPattern": {
-            "competition": 1,
-            "nationality": 1,
-            "age_at_match": 1
+         "stage": "FETCH",
+         "planNodeId": 4,
+         "filter": {
+          "$and": [
+           {
+            "minutes": {
+             "$gt": 0
+            }
            },
-           "indexName": "op3_comp_naz_eta",
-           "isMultiKey": false,
-           "multiKeyPaths": {
-            "competition": [],
-            "nationality": [],
-            "age_at_match": []
-           },
-           "isUnique": false,
-           "isSparse": false,
-           "isPartial": false,
-           "indexVersion": 2,
-           "direction": "forward",
-           "indexBounds": {
-            "competition": [
-             "[\"Serie A\", \"Serie A\"]"
-            ],
-            "nationality": [
-             "[\"Italy\", \"Italy\"]"
-            ],
-            "age_at_match": [
-             "[-inf.0, 23)"
-            ]
+           {
+            "season": {
+             "$eq": "2015/2016"
+            }
            }
-          },
-          {
-           "stage": "IXSCAN",
-           "planNodeId": 2,
-           "keyPattern": {
-            "competition": 1,
-            "nationality": 1,
-            "age_at_match": 1
+          ]
+         },
+         "inputStage": {
+          "stage": "OR",
+          "planNodeId": 3,
+          "inputStages": [
+           {
+            "stage": "IXSCAN",
+            "planNodeId": 1,
+            "keyPattern": {
+             "competition": 1,
+             "nationality": 1,
+             "age_at_match": 1
+            },
+            "indexName": "op3_comp_naz_eta",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+             "competition": [],
+             "nationality": [],
+             "age_at_match": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+             "competition": [
+              "[\"Serie A\", \"Serie A\"]"
+             ],
+             "nationality": [
+              "[\"Italy\", \"Italy\"]"
+             ],
+             "age_at_match": [
+              "[-inf.0, 23)"
+             ]
+            }
            },
-           "indexName": "op3_comp_naz_eta",
-           "isMultiKey": false,
-           "multiKeyPaths": {
-            "competition": [],
-            "nationality": [],
-            "age_at_match": []
-           },
-           "isUnique": false,
-           "isSparse": false,
-           "isPartial": false,
-           "indexVersion": 2,
-           "direction": "forward",
-           "indexBounds": {
-            "competition": [
-             "[\"Premier League\", \"Premier League\"]"
-            ],
-            "nationality": [
-             "[\"England\", \"England\"]"
-            ],
-            "age_at_match": [
-             "[-inf.0, 23)"
-            ]
+           {
+            "stage": "IXSCAN",
+            "planNodeId": 2,
+            "keyPattern": {
+             "competition": 1,
+             "nationality": 1,
+             "age_at_match": 1
+            },
+            "indexName": "op3_comp_naz_eta",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+             "competition": [],
+             "nationality": [],
+             "age_at_match": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+             "competition": [
+              "[\"Premier League\", \"Premier League\"]"
+             ],
+             "nationality": [
+              "[\"England\", \"England\"]"
+             ],
+             "age_at_match": [
+              "[-inf.0, 23)"
+             ]
+            }
            }
-          }
-         ]
+          ]
+         }
         }
        }
       },
       "slotBasedPlan": {
-       "slots": "$$RESULT=s22 env: { s5 = {\"competition\" : 1, \"nationality\" : 1, \"age_at_match\" : 1} }",
-       "stages": "[6] project [s22 = newObj(\"_id\", s21)] \n[6] project [s21 = newObj(\"giocatore\", s18, \"campionato\", s17)] \n[6] group [s18, s17] [] \n[4] filter {(traverseF(s19, lambda(l3.0) { ((move(l3.0) > 0) ?: false) }, false) && traverseF(s20, lambda(l4.0) { ((move(l4.0) == \"2015/2016\") ?: false) }, false))} \n[4] nlj inner [] [s13, s14, s10, s11, s12] \n    left \n        [3] unique [s13] \n        [3] union [s10, s11, s12, s13, s14] \n            branch0 [s3, s4, s5, s1, s2] \n                [1] ixseek KS(3C53657269652041003C4974616C79001F00000000000000000104) KS(3C53657269652041003C4974616C79002B2E0104) s4 s1 s2 s3 [] @\"b6fad26b-a847-46e0-a62f-0fb57d0c5844\" @\"op3_comp_naz_eta\" true \n            branch1 [s8, s9, s5, s6, s7] \n                [2] ixseek KS(3C5072656D696572204C6561677565003C456E676C616E64001F00000000000000000104) KS(3C5072656D696572204C6561677565003C456E676C616E64002B2E0104) s9 s6 s7 s8 [] @\"b6fad26b-a847-46e0-a62f-0fb57d0c5844\" @\"op3_comp_naz_eta\" true \n    right \n        [4] limit 1ll \n        [4] seek s13 s15 s16 s14 s10 s11 s12 none none [s17 = competition, s18 = player_id, s19 = minutes, s20 = season] @\"b6fad26b-a847-46e0-a62f-0fb57d0c5844\" true false \n"
+       "slots": "$$RESULT=s51 env: { s5 = {\"competition\" : 1, \"nationality\" : 1, \"age_at_match\" : 1} }",
+       "stages": "[7] mkobj s51 s22 [] drop [tiri = s50] true false \n[7] nlj inner [s22] [s31] \n    left \n        [7] nlj inner [s22] [s22] \n            left \n                [6] project [s22 = newObj(\"_id\", s21)] \n                [6] project [s21 = newObj(\"giocatore\", s18, \"campionato\", s17)] \n                [6] group [s18, s17] [] \n                [4] filter {(traverseF(s19, lambda(l3.0) { ((move(l3.0) > 0) ?: false) }, false) && traverseF(s20, lambda(l4.0) { ((move(l4.0) == \"2015/2016\") ?: false) }, false))} \n                [4] nlj inner [] [s13, s14, s10, s11, s12] \n                    left \n                        [3] unique [s13] \n                        [3] union [s10, s11, s12, s13, s14] \n                            branch0 [s3, s4, s5, s1, s2] \n                                [1] ixseek KS(3C53657269652041003C4974616C79001F00000000000000000104) KS(3C53657269652041003C4974616C79002B2E0104) s4 s1 s2 s3 [] @\"b6fad26b-a847-46e0-a62f-0fb57d0c5844\" @\"op3_comp_naz_eta\" true \n                            branch1 [s8, s9, s5, s6, s7] \n                                [2] ixseek KS(3C5072656D696572204C6561677565003C456E676C616E64001F00000000000000000104) KS(3C5072656D696572204C6561677565003C456E676C616E64002B2E0104) s9 s6 s7 s8 [] @\"b6fad26b-a847-46e0-a62f-0fb57d0c5844\" @\"op3_comp_naz_eta\" true \n                    right \n                        [4] limit 1ll \n                        [4] seek s13 s15 s16 s14 s10 s11 s12 none none [s17 = competition, s18 = player_id, s19 = minutes, s20 = season] @\"b6fad26b-a847-46e0-a62f-0fb57d0c5844\" true false \n            right \n                [7] project [s31 = \n                    if isArrayEmpty(s29) \n                    then [null] \n                    else s29 \n               ] \n                [7] group [] [s29 = addToSet(s27)] spillSlots[s30] mergingExprs[aggSetUnion(s30)] \n                [7] unwind s27 s28 s26 true \n                [7] project [s26 = getField(s24, \"giocatore\")] \n                [7] unwind s24 s25 s23 true \n                [7] project [s23 = getField(s22, \"_id\")] \n                [7] limit 1ll \n                [7] coscan \n    right \n        [7] limit 1ll \n        [7] union [s50] \n            branch0 [s48] \n                [7] project [s48 = getElement(s46, 0)] \n                [7] group [] [s46 = addToArrayCapped(s44, 104857600)] spillSlots[s47] mergingExprs[aggConcatArraysCapped(s47, 104857600)] \n                [7] filter {traverseF((getField(s44, \"player_id\") ?: null), lambda(l5.0) { isMember(l5.0, s31) }, true)} \n                [7] nlj inner [] [s40, s42, s43, s41, s39] \n                    left \n                        [7] nlj inner [s39] [s37, s38] \n                            left \n                                [7] nlj inner [] [s32] \n                                    left \n                                        [7] unwind s32 s33 s31 true \n                                        [7] limit 1ll \n                                        [7] coscan \n                                    right \n                                        [7] project [s37 = ks(1ll, 0, s36, 1ll), s38 = ks(1ll, 0, s36, 2ll), s39 = {\"player_id\" : 1}] \n                                        [7] union [s36] \n                                            branch0 [s34] \n                                                [7] filter {(isArray(s32) && !(isMember(s34, s31)))} \n                                                [7] project [s34 = (getElement(s32, 0) ?: undefined)] \n                                                [7] limit 1ll \n                                                [7] coscan \n                                            branch1 [s35] \n                                                [7] project [s35 = s32] \n                                                [7] limit 1ll \n                                                [7] coscan \n                            right \n                                [7] ixseek s37 s38 s41 s40 s42 s43 [] @\"b0c2d091-9780-434c-ac11-05868bcecd86\" @\"tiri_player\" true \n                    right \n                        [7] limit 1ll \n                        [7] seek s40 s44 s45 s42 s43 s41 s39 none none [] @\"b0c2d091-9780-434c-ac11-05868bcecd86\" true false \n            branch1 [s49] \n                [7] project [s49 = []] \n                [7] limit 1ll \n                [7] coscan \n"
       }
      },
      "rejectedPlans": []
@@ -169,234 +183,859 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 117,
-     "executionTimeMillis": 19,
-     "totalKeysExamined": 2511,
-     "totalDocsExamined": 2511,
+     "executionTimeMillis": 12,
+     "totalKeysExamined": 3789,
+     "totalDocsExamined": 3789,
      "executionStages": {
-      "stage": "project",
-      "planNodeId": 6,
+      "stage": "mkobj",
+      "planNodeId": 7,
       "nReturned": 117,
-      "executionTimeMillisEstimate": 0,
+      "executionTimeMillisEstimate": 4,
       "opens": 1,
       "closes": 1,
-      "saveState": 4,
-      "restoreState": 4,
+      "saveState": 3,
+      "restoreState": 3,
       "isEOF": 1,
-      "projections": {
-       "22": "newObj(\"_id\", s21) "
-      },
+      "objSlot": 51,
+      "rootSlot": 22,
+      "fieldBehavior": "drop",
+      "fields": [],
+      "projectFields": [
+       "tiri"
+      ],
+      "projectSlots": [
+       50
+      ],
+      "forceNewObject": true,
+      "returnOldObject": false,
       "inputStage": {
-       "stage": "project",
-       "planNodeId": 6,
+       "stage": "nlj",
+       "planNodeId": 7,
        "nReturned": 117,
-       "executionTimeMillisEstimate": 0,
+       "executionTimeMillisEstimate": 4,
        "opens": 1,
        "closes": 1,
-       "saveState": 4,
-       "restoreState": 4,
+       "saveState": 3,
+       "restoreState": 3,
        "isEOF": 1,
-       "projections": {
-        "21": "newObj(\"giocatore\", s18, \"campionato\", s17) "
-       },
-       "inputStage": {
-        "stage": "group",
-        "planNodeId": 6,
+       "totalDocsExamined": 3789,
+       "totalKeysExamined": 3789,
+       "collectionScans": 0,
+       "collectionSeeks": 3789,
+       "indexScans": 0,
+       "indexSeeks": 119,
+       "indexesUsed": [
+        "op3_comp_naz_eta",
+        "op3_comp_naz_eta",
+        "tiri_player"
+       ],
+       "innerOpens": 117,
+       "innerCloses": 1,
+       "outerProjects": [
+        22
+       ],
+       "outerCorrelated": [
+        31
+       ],
+       "outerStage": {
+        "stage": "nlj",
+        "planNodeId": 7,
         "nReturned": 117,
-        "executionTimeMillisEstimate": 0,
+        "executionTimeMillisEstimate": 4,
         "opens": 1,
         "closes": 1,
-        "saveState": 4,
-        "restoreState": 4,
+        "saveState": 3,
+        "restoreState": 3,
         "isEOF": 1,
-        "groupBySlots": [
-         18,
-         17
+        "totalDocsExamined": 2511,
+        "totalKeysExamined": 2511,
+        "collectionScans": 0,
+        "collectionSeeks": 2511,
+        "indexScans": 0,
+        "indexSeeks": 2,
+        "indexesUsed": [
+         "op3_comp_naz_eta",
+         "op3_comp_naz_eta"
         ],
-        "usedDisk": false,
-        "spills": 0,
-        "spilledBytes": 0,
-        "spilledRecords": 0,
-        "spilledDataStorageSize": 0,
-        "inputStage": {
-         "stage": "filter",
-         "planNodeId": 4,
-         "nReturned": 1248,
-         "executionTimeMillisEstimate": 0,
+        "innerOpens": 117,
+        "innerCloses": 1,
+        "outerProjects": [
+         22
+        ],
+        "outerCorrelated": [
+         22
+        ],
+        "outerStage": {
+         "stage": "project",
+         "planNodeId": 6,
+         "nReturned": 117,
+         "executionTimeMillisEstimate": 4,
          "opens": 1,
          "closes": 1,
-         "saveState": 4,
-         "restoreState": 4,
+         "saveState": 3,
+         "restoreState": 3,
          "isEOF": 1,
-         "numTested": 2511,
-         "filter": "(traverseF(s19, lambda(l3.0) { ((move(l3.0) > 0) ?: false) }, false) && traverseF(s20, lambda(l4.0) { ((move(l4.0) == \"2015/2016\") ?: false) }, false)) ",
+         "projections": {
+          "22": "newObj(\"_id\", s21) "
+         },
          "inputStage": {
-          "stage": "nlj",
-          "planNodeId": 4,
-          "nReturned": 2511,
-          "executionTimeMillisEstimate": 0,
+          "stage": "project",
+          "planNodeId": 6,
+          "nReturned": 117,
+          "executionTimeMillisEstimate": 4,
           "opens": 1,
           "closes": 1,
-          "saveState": 4,
-          "restoreState": 4,
+          "saveState": 3,
+          "restoreState": 3,
           "isEOF": 1,
-          "totalDocsExamined": 2511,
-          "totalKeysExamined": 2511,
-          "collectionScans": 0,
-          "collectionSeeks": 2511,
-          "indexScans": 0,
-          "indexSeeks": 2,
-          "indexesUsed": [
-           "op3_comp_naz_eta",
-           "op3_comp_naz_eta"
-          ],
-          "innerOpens": 2511,
-          "innerCloses": 1,
-          "outerProjects": [],
-          "outerCorrelated": [
-           13,
-           14,
-           10,
-           11,
-           12
-          ],
-          "outerStage": {
-           "stage": "unique",
-           "planNodeId": 3,
-           "nReturned": 2511,
-           "executionTimeMillisEstimate": 0,
+          "projections": {
+           "21": "newObj(\"giocatore\", s18, \"campionato\", s17) "
+          },
+          "inputStage": {
+           "stage": "group",
+           "planNodeId": 6,
+           "nReturned": 117,
+           "executionTimeMillisEstimate": 4,
            "opens": 1,
            "closes": 1,
-           "saveState": 4,
-           "restoreState": 4,
+           "saveState": 3,
+           "restoreState": 3,
            "isEOF": 1,
-           "dupsTested": 2511,
-           "dupsDropped": 0,
-           "keySlots": [
-            13
+           "groupBySlots": [
+            18,
+            17
            ],
+           "usedDisk": false,
+           "spills": 0,
+           "spilledBytes": 0,
+           "spilledRecords": 0,
+           "spilledDataStorageSize": 0,
            "inputStage": {
-            "stage": "union",
-            "planNodeId": 3,
-            "nReturned": 2511,
-            "executionTimeMillisEstimate": 0,
+            "stage": "filter",
+            "planNodeId": 4,
+            "nReturned": 1248,
+            "executionTimeMillisEstimate": 4,
             "opens": 1,
             "closes": 1,
-            "saveState": 4,
-            "restoreState": 4,
+            "saveState": 3,
+            "restoreState": 3,
             "isEOF": 1,
-            "inputSlots": [
-             3,
-             4,
-             5,
-             1,
-             2,
-             8,
-             9,
-             5,
-             6,
-             7
-            ],
-            "outputSlots": [
-             10,
-             11,
-             12,
-             13,
-             14
-            ],
-            "inputStages": [
-             {
-              "stage": "ixseek",
-              "planNodeId": 1,
-              "nReturned": 1555,
-              "executionTimeMillisEstimate": 0,
+            "numTested": 2511,
+            "filter": "(traverseF(s19, lambda(l3.0) { ((move(l3.0) > 0) ?: false) }, false) && traverseF(s20, lambda(l4.0) { ((move(l4.0) == \"2015/2016\") ?: false) }, false)) ",
+            "inputStage": {
+             "stage": "nlj",
+             "planNodeId": 4,
+             "nReturned": 2511,
+             "executionTimeMillisEstimate": 4,
+             "opens": 1,
+             "closes": 1,
+             "saveState": 3,
+             "restoreState": 3,
+             "isEOF": 1,
+             "totalDocsExamined": 2511,
+             "totalKeysExamined": 2511,
+             "collectionScans": 0,
+             "collectionSeeks": 2511,
+             "indexScans": 0,
+             "indexSeeks": 2,
+             "indexesUsed": [
+              "op3_comp_naz_eta",
+              "op3_comp_naz_eta"
+             ],
+             "innerOpens": 2511,
+             "innerCloses": 1,
+             "outerProjects": [],
+             "outerCorrelated": [
+              13,
+              14,
+              10,
+              11,
+              12
+             ],
+             "outerStage": {
+              "stage": "unique",
+              "planNodeId": 3,
+              "nReturned": 2511,
+              "executionTimeMillisEstimate": 4,
               "opens": 1,
               "closes": 1,
-              "saveState": 4,
-              "restoreState": 4,
+              "saveState": 3,
+              "restoreState": 3,
               "isEOF": 1,
-              "indexName": "op3_comp_naz_eta",
-              "keysExamined": 1555,
-              "seeks": 1,
-              "numReads": 1556,
-              "indexKeySlot": 4,
-              "recordIdSlot": 1,
-              "snapshotIdSlot": 2,
-              "indexIdentSlot": 3,
-              "outputSlots": [],
-              "indexKeysToInclude": "00000000000000000000000000000000",
-              "seekKeyLow": "KS(3C53657269652041003C4974616C79001F00000000000000000104) ",
-              "seekKeyHigh": "KS(3C53657269652041003C4974616C79002B2E0104) "
+              "dupsTested": 2511,
+              "dupsDropped": 0,
+              "keySlots": [
+               13
+              ],
+              "inputStage": {
+               "stage": "union",
+               "planNodeId": 3,
+               "nReturned": 2511,
+               "executionTimeMillisEstimate": 0,
+               "opens": 1,
+               "closes": 1,
+               "saveState": 3,
+               "restoreState": 3,
+               "isEOF": 1,
+               "inputSlots": [
+                3,
+                4,
+                5,
+                1,
+                2,
+                8,
+                9,
+                5,
+                6,
+                7
+               ],
+               "outputSlots": [
+                10,
+                11,
+                12,
+                13,
+                14
+               ],
+               "inputStages": [
+                {
+                 "stage": "ixseek",
+                 "planNodeId": 1,
+                 "nReturned": 1555,
+                 "executionTimeMillisEstimate": 0,
+                 "opens": 1,
+                 "closes": 1,
+                 "saveState": 3,
+                 "restoreState": 3,
+                 "isEOF": 1,
+                 "indexName": "op3_comp_naz_eta",
+                 "keysExamined": 1555,
+                 "seeks": 1,
+                 "numReads": 1556,
+                 "indexKeySlot": 4,
+                 "recordIdSlot": 1,
+                 "snapshotIdSlot": 2,
+                 "indexIdentSlot": 3,
+                 "outputSlots": [],
+                 "indexKeysToInclude": "00000000000000000000000000000000",
+                 "seekKeyLow": "KS(3C53657269652041003C4974616C79001F00000000000000000104) ",
+                 "seekKeyHigh": "KS(3C53657269652041003C4974616C79002B2E0104) "
+                },
+                {
+                 "stage": "ixseek",
+                 "planNodeId": 2,
+                 "nReturned": 956,
+                 "executionTimeMillisEstimate": 0,
+                 "opens": 1,
+                 "closes": 1,
+                 "saveState": 3,
+                 "restoreState": 3,
+                 "isEOF": 1,
+                 "indexName": "op3_comp_naz_eta",
+                 "keysExamined": 956,
+                 "seeks": 1,
+                 "numReads": 957,
+                 "indexKeySlot": 9,
+                 "recordIdSlot": 6,
+                 "snapshotIdSlot": 7,
+                 "indexIdentSlot": 8,
+                 "outputSlots": [],
+                 "indexKeysToInclude": "00000000000000000000000000000000",
+                 "seekKeyLow": "KS(3C5072656D696572204C6561677565003C456E676C616E64001F00000000000000000104) ",
+                 "seekKeyHigh": "KS(3C5072656D696572204C6561677565003C456E676C616E64002B2E0104) "
+                }
+               ]
+              }
              },
-             {
-              "stage": "ixseek",
-              "planNodeId": 2,
-              "nReturned": 956,
+             "innerStage": {
+              "stage": "limit",
+              "planNodeId": 4,
+              "nReturned": 2511,
               "executionTimeMillisEstimate": 0,
-              "opens": 1,
+              "opens": 2511,
               "closes": 1,
-              "saveState": 4,
-              "restoreState": 4,
+              "saveState": 3,
+              "restoreState": 3,
               "isEOF": 1,
-              "indexName": "op3_comp_naz_eta",
-              "keysExamined": 956,
-              "seeks": 1,
-              "numReads": 957,
-              "indexKeySlot": 9,
-              "recordIdSlot": 6,
-              "snapshotIdSlot": 7,
-              "indexIdentSlot": 8,
-              "outputSlots": [],
-              "indexKeysToInclude": "00000000000000000000000000000000",
-              "seekKeyLow": "KS(3C5072656D696572204C6561677565003C456E676C616E64001F00000000000000000104) ",
-              "seekKeyHigh": "KS(3C5072656D696572204C6561677565003C456E676C616E64002B2E0104) "
+              "limit": 1,
+              "inputStage": {
+               "stage": "seek",
+               "planNodeId": 4,
+               "nReturned": 2511,
+               "executionTimeMillisEstimate": 0,
+               "opens": 2511,
+               "closes": 1,
+               "saveState": 3,
+               "restoreState": 3,
+               "isEOF": 0,
+               "numReads": 2511,
+               "recordSlot": 15,
+               "recordIdSlot": 16,
+               "seekRecordIdSlot": 13,
+               "snapshotIdSlot": 14,
+               "indexIdentSlot": 10,
+               "indexKeySlot": 11,
+               "indexKeyPatternSlot": 12,
+               "scanFieldNames": [
+                "competition",
+                "player_id",
+                "minutes",
+                "season"
+               ],
+               "scanFieldSlots": [
+                17,
+                18,
+                19,
+                20
+               ]
+              }
              }
-            ]
-           }
-          },
-          "innerStage": {
-           "stage": "limit",
-           "planNodeId": 4,
-           "nReturned": 2511,
-           "executionTimeMillisEstimate": 0,
-           "opens": 2511,
-           "closes": 1,
-           "saveState": 4,
-           "restoreState": 4,
-           "isEOF": 1,
-           "limit": 1,
-           "inputStage": {
-            "stage": "seek",
-            "planNodeId": 4,
-            "nReturned": 2511,
-            "executionTimeMillisEstimate": 0,
-            "opens": 2511,
-            "closes": 1,
-            "saveState": 4,
-            "restoreState": 4,
-            "isEOF": 0,
-            "numReads": 2511,
-            "recordSlot": 15,
-            "recordIdSlot": 16,
-            "seekRecordIdSlot": 13,
-            "snapshotIdSlot": 14,
-            "indexIdentSlot": 10,
-            "indexKeySlot": 11,
-            "indexKeyPatternSlot": 12,
-            "scanFieldNames": [
-             "competition",
-             "player_id",
-             "minutes",
-             "season"
-            ],
-            "scanFieldSlots": [
-             17,
-             18,
-             19,
-             20
-            ]
+            }
            }
           }
          }
+        },
+        "innerStage": {
+         "stage": "project",
+         "planNodeId": 7,
+         "nReturned": 117,
+         "executionTimeMillisEstimate": 0,
+         "opens": 117,
+         "closes": 1,
+         "saveState": 3,
+         "restoreState": 3,
+         "isEOF": 1,
+         "projections": {
+          "31": "\n    if isArrayEmpty(s29) \n    then [null] \n    else s29 \n"
+         },
+         "inputStage": {
+          "stage": "group",
+          "planNodeId": 7,
+          "nReturned": 117,
+          "executionTimeMillisEstimate": 0,
+          "opens": 117,
+          "closes": 1,
+          "saveState": 3,
+          "restoreState": 3,
+          "isEOF": 1,
+          "groupBySlots": [],
+          "expressions": {
+           "29": "addToSet(s27) ",
+           "initExprs": {
+            "29": null
+           }
+          },
+          "mergingExprs": {
+           "30": "aggSetUnion(s30) "
+          },
+          "usedDisk": false,
+          "spills": 0,
+          "spilledBytes": 0,
+          "spilledRecords": 0,
+          "spilledDataStorageSize": 0,
+          "inputStage": {
+           "stage": "unwind",
+           "planNodeId": 7,
+           "nReturned": 117,
+           "executionTimeMillisEstimate": 0,
+           "opens": 117,
+           "closes": 117,
+           "saveState": 3,
+           "restoreState": 3,
+           "isEOF": 1,
+           "inputSlot": 26,
+           "outSlot": 27,
+           "outIndexSlot": 28,
+           "preserveNullAndEmptyArrays": 1,
+           "inputStage": {
+            "stage": "project",
+            "planNodeId": 7,
+            "nReturned": 117,
+            "executionTimeMillisEstimate": 0,
+            "opens": 117,
+            "closes": 117,
+            "saveState": 3,
+            "restoreState": 3,
+            "isEOF": 1,
+            "projections": {
+             "26": "getField(s24, \"giocatore\") "
+            },
+            "inputStage": {
+             "stage": "unwind",
+             "planNodeId": 7,
+             "nReturned": 117,
+             "executionTimeMillisEstimate": 0,
+             "opens": 117,
+             "closes": 117,
+             "saveState": 3,
+             "restoreState": 3,
+             "isEOF": 1,
+             "inputSlot": 23,
+             "outSlot": 24,
+             "outIndexSlot": 25,
+             "preserveNullAndEmptyArrays": 1,
+             "inputStage": {
+              "stage": "project",
+              "planNodeId": 7,
+              "nReturned": 117,
+              "executionTimeMillisEstimate": 0,
+              "opens": 117,
+              "closes": 117,
+              "saveState": 3,
+              "restoreState": 3,
+              "isEOF": 1,
+              "projections": {
+               "23": "getField(s22, \"_id\") "
+              },
+              "inputStage": {
+               "stage": "limit",
+               "planNodeId": 7,
+               "nReturned": 117,
+               "executionTimeMillisEstimate": 0,
+               "opens": 117,
+               "closes": 117,
+               "saveState": 3,
+               "restoreState": 3,
+               "isEOF": 1,
+               "limit": 1,
+               "inputStage": {
+                "stage": "coscan",
+                "planNodeId": 7,
+                "nReturned": 117,
+                "executionTimeMillisEstimate": 0,
+                "opens": 117,
+                "closes": 117,
+                "saveState": 3,
+                "restoreState": 3,
+                "isEOF": 0
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       },
+       "innerStage": {
+        "stage": "limit",
+        "planNodeId": 7,
+        "nReturned": 117,
+        "executionTimeMillisEstimate": 0,
+        "opens": 117,
+        "closes": 1,
+        "saveState": 3,
+        "restoreState": 3,
+        "isEOF": 1,
+        "limit": 1,
+        "inputStage": {
+         "stage": "union",
+         "planNodeId": 7,
+         "nReturned": 117,
+         "executionTimeMillisEstimate": 0,
+         "opens": 117,
+         "closes": 1,
+         "saveState": 3,
+         "restoreState": 3,
+         "isEOF": 0,
+         "inputSlots": [
+          48,
+          49
+         ],
+         "outputSlots": [
+          50
+         ],
+         "inputStages": [
+          {
+           "stage": "project",
+           "planNodeId": 7,
+           "nReturned": 74,
+           "executionTimeMillisEstimate": 0,
+           "opens": 117,
+           "closes": 117,
+           "saveState": 3,
+           "restoreState": 3,
+           "isEOF": 1,
+           "projections": {
+            "48": "getElement(s46, 0) "
+           },
+           "inputStage": {
+            "stage": "group",
+            "planNodeId": 7,
+            "nReturned": 74,
+            "executionTimeMillisEstimate": 0,
+            "opens": 117,
+            "closes": 117,
+            "saveState": 3,
+            "restoreState": 3,
+            "isEOF": 1,
+            "groupBySlots": [],
+            "expressions": {
+             "46": "addToArrayCapped(s44, 104857600) ",
+             "initExprs": {
+              "46": null
+             }
+            },
+            "mergingExprs": {
+             "47": "aggConcatArraysCapped(s47, 104857600) "
+            },
+            "usedDisk": false,
+            "spills": 0,
+            "spilledBytes": 0,
+            "spilledRecords": 0,
+            "spilledDataStorageSize": 0,
+            "inputStage": {
+             "stage": "filter",
+             "planNodeId": 7,
+             "nReturned": 1278,
+             "executionTimeMillisEstimate": 0,
+             "opens": 117,
+             "closes": 117,
+             "saveState": 3,
+             "restoreState": 3,
+             "isEOF": 1,
+             "numTested": 1278,
+             "filter": "traverseF((getField(s44, \"player_id\") ?: null), lambda(l5.0) { isMember(l5.0, s31) }, true) ",
+             "inputStage": {
+              "stage": "nlj",
+              "planNodeId": 7,
+              "nReturned": 1278,
+              "executionTimeMillisEstimate": 0,
+              "opens": 117,
+              "closes": 117,
+              "saveState": 3,
+              "restoreState": 3,
+              "isEOF": 1,
+              "totalDocsExamined": 1278,
+              "totalKeysExamined": 1278,
+              "collectionScans": 0,
+              "collectionSeeks": 1278,
+              "indexScans": 0,
+              "indexSeeks": 117,
+              "indexesUsed": [
+               "tiri_player"
+              ],
+              "innerOpens": 1278,
+              "innerCloses": 74,
+              "outerProjects": [],
+              "outerCorrelated": [
+               40,
+               42,
+               43,
+               41,
+               39
+              ],
+              "outerStage": {
+               "stage": "nlj",
+               "planNodeId": 7,
+               "nReturned": 1278,
+               "executionTimeMillisEstimate": 0,
+               "opens": 117,
+               "closes": 117,
+               "saveState": 3,
+               "restoreState": 3,
+               "isEOF": 1,
+               "totalDocsExamined": 0,
+               "totalKeysExamined": 1278,
+               "collectionScans": 0,
+               "collectionSeeks": 0,
+               "indexScans": 0,
+               "indexSeeks": 117,
+               "indexesUsed": [
+                "tiri_player"
+               ],
+               "innerOpens": 117,
+               "innerCloses": 117,
+               "outerProjects": [
+                39
+               ],
+               "outerCorrelated": [
+                37,
+                38
+               ],
+               "outerStage": {
+                "stage": "nlj",
+                "planNodeId": 7,
+                "nReturned": 117,
+                "executionTimeMillisEstimate": 0,
+                "opens": 117,
+                "closes": 117,
+                "saveState": 3,
+                "restoreState": 3,
+                "isEOF": 1,
+                "totalDocsExamined": 0,
+                "totalKeysExamined": 0,
+                "collectionScans": 0,
+                "collectionSeeks": 0,
+                "indexScans": 0,
+                "indexSeeks": 0,
+                "indexesUsed": [],
+                "innerOpens": 117,
+                "innerCloses": 117,
+                "outerProjects": [],
+                "outerCorrelated": [
+                 32
+                ],
+                "outerStage": {
+                 "stage": "unwind",
+                 "planNodeId": 7,
+                 "nReturned": 117,
+                 "executionTimeMillisEstimate": 0,
+                 "opens": 117,
+                 "closes": 117,
+                 "saveState": 3,
+                 "restoreState": 3,
+                 "isEOF": 1,
+                 "inputSlot": 31,
+                 "outSlot": 32,
+                 "outIndexSlot": 33,
+                 "preserveNullAndEmptyArrays": 1,
+                 "inputStage": {
+                  "stage": "limit",
+                  "planNodeId": 7,
+                  "nReturned": 117,
+                  "executionTimeMillisEstimate": 0,
+                  "opens": 117,
+                  "closes": 117,
+                  "saveState": 3,
+                  "restoreState": 3,
+                  "isEOF": 1,
+                  "limit": 1,
+                  "inputStage": {
+                   "stage": "coscan",
+                   "planNodeId": 7,
+                   "nReturned": 117,
+                   "executionTimeMillisEstimate": 0,
+                   "opens": 117,
+                   "closes": 117,
+                   "saveState": 3,
+                   "restoreState": 3,
+                   "isEOF": 0
+                  }
+                 }
+                },
+                "innerStage": {
+                 "stage": "project",
+                 "planNodeId": 7,
+                 "nReturned": 117,
+                 "executionTimeMillisEstimate": 0,
+                 "opens": 117,
+                 "closes": 117,
+                 "saveState": 3,
+                 "restoreState": 3,
+                 "isEOF": 1,
+                 "projections": {
+                  "37": "ks(1ll, 0, s36, 1ll) ",
+                  "38": "ks(1ll, 0, s36, 2ll) ",
+                  "39": "{\"player_id\" : 1} "
+                 },
+                 "inputStage": {
+                  "stage": "union",
+                  "planNodeId": 7,
+                  "nReturned": 117,
+                  "executionTimeMillisEstimate": 0,
+                  "opens": 117,
+                  "closes": 117,
+                  "saveState": 3,
+                  "restoreState": 3,
+                  "isEOF": 1,
+                  "inputSlots": [
+                   34,
+                   35
+                  ],
+                  "outputSlots": [
+                   36
+                  ],
+                  "inputStages": [
+                   {
+                    "stage": "filter",
+                    "planNodeId": 7,
+                    "nReturned": 0,
+                    "executionTimeMillisEstimate": 0,
+                    "opens": 117,
+                    "closes": 117,
+                    "saveState": 3,
+                    "restoreState": 3,
+                    "isEOF": 1,
+                    "numTested": 117,
+                    "filter": "(isArray(s32) && !(isMember(s34, s31))) ",
+                    "inputStage": {
+                     "stage": "project",
+                     "planNodeId": 7,
+                     "nReturned": 117,
+                     "executionTimeMillisEstimate": 0,
+                     "opens": 117,
+                     "closes": 117,
+                     "saveState": 3,
+                     "restoreState": 3,
+                     "isEOF": 1,
+                     "projections": {
+                      "34": "(getElement(s32, 0) ?: undefined) "
+                     },
+                     "inputStage": {
+                      "stage": "limit",
+                      "planNodeId": 7,
+                      "nReturned": 117,
+                      "executionTimeMillisEstimate": 0,
+                      "opens": 117,
+                      "closes": 117,
+                      "saveState": 3,
+                      "restoreState": 3,
+                      "isEOF": 1,
+                      "limit": 1,
+                      "inputStage": {
+                       "stage": "coscan",
+                       "planNodeId": 7,
+                       "nReturned": 117,
+                       "executionTimeMillisEstimate": 0,
+                       "opens": 117,
+                       "closes": 117,
+                       "saveState": 3,
+                       "restoreState": 3,
+                       "isEOF": 0
+                      }
+                     }
+                    }
+                   },
+                   {
+                    "stage": "project",
+                    "planNodeId": 7,
+                    "nReturned": 117,
+                    "executionTimeMillisEstimate": 0,
+                    "opens": 117,
+                    "closes": 117,
+                    "saveState": 3,
+                    "restoreState": 3,
+                    "isEOF": 1,
+                    "projections": {
+                     "35": "s32 "
+                    },
+                    "inputStage": {
+                     "stage": "limit",
+                     "planNodeId": 7,
+                     "nReturned": 117,
+                     "executionTimeMillisEstimate": 0,
+                     "opens": 117,
+                     "closes": 117,
+                     "saveState": 3,
+                     "restoreState": 3,
+                     "isEOF": 1,
+                     "limit": 1,
+                     "inputStage": {
+                      "stage": "coscan",
+                      "planNodeId": 7,
+                      "nReturned": 117,
+                      "executionTimeMillisEstimate": 0,
+                      "opens": 117,
+                      "closes": 117,
+                      "saveState": 3,
+                      "restoreState": 3,
+                      "isEOF": 0
+                     }
+                    }
+                   }
+                  ]
+                 }
+                }
+               },
+               "innerStage": {
+                "stage": "ixseek",
+                "planNodeId": 7,
+                "nReturned": 1278,
+                "executionTimeMillisEstimate": 0,
+                "opens": 117,
+                "closes": 117,
+                "saveState": 3,
+                "restoreState": 3,
+                "isEOF": 1,
+                "indexName": "tiri_player",
+                "keysExamined": 1278,
+                "seeks": 117,
+                "numReads": 1395,
+                "indexKeySlot": 41,
+                "recordIdSlot": 40,
+                "snapshotIdSlot": 42,
+                "indexIdentSlot": 43,
+                "outputSlots": [],
+                "indexKeysToInclude": "00000000000000000000000000000000",
+                "seekKeyLow": "s37 ",
+                "seekKeyHigh": "s38 "
+               }
+              },
+              "innerStage": {
+               "stage": "limit",
+               "planNodeId": 7,
+               "nReturned": 1278,
+               "executionTimeMillisEstimate": 0,
+               "opens": 1278,
+               "closes": 74,
+               "saveState": 3,
+               "restoreState": 3,
+               "isEOF": 1,
+               "limit": 1,
+               "inputStage": {
+                "stage": "seek",
+                "planNodeId": 7,
+                "nReturned": 1278,
+                "executionTimeMillisEstimate": 0,
+                "opens": 1278,
+                "closes": 74,
+                "saveState": 3,
+                "restoreState": 3,
+                "isEOF": 0,
+                "numReads": 1278,
+                "recordSlot": 44,
+                "recordIdSlot": 45,
+                "seekRecordIdSlot": 40,
+                "snapshotIdSlot": 42,
+                "indexIdentSlot": 43,
+                "indexKeySlot": 41,
+                "indexKeyPatternSlot": 39,
+                "scanFieldNames": [],
+                "scanFieldSlots": []
+               }
+              }
+             }
+            }
+           }
+          },
+          {
+           "stage": "project",
+           "planNodeId": 7,
+           "nReturned": 43,
+           "executionTimeMillisEstimate": 0,
+           "opens": 43,
+           "closes": 43,
+           "saveState": 3,
+           "restoreState": 3,
+           "isEOF": 0,
+           "projections": {
+            "49": "[] "
+           },
+           "inputStage": {
+            "stage": "limit",
+            "planNodeId": 7,
+            "nReturned": 43,
+            "executionTimeMillisEstimate": 0,
+            "opens": 43,
+            "closes": 43,
+            "saveState": 3,
+            "restoreState": 3,
+            "isEOF": 0,
+            "limit": 1,
+            "inputStage": {
+             "stage": "coscan",
+             "planNodeId": 7,
+             "nReturned": 43,
+             "executionTimeMillisEstimate": 0,
+             "opens": 43,
+             "closes": 43,
+             "saveState": 3,
+             "restoreState": 3,
+             "isEOF": 0
+            }
+           }
+          }
+         ]
         }
        }
       }
@@ -404,50 +1043,7 @@
     }
    },
    "nReturned": 117,
-   "executionTimeMillisEstimate": 1
-  },
-  {
-   "$lookup": {
-    "from": "tiri",
-    "as": "tiri",
-    "localField": "_id.giocatore",
-    "foreignField": "player_id",
-    "let": {},
-    "pipeline": [
-     {
-      "$project": {
-       "_id": 0,
-       "dai_e_vai": {
-        "$in": [
-         "$player_id",
-         {
-          "$slice": [
-           "$catena.player_id",
-           1,
-           {
-            "$max": [
-             1,
-             {
-              "$size": "$catena"
-             }
-            ]
-           }
-          ]
-         }
-        ]
-       }
-      }
-     }
-    ]
-   },
-   "totalDocsExamined": 1278,
-   "totalKeysExamined": 1278,
-   "collectionScans": 0,
-   "indexesUsed": [
-    "tiri_player"
-   ],
-   "nReturned": 117,
-   "executionTimeMillisEstimate": 13
+   "executionTimeMillisEstimate": 5
   },
   {
    "$match": {
@@ -456,7 +1052,7 @@
     }
    },
    "nReturned": 74,
-   "executionTimeMillisEstimate": 13
+   "executionTimeMillisEstimate": 5
   },
   {
    "$lookup": {
@@ -489,7 +1085,7 @@
     "_id_"
    ],
    "nReturned": 74,
-   "executionTimeMillisEstimate": 20
+   "executionTimeMillisEstimate": 12
   },
   {
    "$set": {
@@ -504,14 +1100,38 @@
        "$filter": {
         "input": "$tiri",
         "as": "this",
-        "cond": "$$this.dai_e_vai"
+        "cond": {
+         "$in": [
+          "$_id.giocatore",
+          {
+           "$slice": [
+            "$$this.catena.player_id",
+            {
+             "$const": 1
+            },
+            {
+             "$max": [
+              {
+               "$size": [
+                "$$this.catena"
+               ]
+              },
+              {
+               "$const": 1
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
        }
       }
      ]
     }
    },
    "nReturned": 74,
-   "executionTimeMillisEstimate": 20
+   "executionTimeMillisEstimate": 12
   },
   {
    "$group": {
@@ -541,7 +1161,7 @@
    "maxAccumulatorMemoryUsageBytes": {
     "tiri": 256,
     "dai_e_vai": 256,
-    "primi": 3679
+    "primi": 3681
    },
    "totalOutputDataSizeBytes": 2463,
    "usedDisk": false,
@@ -550,7 +1170,7 @@
    "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
    "nReturned": 2,
-   "executionTimeMillisEstimate": 20
+   "executionTimeMillisEstimate": 12
   },
   {
    "$sort": {
@@ -563,7 +1183,7 @@
    "spills": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 2,
-   "executionTimeMillisEstimate": 20
+   "executionTimeMillisEstimate": 12
   },
   {
    "$project": {
@@ -594,10 +1214,10 @@
     "_id": false
    },
    "nReturned": 2,
-   "executionTimeMillisEstimate": 20
+   "executionTimeMillisEstimate": 12
   }
  ],
- "queryShapeHash": "74E432BB2F21A04F7050AF795EEB768018DF14B465B0389DE53FCD8BC023E36B",
+ "queryShapeHash": "B5701959CD8DA7F035A1051968B5532F57187733A32B87152FDBBB69C949477F",
  "serverInfo": {
   "host": "armann",
   "port": 27017,
@@ -653,33 +1273,7 @@
      "from": "tiri",
      "localField": "_id.giocatore",
      "foreignField": "player_id",
-     "as": "tiri",
-     "pipeline": [
-      {
-       "$project": {
-        "_id": 0,
-        "dai_e_vai": {
-         "$in": [
-          "$player_id",
-          {
-           "$slice": [
-            "$catena.player_id",
-            1,
-            {
-             "$max": [
-              1,
-              {
-               "$size": "$catena"
-              }
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       }
-      }
-     ]
+     "as": "tiri"
     }
    },
    {
@@ -722,7 +1316,25 @@
       "$size": {
        "$filter": {
         "input": "$tiri",
-        "cond": "$$this.dai_e_vai"
+        "cond": {
+         "$in": [
+          "$_id.giocatore",
+          {
+           "$slice": [
+            "$$this.catena.player_id",
+            1,
+            {
+             "$max": [
+              1,
+              {
+               "$size": "$$this.catena"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
        }
       }
      }
@@ -790,7 +1402,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798834513,
+    "t": 1798838796,
     "i": 2
    }
   },
@@ -806,7 +1418,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798834513,
+   "t": 1798838796,
    "i": 2
   }
  }

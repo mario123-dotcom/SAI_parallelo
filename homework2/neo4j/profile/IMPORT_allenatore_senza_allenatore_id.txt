@@ -1,4 +1,4 @@
-IMPORT_allenatore - senza allenatore_id: 130 db hits, 1 righe, mediana 0.3 ms (min 0.3, max 6.1)
+IMPORT_allenatore - senza allenatore_id: 130 db hits, 1 righe, mediana 0.3 ms (min 0.3, max 4.5)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           1          0  nome

@@ -1,8 +1,8 @@
-OP10 - senza presenza_naz_eta: 48772 db hits, 2 righe, mediana 7.9 ms (min 7.7, max 10.1)
+OP10 - senza presenza_naz_eta: 48772 db hits, 2 righe, mediana 8.0 ms (min 7.7, max 12.6)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  giocatore, simili
-  Projection                                             2          0  anon_18[..$autoint_8] AS simili
+  Projection                                             2          0  anon_34[..$autoint_8] AS simili
     Sort                                                 2          0  giocatore ASC
       EagerAggregation                                   2         74  cache[x.nome] AS giocatore, collect({nome: coalesce(g.soprannome, cache[g.nome]), somiglianza: round(somiglian
         Sort                                            37          0  somiglianza DESC, `g.nome` ASC

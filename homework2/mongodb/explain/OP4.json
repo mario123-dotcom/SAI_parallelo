@@ -127,14 +127,14 @@
     "executionStats": {
      "executionSuccess": true,
      "nReturned": 6357,
-     "executionTimeMillis": 88,
+     "executionTimeMillis": 90,
      "totalKeysExamined": 145768,
      "totalDocsExamined": 23463,
      "executionStages": {
       "isCached": false,
       "stage": "PROJECTION_DEFAULT",
       "nReturned": 6357,
-      "executionTimeMillisEstimate": 55,
+      "executionTimeMillisEstimate": 75,
       "works": 145768,
       "advanced": 6357,
       "needTime": 139410,
@@ -174,7 +174,7 @@
         ]
        },
        "nReturned": 6357,
-       "executionTimeMillisEstimate": 55,
+       "executionTimeMillisEstimate": 65,
        "works": 145768,
        "advanced": 6357,
        "needTime": 139410,
@@ -192,7 +192,7 @@
          }
         },
         "nReturned": 23463,
-        "executionTimeMillisEstimate": 3,
+        "executionTimeMillisEstimate": 29,
         "works": 145768,
         "advanced": 23463,
         "needTime": 122304,
@@ -244,7 +244,7 @@
     }
    },
    "nReturned": 6357,
-   "executionTimeMillisEstimate": 84
+   "executionTimeMillisEstimate": 89
   },
   {
    "$group": {
@@ -265,7 +265,7 @@
    "numBytesSpilledEstimate": 0,
    "spilledRecords": 0,
    "nReturned": 203,
-   "executionTimeMillisEstimate": 84
+   "executionTimeMillisEstimate": 89
   },
   {
    "$sort": {
@@ -280,7 +280,7 @@
    "spills": 0,
    "spilledDataStorageSize": 0,
    "nReturned": 5,
-   "executionTimeMillisEstimate": 84
+   "executionTimeMillisEstimate": 89
   },
   {
    "$project": {
@@ -289,7 +289,7 @@
     "_id": false
    },
    "nReturned": 5,
-   "executionTimeMillisEstimate": 84
+   "executionTimeMillisEstimate": 89
   }
  ],
  "queryShapeHash": "B1EC0E56775BC0CDDBD9B5962C5C9E629AD1338C0B1A3FBFA664B57E5EE66DEF",
@@ -366,7 +366,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798834505,
+    "t": 1798838795,
     "i": 1
    }
   },
@@ -382,7 +382,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798834505,
+   "t": 1798838795,
    "i": 1
   }
  }

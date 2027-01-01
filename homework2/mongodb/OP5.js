@@ -48,7 +48,8 @@ const spiega = () => ({
   matches: cerca("matches", { _id: PARTITA, "lineups.player_id": GIOCATORE }, { $set: { "lineups.$.minutes": ORIGINALI } }),
   appearances: cerca("appearances", { _id: `${PARTITA}-${GIOCATORE}` }, { $set: { minutes: ORIGINALI } }),
   totali: db.appearances.explain("executionStats").aggregate(totali),
-  players: cerca("players", { _id: GIOCATORE }, { $set: { "season_totals.minutes": 0 } })
+  players: cerca("players", { _id: GIOCATORE }, { $set: { "season_totals.minutes": 0 } }),
+  minuti_squadra: cerca("minuti_squadra", { _id: `${GIOCATORE}-${db.appearances.findOne({ _id: `${PARTITA}-${GIOCATORE}` }).team_id}` }, { $set: { minuti: 0 } })
 });
 
 avvia({ nome: NOME, collezione: "matches", esegui, spiega, mostra: r => {

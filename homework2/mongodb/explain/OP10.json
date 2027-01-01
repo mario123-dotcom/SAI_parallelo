@@ -304,7 +304,7 @@
     "_id_"
    ],
    "nReturned": 23,
-   "executionTimeMillisEstimate": 9
+   "executionTimeMillisEstimate": 7
   },
   {
    "$lookup": {
@@ -316,14 +316,14 @@
      "preserveNullAndEmptyArrays": false
     }
    },
-   "totalDocsExamined": 106,
-   "totalKeysExamined": 106,
+   "totalDocsExamined": 103,
+   "totalKeysExamined": 103,
    "collectionScans": 0,
    "indexesUsed": [
     "tocchi_player"
    ],
    "nReturned": 101,
-   "executionTimeMillisEstimate": 9
+   "executionTimeMillisEstimate": 8
   },
   {
    "$lookup": {
@@ -471,7 +471,7 @@
     }
    },
    "maxAccumulatorMemoryUsageBytes": {
-    "simili": 5616
+    "simili": 5606
    },
    "totalOutputDataSizeBytes": 3615,
    "usedDisk": false,
@@ -718,7 +718,7 @@
  "$clusterTime": {
   "clusterTime": {
    "$timestamp": {
-    "t": 1798834505,
+    "t": 1798838785,
     "i": 1
    }
   },
@@ -734,7 +734,7 @@
  },
  "operationTime": {
   "$timestamp": {
-   "t": 1798834505,
+   "t": 1798838785,
    "i": 1
   }
  }
