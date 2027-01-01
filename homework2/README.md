@@ -92,7 +92,7 @@ mongosh dms_giovani --quiet homework2/mongodb/verifica_xg_medio.js     # numeri 
 
 Entrambi leggono soltanto MongoDB. La figura consegnata usa il carattere Inter: se lo script non lo trova ne usa un altro, e cambia l'aspetto, non i numeri.
 
-Tutti gli script si possono rilanciare; per ripetere l'import serve `--ricrea`. Gli script riscrivono gli output consegnati, quindi è normale che git li segni come modificati: cambiano tempi e date, non i risultati.
+Tutti gli script si possono rilanciare; per ripetere l'import serve `--ricrea`. Gli script riscrivono gli output consegnati: cambiano tempi e date e, di poco, db hits e documenti letti di qualche operazione, non i risultati.
 
 ## 4. Risultato atteso
 

@@ -142,7 +142,7 @@ Con `--solo-coorte` si rigenerano soltanto Q1, Q2, la selezione della coorte com
 python3 import/05_load_mongodb.py --solo-campioni    # sample/ dal database finale, senza reimportare
 ```
 
-Tutti gli script si possono rilanciare: 05 (senza opzioni) riparte da zero, gli altri sono idempotenti. Gli script riscrivono gli output consegnati, quindi è normale che git li segni come modificati: cambiano tempi, date e campioni, non i risultati.
+Tutti gli script si possono rilanciare: 05 (senza opzioni) riparte da zero, gli altri sono idempotenti. Gli script riscrivono gli output consegnati: cambiano tempi, date e campioni, non i risultati.
 
 ## 4. Risultato atteso
 

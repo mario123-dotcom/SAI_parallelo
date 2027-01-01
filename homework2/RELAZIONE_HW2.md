@@ -232,7 +232,7 @@ Le misure sono prodotte in `neo4j/profile/misura_indici.py`, che toglie e ricrea
 **Indice scartato: `Giocatore(nazionalita)`**
 
 - _A cosa servirebbe:_ trovare gli italiani in OP9.
-- _Perché non serve:_ Neo4j parte dalla nazionale e segue le convocazioni: quando controlla la nazionalità ha già trovato il giocatore. L'indice non viene usato e i db hits non calano: 8.515 → 8.751, perché cambia solo l'ordine di due filtri (`scartato_giocatore_nazionalita_*`).
+- _Perché non serve:_ Neo4j parte dalla nazionale e segue le convocazioni: quando controlla la nazionalità ha già trovato il giocatore. L'indice non viene usato e i db hits restano simili, 8.515 e 8.751: la differenza dipende dall'ordine in cui Neo4j controlla due filtri, che può cambiare da una prova all'altra (`scartato_giocatore_nazionalita_*`).
 
 ## 5. Query in Cypher
 
@@ -293,7 +293,7 @@ Mediane di 100 esecuzioni dopo 100 a vuoto (`misure/benchmark.py`); i risultati 
 | OP10                                   | 3.062 (1.729)            | 7,43 (7,25)   | 8.086          | 2,13        | Neo4j, 3,4x   |
 
 - **Scrittura:** Cypher è più semplice in sei operazioni su nove (sez. 5).
-- **Risorse:** con gli indici MongoDB occupa 0,9 GB, il grafo 1,2 GB anche se ha meno dettagli. Documenti letti e db hits sono unità diverse e non si confrontano.
+- **Risorse:** con gli indici MongoDB occupa 0,9 GB, il grafo 1 GB anche se ha meno dettagli. Documenti letti e db hits sono unità diverse e non si confrontano.
 - **Tempi:** dati in memoria e un solo computer, quindi contano gli ordini di grandezza.
 - **OP3:** in MongoDB è la pipeline dell'homework 1, con un `$lookup` per ognuno dei 117 giovani; Neo4j segue le relazioni.
 - **OP8:** `$graphLookup` raccoglie tutti i giocatori raggiungibili da Berardi e solo alla fine cerca Kane; `shortestPath` si ferma appena lo trova. Per fermarsi prima, in MongoDB servirebbe un algoritmo scritto da noi.
