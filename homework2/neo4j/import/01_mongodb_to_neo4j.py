@@ -50,6 +50,10 @@ RELAZIONI = {
     "GUIDA": "MATCH (a:Allenatore {id: r.da}) MATCH (b:Partita {id: r.a}) CREATE (a)-[x:GUIDA]->(b)",
     "HA_ALLENATO:Club": "MATCH (a:Allenatore {id: r.da}) MATCH (b:Club {qid: r.a}) CREATE (a)-[x:HA_ALLENATO]->(b)",
     "HA_ALLENATO:Nazionale": "MATCH (a:Allenatore {id: r.da}) MATCH (b:Nazionale {qid: r.a}) CREATE (a)-[x:HA_ALLENATO]->(b)",
+    "CARRIERA_DA_CALCIATORE:Club":
+        "MATCH (a:Allenatore {id: r.da}) MATCH (b:Club {qid: r.a}) CREATE (a)-[x:CARRIERA_DA_CALCIATORE]->(b)",
+    "CARRIERA_DA_CALCIATORE:Nazionale":
+        "MATCH (a:Allenatore {id: r.da}) MATCH (b:Nazionale {qid: r.a}) CREATE (a)-[x:CARRIERA_DA_CALCIATORE]->(b)",
     "ALLENATO_DA": "MATCH (a:Giocatore {id: r.da}) MATCH (b:Allenatore {id: r.a}) CREATE (a)-[x:ALLENATO_DA]->(b)",
     "PORTA_A": "MATCH (a:Evento {id: r.da}) MATCH (b:Evento {id: r.a}) CREATE (a)-[x:PORTA_A]->(b)",
     "TOCCA": "MATCH (a:Giocatore {id: r.da}) MATCH (b:Zona {nome: r.a}) CREATE (a)-[x:TOCCA]->(b)",
@@ -74,6 +78,12 @@ def senza_doppioni(carriera):
         if chiave not in voci or valore(v) > valore(voci[chiave]):
             voci[chiave] = v
     return list(voci.values())
+
+
+def attributi_carriera(v):
+    """Proprieta' di una voce di carriera da calciatore, uguali per giocatori e allenatori."""
+    return pieni({"inizio": giorno(v["start"]), "fine": giorno(v["end"]), "prestito": bool(v["loan"]),
+                  "presenze": v["apps"], "gol": v["goals"], "giovanile": bool(v["youth_team"])})
 
 
 def voce_valida(v, conosciuti):
@@ -167,17 +177,17 @@ def estrai(db):
             qid, in_nazionale = v["club_qid"], nazionale(v)
             (nazionali if in_nazionale else club).setdefault(
                 qid, {"qid": qid, "nome": v["club"], "giovanile": bool(v["youth_team"])})
-            rel["CONVOCATO" if in_nazionale else "CARRIERA"].append({"da": g["_id"], "a": qid, "p": pieni({
-                "inizio": giorno(v["start"]), "fine": giorno(v["end"]), "prestito": bool(v["loan"]),
-                "presenze": v["apps"], "gol": v["goals"], "giovanile": bool(v["youth_team"])})})
+            rel["CONVOCATO" if in_nazionale else "CARRIERA"].append({"da": g["_id"], "a": qid, "p": attributi_carriera(v)})
 
-    per_squadra, cartellini, in_casa = {}, {}, {}
+    per_squadra, maglie, cartellini, in_casa = {}, {}, {}, {}
     for m in db.matches.find():
         for f in m["lineups"]:
+            maglie[m["_id"], f["player_id"]] = f.get("jersey")
             if f.get("cards"):
                 cartellini[m["_id"], f["player_id"]] = [c["card_type"] for c in f["cards"]]
         nodi["Partita"].append(pieni({
             "id": m["_id"], "data": giorno(m["match_date"]), "campionato": m["competition"], "stagione": m["season"],
+            "giornata": m.get("match_week"),
             "stadio": (m.get("stadium") or {}).get("name"), "arbitro": (m.get("referee") or {}).get("name")}))
         in_casa[m["_id"]] = m["home"]["team_id"]
         for lato in ("home", "away"):
@@ -189,7 +199,8 @@ def estrai(db):
         rel["IN_LISTA"].append({"da": a["player_id"], "a": a["match_id"], "p": pieni({
             "minuti": a["minutes"], "titolare": a["started"], "eta": a["age_at_match"],
             "casa": a["team_id"] == in_casa[a["match_id"]], "nazionalita": a["nationality"],
-            "ruoli": a.get("positions") or None, "cartellini": cartellini.get((a["match_id"], a["player_id"]))})})
+            "maglia": maglie.get((a["match_id"], a["player_id"])), "ruoli": a.get("positions") or None,
+            "cartellini": cartellini.get((a["match_id"], a["player_id"]))})})
         if a["season"] != "2015/2016":
             continue
         s = per_squadra.setdefault((a["player_id"], a["team_id"]), {"presenze": 0, "minuti": 0.0})
@@ -208,8 +219,7 @@ def estrai(db):
 
     for z in db.tocchi_zone.find():
         rel["TOCCA"].append({"da": z["player_id"], "a": z["zona"],
-                             "p": {"azioni": z["azioni"], "quota": float(z["quota"]),
-                                   "xg_tiri": float(z["xg_tiri"]), "xg_creato": float(z["xg_creato"])}})
+                             "p": {"azioni": z["azioni"], "quota": float(z["quota"])}})
     nodi["Zona"] = [{"nome": z} for z in sorted({r["a"] for r in rel["TOCCA"]})]
 
     periodi, conosciuti, escluse = {}, club.keys() | nazionali.keys(), 0
@@ -219,7 +229,13 @@ def estrai(db):
                 periodi.setdefault(c, []).append({"qid": t["wikidata_qid"], "nome": t["name"], "dal": s["from"], "al": s["to"],
                                                   "partite": s["matches"]})
     for c in db.coaches.find():
-        nodi["Allenatore"].append(pieni({"id": c["_id"], "nome": c["name"], "nascita": giorno(c.get("dob"))}))
+        nodi["Allenatore"].append(pieni({"id": c["_id"], "nome": c["name"], "nascita": giorno(c.get("dob")), "paese": c.get("country")}))
+        for v in senza_doppioni(c.get("playing_career") or []):
+            qid = v["club_qid"]
+            in_nazionale = qid in nazionali or (qid not in club and nazionale(v))
+            (nazionali if in_nazionale else club).setdefault(qid, {"qid": qid, "nome": v["club"], "giovanile": bool(v["youth_team"])})
+            rel[f"CARRIERA_DA_CALCIATORE:{'Nazionale' if in_nazionale else 'Club'}"].append(
+                {"da": c["_id"], "a": qid, "p": attributi_carriera(v)})
         voci = c.get("coaching_career") or []
         valide = [v for v in voci if voce_valida(v, conosciuti)]
         escluse += len(voci) - len(valide)

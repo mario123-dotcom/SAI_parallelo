@@ -12,7 +12,7 @@ Le misure consegnate sono state prodotte con MongoDB 8.0.38 e Neo4j 2026.11.0 Co
 
 ## 2. Configurazione (una volta sola)
 
-**Ambiente Python.** Servono i driver `pymongo` e `neo4j`, e `matplotlib` per la figura di OP10.
+**Ambiente Python.** Servono i driver `pymongo` e `neo4j`, e `matplotlib` per la figura di OP11.
 
 ```bash
 python3 -m venv .venv
@@ -45,7 +45,7 @@ Avviare l'istanza da Neo4j Desktop. Nei passi successivi scrivere `python -X utf
 
 ```bash
 mongosh dms_giovani --quiet homework2/mongodb/00_tiri.js           # collezione tiri: 19.693 tiri con i passaggi che li precedono
-mongosh dms_giovani --quiet homework2/mongodb/00_tocchi_zone.js    # collezione tocchi_zone: 4.682 coppie giocatore-zona
+mongosh dms_giovani --quiet homework2/mongodb/00_tocchi_zone.js    # collezione tocchi_zone: 4.678 coppie giocatore-zona
 mongosh dms_giovani --quiet homework2/mongodb/00_allenatori.js     # collezione allenatori_giocatore: 1.335 giocatori, 2.936 coppie giocatore-allenatore
 mongosh dms_giovani --quiet homework2/mongodb/00_minuti_squadra.js # collezione minuti_squadra: 1.403 coppie giocatore-squadra
 ```
@@ -58,7 +58,7 @@ I quattro script leggono le collezioni dell'homework 1 e creano quattro collezio
 python3 homework2/neo4j/import/01_mongodb_to_neo4j.py    # vincoli, nodi, relazioni, indici
 ```
 
-Termina con `Conteggi uguali a MongoDB`. Dura circa 4 minuti; il grafo occupa circa 1,1 GB, più circa 1,6 GB di log delle transazioni. Se il database Neo4j non è vuoto si ferma; con `--ricrea` **cancella** i dati presenti e riparte.
+Termina con `Conteggi uguali a MongoDB`. Dura circa 4 minuti; il grafo occupa circa 1,2 GB, più circa 1,6 GB di log delle transazioni. Se il database Neo4j non è vuoto si ferma; con `--ricrea` **cancella** i dati presenti e riparte.
 
 ### 3.3 Misure
 
@@ -83,10 +83,10 @@ OP5 è una scrittura: il test e le misure correggono i minuti di una presenza e 
 
 `test_equivalenza.py` esegue gli stessi file `.js` e `.cypher` e li confronta con un riferimento calcolato a parte in Python; per OP8 (quanti allenatori separano Berardi e Kane) controlla distanza, estremi e ogni passo della catena, e che le catene più corte siano 8. Termina con codice 0 se i risultati coincidono, 1 se ci sono differenze o errori in un'operazione, 2 se la prova non può iniziare o si interrompe; con `--solo-mongo` controlla solo MongoDB.
 
-### 3.4 Figura di OP10 e verifica dell'xG medio
+### 3.4 Figura di OP11 e verifica dell'xG medio
 
 ```bash
-python3 homework2/figure/figura_op10.py                                # scrive homework2/figure/figura_op10.png
+python3 homework2/figure/figura_op11.py                                # scrive homework2/figure/figura_op11.png
 mongosh dms_giovani --quiet homework2/mongodb/verifica_xg_medio.js     # numeri citati nella sezione 7 della relazione
 ```
 
@@ -103,16 +103,17 @@ Dopo l'import il grafo contiene:
 | `Evento`     | 2.667.508 | `IN_PARTITA`  | 2.667.508 |
 | `Giocatore`  |  1.335 | `ESEGUE`      | 2.657.462 |
 | `Partita`    |    760 | `COLLEGATO_A` | 2.515.901 |
-| `Club`       |  1.494 | `PORTA_A`     | 59.361 |
-| `Nazionale`  |    350 | `IN_LISTA`    | 30.428 |
+| `Club`       |  1.557 | `PORTA_A`     | 59.361 |
+| `Nazionale`  |     351 | `IN_LISTA`    | 30.428 |
 | `Allenatore` |     64 | `CARRIERA`    |  9.502 |
-| `Zona`       |      5 | `TOCCA`       |  4.682 |
+| `Zona`       |      5 | `TOCCA`       |  4.678 |
 |              |        | `CONVOCATO`   |  3.378 |
 |              |        | `ALLENATO_DA` |  2.936 |
 |              |        | `GUIDA`       |  1.521 |
 |              |        | `DISPUTA`     |  1.520 |
 |              |        | `GIOCA_PER`   |  1.403 |
 |              |        | `HA_ALLENATO` |    473 |
+|              |        | `CARRIERA_DA_CALCIATORE` | 462 |
 
 Tra gli eventi, 19.905 sono anche `Tiro` e 742.283 anche `Passaggio`.
 
@@ -123,7 +124,7 @@ Il test di equivalenza stampa `MongoDB + Neo4j: 0 errori`. Per OP8 la distanza �
 | Percorso | Contenuto |
 | --- | --- |
 | `RELAZIONE_HW2.md` | relazione |
-| `figure/` | diagramma del modello e figura di OP10, con lo script che la disegna |
+| `figure/` | diagramma del modello e figura di OP11, con lo script che la disegna |
 | `mongodb/` | preparazione delle quattro collezioni nuove (`00_*.js`), versione MongoDB delle operazioni (`OP*.js`), verifica dell'xG medio; explain completi in `mongodb/explain/` |
 | `neo4j/import/` | script di import e `conteggi.json` |
 | `neo4j/schema/` | vincoli, indici, controlli di qualità, supernodi |

@@ -1,7 +1,0 @@
-IMPORT_tiro - senza tiro_id: 39388 db hits, 1 righe, mediana 7.1 ms (min 6.9, max 10.1)
-
-operatore                                            righe    db hits  dettagli
-ProduceResults                                           1          0  xg
-  Projection                                             1          1  n.xg AS xg
-    Filter                                               1      19693  n.id = $autostring_0
-      NodeByLabelScan                                19693      19694  n:Tiro

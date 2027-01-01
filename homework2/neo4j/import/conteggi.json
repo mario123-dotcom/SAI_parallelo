@@ -1,8 +1,8 @@
 {
   "(:Giocatore)": 1335,
   "(:Partita)": 760,
-  "(:Club)": 1494,
-  "(:Nazionale)": 350,
+  "(:Club)": 1557,
+  "(:Nazionale)": 351,
   "(:Allenatore)": 64,
   "(:Zona)": 5,
   "(:Evento)": 2667508,
@@ -16,9 +16,11 @@
   "[:GUIDA]": 1521,
   "[:HA_ALLENATO:Club]": 425,
   "[:HA_ALLENATO:Nazionale]": 48,
+  "[:CARRIERA_DA_CALCIATORE:Club]": 416,
+  "[:CARRIERA_DA_CALCIATORE:Nazionale]": 46,
   "[:ALLENATO_DA]": 2936,
   "[:PORTA_A]": 59361,
-  "[:TOCCA]": 4682,
+  "[:TOCCA]": 4678,
   "[:ESEGUE]": 2657462,
   "[:IN_PARTITA]": 2667508,
   "[:COLLEGATO_A]": 2515901

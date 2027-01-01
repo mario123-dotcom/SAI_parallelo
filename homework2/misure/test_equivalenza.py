@@ -22,7 +22,7 @@ HW2 = QUI.parent
 sys.path.insert(0, str(HW2 / "neo4j"))
 from connessione import MINUTI_OP5, MongoClient, apri_neo4j, istruzioni, nazionale, opzioni, query_di, risultato as risultato_neo4j
 
-ORDINE = ("OP1", "OP2", "OP3", "OP5", "OP7", "OP8", "OP9", "OP10", "OP11")
+ORDINE = ("OP1", "OP2", "OP3", "OP4", "OP5", "OP7", "OP8", "OP9", "OP11")
 FINE = datetime(2016, 7, 1)
 STAGIONE = "2015/2016"
 DA, A = 7131, 10955   # Berardi e Kane
@@ -35,7 +35,7 @@ CATENE_OP8 = 8
 PIAZZATI = {"Corner", "Throw-in", "Free Kick", "Goal Kick", "Kick Off", "Penalty"}
 AZIONI = ["Pass", "Ball Receipt*", "Carry", "Shot", "Dribble"]
 # i risultati sono arrotondati, i riferimenti no: scarto massimo ammesso per ogni campo
-SCARTI = {"quota": 0.0501, "somiglianza": 0.0501, "minuti": 0.0501, "totale": 0.0501, "in_squadra": 0.0501, "xg_tiri": 0.00501, "xg_creato": 0.00501}
+SCARTI = {"quota": 0.0501, "somiglianza": 0.0501, "minuti": 0.0501, "totale": 0.0501, "in_squadra": 0.0501}
 
 
 def coppie_allenatori(db, players):
@@ -77,14 +77,14 @@ def zona(x, y):
 
 
 def leggi_eventi(db):
-    """Tiri e dai e vai di ogni giocatore; azioni, xG dei tiri e xG creato per giocatore e zona. Una partita alla volta."""
+    """Tiri e dai e vai di ogni giocatore, azioni per giocatore e zona, palloni ricevuti in area dagli Under 23. Una partita alla volta."""
     tiri = defaultdict(lambda: [0, 0])
-    tocchi = defaultdict(lambda: defaultdict(lambda: [0, 0.0, 0.0]))
+    tocchi, in_area = defaultdict(lambda: defaultdict(int)), defaultdict(int)
+    under23 = {(h["player_id"], h["match_id"]) for h in db.appearances.find({"age_at_match": {"$lt": 23}}, {"player_id": 1, "match_id": 1})}
     campi = dict.fromkeys(("type", "index", "possession", "team.id", "player.id", "location", "pass.outcome", "pass.recipient.id",
-                           "pass.type", "pass.assisted_shot_id", "shot.type", "shot.statsbomb_xg"), 1)
+                           "pass.type", "shot.type"), 1)
     for partita in db.matches.distinct("_id"):
         eventi = sorted(db.events.find({"match_id": partita, "type": {"$in": AZIONI}}, campi), key=lambda e: e["index"])
-        xg = {e["_id"]: e["shot"]["statsbomb_xg"] for e in eventi if e["type"] == "Shot"}
         riusciti = defaultdict(list)   # passaggi gia' visti, per possesso e squadra: (autore, destinatario)
         for e in eventi:
             pid, passaggio, tiro = e["player"]["id"], e.get("pass", {}), e.get("shot", {})
@@ -102,20 +102,17 @@ def leggi_eventi(db):
                 tiri[pid][1] += pid in autori[1:]
             if e["location"][0] < 60:
                 continue
-            valori = tocchi[pid][zona(*e["location"][:2])]
-            if e["type"] == "Shot" and tiro["type"] != "Penalty":
-                valori[1] += tiro["statsbomb_xg"]
+            x, y = e["location"][:2]
             if (passaggio.get("type") or tiro.get("type")) not in PIAZZATI:
-                valori[0] += 1
-                if "assisted_shot_id" in passaggio:
-                    valori[2] += xg[passaggio["assisted_shot_id"]]
-    # solo le zone con almeno un valore; la quota e' la percentuale delle azioni del giocatore
+                tocchi[pid][zona(x, y)] += 1
+            if e["type"] == "Ball Receipt*" and x >= 102 and 18 <= y <= 62 and (pid, partita) in under23:
+                in_area[pid] += 1
+    # la quota e' la percentuale delle azioni del giocatore
     zone = {}
     for pid, per_zona in tocchi.items():
-        totale = sum(v[0] for v in per_zona.values())
-        zone[pid] = {z: dict(azioni=n, quota=100 * n / totale if totale else 0, xg_tiri=a, xg_creato=b)
-                     for z, (n, a, b) in per_zona.items() if n or a or b}
-    return tiri, zone
+        totale = sum(per_zona.values())
+        zone[pid] = {z: dict(azioni=n, quota=100 * n / totale) for z, n in per_zona.items()}
+    return tiri, zone, in_area
 
 
 def stati_op5(db, players):
@@ -202,7 +199,9 @@ def riferimenti(db):
         row["giocatori"] += 1
         row[esito] += 1
     a3 = [gruppi[k] for k in sorted(gruppi)]
-    tiri, zone = leggi_eventi(db)
+    tiri, zone, in_area = leggi_eventi(db)
+    op4 = [dict(giocatore=players[pid]["name"], palloni=n)
+           for pid, n in sorted(in_area.items(), key=lambda v: (-v[1], players[v[0]]["name"]))[:5]]
     # OP7: tiri dei giovani del paese e quanti nascono da un dai e vai
     op7 = []
     for campionato, naz in (("Serie A", "Italy"), ("Premier League", "England")):
@@ -229,9 +228,6 @@ def riferimenti(db):
         if arrivati:
             op9.append(dict(club=t["name"], arrivati=len(arrivati), giovani=[dict(nome=mostrato[pid], minuti=n) for n, pid in giovani]))
     op9.sort(key=lambda r: (-r["arrivati"], r["club"]))
-    # OP10: zone di Berardi e Kane, dalla piu' pericolosa
-    op10 = [dict(giocatore=players[pid]["name"], zona=z, **v) for pid in (DA, A)
-            for z, v in sorted(zone[pid].items(), key=lambda x: -(x[1]["xg_tiri"] + x[1]["xg_creato"]))]
     # OP11: per ogni zona la quota piu' piccola delle due, poi la somma
     candidati = [pid for pid, naz in minuti if naz == "Italy" and players[pid]["season_totals"]["minutes"] >= 900
                  and sum(v["azioni"] for v in zone.get(pid, {}).values()) >= 100]
@@ -241,7 +237,7 @@ def riferimenti(db):
                   for pid in candidati if pid != x]
         simili.sort(key=lambda s: (-s[0], players[s[1]]["name"]))
         op11.append(dict(giocatore=players[x]["name"], simili=[dict(nome=mostrato[pid], somiglianza=n) for n, pid in simili[:5]]))
-    return {"OP1": op1, "OP2": riferimento_op2(db, players), "OP3": a3, "OP5": stati_op5(db, players), "OP7": op7, "OP8": catene_minime(coppie_allenatori(db, players)), "OP9": op9, "OP10": op10, "OP11": op11}
+    return {"OP1": op1, "OP2": riferimento_op2(db, players), "OP3": a3, "OP4": op4, "OP5": stati_op5(db, players), "OP7": op7, "OP8": catene_minime(coppie_allenatori(db, players)), "OP9": op9, "OP11": op11}
 
 
 def normalizza(op, risultato):

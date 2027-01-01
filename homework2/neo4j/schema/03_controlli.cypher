@@ -66,8 +66,8 @@ UNION ALL
 MATCH (a)-[:PORTA_A]->(b) WHERE NOT a:Passaggio OR NOT b:Tiro|Passaggio
 WITH count(*) AS violazioni RETURN 'PORTA_A: da un passaggio a un passaggio o a un tiro' AS controllo, violazioni
 UNION ALL
-MATCH ()-[r:TOCCA]->() WHERE NOT coalesce(r.azioni >= 0 AND r.quota >= 0 AND r.xg_tiri >= 0 AND r.xg_creato >= 0, false)
-WITH count(*) AS violazioni RETURN 'TOCCA: azioni, quota e xG non negativi' AS controllo, violazioni
+MATCH ()-[r:TOCCA]->() WHERE NOT coalesce(r.azioni > 0 AND r.quota > 0, false)
+WITH count(*) AS violazioni RETURN 'TOCCA: azioni e quota positive' AS controllo, violazioni
 UNION ALL
 MATCH (g:Giocatore)-[r:TOCCA]->() WITH g, sum(r.quota) AS totale WHERE NOT coalesce(abs(totale - 100) <= 0.01, false)
 WITH count(*) AS violazioni RETURN 'TOCCA: quote che sommano a 100 per giocatore' AS controllo, violazioni
@@ -75,9 +75,9 @@ UNION ALL
 MATCH (z:Zona) WITH count(z) AS zone
 RETURN 'Zona: esattamente cinque' AS controllo, CASE WHEN zone = 5 THEN 0 ELSE 1 END AS violazioni
 UNION ALL
-MATCH ()-[r:CARRIERA|CONVOCATO]->() WHERE NOT coalesce(r.giovanile IN [true, false] AND r.prestito IN [true, false]
+MATCH ()-[r:CARRIERA|CONVOCATO|CARRIERA_DA_CALCIATORE]->() WHERE NOT coalesce(r.giovanile IN [true, false] AND r.prestito IN [true, false]
   AND coalesce(r.presenze, 0) >= 0 AND coalesce(r.gol, 0) >= 0, false)
-WITH count(*) AS violazioni RETURN 'CARRIERA e CONVOCATO: flag booleani, presenze e gol non negativi' AS controllo, violazioni
+WITH count(*) AS violazioni RETURN 'CARRIERA, CONVOCATO, CARRIERA_DA_CALCIATORE: flag booleani, presenze e gol non negativi' AS controllo, violazioni
 // Da qui le relazioni calcolate e i totali: si ricalcolano dal resto del grafo e devono coincidere.
 UNION ALL
 MATCH (g:Giocatore) OPTIONAL MATCH (g)-[r:IN_LISTA]->() WITH g, sum(r.minuti) AS minuti
@@ -99,11 +99,6 @@ UNION ALL
 MATCH (g:Giocatore)-[r:IN_LISTA]->(:Partita)<-[x:GUIDA]-(a:Allenatore) WHERE r.casa = x.casa AND r.minuti > 0
 WITH DISTINCT g, a WHERE NOT EXISTS { (g)-[:ALLENATO_DA]->(a) }
 WITH count(*) AS violazioni RETURN 'ALLENATO_DA: presente per chi ha giocato con quell allenatore' AS controllo, violazioni
-UNION ALL
-MATCH (g:Giocatore) OPTIONAL MATCH (g)-[r:TOCCA]->(:Zona) WITH g, sum(r.xg_tiri) AS xg
-OPTIONAL MATCH (g)-[:ESEGUE]->(t:Tiro) WHERE NOT t.rigore AND t.posizione.x >= 60
-WITH g, xg, sum(t.xg) AS dai_tiri WHERE NOT coalesce(abs(xg - dai_tiri) <= 0.001, false)
-WITH count(*) AS violazioni RETURN 'TOCCA: xG uguale alla somma dei tiri del giocatore' AS controllo, violazioni
 UNION ALL
 // Bournemouth-Manchester United (3754162): il gol di Stanislas e' tra gli eventi rifiutati dal validatore dell'homework 1
 MATCH (c:Club)-[d:DISPUTA]->(p:Partita) WHERE p.id <> 3754162
