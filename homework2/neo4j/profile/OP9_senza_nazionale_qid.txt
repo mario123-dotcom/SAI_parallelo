@@ -1,4 +1,4 @@
-OP9 - senza nazionale_qid: 9216 db hits, 19 righe, mediana 9.3 ms (min 9.2, max 10.3)
+OP9 - senza nazionale_qid: 9216 db hits, 19 righe, mediana 2.5 ms (min 2.4, max 4.9)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                          19          0  club, arrivati, giovani

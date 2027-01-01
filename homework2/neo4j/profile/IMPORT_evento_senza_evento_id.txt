@@ -1,4 +1,4 @@
-IMPORT_evento - senza evento_id: 5335018 db hits, 1 righe, mediana 1260.2 ms (min 1236.6, max 1424.8)
+IMPORT_evento - senza evento_id: 5335018 db hits, 1 righe, mediana 883.6 ms (min 871.2, max 930.8)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           1          0  xg

@@ -1,4 +1,4 @@
-OP10 - senza vincoli e indici: 237891 db hits, 2 righe, mediana 76.0 ms (min 73.8, max 83.9)
+OP10 - senza vincoli e indici: 237891 db hits, 2 righe, mediana 51.1 ms (min 49.4, max 57.2)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  giocatore, simili

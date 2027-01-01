@@ -1,4 +1,4 @@
-OP4 - senza evento_posizione: 6367558 db hits, 5 righe, mediana 2487.9 ms (min 2457.8, max 2607.6)
+OP4 - senza evento_posizione: 6367558 db hits, 5 righe, mediana 1970.9 ms (min 1952.8, max 2108.6)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           5          0  giocatore, palloni

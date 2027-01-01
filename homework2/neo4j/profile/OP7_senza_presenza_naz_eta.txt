@@ -1,4 +1,4 @@
-OP7 - senza presenza_naz_eta: 266529 db hits, 2 righe, mediana 63.1 ms (min 61.8, max 66.5)
+OP7 - senza presenza_naz_eta: 266529 db hits, 2 righe, mediana 46.4 ms (min 45.3, max 51.8)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  campionato, tiri, dai_e_vai, quota, primi

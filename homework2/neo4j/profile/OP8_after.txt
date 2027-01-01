@@ -1,4 +1,4 @@
-OP8 - con tutti i vincoli e gli indici: 158 db hits, 1 righe, mediana 1.2 ms (min 0.8, max 20.8)
+OP8 - con tutti i vincoli e gli indici: 158 db hits, 1 righe, mediana 0.7 ms (min 0.5, max 15.7)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           1          0  allenatori, catena, ids

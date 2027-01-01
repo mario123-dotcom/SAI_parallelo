@@ -1,4 +1,4 @@
-OP3 - senza nazionale_qid: 15433 db hits, 8 righe, mediana 15.1 ms (min 14.6, max 25.8)
+OP3 - senza nazionale_qid: 15433 db hits, 8 righe, mediana 4.4 ms (min 4.2, max 12.3)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           8          0  nazionalita, fascia, giocatori, dopo, gia_prima, incerto, carriera_assente, nessuna_evidenza

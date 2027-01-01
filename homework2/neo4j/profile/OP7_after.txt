@@ -1,4 +1,4 @@
-OP7 - con tutti i vincoli e gli indici: 194355 db hits, 2 righe, mediana 44.8 ms (min 43.3, max 47.5)
+OP7 - con tutti i vincoli e gli indici: 194355 db hits, 2 righe, mediana 33.2 ms (min 31.8, max 39.9)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  campionato, tiri, dai_e_vai, quota, primi

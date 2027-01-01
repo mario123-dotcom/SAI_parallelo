@@ -1,4 +1,4 @@
-OP3 - senza presenza_naz_eta: 84377 db hits, 8 righe, mediana 29.3 ms (min 25.0, max 34.8)
+OP3 - senza presenza_naz_eta: 84377 db hits, 8 righe, mediana 17.9 ms (min 16.6, max 23.1)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           8          0  nazionalita, fascia, giocatori, dopo, gia_prima, incerto, carriera_assente, nessuna_evidenza

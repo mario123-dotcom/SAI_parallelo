@@ -1,4 +1,4 @@
-OP5 - senza vincoli e indici: 2077 db hits, 1 righe, mediana 4.6 ms (min 3.7, max 16.3)
+OP5 - senza vincoli e indici: 2077 db hits, 1 righe, mediana 2.8 ms (min 1.9, max 18.9)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           1          0  giocatore, minuti, totale, in_squadra

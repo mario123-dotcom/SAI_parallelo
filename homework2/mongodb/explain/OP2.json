@@ -113,7 +113,7 @@
   "$clusterTime": {
    "clusterTime": {
     "$timestamp": {
-     "t": 1798819831,
+     "t": 1798834505,
      "i": 1
     }
    },
@@ -129,7 +129,7 @@
   },
   "operationTime": {
    "$timestamp": {
-    "t": 1798819831,
+    "t": 1798834505,
     "i": 1
    }
   }
@@ -215,14 +215,14 @@
   "executionStats": {
    "executionSuccess": true,
    "nReturned": 1583,
-   "executionTimeMillis": 8,
+   "executionTimeMillis": 5,
    "totalKeysExamined": 1583,
    "totalDocsExamined": 1583,
    "executionStages": {
     "isCached": false,
     "stage": "PROJECTION_SIMPLE",
     "nReturned": 1583,
-    "executionTimeMillisEstimate": 6,
+    "executionTimeMillisEstimate": 0,
     "works": 1584,
     "advanced": 1583,
     "needTime": 0,
@@ -239,7 +239,7 @@
     "inputStage": {
      "stage": "FETCH",
      "nReturned": 1583,
-     "executionTimeMillisEstimate": 6,
+     "executionTimeMillisEstimate": 0,
      "works": 1584,
      "advanced": 1583,
      "needTime": 0,
@@ -342,7 +342,7 @@
   "$clusterTime": {
    "clusterTime": {
     "$timestamp": {
-     "t": 1798819831,
+     "t": 1798834505,
      "i": 1
     }
    },
@@ -358,7 +358,7 @@
   },
   "operationTime": {
    "$timestamp": {
-    "t": 1798819831,
+    "t": 1798834505,
     "i": 1
    }
   }
@@ -2538,7 +2538,7 @@
    "queryHash": "AD12E811",
    "planCacheShapeHash": "AD12E811",
    "planCacheKey": "032D9AEA",
-   "optimizationTimeMillis": 1,
+   "optimizationTimeMillis": 0,
    "maxIndexedOrSolutionsReached": false,
    "maxIndexedAndSolutionsReached": false,
    "maxScansToExplodeReached": false,
@@ -4736,20 +4736,20 @@
   "executionStats": {
    "executionSuccess": true,
    "nReturned": 2161,
-   "executionTimeMillis": 26,
+   "executionTimeMillis": 9,
    "totalKeysExamined": 4321,
    "totalDocsExamined": 2161,
    "executionStages": {
     "isCached": false,
     "stage": "PROJECTION_SIMPLE",
     "nReturned": 2161,
-    "executionTimeMillisEstimate": 20,
+    "executionTimeMillisEstimate": 2,
     "works": 4321,
     "advanced": 2161,
     "needTime": 2159,
     "needYield": 0,
-    "saveState": 1,
-    "restoreState": 1,
+    "saveState": 0,
+    "restoreState": 0,
     "isEOF": 1,
     "transformBy": {
      "type": 1
@@ -4757,26 +4757,26 @@
     "inputStage": {
      "stage": "FETCH",
      "nReturned": 2161,
-     "executionTimeMillisEstimate": 20,
+     "executionTimeMillisEstimate": 2,
      "works": 4321,
      "advanced": 2161,
      "needTime": 2159,
      "needYield": 0,
-     "saveState": 1,
-     "restoreState": 1,
+     "saveState": 0,
+     "restoreState": 0,
      "isEOF": 1,
      "docsExamined": 2161,
      "alreadyHasObj": 0,
      "inputStage": {
       "stage": "IXSCAN",
       "nReturned": 2161,
-      "executionTimeMillisEstimate": 10,
+      "executionTimeMillisEstimate": 0,
       "works": 4321,
       "advanced": 2161,
       "needTime": 2159,
       "needYield": 0,
-      "saveState": 1,
-      "restoreState": 1,
+      "saveState": 0,
+      "restoreState": 0,
       "isEOF": 1,
       "keyPattern": {
        "_id": 1
@@ -9158,7 +9158,7 @@
   "$clusterTime": {
    "clusterTime": {
     "$timestamp": {
-     "t": 1798819831,
+     "t": 1798834505,
      "i": 1
     }
    },
@@ -9174,7 +9174,7 @@
   },
   "operationTime": {
    "$timestamp": {
-    "t": 1798819831,
+    "t": 1798834505,
     "i": 1
    }
   }
@@ -9272,14 +9272,14 @@
   "executionStats": {
    "executionSuccess": true,
    "nReturned": 327,
-   "executionTimeMillis": 3,
+   "executionTimeMillis": 1,
    "totalKeysExamined": 327,
    "totalDocsExamined": 327,
    "executionStages": {
     "isCached": false,
     "stage": "PROJECTION_DEFAULT",
     "nReturned": 327,
-    "executionTimeMillisEstimate": 2,
+    "executionTimeMillisEstimate": 0,
     "works": 656,
     "advanced": 327,
     "needTime": 328,
@@ -9297,7 +9297,7 @@
     "inputStage": {
      "stage": "SORT",
      "nReturned": 327,
-     "executionTimeMillisEstimate": 2,
+     "executionTimeMillisEstimate": 0,
      "works": 656,
      "advanced": 327,
      "needTime": 328,
@@ -9318,7 +9318,7 @@
      "inputStage": {
       "stage": "FETCH",
       "nReturned": 327,
-      "executionTimeMillisEstimate": 2,
+      "executionTimeMillisEstimate": 0,
       "works": 328,
       "advanced": 327,
       "needTime": 0,
@@ -9423,7 +9423,7 @@
   "$clusterTime": {
    "clusterTime": {
     "$timestamp": {
-     "t": 1798819831,
+     "t": 1798834505,
      "i": 1
     }
    },
@@ -9439,7 +9439,7 @@
   },
   "operationTime": {
    "$timestamp": {
-    "t": 1798819831,
+    "t": 1798834505,
     "i": 1
    }
   }

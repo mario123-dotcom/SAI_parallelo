@@ -1,4 +1,4 @@
-OP10 - senza giocatore_nome: 197205 db hits, 2 righe, mediana 61.7 ms (min 59.5, max 80.1)
+OP10 - senza giocatore_nome: 197205 db hits, 2 righe, mediana 42.2 ms (min 41.6, max 64.3)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  giocatore, simili

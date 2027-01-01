@@ -1,4 +1,4 @@
-OP10 - con tutti i vincoli e gli indici: 8086 db hits, 2 righe, mediana 5.0 ms (min 4.2, max 21.7)
+OP10 - con tutti i vincoli e gli indici: 8086 db hits, 2 righe, mediana 2.7 ms (min 2.3, max 13.4)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  giocatore, simili

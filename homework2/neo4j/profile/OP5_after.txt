@@ -1,4 +1,4 @@
-OP5 - con tutti i vincoli e gli indici: 499 db hits, 1 righe, mediana 3.3 ms (min 2.2, max 5.3)
+OP5 - con tutti i vincoli e gli indici: 499 db hits, 1 righe, mediana 1.8 ms (min 1.4, max 4.2)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           1          0  giocatore, minuti, totale, in_squadra

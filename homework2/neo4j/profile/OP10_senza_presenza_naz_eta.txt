@@ -1,4 +1,4 @@
-OP10 - senza presenza_naz_eta: 48772 db hits, 2 righe, mediana 13.0 ms (min 11.8, max 16.0)
+OP10 - senza presenza_naz_eta: 48772 db hits, 2 righe, mediana 7.9 ms (min 7.7, max 10.1)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  giocatore, simili

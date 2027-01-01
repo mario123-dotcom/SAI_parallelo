@@ -1,4 +1,4 @@
-OP5 - senza partita_id: 527 db hits, 1 righe, mediana 5.2 ms (min 4.2, max 7.1)
+OP5 - senza partita_id: 527 db hits, 1 righe, mediana 1.4 ms (min 1.2, max 2.1)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           1          0  giocatore, minuti, totale, in_squadra
