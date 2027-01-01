@@ -56,7 +56,7 @@ Il criterio seguito è: diventa **nodo** ciò da cui parte o passa un attraversa
 - **Scelta (nodo / relazione / proprietà / label):** ogni evento è un nodo `:Evento`; tiri e passaggi hanno anche la label `:Tiro` o `:Passaggio`, perché OP2 e OP7 cercano quelli. `(:Giocatore)-[:ESEGUE]->(:Evento)-[:IN_PARTITA]->(:Partita)`.
 - **Alternativa scartata:** una relazione `TIRA` per i soli tiri: ripeterebbe quello che dicono già `ESEGUE` e la label. Scartato anche un legame tra evento e squadra: si ricava dalla presenza, e ogni club avrebbe circa 66.000 eventi.
 - **Operazioni che motivano la scelta:** OP2, OP4, OP7.
-- **Rischio al crescere dei dati (supernodi):** una partita arriva a 4.647 relazioni e non cresce più; un giocatore a 11.451, e cresce ogni stagione. Per questo OP7 parte dai tiri e non dai giocatori.
+- **Rischio al crescere dei dati (supernodi):** alto per i giocatori: si arriva a 11.451 relazioni, e crescono ogni stagione. Una partita arriva a 4.647, ma poi si ferma. Per questo OP7 parte dai tiri e non dai giocatori.
 
 ---
 
@@ -74,7 +74,7 @@ Il criterio seguito è: diventa **nodo** ciò da cui parte o passa un attraversa
 - **Scelta (nodo / relazione / proprietà / label):** 5 nodi `:Zona` (area, trequarti centrale, due fasce, costruzione) e relazione `(:Giocatore)-[:TOCCA]->(:Zona)`: quante azioni con il pallone fa in quella zona, e che quota sono del suo totale.
 - **Alternativa scartata:** collegare ogni azione alla sua zona. Sarebbero 1.052.314 relazioni, di cui 506.823 su una zona sola. Il riepilogo per giocatore le riduce a 4.678.
 - **Operazioni che motivano la scelta:** OP10. OP4 usa invece la proprietà `posizione` dell'evento.
-- **Rischio al crescere dei dati (supernodi):** le zone sono supernodi (936 relazioni in media, massimo 1.002). Restano nodi perché OP10 le attraversa per unire due giocatori, mentre campionato e Paese servono solo a filtrare.
+- **Rischio al crescere dei dati (supernodi):** ogni zona ha in media 936 relazioni e ne riceve una per ogni nuovo giocatore. Resta un nodo perché OP10 la attraversa per unire due giocatori, mentre campionato e Paese servono solo a filtrare.
 
 ---
 
@@ -252,28 +252,29 @@ Le misure sono prodotte in `neo4j/profile/misura_indici.py`, che toglie e ricrea
 
 ### Somiglianze
 
-In entrambi i modelli si parte dalle operazioni e si accettano dati derivati per leggere più in fretta: `GIOCA_PER` fa lo stesso lavoro di `season_totals` nell'homework 1. Anche gli indici si progettano allo stesso modo: servono a trovare il punto di partenza, con l'uguaglianza prima dell'intervallo.
+In entrambi i modelli si parte dalle operazioni e si accettano dati derivati per leggere più in fretta: `GIOCA_PER` fa lo stesso lavoro di `season_totals` nell'homework 1. Anche gli indici si progettano allo stesso modo, con l'uguaglianza prima dell'intervallo.
 
 ### Differenze
 
-In MongoDB ogni `$lookup` è una nuova ricerca; in Neo4j la relazione è già salvata e si segue (_index-free adjacency_). MongoDB premia ciò che si legge insieme, Neo4j ciò che si attraversa. Cambia anche il controllo dei dati: MongoDB valida il contenuto ma non i riferimenti, Neo4j Community i collegamenti ma non il contenuto.
+In MongoDB ogni `$lookup` è una nuova ricerca; in Neo4j la relazione è già salvata e si segue (_index-free adjacency_). Perciò in MongoDB la scelta è che cosa tenere nello stesso documento, in Neo4j che cosa collegare. Cambia anche il controllo dei dati: MongoDB valida il contenuto ma non i riferimenti, Neo4j Community i collegamenti ma non il contenuto.
 
 ### Esempi
 
 - **Scheda partita (OP1).** In MongoDB è un documento; in Neo4j si ricompone da 40 relazioni.
+- **Cruscotto giovani (OP3).** Arrivano in nazionale 19 italiani su 55 e 23 inglesi su 62. A fine 2015/16 c'erano già 4 italiani e 11 inglesi: i nostri sembrano arrivarci più tardi.
 - **Palloni in area (OP4).** In MongoDB basta un filtro; in Neo4j si risale all'età. Primo Lukaku (407), primo italiano Belotti (255).
 - **Correggere un dato (OP5).** In MongoDB si aggiornano quattro collezioni; in Neo4j basta un'istruzione.
 - **Dai e vai (OP7).** 85 tiri su 554 per gli italiani (15,3%), 126 su 724 per gli inglesi (17,4%). In testa Berardi (12), Kane e Barkley (21).
 - **Allenatori in comune (OP8).** Tra Berardi e Kane ne bastano 2: Di Francesco e Mourinho, uniti da Pellegrini. È una delle 8 catene più corte.
 - **Verso la nazionale (OP9).** Dal Sassuolo erano passati solo 3 nazionali, eppure ci giocavano Berardi, Pellegrini e Politano, tutti poi convocati.
-- **Giocatori simili (OP10).** In Neo4j la zona è un nodo condiviso, in MongoDB un valore da confrontare. Il più vicino a Berardi è Politano (95 su 100), a Kane Belotti (88). Conta però molto il ruolo: cinque zone dicono dove si gioca, non come.
+- **Giocatori simili (OP10).** In Neo4j la zona è un nodo condiviso, in MongoDB un valore da confrontare. Il più vicino a Berardi è Politano (95 su 100), a Kane Belotti (88). Il ruolo però pesa molto: con cinque zone non si vede come gioca un calciatore.
 
 ![Chi gioca nelle stesse zone di Berardi e di Kane](figure/figura_op10.png)
 
 ### Vantaggi e limiti
 
-- **MongoDB** conviene per schede e letture dirette, e qui conserva tutti i dettagli degli eventi. Fatica quando una domanda incrocia più collezioni.
-- **Neo4j** conviene per cammini, carriere e raccomandazioni. Fatica a ricomporre una scheda, perché i dati sono sparsi su molti nodi.
+- **MongoDB** conviene per aprire una scheda o filtrare molti eventi, come nella mappa dei palloni in area. Fatica quando la domanda incrocia più collezioni: OP9 ha quattro `$lookup`.
+- **Neo4j** conviene quando conta il percorso: chi ha allenato chi, da quali club si arriva in nazionale. Fatica a ricomporre una scheda e a filtrare milioni di eventi.
 
 ### Prestazioni delle query
 
@@ -291,14 +292,15 @@ Mediane di 100 esecuzioni dopo 100 a vuoto (`misure/benchmark.py`); i risultati 
 | OP9                                    | 7.138 (2.683)            | 12,46 (12,18) | 8.515          | 2,36        | Neo4j, 5,2x   |
 | OP10                                   | 3.062 (1.729)            | 7,43 (7,25)   | 8.086          | 2,13        | Neo4j, 3,4x   |
 
-- **Uso delle risorse:** documenti letti e db hits dicono quanto lavora ogni query, ma sono unità diverse e non si confrontano. Contano gli ordini di grandezza: dati in memoria, un solo computer.
-- **Dati preparati:** anche MongoDB parte da collezioni pronte (sez. 3).
-- **OP3:** un report su tutti i dati non è il mestiere di un grafo. Qui però l'indice sceglie 2.543 presenze su 30.428.
-- **OP8:** una query per database. `$graphLookup` parte da Berardi, raccoglie tutti i giocatori raggiungibili e solo alla fine cerca Kane: non si ferma quando lo trova, mentre `shortestPath` sì. Per fermarsi prima, in MongoDB servirebbe un algoritmo nostro, con più query una dopo l'altra, e non sarebbe più un confronto tra i due database.
+- **Scrittura:** Cypher è più semplice in sei operazioni su nove (sez. 5).
+- **Risorse:** con gli indici MongoDB occupa 0,9 GB, il grafo 1,2 GB anche se ha meno dettagli. Documenti letti e db hits sono unità diverse e non si confrontano.
+- **Tempi:** dati in memoria e un solo computer, quindi contano gli ordini di grandezza.
+- **OP3:** in MongoDB è la pipeline dell'homework 1, con un `$lookup` per ognuno dei 117 giovani; Neo4j segue le relazioni.
+- **OP8:** `$graphLookup` raccoglie tutti i giocatori raggiungibili da Berardi e solo alla fine cerca Kane; `shortestPath` si ferma appena lo trova. Per fermarsi prima, in MongoDB servirebbe un algoritmo scritto da noi.
 
 ### Un'idea diffusa smentita o ridimensionata dai nostri dati
 
-_«Se i dati formano una rete, il posto giusto è il grafo.»_ Lo pensavamo dei dati di campo, dove gli eventi sono collegati tra loro e ai giocatori. Nel grafo li abbiamo portati tutti, 2.667.508, ma nelle tre domande sul campo è più veloce MongoDB: 3,3 volte in OP2, 2,4 in OP4, 3,3 in OP7. I suoi documenti contengono già ciò che serve, mentre Neo4j deve raggiungerlo seguendo le relazioni di ogni evento. Il grafo vince dove si incrociano entità diverse: allenatori (OP8), carriere (OP9), zone (OP10). Conta che cosa si chiede, più della forma dei dati.
+_«Se i dati formano una rete, il posto giusto è il grafo.»_ Lo pensavamo dei dati di campo, dove gli eventi sono collegati tra loro e ai giocatori. Nel grafo li abbiamo portati tutti, 2.667.508, ma nelle tre domande sul campo è più veloce MongoDB: 3,3 volte in OP2, 2,4 in OP4, 3,3 in OP7. I suoi documenti contengono già ciò che serve, mentre Neo4j deve raggiungerlo seguendo le relazioni di ogni evento. Il grafo vince dove si incrociano entità diverse: allenatori (OP8), carriere (OP9), zone (OP10). Quindi non basta che i dati siano collegati: dipende dalle domande e da quanto si può preparare prima nel documento.
 
 ## 7. Riflessione critica e uso dell'AI
 
@@ -314,5 +316,3 @@ Un suggerimento rifiutato e perché:
 Cosa cambieremmo nel modello MongoDB dell'homework 1:
 
 Copieremmo negli eventi anche la nazionalità del giocatore, come _extended reference_, allo stesso modo di età e Under 23. Non cambia mai, e A4 eviterebbe 19.693 ricerche in `players`, che oggi occupano quasi tutto il suo tempo. Affiancheremmo poi a Wikidata una seconda fonte, perché abbiamo corretto a mano 23 voci di nazionale. Ogni voce di `career` indicherebbe da dove viene, come già in `coaches`.
-
-Arrivano in nazionale 19 giovani italiani su 55 e 23 inglesi su 62, ma a fine 2015/16 c'erano già 4 italiani e 11 inglesi: i nostri sembrano arrivarci più tardi.
