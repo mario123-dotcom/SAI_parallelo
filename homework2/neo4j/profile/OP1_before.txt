@@ -1,17 +1,25 @@
-OP1 - senza vincoli e indici: 1905 db hits, 2 righe, mediana 1.0 ms (min 0.9, max 6.9)
+OP1 - senza vincoli e indici: 1898 db hits, 2 righe, mediana 4.7 ms (min 3.2, max 7.2)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  data, squadra, team_id, casa, gol, allenatori, formazione
-  Sort                                                   2          0  casa DESC
-    EagerAggregation                                     2          0  cache[d.casa] AS casa, toString(cache[p.data]) AS data, cache[d.gol] AS gol, cache[d.squadra] AS squadra, cach
-      CacheProperties                                   36        108  cache[r.nome], cache[r.titolare], cache[r.minuti]
-        Sort                                            36          0  `g.id` ASC
-          Projection                                    36         36  cache[g.id] AS `g.id`
-            Filter                                      36        108  r.team_id = cache[d.team_id] AND g:Giocatore
-              Expand(All)                               72         78  (p)<-[r:IN_LISTA]-(g)
-                CacheProperties                          2         12  cache[d.team_id], cache[d.allenatori_nomi], cache[d.allenatori_id], cache[d.squadra], cache[d.gol], cache[d.ca
-                  Filter                                 2          2  c:Club
-                    Expand(All)                          2         39  (p)<-[d:DISPUTA]-(c)
-                      CacheProperties                    1          1  cache[p.data]
-                        Filter                           1        760  p.id = $autoint_0
-                          NodeByLabelScan              760        761  p:Partita
+  Projection                                             2          4  toString(p.data) AS data, cache[c.team_id] AS team_id, d.gol AS gol, cache[c.nome] AS squadra
+    CacheProperties                                      2          4  cache[c.team_id], cache[c.nome]
+      RollUpApply                                        2          0  allenatori, anon_0
+        Sort                                             2          0  casa DESC
+          Projection                                     2          2  cache[d.casa] AS casa
+            EagerAggregation                             2         36  p, d, c, collect({id: cache[g.id], nome: g.nome, titolare: cache[r.titolare], minuti: cache[r.minuti]}) AS for
+              CacheProperties                           36         72  cache[r.titolare], cache[r.minuti]
+                Sort                                    36          0  `g.id` ASC
+                  Projection                            36         36  cache[g.id] AS `g.id`
+                    Filter                              36        108  r.casa = cache[d.casa] AND g:Giocatore
+                      Expand(All)                       72         80  (p)<-[r:IN_LISTA]-(g)
+                        CacheProperties                  2          2  cache[d.casa]
+                          Filter                         2          2  c:Club
+                            Expand(All)                  2          7  (p)<-[d:DISPUTA]-(c)
+                              Filter                     1        760  p.id = $autoint_0
+                                NodeByLabelScan        760        761  p:Partita
+        Projection                                       2          0  {id: cache[a.id], nome: cache[a.nome]} AS anon_0
+          CacheProperties                                2          4  cache[a.id], cache[a.nome]
+            Filter                                       2          6  x.casa = cache[d.casa] AND a:Allenatore
+              Expand(All)                                4         14  (p)<-[x:GUIDA]-(a)
+                Argument                                 2          0  p, d

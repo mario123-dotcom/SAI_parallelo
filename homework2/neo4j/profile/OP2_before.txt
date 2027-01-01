@@ -1,0 +1,40 @@
+OP2 - senza vincoli e indici: 221395 db hits, 1911 righe, mediana 91.2 ms (min 87.8, max 98.8)
+
+operatore                                            righe    db hits  dettagli
+ProduceResults                                           1          0  giocatore, nazionalita, nascita, luogo_nascita, minuti, carriera
+  EagerAggregation                                       1         11  cache[g.luogo_nascita] AS luogo_nascita, cache[g.nazionalita] AS nazionalita, toString(cache[g.nascita]) AS na
+    CacheProperties                                     11         44  cache[v.presenze], cache[v.prestito], cache[v.fine], cache[v.gol]
+      Sort                                              11          0  `v.inizio` ASC, `s.qid` ASC
+        Projection                                      11         22  cache[v.inizio] AS `v.inizio`, cache[s.qid] AS `s.qid`
+          OptionalExpand(All)                           11         18  (g)-[v:CARRIERA|CONVOCATO]->(s)
+            CacheProperties                              1          5  cache[g.minuti], cache[g.nascita], cache[g.nome], cache[g.luogo_nascita], cache[g.nazionalita]
+              Filter                                     1       1335  g.id = $autoint_0
+                NodeByLabelScan                       1335       1336  g:Giocatore
+ProduceResults                                        1583          0  data, minuto, secondo, collegati
+  Projection                                          1583          0  toString(cache[p.data]) AS data, cache[e.minuto] AS minuto, cache[e.secondo] AS secondo
+    CacheProperties                                   1583       3166  cache[e.minuto], cache[e.secondo]
+      Sort                                            1583          0  `p.data` ASC, `e.indice` ASC
+        Projection                                    1583       3166  cache[p.data] AS `p.data`, e.indice AS `e.indice`
+          EagerAggregation                            1583          0  p, e, collect(cache[c.tipo]) AS collegati
+            OptionalExpand(All)                       2169      14407  (e)-[:COLLEGATO_A]-(c) WHERE c:Evento AND NOT cache[c.tipo] = $autostring_1
+              Filter                                  1583       1583  p:Partita
+                Expand(All)                           1583       8075  (e)-[:IN_PARTITA]->(p)
+                  Filter                              1583       4773  e:Passaggio
+                    Expand(All)                       4773       4776  (g)-[:ESEGUE]->(e)
+                      Filter                             1       1335  g.id = $autoint_0
+                        NodeByLabelScan               1335       1336  g:Giocatore
+ProduceResults                                         327          0  data, minuto, giocatore, xg, gol
+  Projection                                           327        327  toString(cache[p.data]) AS data, cache[t.xg] AS xg, g.nome AS giocatore, cache[t.gol] AS gol, cache[t.minuto] 
+    CacheProperties                                    327        981  cache[t.gol], cache[t.xg], cache[t.minuto]
+      Sort                                             327          0  `p.data` ASC, `t.indice` ASC
+        Projection                                     327        327  cache[p.data] AS `p.data`, t.indice AS `t.indice`
+          Filter                                       327       1040  l.casa = d.casa
+            Expand(Into)                               520      10682  (p)<-[l:IN_LISTA]-(g)
+              Filter                                   520        520  g:Giocatore
+                Expand(All)                            520       3007  (t)<-[:ESEGUE]-(g)
+                  Filter                               520      76954  t:Tiro
+                    Expand(All)                      76954      77017  (p)<-[:IN_PARTITA]-(t)
+                      Filter                            21        823  anon_0.qid = $autostring_0 AND anon_0:Club
+                        Expand(All)                    802       2807  (p)<-[d:DISPUTA]-(anon_0)
+                          Filter                       401        761  cache[p.data] >= RuntimeConstant(date($autostring_1))
+                            NodeByLabelScan            760        761  p:Partita

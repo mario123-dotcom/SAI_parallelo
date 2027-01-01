@@ -1,0 +1,15 @@
+OP4 - senza evento_posizione: 6367558 db hits, 5 righe, mediana 2487.9 ms (min 2457.8, max 2607.6)
+
+operatore                                            righe    db hits  dettagli
+ProduceResults                                           5          0  giocatore, palloni
+  Top                                                    5          0  palloni DESC, giocatore ASC LIMIT 5
+    EagerAggregation                                   203       6357  g.nome AS giocatore, count(e) AS palloni
+      NodeHashJoin                                    6357          0  anon_2, g
+        Filter                                        5792      36296  l.eta < $autoint_5 AND g:Giocatore
+          Expand(All)                                30428      33468  (anon_2)<-[l:IN_LISTA]-(g)
+            NodeByLabelScan                            760        761  anon_2:Partita
+        Filter                                       42813      42813  anon_2:Partita
+          Expand(All)                                42813     183752  (e)-[:IN_PARTITA]->(anon_2)
+            Filter                                   42813    3398509  e.tipo = $autostring_0 AND point.withinBBox(e.posizione, point({x: $autoint_1, y: $autoint_2}), point({x: $aut
+              Expand(All)                          2657462    2664266  (g)-[:ESEGUE]->(e)
+                NodeByLabelScan                       1335       1336  g:Giocatore

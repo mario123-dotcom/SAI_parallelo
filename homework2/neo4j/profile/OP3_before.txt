@@ -1,4 +1,4 @@
-OP3 - senza vincoli e indici: 84422 db hits, 8 righe, mediana 15.9 ms (min 13.9, max 22.5)
+OP3 - senza vincoli e indici: 84780 db hits, 8 righe, mediana 27.6 ms (min 25.7, max 30.9)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           8          0  nazionalita, fascia, giocatori, dopo, gia_prima, incerto, carriera_assente, nessuna_evidenza
@@ -13,11 +13,11 @@ END) AS nessuna_
   WHEN mi
         Projection                                     117        271  [v IN voci WHERE cache[v.inizio] IS NULL OR cache[v.inizio] < RuntimeConstant(date($autostring_16))] AS dubbie
           EagerAggregation                             117          0  g, nazionalita, minuti, collect(v) AS voci
-            OptionalExpand(All)                        117       2819  (g)-[v:CONVOCATO]->(n) WHERE n:Nazionale AND n.qid = CASE nazionalita
+            OptionalExpand(All)                        117       2417  (g)-[v:CONVOCATO]->(n) WHERE n:Nazionale AND n.qid = CASE nazionalita
   WHEN $autostring_8 THEN $autostring_9
 
               EagerAggregation                         117          0  g, cache[h.nazionalita] AS nazionalita, sum(cache[h.minuti]) AS minuti
                 Filter                                1248      46268  cache[h.nazionalita] IN [$autostring_4, $autostring_6] AND (h.eta < $autoint_2 AND cache[h.minuti] > $autoint_
-                  Expand(All)                        30428      32708  (p)<-[h:IN_LISTA]-(g)
+                  Expand(All)                        30428      33468  (p)<-[h:IN_LISTA]-(g)
                     Filter                             760       1520  p.stagione = $autostring_1 AND cache[p.campionato] IN [$autostring_5, $autostring_7]
                       NodeByLabelScan                  760        761  p:Partita

@@ -1,6 +1,6 @@
-IMPORT_tiro - con tutti i vincoli e gli indici: 3 db hits, 1 righe, mediana 0.3 ms (min 0.3, max 21.4)
+IMPORT_evento - con tutti i vincoli e gli indici: 3 db hits, 1 righe, mediana 3.1 ms (min 3.0, max 13.2)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           1          0  xg
   Projection                                             1          1  n.xg AS xg
-    NodeUniqueIndexSeek                                  1          2  UNIQUE n:Tiro(id) WHERE id = $autostring_0
+    NodeUniqueIndexSeek                                  1          2  UNIQUE n:Evento(id) WHERE id = $autostring_0

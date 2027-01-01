@@ -1,4 +1,4 @@
-IMPORT_zona - senza zona_nome: 11 db hits, 1 righe, mediana 0.3 ms (min 0.3, max 0.6)
+IMPORT_zona - senza zona_nome: 11 db hits, 1 righe, mediana 0.5 ms (min 0.4, max 15.3)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           1          0  nome

@@ -1,4 +1,4 @@
-OP9 - senza giocatore_nazionalita: 24970 db hits, 19 righe, mediana 4.8 ms (min 4.3, max 7.6)
+OP9 - senza giocatore_nazionalita: 8515 db hits, 19 righe, mediana 4.8 ms (min 4.1, max 6.6)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                          19          0  club, arrivati, giovani
@@ -10,23 +10,23 @@ ProduceResults                                          19          0  club, arr
         Projection                                      52          0  cache[io.minuti] AS `io.minuti`, cache[g.nome] AS `g.nome`
           Apply                                         52          0  
             EagerAggregation                            19          0  n, club, count(DISTINCT p) AS arrivati
-              Filter                                   125       2944  club.campionato = $autostring_3 AND NOT c.giovanile AND (c.inizio < esordio AND c.presenze > $autoint_4) AND c
-                Expand(All)                            761       1239  (p)-[c:CARRIERA]->(club)
+              Filter                                   125       2936  club.campionato = $autostring_3 AND NOT c.giovanile AND (c.inizio < esordio AND c.presenze > $autoint_4) AND c
+                Expand(All)                            759       1270  (p)-[c:CARRIERA]->(club)
                   Filter                                83          1  esordio < RuntimeConstant(date($autostring_2))
                     EagerAggregation                   109        109  n, p, min(v.inizio) AS esordio
                       Filter                           109        219  p.nazionalita = $autostring_1 AND p:Giocatore
-                        Expand(All)                    110        112  (n)<-[v:CONVOCATO]-(p)
+                        Expand(All)                    110        113  (n)<-[v:CONVOCATO]-(p)
                           NodeUniqueIndexSeek            1          2  UNIQUE n:Nazionale(qid) WHERE qid = $autostring_0
             Optional                                    52          0  n, club, arrivati
               CacheProperties                           50        100  cache[g.nome], cache[club.nome]
                 AntiSemiApply                           50          0  
                   SemiApply                             54          0  
-                    Filter                             237       1277  g.nazionalita = $autostring_5 AND cache[io.minuti] > $autoint_6 AND g:Giocatore
+                    Filter                              56       1334  g.nazionalita = $autostring_5 AND (cache[io.minuti] > $autoint_6 AND g.nascita > RuntimeConstant(date($autostr
                       Expand(All)                      703        760  (club)<-[io:GIOCA_PER]-(g)
                         Argument                        19          0  club, n, arrivati
-                    Filter                               0       9870  (h.minuti > $autoint_8 AND h.eta < $autoint_7) AND anon_0:Partita
-                      Expand(All)                     5934       7187  (g)-[h:IN_LISTA]->(anon_0)
-                        Argument                       237          0  g, n, club, arrivati
-                  Filter                                 0         20  x.inizio < RuntimeConstant(date($autostring_9))
-                    Expand(Into)                        19        979  (g)-[x:CONVOCATO]->(n)
+                    Filter                               0        310  (h.minuti > $autoint_9 AND h.eta < $autoint_8) AND anon_0:Partita
+                      Expand(All)                      171        454  (g)-[h:IN_LISTA]->(anon_0)
+                        Argument                        56          0  g, n, club, arrivati
+                  Filter                                 0         20  x.inizio < RuntimeConstant(date($autostring_10))
+                    Expand(Into)                        19        736  (g)-[x:CONVOCATO]->(n)
                       Argument                          54          0  g, n, club, arrivati

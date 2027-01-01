@@ -1,4 +1,4 @@
-OP3 - con tutti i vincoli e gli indici: 15432 db hits, 8 righe, mediana 4.3 ms (min 4.0, max 8.9)
+OP3 - con tutti i vincoli e gli indici: 15030 db hits, 8 righe, mediana 9.2 ms (min 7.2, max 12.7)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           8          0  nazionalita, fascia, giocatori, dopo, gia_prima, incerto, carriera_assente, nessuna_evidenza
@@ -18,7 +18,7 @@ END) AS nessuna_
                 Filter                                1248      10125  cache[h.nazionalita] IN $autolist_0 AND p.stagione = $autostring_1 AND cache[p.campionato] IN [$autostring_5, 
                   DirectedRelationshipIndexSeek       2543       2545  RANGE INDEX (g)-[h:IN_LISTA(nazionalita, eta)]->(p) WHERE nazionalita IN [$autostring_4, $autostring_6] AND et
               Optional                                 117          0  g, nazionalita, minuti
-                Expand(Into)                            42       2182  (g)-[v:CONVOCATO]->(n)
+                Expand(Into)                            42       1780  (g)-[v:CONVOCATO]->(n)
                   NodeUniqueIndexSeek                  117        234  UNIQUE n:Nazionale(qid) WHERE qid = CASE nazionalita
   WHEN $autostring_8 THEN $autostring_9
   ELSE $autostrin

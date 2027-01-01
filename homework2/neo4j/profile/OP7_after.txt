@@ -1,23 +1,28 @@
-OP7 - con tutti i vincoli e gli indici: 37780 db hits, 2 righe, mediana 7.7 ms (min 7.2, max 13.4)
+OP7 - con tutti i vincoli e gli indici: 194355 db hits, 2 righe, mediana 44.8 ms (min 43.3, max 47.5)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           2          0  campionato, tiri, dai_e_vai, quota, primi
-  Projection                                             2          0  round((anon_75 * $autodouble_8) / anon_74, $autoint_9) AS quota, anon_76[..$autoint_10] AS primi
+  Projection                                             2          0  round((anon_34 * $autodouble_10) / anon_36, $autoint_11) AS quota, anon_35[..$autoint_12] AS primi
     Sort                                                 2          0  campionato DESC
-      EagerAggregation                                   2         74  campionato, sum(volte) AS anon_75, sum(tiri) AS tiri, sum(tiri) AS anon_74, collect({nome: coalesce(g.sopranno
+      EagerAggregation                                   2        148  CASE g.nazionalita
+  WHEN $autostring_7 THEN $autostring_8
+  ELSE $autostring_9
+END AS campionato, sum(tiri) A
         Sort                                            74          0  volte DESC, `g.nome` ASC
           Projection                                    74         74  cache[g.nome] AS `g.nome`
-            EagerAggregation                            74          0  campionato, g, count(t) AS tiri, sum(CASE
+            EagerAggregation                            74          0  g, count(t) AS tiri, count(CASE
   WHEN dai_e_vai THEN $autoint_6
-  ELSE $autoint_7
 END) AS volte
               LetSemiApply                            1278          0  dai_e_vai
-                Filter                                1278       1278  t:Tiro
-                  Expand(All)                         1278       3170  (g)-[:TIRA]->(t)
-                    Distinct                           117          0  g, cache[p.campionato] AS campionato
-                      Filter                          1248       7582  cache[p.campionato] IN [$autostring_2, $autostring_4] AND h.minuti > $autoint_1 AND ((cache[h.nazionalita] = $
-                        DirectedRelationshipIndexSeek      2543       2545  RANGE INDEX (g)-[h:IN_LISTA(nazionalita, eta)]->(p) WHERE nazionalita IN [$autostring_3, $autostring_5] AND et
-                Expand(Into)                             0      12501  (g)-[:ESEGUE]->(anon_2)
+                Filter                                1278       1278  g IN giovani AND g:Giocatore
+                  Expand(All)                        19693     114217  (t)<-[:ESEGUE]-(g)
+                    Filter                           19693      19905  NOT t.rigore
+                      Apply                          19905          0  
+                        EagerAggregation                 1          0  collect_distinct(g) AS giovani
+                          Filter                      1248       7582  cache[p.campionato] IN [$autostring_2, $autostring_4] AND h.minuti > $autoint_1 AND ((cache[h.nazionalita] = $
+                            DirectedRelationshipIndexSeek      2543       2545  RANGE INDEX (g)-[h:IN_LISTA(nazionalita, eta)]->(p) WHERE nazionalita IN [$autostring_3, $autostring_5] AND et
+                        NodeByLabelScan              19905      19906  t:Tiro
+                Expand(Into)                             0      18144  (g)-[:ESEGUE]->(anon_2)
                   Filter                              2404       2404  anon_2:Passaggio
                     VarLengthExpand(All)              2404       8152  (t)<-[:PORTA_A*2..]-(anon_2)
                       Argument                        1278          0  t, g

@@ -115,7 +115,7 @@ Il criterio seguito è: si **incorpora** (embedding) ciò che si legge sempre in
 - **Cardinalità:** N:M nella realtà; nel documento 1:N tra l'allenatore e le sue voci di carriera.
 - **Scelta:** embedding, come nella relazione 3, ma con due array: `coaching_career` per la carriera da allenatore e `playing_career` per quella da giocatore.
 - **Alternativa scartata:** un solo array con un campo "ruolo". Le due carriere hanno fonti diverse, e quando una voce è nell'elenco sbagliato basta spostarla con `$pull` e `$push` (`crud/03_correzioni_array.py`).
-- **Operazioni che motivano la scelta:** OP5, che crea l'allenatore se manca.
+- **Operazioni che motivano la scelta:** OP5, che se manca crea l'allenatore, con le sue carriere, in un solo documento.
 - **Rischio al crescere dei dati:** array limitato (al massimo 28 voci), che cresce lentamente come per i giocatori.
 - **Esempio:** `coaches`.
 

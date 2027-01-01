@@ -1,4 +1,4 @@
-OP5 - senza vincoli e indici: 1804 db hits, 1 righe, mediana 1.4 ms (min 1.2, max 4.0)
+OP5 - senza vincoli e indici: 2077 db hits, 1 righe, mediana 4.6 ms (min 3.7, max 16.3)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           1          0  giocatore, minuti, totale, in_squadra
@@ -8,18 +8,23 @@ ProduceResults                                           1          0  giocatore
         SetProperty                                      1          1  c.minuti = in_squadra
           Eager                                          1          0  read/set conflict for property: minuti (Operator: 6 vs 1, and 1 more conflicting operators)
             SetProperty                                  1          1  g.minuti = totale
-              Filter                                     1          2  anon_2.team_id = cache[r.team_id] AND anon_2:Club
-                Expand(All)                              1          5  (g)-[c:GIOCA_PER]->(anon_2)
-                  Projection                             1          0  round(anon_55, $autoint_2) AS totale, round(anon_56, $autoint_4) AS in_squadra
-                    CacheProperties                      1          1  cache[r.team_id]
-                      EagerAggregation                   1        116  g, r, sum(t.minuti) AS anon_55, sum(CASE
-  WHEN t.team_id = cache[r.team_id] THEN t.minuti
-  ELSE $autodouble_
-                        Filter                          29         29  anon_1:Partita
-                          Expand(All)                   29         32  (g)-[t:IN_LISTA]->(anon_1)
-                            Eager                        1          0  read/set conflict for property: minuti (Operator: 15 vs 11)
-                              SetProperty                1          1  r.minuti = $minuti
-                                Filter                   1         45  g.id = $autoint_0 AND g:Giocatore
-                                  Expand(All)           44         47  (anon_0)<-[r:IN_LISTA]-(g)
-                                    Filter               1        760  anon_0.id = $autoint_1
-                                      NodeByLabelScan       760        761  anon_0:Partita
+              Expand(Into)                               1          7  (g)-[c:GIOCA_PER]->(squadra)
+                Projection                               1          0  round(anon_19, $autoint_4) AS in_squadra, round(anon_18, $autoint_2) AS totale
+                  EagerAggregation                       1         58  g, r, squadra, sum(CASE
+  WHEN s = squadra THEN t.minuti
+  ELSE $autodouble_3
+END) AS anon_19, sum(t.minuti) A
+                    Filter                              29         87  d.casa = cache[t.casa] AND s:Club
+                      Expand(All)                       58        203  (anon_0)<-[d:DISPUTA]-(s)
+                        CacheProperties                 29         29  cache[t.casa]
+                          Filter                        29         29  anon_0:Partita
+                            Expand(All)                 29         33  (g)-[t:IN_LISTA]->(anon_0)
+                              Eager                      1          0  read/set conflict for property: minuti (Operator: 16 vs 9)
+                                SetProperty              1          1  r.minuti = $minuti
+                                  Filter                 1          3  d.casa = cache[r.casa] AND squadra:Club
+                                    Expand(All)          2          7  (p)<-[d:DISPUTA]-(squadra)
+                                      CacheProperties         1          1  cache[r.casa]
+                                        Filter           1         45  g.id = $autoint_0 AND g:Giocatore
+                                          Expand(All)        44         48  (p)<-[r:IN_LISTA]-(g)
+                                            Filter         1        760  p.id = $autoint_1
+                                              NodeByLabelScan       760        761  p:Partita

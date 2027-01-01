@@ -1,0 +1,14 @@
+OP4 - con tutti i vincoli e gli indici: 1212534 db hits, 5 righe, mediana 266.6 ms (min 260.8, max 277.9)
+
+operatore                                            righe    db hits  dettagli
+ProduceResults                                           5          0  giocatore, palloni
+  Top                                                    5          0  palloni DESC, giocatore ASC LIMIT 5
+    EagerAggregation                                   203       6357  g.nome AS giocatore, count(e) AS palloni
+      Filter                                          6357      42813  l.eta < $autoint_5
+        Expand(Into)                                 42813     505663  (anon_2)<-[l:IN_LISTA]-(g)
+          Filter                                     42813      42813  anon_2:Partita
+            Expand(All)                              42813     183752  (e)-[:IN_PARTITA]->(anon_2)
+              Filter                                 42813      42813  g:Giocatore
+                Expand(All)                          42813     183752  (e)<-[:ESEGUE]-(g)
+                  Filter                             42813     102285  e.tipo = $autostring_0
+                    NodeIndexSeekByRange            102285     102286  POINT INDEX e:Evento(posizione) WHERE point.withinBBox(posizione, point($autoint_1, $autoint_2), point($autoin

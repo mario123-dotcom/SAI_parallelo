@@ -3,18 +3,28 @@ violazioni  controllo
   0  Partita: id, data nella stagione, campionato ammesso
   0  Club e Nazionale: qid e nome
   0  Allenatore: id e nome
-  0  IN_LISTA: minuti 0-130, titolare booleano, squadra, nazionalita
+  0  IN_LISTA: minuti 0-130, titolare e casa booleani, nazionalita
   0  IN_LISTA: eta tra 14 e 50, se conosciuta
   0  IN_LISTA: una sola presenza per giocatore e partita
   0  Partita: formazione da 22 a 60 giocatori
   0  Partita: una squadra in casa e una in trasferta
-  0  DISPUTA: gol, squadra, allenatori
+  0  DISPUTA: gol non negativi
+  0  Partita: almeno un allenatore per squadra
+  0  HA_ALLENATO: fonte, partite solo da StatsBomb, date in ordine
   0  GIOCA_PER: minuti e presenze non negativi
   0  ALLENATO_DA: una sola per giocatore e allenatore
-  0  Tiro: id, xG tra 0 e 1, gol booleano
-  0  Tiro: un solo tiratore
-  0  Passaggio: un solo autore e almeno un PORTA_A in uscita
-  0  TOCCA: azioni, quota e xG non negativi
+  0  Tiro: xG tra 0 e 1, gol e rigore booleani
+  0  Evento: id, tipo, indice, minuto
+  0  Evento: una partita e al massimo un autore
+  0  Tiro e Passaggio: un solo autore
+  0  COLLEGATO_A: mai verso se stesso
+  0  PORTA_A: da un passaggio a un passaggio o a un tiro
+  0  TOCCA: azioni e quota positive
   0  TOCCA: quote che sommano a 100 per giocatore
   0  Zona: esattamente cinque
-  0  CARRIERA e CONVOCATO: flag booleani, presenze e gol non negativi
+  0  CARRIERA, CONVOCATO, CARRIERA_DA_CALCIATORE: flag booleani, presenze e gol non negativi
+  0  Giocatore: minuti uguali alla somma delle presenze
+  0  GIOCA_PER: minuti e presenze uguali alla somma delle partite
+  0  HA_ALLENATO: partite uguali a quelle guidate
+  0  ALLENATO_DA: presente per chi ha giocato con quell allenatore
+  0  DISPUTA: gol uguali a tiri segnati piu autogol avversari

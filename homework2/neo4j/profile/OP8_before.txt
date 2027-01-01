@@ -1,9 +1,9 @@
-OP8 - senza vincoli e indici: 5489 db hits, 1 righe, mediana 1.4 ms (min 1.2, max 2.6)
+OP8 - senza vincoli e indici: 5496 db hits, 1 righe, mediana 3.3 ms (min 2.5, max 16.9)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           1          0  allenatori, catena, ids
   Projection                                             1         10  length(cammino) / $autoint_2 AS allenatori, [n IN nodes(cammino) | n.nome] AS catena, [n IN nodes(cammino) | n
-    ShortestPath                                         1        137  cammino = (a)-[anon_0:ALLENATO_DA*..10]-(b)
+    ShortestPath                                         1        144  cammino = (a)-[anon_0:ALLENATO_DA*..10]-(b)
       CartesianProduct                                   1          0  
         Filter                                           1       1335  a.nome = $autostring_0
           NodeByLabelScan                             1335       1336  a:Giocatore

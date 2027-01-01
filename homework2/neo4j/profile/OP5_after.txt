@@ -1,4 +1,4 @@
-OP5 - con tutti i vincoli e gli indici: 241 db hits, 1 righe, mediana 1.4 ms (min 1.1, max 14.7)
+OP5 - con tutti i vincoli e gli indici: 499 db hits, 1 righe, mediana 3.3 ms (min 2.2, max 5.3)
 
 operatore                                            righe    db hits  dettagli
 ProduceResults                                           1          0  giocatore, minuti, totale, in_squadra
@@ -8,18 +8,23 @@ ProduceResults                                           1          0  giocatore
         SetProperty                                      1          1  c.minuti = in_squadra
           Eager                                          1          0  read/set conflict for property: minuti (Operator: 6 vs 1, and 1 more conflicting operators)
             SetProperty                                  1          1  g.minuti = totale
-              Filter                                     1          2  anon_2.team_id = cache[r.team_id] AND anon_2:Club
-                Expand(All)                              1          5  (g)-[c:GIOCA_PER]->(anon_2)
-                  Projection                             1          0  round(anon_63, $autoint_2) AS totale, round(anon_64, $autoint_4) AS in_squadra
-                    CacheProperties                      1          1  cache[r.team_id]
-                      EagerAggregation                   1        116  g, r, sum(t.minuti) AS anon_63, sum(CASE
-  WHEN t.team_id = cache[r.team_id] THEN t.minuti
-  ELSE $autodouble_
-                        Filter                          29         29  anon_1:Partita
-                          Expand(All)                   29         32  (g)-[t:IN_LISTA]->(anon_1)
-                            Eager                        1          0  read/set conflict for property: minuti (Operator: 15 vs 11)
-                              SetProperty                1          1  r.minuti = $minuti
-                                Expand(Into)             1         48  (g)-[r:IN_LISTA]->(anon_0)
-                                  CartesianProduct         1          0  
-                                    NodeUniqueIndexSeek(Locking)         1          1  UNIQUE g:Giocatore(id) WHERE id = $autoint_0
-                                    NodeUniqueIndexSeek(Locking)         1          1  UNIQUE anon_0:Partita(id) WHERE id = $autoint_1
+              Expand(Into)                               1          7  (g)-[c:GIOCA_PER]->(squadra)
+                Projection                               1          0  round(anon_29, $autoint_2) AS totale, round(anon_30, $autoint_4) AS in_squadra
+                  EagerAggregation                       1         58  r, squadra, g, sum(CASE
+  WHEN s = squadra THEN t.minuti
+  ELSE $autodouble_3
+END) AS anon_30, sum(t.minuti) A
+                    Filter                              29         87  d.casa = cache[t.casa] AND s:Club
+                      Expand(All)                       58        203  (anon_0)<-[d:DISPUTA]-(s)
+                        CacheProperties                 29         29  cache[t.casa]
+                          Filter                        29         29  anon_0:Partita
+                            Expand(All)                 29         33  (g)-[t:IN_LISTA]->(anon_0)
+                              Eager                      1          0  read/set conflict for property: minuti (Operator: 16 vs 9)
+                                SetProperty              1          1  r.minuti = $minuti
+                                  Filter                 1          3  d.casa = cache[r.casa] AND squadra:Club
+                                    Expand(All)          2          7  (p)<-[d:DISPUTA]-(squadra)
+                                      CacheProperties         1          1  cache[r.casa]
+                                        Expand(Into)         1         34  (g)-[r:IN_LISTA]->(p)
+                                          CartesianProduct         1          0  
+                                            NodeUniqueIndexSeek(Locking)         1          1  UNIQUE g:Giocatore(id) WHERE id = $autoint_0
+                                            NodeUniqueIndexSeek(Locking)         1          1  UNIQUE p:Partita(id) WHERE id = $autoint_1
