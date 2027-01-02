@@ -311,7 +311,7 @@ Per le parti più tecniche come script di import, test di equivalenza, misure au
 Un suggerimento rifiutato e perché:
 
 - **La heatmap nel grafo.** Per le zone del campo era stata proposta una griglia di 192 celle. In Neo4j non conviene: è un conteggio, che MongoDB fa già con l'indice 2d. Con 5 zone, invece, Neo4j può confrontare i giocatori.
-- **Chi pesa di più.** Era stata proposta la quota di xG della squadra passata dal giocatore: metteva Berardi davanti a Kane e spiegava la differenza con le squadre. Non ci ha convinto. I compagni hanno occasioni simili (xG medio 0,082 al Tottenham, 0,085 al Sassuolo), mentre i tiri di Kane valgono quasi il doppio: 0,116 contro 0,062 (`mongodb/verifica_xg_medio.js` calcola l'xG medio dei tiri, rigori esclusi).
+- **Il calcolo dentro `$lookup` (OP7).** Era stato proposto di cercare i dai e vai in una sotto-pipeline del `$lookup`. Il risultato era lo stesso e i documenti letti anche, ma il tempo era quasi il doppio: 16,6 ms contro 9,7. Abbiamo usato un `$lookup` semplice e spostato il calcolo in uno stage successivo.
 
 Cosa cambieremmo nel modello MongoDB dell'homework 1:
 

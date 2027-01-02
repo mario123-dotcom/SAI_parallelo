@@ -83,14 +83,13 @@ OP5 è una scrittura: il test e le misure correggono i minuti di una presenza e 
 
 `test_equivalenza.py` esegue gli stessi file `.js` e `.cypher` e li confronta con un riferimento calcolato a parte in Python; per OP8 (quanti allenatori separano Berardi e Kane) controlla distanza, estremi e ogni passo della catena, e che le catene più corte siano 8. Termina con codice 0 se i risultati coincidono, 1 se ci sono differenze o errori in un'operazione, 2 se la prova non può iniziare o si interrompe; con `--solo-mongo` controlla solo MongoDB.
 
-### 3.4 Figura di OP10 e verifica dell'xG medio
+### 3.4 Figura di OP10
 
 ```bash
-python3 homework2/figure/figura_op10.py                                # scrive homework2/figure/figura_op10.png
-mongosh dms_giovani --quiet homework2/mongodb/verifica_xg_medio.js     # numeri citati nella sezione 7 della relazione
+python3 homework2/figure/figura_op10.py    # scrive homework2/figure/figura_op10.png
 ```
 
-Entrambi leggono soltanto MongoDB. La figura consegnata usa il carattere Inter: se lo script non lo trova ne usa un altro, e cambia l'aspetto, non i numeri.
+Lo script legge soltanto MongoDB. La figura consegnata usa il carattere Inter: se non è installato ne usa un altro, e cambia l'aspetto, non i numeri.
 
 Tutti gli script si possono rilanciare; per ripetere l'import serve `--ricrea`. Gli script riscrivono gli output consegnati: cambiano tempi e date e, di poco, db hits e documenti letti di qualche operazione, non i risultati.
 
@@ -125,7 +124,7 @@ Il test di equivalenza stampa `MongoDB + Neo4j: 0 errori`. Per OP8 la distanza �
 | --- | --- |
 | `RELAZIONE_HW2.md` | relazione |
 | `figure/` | diagramma del modello e figura di OP10, con lo script che la disegna |
-| `mongodb/` | preparazione delle quattro collezioni nuove (`00_*.js`), versione MongoDB delle operazioni (`OP*.js`), verifica dell'xG medio; explain completi in `mongodb/explain/` |
+| `mongodb/` | preparazione delle quattro collezioni nuove (`00_*.js`), versione MongoDB delle operazioni (`OP*.js`); explain completi in `mongodb/explain/` |
 | `neo4j/import/` | script di import e `conteggi.json` |
 | `neo4j/schema/` | vincoli, indici, controlli di qualità, supernodi |
 | `neo4j/queries/` | query Cypher, una per operazione |
