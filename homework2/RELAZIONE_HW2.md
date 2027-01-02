@@ -7,14 +7,14 @@ Componenti: Annunziata Armando, 0622702607 – Iannone Ursula Giovanna, IE227001
 | ID   | Operazione                                                                                                                                                                                                                                                                                                   | Tipo (R/W) | Frequenza stimata | Campi di filtro/ordinamento                                                                                                             | Motivazione della stima                                                                                                                                                                            |
 | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | OP1  | Scheda partita: squadre, gol, allenatori di quella gara e formazione completa con minuti. (Esempio: Chelsea–Swansea 2-2, partita 3754078)                                                                                                                                                                    | R          | Alta              | `Partita.id` (=)                                                                                                                        | È la pagina d'ingresso di ogni analisi, come nell'homework 1.                                                                                                                                      |
-| OP2  | Profilo di giocatore e squadra: anagrafica e carriera del giocatore; i suoi passaggi in ordine cronologico, con gli eventi collegati; i tiri di una squadra in un periodo. (Esempi: Romagnoli; Juventus nel girone di ritorno) | R | Alta | `Giocatore.id` (=), `Club.qid` (=), `Partita.data` (range); ordinamento per data e `Evento.indice` | È la vista più usata da scout e analisti, come nell'homework 1. |
+| OP2  | Profilo di giocatore e squadra: anagrafica e carriera del giocatore; i suoi passaggi in ordine cronologico, con gli eventi collegati; i tiri di una squadra in un periodo. (Esempi: Romagnoli; Juventus nel girone di ritorno)                                                                               | R          | Alta              | `Giocatore.id` (=), `Club.qid` (=), `Partita.data` (range); ordinamento per data e `Evento.indice`                                      | È la vista più usata da scout e analisti, come nell'homework 1.                                                                                                                                    |
 | OP3  | Cruscotto giovani: giocatori Under 23 impiegati nel campionato del proprio paese, per fascia di minuti (meno di 500, 500-1.500, 1.500-2.500, da 2.500) ed esito in nazionale maggiore: entrato dopo il 2015/16, c'era già, dato incerto, nessuna voce                                                        | R          | Media             | `IN_LISTA.nazionalita` (=), `eta` (range), `minuti` > 0; ordinamento per nazionalità e fascia                                           | È un report periodico, non si consulta a ogni accesso. Riprende la pipeline A3, contando solo chi ha giocato.                                                                                      |
-| OP4  | Mappa del campo: i 5 Under 23 che ricevono più palloni in area di rigore | R | Media | `Evento.posizione` (range), `Evento.tipo` (=), `IN_LISTA.eta` (range); ordinamento per palloni ricevuti | È un'analisi tattica su richiesta, come nell'homework 1. |
+| OP4  | Mappa del campo: i 5 Under 23 che ricevono più palloni in area di rigore                                                                                                                                                                                                                                     | R          | Media             | `Evento.posizione` (range), `Evento.tipo` (=), `IN_LISTA.eta` (range); ordinamento per palloni ricevuti                                 | È un'analisi tattica su richiesta, come nell'homework 1.                                                                                                                                           |
 | OP5  | Correzione dei minuti di una presenza e ricalcolo dei totali del giocatore: è OP5 dell'homework 1, ridotta a un solo dato. (Esempio: Berardi in Sassuolo–Napoli, da 61,4 a 62,4)                                                                                                                             | W          | Bassa             | `Giocatore.id` (=), `Partita.id` (=)                                                                                                    | Si fa solo quando la fonte corregge un dato, poche volte a stagione.                                                                                                                               |
 | OP7  | Dai e vai: tiri dei giovani Under 23 nati da un'azione in cui il giovane ha già passato il pallone, che poi gli torna dopo almeno un compagno. Confronto tra italiani in Serie A e inglesi in Premier, su tutti i tiri stagionali di chi ha giocato almeno una gara prima dei 23 anni. (lunghezza variabile) | R          | Bassa             | `IN_LISTA.nazionalita` (=), `eta` (range), `minuti` > 0; ordinamento per numero di dai e vai                                            | È un'analisi tattica che uno scout chiede ogni tanto. Dice quali giovani fanno partire l'azione oltre a concluderla.                                                                               |
 | OP8  | Quanti allenatori separano Domenico Berardi e Harry Kane: due giocatori sono vicini se lo stesso allenatore li ha guidati entrambi (cammino minimo, lunghezza variabile, massimo 5 allenatori)                                                                                                               | R          | Bassa             | `Giocatore.nome` (=)                                                                                                                    | È una domanda occasionale: chi vuole informazioni su un giovane cerca le persone che hanno lavorato con lui. Unisce l'inglese e l'italiano Under 23 con più azioni decisive in Q3 dell'homework 1. |
 | OP9  | Da quali club si arriva in nazionale: per ogni club di Serie A, quanti italiani ci hanno giocato prima dell'esordio in nazionale maggiore (entro giugno 2016), e quali giovani non ancora convocati ci giocano nel 2015/16. (3 livelli)                                                                      | R          | Bassa             | `Nazionale.qid` (=), `CONVOCATO.inizio` (range), `CARRIERA.inizio` (range), `CARRIERA.presenze` > 0; ordinamento per numero di arrivati | È uno studio sulle carriere, che si rifà solo quando cambiano i dati Wikidata.                                                                                                                     |
-| OP10 | Quali giovani italiani giocano nelle stesse zone di Berardi e Kane: i 5 più simili a ciascuno, tra chi ha almeno 900 minuti (raccomandazione)                                                                                                                                                                | R          | Media             | `IN_LISTA.nazionalita` (=), `eta` (range), `Giocatore.nome` (=); ordinamento per somiglianza                                            | Uno scout la ripete per ogni giocatore che segue.                                                                                                                                       |
+| OP10 | Quali giovani italiani giocano nelle stesse zone di Berardi e Kane: i 5 più simili a ciascuno, tra chi ha almeno 900 minuti (raccomandazione)                                                                                                                                                                | R          | Media             | `IN_LISTA.nazionalita` (=), `eta` (range), `Giocatore.nome` (=); ordinamento per somiglianza                                            | Uno scout la ripete per ogni giocatore che segue.                                                                                                                                                  |
 
 OP1–OP5 sono quelle dell'homework 1, OP7–OP10 sono nuove; l'OP6 dell'homework 1 qui non è ripresa.
 
@@ -63,7 +63,7 @@ Il criterio seguito è: diventa **nodo** ciò da cui parte o passa un attraversa
 **Elemento del dominio 5: Evento – Evento**
 
 - **Scelta (nodo / relazione / proprietà / label):** due relazioni. `COLLEGATO_A` viene dalla fonte (`related_events`) e unisce ciò che fa parte dello stesso momento, come un passaggio e la sua ricezione: si percorre senza freccia, il verso non ha significato. `PORTA_A`, calcolata da noi, dà l'ordine: dal passaggio al gesto successivo di chi lo riceve, fino al tiro. Nessuna coppia è in entrambe.
-- **Alternativa scartata:** una relazione `PASSA_A` tra giocatori con il numero di passaggi. La prima versione era così, ma univa passaggi di partite diverse.
+- **Alternativa scartata:** una relazione `PASSA_A` tra giocatori con il numero di passaggi.
 - **Operazioni che motivano la scelta:** OP2 (`COLLEGATO_A`), OP7 (`PORTA_A`).
 - **Rischio al crescere dei dati (supernodi):** nessuno: un evento ha al massimo 27 relazioni.
 
@@ -116,54 +116,54 @@ Il criterio seguito è: diventa **nodo** ciò da cui parte o passa un attraversa
 
 Corrispondenza tra i modelli:
 
-| Elemento MongoDB                                                              | Elemento Neo4j                                    | Cosa cambia                                                                                                                                                 |
-| ----------------------------------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Documento di `players`                                                        | Nodo `:Giocatore`                                 | Restano anagrafica e minuti totali; la carriera esce dal documento.                                                                                         |
-| Array incorporato `players.career`                                            | Relazioni `CARRIERA` e `CONVOCATO`                | Il club diventa un nodo unico, condiviso da tutti i giocatori, invece di un nome ripetuto.                                                                  |
-| Array `players.teams_2015_16`                                                 | Relazione `GIOCA_PER`                             | Aggiunge i minuti per squadra, che nel documento mancano.                                                                                                   |
-| Documento di `matches` | Nodo `:Partita` | Restano data, giornata, stagione, campionato, stadio e arbitro. |
-| Sotto-documenti `home` e `away` | Relazioni `DISPUTA` e `GUIDA` | Da campi fissi a relazioni: squadra e allenatori dello stesso lato hanno lo stesso valore di `casa`. |
-| Array `matches.lineups` e collezione `appearances` | Relazione `IN_LISTA` | La doppia copia dell'homework 1 diventa una sola. Resta sulla relazione la nazionalità di quella presenza, che in 4 casi non coincide con il profilo. |
-| Documento di `teams`                                                          | Nodo `:Club`                                      | Le 40 squadre e i club delle carriere sono lo stesso tipo di nodo.                                                                                          |
-| Array `teams.manager_spells` e `coaches.coaching_career` | Relazione `HA_ALLENATO` | I due elenchi diventano uno: se descrivono lo stesso incarico resta una sola relazione. |
-| Documento di `coaches` | Nodo `:Allenatore` | Resta l'anagrafica; le due carriere diventano relazioni. |
-| Array `coaches.playing_career` | Relazione `CARRIERA_DA_CALCIATORE` | Come `players.career`: il club è un nodo condiviso. |
-| Array `players.career` e `coaches.coaching_career`, presenze in `appearances` | Relazione `ALLENATO_DA`                           | Un legame che nei documenti si ricava confrontando club e date diventa una relazione.                                                                       |
-| Documento di `events` | Nodo `:Evento`, anche `:Tiro` o `:Passaggio` | Restano tipo, momento, posizione e, per i tiri, xG, gol e rigore. |
-| Riferimenti `events.match_id` e `events.player` | Relazioni `IN_PARTITA` e `ESEGUE` | Gli id e le copie di nome, data, età e campionato diventano collegamenti. |
-| Riferimento `events.team` | – | Non importato: la squadra si ricava da `IN_LISTA` e `DISPUTA`. Si perde per 10.046 eventi senza giocatore, quasi tutti di servizio. |
-| `possession` e `index` dei passaggi che portano al tiro | Relazione `PORTA_A` | L'ordine dell'azione diventa un cammino. |
-| Documenti di `events` (azioni nella metà campo offensiva)                     | Relazione `TOCCA` verso `:Zona`                   | Da un documento per azione a un riepilogo per giocatore e zona.                                                                                             |
-| Array di riferimenti `events.related_events` | Relazione `COLLEGATO_A` | Una relazione per coppia, anche se nei documenti la coppia è scritta in entrambi gli eventi. |
+| Elemento MongoDB                                                              | Elemento Neo4j                               | Cosa cambia                                                                                                                                           |
+| ----------------------------------------------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Documento di `players`                                                        | Nodo `:Giocatore`                            | Restano anagrafica e minuti totali; la carriera esce dal documento.                                                                                   |
+| Array incorporato `players.career`                                            | Relazioni `CARRIERA` e `CONVOCATO`           | Il club diventa un nodo unico, condiviso da tutti i giocatori, invece di un nome ripetuto.                                                            |
+| Array `players.teams_2015_16`                                                 | Relazione `GIOCA_PER`                        | Aggiunge i minuti per squadra, che nel documento mancano.                                                                                             |
+| Documento di `matches`                                                        | Nodo `:Partita`                              | Restano data, giornata, stagione, campionato, stadio e arbitro.                                                                                       |
+| Sotto-documenti `home` e `away`                                               | Relazioni `DISPUTA` e `GUIDA`                | Da campi fissi a relazioni: squadra e allenatori dello stesso lato hanno lo stesso valore di `casa`.                                                  |
+| Array `matches.lineups` e collezione `appearances`                            | Relazione `IN_LISTA`                         | La doppia copia dell'homework 1 diventa una sola. Resta sulla relazione la nazionalità di quella presenza, che in 4 casi non coincide con il profilo. |
+| Documento di `teams`                                                          | Nodo `:Club`                                 | Le 40 squadre e i club delle carriere sono lo stesso tipo di nodo.                                                                                    |
+| Array `teams.manager_spells` e `coaches.coaching_career`                      | Relazione `HA_ALLENATO`                      | I due elenchi diventano uno: se descrivono lo stesso incarico resta una sola relazione.                                                               |
+| Documento di `coaches`                                                        | Nodo `:Allenatore`                           | Resta l'anagrafica; le due carriere diventano relazioni.                                                                                              |
+| Array `coaches.playing_career`                                                | Relazione `CARRIERA_DA_CALCIATORE`           | Come `players.career`: il club è un nodo condiviso.                                                                                                   |
+| Array `players.career` e `coaches.coaching_career`, presenze in `appearances` | Relazione `ALLENATO_DA`                      | Un legame che nei documenti si ricava confrontando club e date diventa una relazione.                                                                 |
+| Documento di `events`                                                         | Nodo `:Evento`, anche `:Tiro` o `:Passaggio` | Restano tipo, momento, posizione e, per i tiri, xG, gol e rigore.                                                                                     |
+| Riferimenti `events.match_id` e `events.player`                               | Relazioni `IN_PARTITA` e `ESEGUE`            | Gli id e le copie di nome, data, età e campionato diventano collegamenti.                                                                             |
+| Riferimento `events.team`                                                     | –                                            | Non importato: la squadra si ricava da `IN_LISTA` e `DISPUTA`. Si perde per 10.046 eventi senza giocatore, quasi tutti di servizio.                   |
+| `possession` e `index` dei passaggi che portano al tiro                       | Relazione `PORTA_A`                          | L'ordine dell'azione diventa un cammino.                                                                                                              |
+| Documenti di `events` (azioni nella metà campo offensiva)                     | Relazione `TOCCA` verso `:Zona`              | Da un documento per azione a un riepilogo per giocatore e zona.                                                                                       |
+| Array di riferimenti `events.related_events`                                  | Relazione `COLLEGATO_A`                      | Una relazione per coppia, anche se nei documenti la coppia è scritta in entrambi gli eventi.                                                          |
 
 ## 3. Import
 
-| Nodo/relazione | Numero di nodi/relazioni |
-| -------------- | ------------------------ |
-| `:Evento` | 2.667.508 |
-| di cui anche `:Passaggio` | 742.283 |
-| di cui anche `:Tiro` | 19.905 |
-| `:Club` | 1.557 |
-| `:Giocatore` | 1.335 |
-| `:Partita` | 760 |
-| `:Nazionale` | 351 |
-| `:Allenatore` | 64 |
-| `:Zona` | 5 |
-| `IN_PARTITA` | 2.667.508 |
-| `ESEGUE` | 2.657.462 |
-| `COLLEGATO_A` | 2.515.901 |
-| `PORTA_A` | 59.361 |
-| `IN_LISTA` | 30.428 |
-| `CARRIERA` | 9.502 |
-| `TOCCA` | 4.678 |
-| `CONVOCATO` | 3.378 |
-| `ALLENATO_DA` | 2.936 |
-| `GUIDA` | 1.521 |
-| `DISPUTA` | 1.520 |
-| `GIOCA_PER` | 1.403 |
-| `HA_ALLENATO` | 473 |
-| `CARRIERA_DA_CALCIATORE` | 462 |
-| **Totale** | **2.671.580 nodi, 7.956.533 relazioni** |
+| Nodo/relazione            | Numero di nodi/relazioni                |
+| ------------------------- | --------------------------------------- |
+| `:Evento`                 | 2.667.508                               |
+| di cui anche `:Passaggio` | 742.283                                 |
+| di cui anche `:Tiro`      | 19.905                                  |
+| `:Club`                   | 1.557                                   |
+| `:Giocatore`              | 1.335                                   |
+| `:Partita`                | 760                                     |
+| `:Nazionale`              | 351                                     |
+| `:Allenatore`             | 64                                      |
+| `:Zona`                   | 5                                       |
+| `IN_PARTITA`              | 2.667.508                               |
+| `ESEGUE`                  | 2.657.462                               |
+| `COLLEGATO_A`             | 2.515.901                               |
+| `PORTA_A`                 | 59.361                                  |
+| `IN_LISTA`                | 30.428                                  |
+| `CARRIERA`                | 9.502                                   |
+| `TOCCA`                   | 4.678                                   |
+| `CONVOCATO`               | 3.378                                   |
+| `ALLENATO_DA`             | 2.936                                   |
+| `GUIDA`                   | 1.521                                   |
+| `DISPUTA`                 | 1.520                                   |
+| `GIOCA_PER`               | 1.403                                   |
+| `HA_ALLENATO`             | 473                                     |
+| `CARRIERA_DA_CALCIATORE`  | 462                                     |
+| **Totale**                | **2.671.580 nodi, 7.956.533 relazioni** |
 
 Eventuali trasformazioni e dati persi o duplicati:
 
@@ -173,7 +173,7 @@ Eventuali trasformazioni e dati persi o duplicati:
 - **Accorpati:** `lineups` e `appearances`; `manager_spells` e `coaching_career`; copie di nomi, età e date.
 - **Scartati:** dettagli tecnici degli eventi, posizione degli altri giocatori nei tiri, sostituti; 27 voci degli allenatori che non sono squadre.
 - **Derivati:** `PORTA_A`, `TOCCA`, `GIOCA_PER`, `ALLENATO_DA`.
-- **Corretti:** 23 voci di nazionale; 18 voci di carriera doppie; 2 club segnati come nazionali.
+- **Corretti:** 18 voci di carriera doppie; 2 club segnati come nazionali.
 
 ## 4. Vincoli e indici
 
@@ -185,26 +185,26 @@ Cosa garantiva $jsonSchema e ora non è più garantito, e come lo si compensa:
 
 Neo4j Community impone solo l'unicità: non controlla campi obbligatori, tipi, valori ammessi e intervalli. Un esempio: una presenza con −5 minuti. MongoDB la rifiuta, Neo4j la accetta. Perciò importiamo documenti già validati ed eseguiamo 29 controlli (`neo4j/schema/03_controlli.cypher`), che la segnalano ma non la bloccano (oggi zero errori). In compenso, ogni relazione collega sempre due nodi esistenti, mentre in MongoDB un riferimento può indicare un documento inesistente.
 
-| Indice                       | OP che lo usano | Neo4j Operatore prima → dopo                                                                | db hits prima → dopo       | ms prima → dopo | File PROFILE                                |
-| ---------------------------- | --------------- | ------------------------------------------------------------------------------------------- | -------------------------- | --------------- | ------------------------------------------- |
-| `Partita(id)`, da vincolo    | OP1             | NodeByLabelScan → NodeUniqueIndexSeek                                                       | 1.898 → 379 (2 righe)      | 1,2 → 0,9       | `OP1_senza_partita_id`, `OP1_after`         |
-| `Partita(id)`, da vincolo    | OP5             | NodeUniqueIndexSeek(Locking) sul giocatore → lo stesso, su giocatore e partita              | 527 → 499 (1 riga)         | 2,6 → 1,9       | `OP5_senza_partita_id`, `OP5_after`         |
-| `Giocatore(id)`, da vincolo | OP2 | NodeByLabelScan + NodeUniqueIndexSeek → NodeUniqueIndexSeek | 216.348 → 211.010 (1.911 righe) | 59,0 → 58,7 | `OP2_senza_giocatore_id`, `OP2_after` |
-| `Club(qid)`, da vincolo | OP2 | NodeByLabelScan + NodeUniqueIndexSeek → NodeUniqueIndexSeek | 216.057 → 211.010 (1.911 righe) | 59,9 → 58,7 | `OP2_senza_club_qid`, `OP2_after` |
-| `Giocatore(id)`, da vincolo  | OP5             | NodeUniqueIndexSeek(Locking) sulla partita → lo stesso, su giocatore e partita              | 557 → 499 (1 riga)         | 1,5 → 1,9       | `OP5_senza_giocatore_id`, `OP5_after`       |
-| `Nazionale(qid)`, da vincolo | OP3             | DirectedRelationshipIndexSeek → DirectedRelationshipIndexSeek + NodeUniqueIndexSeek         | 15.433 → 15.030 (8 righe)  | 4,6 → 5,0       | `OP3_senza_nazionale_qid`, `OP3_after`      |
-| `Nazionale(qid)`, da vincolo | OP9             | NodeByLabelScan → NodeUniqueIndexSeek                                                       | 9.216 → 8.515 (19 righe)   | 2,6 → 2,5       | `OP9_senza_nazionale_qid`, `OP9_after`      |
-| `Giocatore(nome)`            | OP8             | NodeByLabelScan → NodeIndexSeek                                                             | 5.496 → 158 (1 riga)       | 1,4 → 0,5       | `OP8_senza_giocatore_nome`, `OP8_after`     |
-| `Giocatore(nome)`            | OP10            | DirectedRelationshipIndexSeek → DirectedRelationshipIndexSeek + NodeIndexSeek               | 197.205 → 8.086 (2 righe)  | 43,8 → 2,1      | `OP10_senza_giocatore_nome`, `OP10_after`   |
-| `IN_LISTA(nazionalita, eta)` | OP3             | NodeByLabelScan + NodeUniqueIndexSeek → DirectedRelationshipIndexSeek + NodeUniqueIndexSeek | 84.377 → 15.030 (8 righe)  | 18,2 → 5,0      | `OP3_senza_presenza_naz_eta`, `OP3_after`   |
-| `IN_LISTA(nazionalita, eta)` | OP7             | NodeByLabelScan → DirectedRelationshipIndexSeek + NodeByLabelScan                           | 266.529 → 194.355 (2 righe) | 46,7 → 31,9     | `OP7_senza_presenza_naz_eta`, `OP7_after`   |
-| `IN_LISTA(nazionalita, eta)` | OP10            | NodeByLabelScan + NodeIndexSeek → DirectedRelationshipIndexSeek + NodeIndexSeek             | 48.772 → 8.086 (2 righe)   | 8,0 → 2,1       | `OP10_senza_presenza_naz_eta`, `OP10_after` |
-| `Evento(posizione)` | OP4 | NodeByLabelScan → NodeIndexSeekByRange                  | 6.367.558 → 1.212.534 (5 righe) | 1949,1 → 199,5 | `OP4_senza_evento_posizione`, `OP4_after` |
-| `Giocatore(id)`, da vincolo  | import          | NodeByLabelScan → NodeUniqueIndexSeek                                                       | 2.672 → 3 (1 riga)         | 0,5 → 0,3       | `IMPORT_giocatore_*`                        |
-| `Allenatore(id)`, da vincolo | import          | NodeByLabelScan → NodeUniqueIndexSeek                                                       | 130 → 3 (1 riga)           | 0,3 → 0,4       | `IMPORT_allenatore_*`                       |
-| `Club(qid)`, da vincolo      | import          | NodeByLabelScan → NodeUniqueIndexSeek                                                       | 3.116 → 3 (1 riga)         | 0,6 → 0,3       | `IMPORT_club_*`                             |
-| `Evento(id)`, da vincolo | import | NodeByLabelScan → NodeUniqueIndexSeek | 5.335.018 → 3 (1 riga) | 832,6 → 0,3  | `IMPORT_evento_*` |
-| `Zona(nome)`, da vincolo     | import          | NodeByLabelScan → NodeUniqueIndexSeek                                                       | 11 → 2 (1 riga)            | 0,3 → 0,3       | `IMPORT_zona_*`                             |
+| Indice                       | OP che lo usano | Neo4j Operatore prima → dopo                                                                | db hits prima → dopo            | ms prima → dopo | File PROFILE                                |
+| ---------------------------- | --------------- | ------------------------------------------------------------------------------------------- | ------------------------------- | --------------- | ------------------------------------------- |
+| `Partita(id)`, da vincolo    | OP1             | NodeByLabelScan → NodeUniqueIndexSeek                                                       | 1.898 → 379 (2 righe)           | 1,2 → 0,9       | `OP1_senza_partita_id`, `OP1_after`         |
+| `Partita(id)`, da vincolo    | OP5             | NodeUniqueIndexSeek(Locking) sul giocatore → lo stesso, su giocatore e partita              | 527 → 499 (1 riga)              | 2,6 → 1,9       | `OP5_senza_partita_id`, `OP5_after`         |
+| `Giocatore(id)`, da vincolo  | OP2             | NodeByLabelScan + NodeUniqueIndexSeek → NodeUniqueIndexSeek                                 | 216.348 → 211.010 (1.911 righe) | 59,0 → 58,7     | `OP2_senza_giocatore_id`, `OP2_after`       |
+| `Club(qid)`, da vincolo      | OP2             | NodeByLabelScan + NodeUniqueIndexSeek → NodeUniqueIndexSeek                                 | 216.057 → 211.010 (1.911 righe) | 59,9 → 58,7     | `OP2_senza_club_qid`, `OP2_after`           |
+| `Giocatore(id)`, da vincolo  | OP5             | NodeUniqueIndexSeek(Locking) sulla partita → lo stesso, su giocatore e partita              | 557 → 499 (1 riga)              | 1,5 → 1,9       | `OP5_senza_giocatore_id`, `OP5_after`       |
+| `Nazionale(qid)`, da vincolo | OP3             | DirectedRelationshipIndexSeek → DirectedRelationshipIndexSeek + NodeUniqueIndexSeek         | 15.433 → 15.030 (8 righe)       | 4,6 → 5,0       | `OP3_senza_nazionale_qid`, `OP3_after`      |
+| `Nazionale(qid)`, da vincolo | OP9             | NodeByLabelScan → NodeUniqueIndexSeek                                                       | 9.216 → 8.515 (19 righe)        | 2,6 → 2,5       | `OP9_senza_nazionale_qid`, `OP9_after`      |
+| `Giocatore(nome)`            | OP8             | NodeByLabelScan → NodeIndexSeek                                                             | 5.496 → 158 (1 riga)            | 1,4 → 0,5       | `OP8_senza_giocatore_nome`, `OP8_after`     |
+| `Giocatore(nome)`            | OP10            | DirectedRelationshipIndexSeek → DirectedRelationshipIndexSeek + NodeIndexSeek               | 197.205 → 8.086 (2 righe)       | 43,8 → 2,1      | `OP10_senza_giocatore_nome`, `OP10_after`   |
+| `IN_LISTA(nazionalita, eta)` | OP3             | NodeByLabelScan + NodeUniqueIndexSeek → DirectedRelationshipIndexSeek + NodeUniqueIndexSeek | 84.377 → 15.030 (8 righe)       | 18,2 → 5,0      | `OP3_senza_presenza_naz_eta`, `OP3_after`   |
+| `IN_LISTA(nazionalita, eta)` | OP7             | NodeByLabelScan → DirectedRelationshipIndexSeek + NodeByLabelScan                           | 266.529 → 194.355 (2 righe)     | 46,7 → 31,9     | `OP7_senza_presenza_naz_eta`, `OP7_after`   |
+| `IN_LISTA(nazionalita, eta)` | OP10            | NodeByLabelScan + NodeIndexSeek → DirectedRelationshipIndexSeek + NodeIndexSeek             | 48.772 → 8.086 (2 righe)        | 8,0 → 2,1       | `OP10_senza_presenza_naz_eta`, `OP10_after` |
+| `Evento(posizione)`          | OP4             | NodeByLabelScan → NodeIndexSeekByRange                                                      | 6.367.558 → 1.212.534 (5 righe) | 1949,1 → 199,5  | `OP4_senza_evento_posizione`, `OP4_after`   |
+| `Giocatore(id)`, da vincolo  | import          | NodeByLabelScan → NodeUniqueIndexSeek                                                       | 2.672 → 3 (1 riga)              | 0,5 → 0,3       | `IMPORT_giocatore_*`                        |
+| `Allenatore(id)`, da vincolo | import          | NodeByLabelScan → NodeUniqueIndexSeek                                                       | 130 → 3 (1 riga)                | 0,3 → 0,4       | `IMPORT_allenatore_*`                       |
+| `Club(qid)`, da vincolo      | import          | NodeByLabelScan → NodeUniqueIndexSeek                                                       | 3.116 → 3 (1 riga)              | 0,6 → 0,3       | `IMPORT_club_*`                             |
+| `Evento(id)`, da vincolo     | import          | NodeByLabelScan → NodeUniqueIndexSeek                                                       | 5.335.018 → 3 (1 riga)          | 832,6 → 0,3     | `IMPORT_evento_*`                           |
+| `Zona(nome)`, da vincolo     | import          | NodeByLabelScan → NodeUniqueIndexSeek                                                       | 11 → 2 (1 riga)                 | 0,3 → 0,3       | `IMPORT_zona_*`                             |
 
 Le misure sono prodotte in `neo4j/profile/misura_indici.py`, che toglie e ricrea un indice alla volta, con Neo4j 2026.11.0 Community; i tempi sono mediane di 100 esecuzioni, dopo 100 a vuoto. «Prima» significa senza quel solo indice, con tutti gli altri presenti; il confronto senza alcun indice è nei file `*_before.txt`. I db hits sono la misura più affidabile: sui pochi millisecondi i tempi oscillano, e in qualche riga salgono anche se il lavoro cala.
 
@@ -236,17 +236,17 @@ Le misure sono prodotte in `neo4j/profile/misura_indici.py`, che toglie e ricrea
 
 ## 5. Query in Cypher
 
-| OP                                            | File MongoDB      | File Cypher                 | Più semplice da scrivere e perché                                                                                                                                  |
-| --------------------------------------------- | ----------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| OP1                                           | `mongodb/OP1.js`  | `neo4j/queries/OP1.cypher`  | MongoDB: la scheda è già un documento, basta un `findOne`; in Cypher va ricomposta con `collect`.                                                                  |
-| OP2 | `mongodb/OP2.js` | `neo4j/queries/OP2.cypher` | MongoDB: per i tiri di una squadra filtra l'evento, che contiene `team.id`; in Cypher si passa da presenza e partita. Per gli eventi collegati è più semplice Cypher, che non fa una seconda ricerca. |
-| OP3 (pipeline A3; `WITH`, `collect`, `count`) | `mongodb/OP3.js`  | `neo4j/queries/OP3.cypher`  | Cypher: le liste filtrate si leggono meglio di `$filter` e `$switch` annidati.                                                                                     |
-| OP4 (`point.withinBBox`) | `mongodb/OP4.js` | `neo4j/queries/OP4.cypher` | MongoDB: un solo filtro, perché l'evento contiene già `player.u23`; in Cypher l'età va cercata sulla presenza. |
-| OP5 (scrittura; `SET`, `WITH`)                | `mongodb/OP5.js`  | `neo4j/queries/OP5.cypher`  | Cypher: una sola istruzione corregge la presenza e i totali; in MongoDB gli stessi minuti stanno in quattro collezioni e serve una transazione.                    |
-| OP7 (lunghezza variabile)                     | `mongodb/OP7.js`  | `neo4j/queries/OP7.cypher`  | Cypher: `PORTA_A*2..` si legge come l'azione; in MongoDB si cerca il tiratore nell'array dei passaggi, che però va preparato prima.                                |
-| OP8 (`shortestPath`, lunghezza variabile)     | `mongodb/OP8.js`  | `neo4j/queries/OP8.cypher`  | Cypher: bastano due `MATCH`; in MongoDB `$graphLookup` trova chi è raggiungibile, ma la catena va ricostruita a mano. |
-| OP9 (3 livelli; `collect`, `count`)           | `mongodb/OP9.js`  | `neo4j/queries/OP9.cypher`  | Cypher: nazionale, giocatore, club e giovane si seguono come si disegnano; in MongoDB servono quattro `$lookup`.                                                   |
-| OP10 (`WITH DISTINCT`, `CASE`)                | `mongodb/OP10.js` | `neo4j/queries/OP10.cypher` | Cypher: giocatore, zona e giocatore sono un solo pattern; in MongoDB le due liste di zone vanno unite a mano.                                                      |
+| OP                                            | File MongoDB      | File Cypher                 | Più semplice da scrivere e perché                                                                                                                                                                     |
+| --------------------------------------------- | ----------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| OP1                                           | `mongodb/OP1.js`  | `neo4j/queries/OP1.cypher`  | MongoDB: la scheda è già un documento, basta un `findOne`; in Cypher va ricomposta con `collect`.                                                                                                     |
+| OP2                                           | `mongodb/OP2.js`  | `neo4j/queries/OP2.cypher`  | MongoDB: per i tiri di una squadra filtra l'evento, che contiene `team.id`; in Cypher si passa da presenza e partita. Per gli eventi collegati è più semplice Cypher, che non fa una seconda ricerca. |
+| OP3 (pipeline A3; `WITH`, `collect`, `count`) | `mongodb/OP3.js`  | `neo4j/queries/OP3.cypher`  | Cypher: le liste filtrate si leggono meglio di `$filter` e `$switch` annidati.                                                                                                                        |
+| OP4 (`point.withinBBox`)                      | `mongodb/OP4.js`  | `neo4j/queries/OP4.cypher`  | MongoDB: un solo filtro, perché l'evento contiene già `player.u23`; in Cypher l'età va cercata sulla presenza.                                                                                        |
+| OP5 (scrittura; `SET`, `WITH`)                | `mongodb/OP5.js`  | `neo4j/queries/OP5.cypher`  | Cypher: una sola istruzione corregge la presenza e i totali; in MongoDB gli stessi minuti stanno in quattro collezioni e serve una transazione.                                                       |
+| OP7 (lunghezza variabile)                     | `mongodb/OP7.js`  | `neo4j/queries/OP7.cypher`  | Cypher: `PORTA_A*2..` si legge come l'azione; in MongoDB si cerca il tiratore nell'array dei passaggi, che però va preparato prima.                                                                   |
+| OP8 (`shortestPath`, lunghezza variabile)     | `mongodb/OP8.js`  | `neo4j/queries/OP8.cypher`  | Cypher: bastano due `MATCH`; in MongoDB `$graphLookup` trova chi è raggiungibile, ma la catena va ricostruita a mano.                                                                                 |
+| OP9 (3 livelli; `collect`, `count`)           | `mongodb/OP9.js`  | `neo4j/queries/OP9.cypher`  | Cypher: nazionale, giocatore, club e giovane si seguono come si disegnano; in MongoDB servono quattro `$lookup`.                                                                                      |
+| OP10 (`WITH DISTINCT`, `CASE`)                | `mongodb/OP10.js` | `neo4j/queries/OP10.cypher` | Cypher: giocatore, zona e giocatore sono un solo pattern; in MongoDB le due liste di zone vanno unite a mano.                                                                                         |
 
 ## 6. Analisi comparativa
 
@@ -261,13 +261,13 @@ In MongoDB ogni `$lookup` è una nuova ricerca; in Neo4j la relazione è già sa
 ### Esempi
 
 - **Scheda partita (OP1).** In MongoDB è un documento; in Neo4j si ricompone da 40 relazioni.
-- **Cruscotto giovani (OP3).** Arrivano in nazionale 19 italiani su 55 e 23 inglesi su 62. A fine 2015/16 c'erano già 4 italiani e 11 inglesi: i nostri sembrano arrivarci più tardi.
-- **Palloni in area (OP4).** In MongoDB basta un filtro; in Neo4j si risale all'età. Primo Lukaku (407), primo italiano Belotti (255).
-- **Correggere un dato (OP5).** In MongoDB si aggiornano quattro collezioni; in Neo4j basta un'istruzione.
-- **Dai e vai (OP7).** 85 tiri su 554 per gli italiani (15,3%), 126 su 724 per gli inglesi (17,4%). In testa Berardi (12), Kane e Barkley (21).
-- **Allenatori in comune (OP8).** Tra Berardi e Kane ne bastano 2: Di Francesco e Mourinho, uniti da Pellegrini. È una delle 8 catene più corte.
-- **Verso la nazionale (OP9).** Dal Sassuolo erano passati solo 3 nazionali, eppure ci giocavano Berardi, Pellegrini e Politano, tutti poi convocati.
-- **Giocatori simili (OP10).** In Neo4j la zona è un nodo condiviso, in MongoDB un valore da confrontare. Il più vicino a Berardi è Politano (95 su 100), a Kane Belotti (88). Il ruolo però pesa molto: con cinque zone non si vede come gioca un calciatore.
+- **Cruscotto giovani (OP3).** In MongoDB le convocazioni stanno in un array dentro il giocatore, da filtrare; in Neo4j sono relazioni verso il nodo della nazionale.
+- **Palloni in area (OP4).** In MongoDB l'evento contiene già `player.u23` e basta un filtro; in Neo4j l'età sta sulla presenza e va raggiunta.
+- **Correggere un dato (OP5).** In MongoDB i minuti sono copiati in quattro collezioni e serve una transazione; in Neo4j basta un'istruzione.
+- **Dai e vai (OP7).** In MongoDB l'azione è un array di passaggi, preparato prima; in Neo4j è un cammino di `PORTA_A`, di lunghezza variabile.
+- **Allenatori in comune (OP8).** In MongoDB `$graphLookup` trova i giocatori raggiungibili, poi la catena va ricostruita; in Neo4j il cammino è già il risultato.
+- **Verso la nazionale (OP9).** In MongoDB il club è un codice ripetuto in ogni carriera, da unire con `$lookup`; in Neo4j è un nodo unico, che collega chi ci ha giocato a chi ci gioca.
+- **Giocatori simili (OP10).** In MongoDB la zona è un valore da confrontare; in Neo4j è un nodo condiviso, che unisce due giocatori.
 
 ![Chi gioca nelle stesse zone di Berardi e di Kane](figure/figura_op10.png)
 
@@ -280,17 +280,17 @@ In MongoDB ogni `$lookup` è una nuova ricerca; in Neo4j la relazione è già sa
 
 Mediane di 100 esecuzioni dopo 100 a vuoto (`misure/benchmark.py`); i risultati dei due database coincidono (`misure/test_equivalenza.py`). Tra parentesi MongoDB con un indice dedicato, dove serve.
 
-| OP                                     | MongoDB, documenti letti | MongoDB, ms   | Neo4j, db hits | Neo4j, ms | Più veloce    |
-| -------------------------------------- | ------------------------ | ------------- | -------------- | --------- | ------------- |
-| OP1                                    | 1                        | 0,15          | 379            | 0,88        | MongoDB, 5,9x |
-| OP2 | 4.072 | 18,12       | 211.010 | 59,67       | MongoDB, 3,3x |
-| OP3                                    | 2.628                    | 7,47          | 15.030         | 4,78        | Neo4j, 1,6x   |
-| OP4 | 23.463 | 82,17       | 1.212.534 | 199,22      | MongoDB, 2,4x |
-| OP5                                    | 30.432 (33)              | 8,69 (1,94)   | 499            | 1,41        | Neo4j, 1,4x   |
-| OP7                                    | 3.864                    | 9,72          | 194.355        | 31,64       | MongoDB, 3,3x |
-| OP8 (`$graphLookup`)                   | non riportati            | 4,43          | 158            | 0,48        | Neo4j, 9,2x   |
-| OP9                                    | 7.138 (2.683)            | 12,46 (12,18) | 8.515          | 2,36        | Neo4j, 5,2x   |
-| OP10                                   | 3.062 (1.729)            | 7,43 (7,25)   | 8.086          | 2,13        | Neo4j, 3,4x   |
+| OP                   | MongoDB, documenti letti | MongoDB, ms   | Neo4j, db hits | Neo4j, ms | Più veloce    |
+| -------------------- | ------------------------ | ------------- | -------------- | --------- | ------------- |
+| OP1                  | 1                        | 0,15          | 379            | 0,88      | MongoDB, 5,9x |
+| OP2                  | 4.072                    | 18,12         | 211.010        | 59,67     | MongoDB, 3,3x |
+| OP3                  | 2.628                    | 7,47          | 15.030         | 4,78      | Neo4j, 1,6x   |
+| OP4                  | 23.463                   | 82,17         | 1.212.534      | 199,22    | MongoDB, 2,4x |
+| OP5                  | 30.432 (33)              | 8,69 (1,94)   | 499            | 1,41      | Neo4j, 1,4x   |
+| OP7                  | 3.864                    | 9,72          | 194.355        | 31,64     | MongoDB, 3,3x |
+| OP8 (`$graphLookup`) | non riportati            | 4,43          | 158            | 0,48      | Neo4j, 9,2x   |
+| OP9                  | 7.138 (2.683)            | 12,46 (12,18) | 8.515          | 2,36      | Neo4j, 5,2x   |
+| OP10                 | 3.062 (1.729)            | 7,43 (7,25)   | 8.086          | 2,13      | Neo4j, 3,4x   |
 
 - **Scrittura:** Cypher è più semplice in sei operazioni su nove (sez. 5).
 - **Risorse:** con gli indici MongoDB occupa 0,9 GB, il grafo 1 GB anche se ha meno dettagli. Documenti letti e db hits sono unità diverse e non si confrontano.
