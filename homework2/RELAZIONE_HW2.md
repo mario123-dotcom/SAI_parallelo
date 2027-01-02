@@ -306,12 +306,12 @@ _«Se i dati formano una rete, il posto giusto è il grafo.»_ Lo pensavamo dei 
 
 Parti in cui è stata usata l'AI:
 
-Per le parti più tecniche come script di import, test di equivalenza, misure automatiche e figura di OP10 è stato utile l'utilizzo di strumenti di AI. Ci hanno aiutato anche nelle query MongoDB dell'homework 2 e nel cercare le voci di nazionale mancanti in Wikidata.
+Per le parti più tecniche come script di import, test di equivalenza, misure automatiche, diagramma del modello e figura di OP10 è stato utile l'utilizzo di strumenti di AI. Ci hanno aiutato anche nelle query MongoDB dell'homework 2 e nel cercare le voci di nazionale mancanti in Wikidata.
 
 Un suggerimento rifiutato e perché:
 
 - **La heatmap nel grafo.** Per le zone del campo era stata proposta una griglia di 192 celle. In Neo4j non conviene: è un conteggio, che MongoDB fa già con l'indice 2d. Con 5 zone, invece, Neo4j può confrontare i giocatori.
-- **Il calcolo dentro `$lookup` (OP7).** Era stato proposto di cercare i dai e vai in una sotto-pipeline del `$lookup`. Il risultato era lo stesso e i documenti letti anche, ma il tempo era quasi il doppio: 16,6 ms contro 9,7. Abbiamo usato un `$lookup` semplice e spostato il calcolo in uno stage successivo.
+- **Il calcolo dentro `$lookup` (OP7).** Era stato proposto di cercare i dai e vai in una sotto-pipeline del `$lookup`. Il risultato era lo stesso e i documenti letti anche, ma il tempo era quasi il doppio. Abbiamo usato un `$lookup` semplice e spostato il calcolo in uno stage successivo.
 
 Cosa cambieremmo nel modello MongoDB dell'homework 1:
 
