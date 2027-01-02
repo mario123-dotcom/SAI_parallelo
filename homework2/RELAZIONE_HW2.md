@@ -179,11 +179,11 @@ Eventuali trasformazioni e dati persi o duplicati:
 
 Vincoli definiti:
 
-Sette vincoli di unicità (`neo4j/schema/01_vincoli.cypher`): `id` per `:Giocatore`, `:Partita`, `:Allenatore` ed `:Evento`, `qid` per `:Club` e `:Nazionale`, `nome` per `:Zona`. Ognuno crea anche l'indice con cui si cerca il nodo.
+Sette vincoli di unicità (`neo4j/schema/01_vincoli.cypher`): `id` per `:Giocatore`, `:Partita`, `:Allenatore` ed `:Evento`, `qid` per `:Club` e `:Nazionale`, `nome` per `:Zona`. Ognuno crea anche un indice.
 
 Cosa garantiva $jsonSchema e ora non è più garantito, e come lo si compensa:
 
-Neo4j Community impone solo l'unicità: non controlla campi obbligatori, tipi, valori ammessi e intervalli. Un esempio: una presenza con −5 minuti. MongoDB la rifiuta, Neo4j la accetta. Perciò importiamo documenti già validati ed eseguiamo 29 controlli (`neo4j/schema/03_controlli.cypher`), che la segnalano ma non la bloccano (oggi zero errori). In compenso, ogni relazione collega sempre due nodi esistenti, mentre in MongoDB un riferimento può indicare un documento inesistente.
+Campi obbligatori, tipi, valori ammessi e intervalli. È una scelta: il grafo si carica da documenti già validati da MongoDB, quindi ripetere le stesse regole aggiungerebbe poco. I vincoli di esistenza e di tipo non vedrebbero comunque una presenza con −5 minuti, che MongoDB rifiuta. Preferiamo 29 controlli (`neo4j/schema/03_controlli.cypher`): coprono anche intervalli e totali, ma segnalano gli errori senza bloccarli. In compenso, ogni relazione collega sempre due nodi esistenti.
 
 | Indice                       | OP che lo usano | Neo4j Operatore prima → dopo                                                                | db hits prima → dopo            | ms prima → dopo | File PROFILE                                |
 | ---------------------------- | --------------- | ------------------------------------------------------------------------------------------- | ------------------------------- | --------------- | ------------------------------------------- |
